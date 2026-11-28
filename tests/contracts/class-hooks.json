@@ -42,7 +42,6 @@
 	"bc-section__footer": "footer wrapper inside styled .bc-section",
 	"bc-switcher__icon": "JS hook + icon span inside styled .bc-switcher (workspace-overview.js querySelector)",
 	"bc-switcher__label": "label span inside styled .bc-switcher",
-	"bc-table--cards": "cards-variant marker on styled .bc-agent-table; mobile card transform via .bc-agent-table td[data-cell]::before (pack recipe)",
 	"bc-tax-help": "marker on styled .bc-field__hint.bc-field__hint--block (tax settings help text)",
 	"bc-transfer-report": "marker on styled .bc-dialog (import preview dialog)",
 	"bc-tx-attachments__item": "item marker inside styled .bc-tx-attachments list",
