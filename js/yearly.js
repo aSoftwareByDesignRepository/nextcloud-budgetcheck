@@ -249,9 +249,9 @@
 		const thead = C.createElement('thead');
 		thead.appendChild(C.createElement('tr', {}, [
 			C.createElement('th', { attrs: { scope: 'col' }, text: t('budgetcheck', 'Category') }),
-			C.createElement('th', { attrs: { scope: 'col' }, class: 'bc-num', text: String(compare.year) }),
-			C.createElement('th', { attrs: { scope: 'col' }, class: 'bc-num', text: String(compare.compareYear) }),
-			C.createElement('th', { attrs: { scope: 'col' }, class: 'bc-num', text: t('budgetcheck', 'Change') }),
+			C.createElement('th', { attrs: { scope: 'col' }, class: 'bc-table__col--num', text: String(compare.year) }),
+			C.createElement('th', { attrs: { scope: 'col' }, class: 'bc-table__col--num', text: String(compare.compareYear) }),
+			C.createElement('th', { attrs: { scope: 'col' }, class: 'bc-table__col--num', text: t('budgetcheck', 'Change') }),
 		]));
 		table.appendChild(thead);
 		const tbody = C.createElement('tbody');
@@ -302,9 +302,9 @@
 		}
 		tr.appendChild(nameCell);
 
-		tr.appendChild(C.createElement('td', { class: 'bc-num', attrs: { 'data-cell': String(state.year) } },
+		tr.appendChild(C.createElement('td', { class: 'bc-table__col--num', attrs: { 'data-cell': String(state.year) } },
 			[C.createElement('span', { text: Money.formatEnvelope({ minor: aEff, currency: ws.currencyCode }, Ws.htmlLang) })]));
-		tr.appendChild(C.createElement('td', { class: 'bc-num', attrs: { 'data-cell': String(state.compareYear) } },
+		tr.appendChild(C.createElement('td', { class: 'bc-table__col--num', attrs: { 'data-cell': String(state.compareYear) } },
 			[C.createElement('span', { text: Money.formatEnvelope({ minor: bEff, currency: ws.currencyCode }, Ws.htmlLang) })]));
 		tr.appendChild(deltaCell(cat, aEff, bEff));
 
@@ -326,9 +326,9 @@
 		const grid = C.createElement('table', { class: 'bc-table bc-compare-months' });
 		const head = C.createElement('tr', {}, [
 			C.createElement('th', { attrs: { scope: 'col' }, text: t('budgetcheck', 'Month') }),
-			C.createElement('th', { attrs: { scope: 'col' }, class: 'bc-num', text: String(state.year) }),
-			C.createElement('th', { attrs: { scope: 'col' }, class: 'bc-num', text: String(state.compareYear) }),
-			C.createElement('th', { attrs: { scope: 'col' }, class: 'bc-num', text: t('budgetcheck', 'Change') }),
+			C.createElement('th', { attrs: { scope: 'col' }, class: 'bc-table__col--num', text: String(state.year) }),
+			C.createElement('th', { attrs: { scope: 'col' }, class: 'bc-table__col--num', text: String(state.compareYear) }),
+			C.createElement('th', { attrs: { scope: 'col' }, class: 'bc-table__col--num', text: t('budgetcheck', 'Change') }),
 		]);
 		grid.appendChild(head);
 		const monthNames = [...Array(12)].map((_, i) => Dates.formatYearMonth(
@@ -339,9 +339,9 @@
 			const d = a - b;
 			grid.appendChild(C.createElement('tr', {}, [
 				C.createElement('th', { attrs: { scope: 'row' }, text: monthNames[(m.month || 1) - 1] || String(m.month) }),
-				C.createElement('td', { class: 'bc-num', text: a === 0 && b === 0 ? '–' : Money.formatEnvelope({ minor: a, currency: ws.currencyCode }, Ws.htmlLang) }),
-				C.createElement('td', { class: 'bc-num', text: a === 0 && b === 0 ? '–' : Money.formatEnvelope({ minor: b, currency: ws.currencyCode }, Ws.htmlLang) }),
-				C.createElement('td', { class: 'bc-num', text: a === 0 && b === 0 ? '–' : Money.formatEnvelope({ minor: d, currency: ws.currencyCode }, Ws.htmlLang) }),
+				C.createElement('td', { class: 'bc-table__col--num', text: a === 0 && b === 0 ? '–' : Money.formatEnvelope({ minor: a, currency: ws.currencyCode }, Ws.htmlLang) }),
+				C.createElement('td', { class: 'bc-table__col--num', text: a === 0 && b === 0 ? '–' : Money.formatEnvelope({ minor: b, currency: ws.currencyCode }, Ws.htmlLang) }),
+				C.createElement('td', { class: 'bc-table__col--num', text: a === 0 && b === 0 ? '–' : Money.formatEnvelope({ minor: d, currency: ws.currencyCode }, Ws.htmlLang) }),
 			]));
 		});
 		return grid;
