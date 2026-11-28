@@ -1654,6 +1654,25 @@ OC.L10N.register(
 	"Pending events are dropped — your AI can register a new endpoint any time." : "Ожидающие события удаляются — ваш ИИ может зарегистрировать новую конечную точку в любое время.",
 	"Stop notifications to" : "Остановить уведомления для",
 	"Test" : "Тест",
-	"Test notification queued — check your endpoint." : "Тестовое уведомление поставлено в очередь — проверьте вашу конечную точку."
+	"Test notification queued — check your endpoint." : "Тестовое уведомление поставлено в очередь — проверьте вашу конечную точку.",
+	"AI access" : "Доступ к ИИ",
+	"AI clients using it stop working within a minute." : "Клиенты ИИ, которые его используют, перестанут работать в течение минуты.",
+	"Action failed." : "Действие не выполнено.",
+	"Check the label." : "Проверьте название.",
+	"Config copied." : "Конфигурация скопирована.",
+	"Connect an AI assistant with a scoped token. The token works only inside this app — never for your files, mail, or other apps." : "Подключите ИИ-ассистента с помощью токена с ограниченной областью действия. Токен работает только внутри этого приложения — никогда для ваших файлов, почты или других приложений.",
+	"Copy failed — select the text and copy it manually." : "Не удалось скопировать — выделите текст и скопируйте его вручную.",
+	"Could not create the token." : "Не удалось создать токен.",
+	"Could not save." : "Не удалось сохранить.",
+	"Enter a label." : "Введите название.",
+	"Only administrators can connect AI assistants." : "Только администраторы могут подключать ИИ-ассистентов.",
+	"Pick at least one permission." : "Выберите хотя бы одно разрешение.",
+	"The old token stops working within a minute — you will get a new one." : "Старый токен перестанет работать в течение минуты — вы получите новый.",
+	"This app exposes no individual permissions." : "Это приложение не предоставляет отдельных разрешений.",
+	"Token copied." : "Токен скопирован.",
+	"Token created." : "Токен создан.",
+	"Token revoked." : "Токен отозван.",
+	"Token rotated." : "Токен обновлён.",
+	"Users can now create their own AI tokens." : "Пользователи теперь могут создавать собственные ИИ-токены."
 	}
 );

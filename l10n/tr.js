@@ -1654,6 +1654,25 @@ OC.L10N.register(
 	"Pending events are dropped — your AI can register a new endpoint any time." : "Bekleyen olaylar atılır — yapay zekânız istediği zaman yeni bir uç nokta kaydedebilir.",
 	"Stop notifications to" : "Bildirimleri durdur:",
 	"Test" : "Test",
-	"Test notification queued — check your endpoint." : "Test bildirimi kuyruğa alındı — uç noktanızı kontrol edin."
+	"Test notification queued — check your endpoint." : "Test bildirimi kuyruğa alındı — uç noktanızı kontrol edin.",
+	"AI access" : "Yapay zeka erişimi",
+	"AI clients using it stop working within a minute." : "Onu kullanan yapay zeka istemcileri bir dakika içinde çalışmayı durdurur.",
+	"Action failed." : "İşlem başarısız oldu.",
+	"Check the label." : "Etiketi kontrol edin.",
+	"Config copied." : "Yapılandırma kopyalandı.",
+	"Connect an AI assistant with a scoped token. The token works only inside this app — never for your files, mail, or other apps." : "Sınırlı kapsamlı bir token ile bir yapay zeka asistanı bağlayın. Token yalnızca bu uygulamanın içinde çalışır — dosyalarınız, postanız veya diğer uygulamalarınız için asla çalışmaz.",
+	"Copy failed — select the text and copy it manually." : "Kopyalama başarısız oldu — metni seçin ve elle kopyalayın.",
+	"Could not create the token." : "Token oluşturulamadı.",
+	"Could not save." : "Kaydedilemedi.",
+	"Enter a label." : "Bir etiket girin.",
+	"Only administrators can connect AI assistants." : "Yalnızca yöneticiler yapay zeka asistanlarını bağlayabilir.",
+	"Pick at least one permission." : "En az bir izin seçin.",
+	"The old token stops working within a minute — you will get a new one." : "Eski token bir dakika içinde çalışmayı durdurur — yeni bir tane alırsınız.",
+	"This app exposes no individual permissions." : "Bu uygulama tekil izinler açığa çıkarmaz.",
+	"Token copied." : "Token kopyalandı.",
+	"Token created." : "Token oluşturuldu.",
+	"Token revoked." : "Token iptal edildi.",
+	"Token rotated." : "Token yenilendi.",
+	"Users can now create their own AI tokens." : "Kullanıcılar artık kendi yapay zeka tokenlarını oluşturabilir."
 	}
 );

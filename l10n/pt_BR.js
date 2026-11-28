@@ -1654,6 +1654,25 @@ OC.L10N.register(
 	"Pending events are dropped — your AI can register a new endpoint any time." : "Os eventos pendentes são descartados — sua IA pode registrar um novo endpoint a qualquer momento.",
 	"Stop notifications to" : "Parar as notificações para",
 	"Test" : "Testar",
-	"Test notification queued — check your endpoint." : "Notificação de teste na fila — verifique seu endpoint."
+	"Test notification queued — check your endpoint." : "Notificação de teste na fila — verifique seu endpoint.",
+	"AI access" : "Acesso à IA",
+	"AI clients using it stop working within a minute." : "Os clientes de IA que o utilizam param de funcionar em um minuto.",
+	"Action failed." : "Ação falhou.",
+	"Check the label." : "Verifique o rótulo.",
+	"Config copied." : "Configuração copiada.",
+	"Connect an AI assistant with a scoped token. The token works only inside this app — never for your files, mail, or other apps." : "Conecte um assistente de IA com um token de escopo limitado. O token funciona apenas dentro deste app — nunca para seus arquivos, e-mails ou outros apps.",
+	"Copy failed — select the text and copy it manually." : "A cópia falhou — selecione o texto e copie-o manualmente.",
+	"Could not create the token." : "Não foi possível criar o token.",
+	"Could not save." : "Não foi possível salvar.",
+	"Enter a label." : "Digite um rótulo.",
+	"Only administrators can connect AI assistants." : "Apenas administradores podem conectar assistentes de IA.",
+	"Pick at least one permission." : "Escolha pelo menos uma permissão.",
+	"The old token stops working within a minute — you will get a new one." : "O token antigo para de funcionar em um minuto — você receberá um novo.",
+	"This app exposes no individual permissions." : "Este app não expõe permissões individuais.",
+	"Token copied." : "Token copiado.",
+	"Token created." : "Token criado.",
+	"Token revoked." : "Token revogado.",
+	"Token rotated." : "Token rodado.",
+	"Users can now create their own AI tokens." : "Os usuários agora podem criar seus próprios tokens de IA."
 	}
 );

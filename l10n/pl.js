@@ -1654,6 +1654,25 @@ OC.L10N.register(
 	"Pending events are dropped — your AI can register a new endpoint any time." : "Oczekujące zdarzenia zostaną odrzucone — Twoja AI może zarejestrować nowy punkt końcowy w dowolnym momencie.",
 	"Stop notifications to" : "Zatrzymać powiadomienia do",
 	"Test" : "Testuj",
-	"Test notification queued — check your endpoint." : "Powiadomienie testowe w kolejce — sprawdź swój punkt końcowy."
+	"Test notification queued — check your endpoint." : "Powiadomienie testowe w kolejce — sprawdź swój punkt końcowy.",
+	"AI access" : "Dostęp do AI",
+	"AI clients using it stop working within a minute." : "Klienci AI korzystający z niego przestaną działać w ciągu minuty.",
+	"Action failed." : "Działanie nie powiodło się.",
+	"Check the label." : "Sprawdź etykietę.",
+	"Config copied." : "Konfiguracja skopiowana.",
+	"Connect an AI assistant with a scoped token. The token works only inside this app — never for your files, mail, or other apps." : "Połącz asystenta AI za pomocą tokena o ograniczonym zakresie. Token działa tylko wewnątrz tej aplikacji — nigdy dla Twoich plików, poczty ani innych aplikacji.",
+	"Copy failed — select the text and copy it manually." : "Kopiowanie nie powiodło się — zaznacz tekst i skopiuj go ręcznie.",
+	"Could not create the token." : "Nie udało się utworzyć tokena.",
+	"Could not save." : "Nie udało się zapisać.",
+	"Enter a label." : "Wpisz etykietę.",
+	"Only administrators can connect AI assistants." : "Tylko administratorzy mogą łączyć asystentów AI.",
+	"Pick at least one permission." : "Wybierz co najmniej jedno uprawnienie.",
+	"The old token stops working within a minute — you will get a new one." : "Stary token przestanie działać w ciągu minuty — otrzymasz nowy.",
+	"This app exposes no individual permissions." : "Ta aplikacja nie udostępnia pojedynczych uprawnień.",
+	"Token copied." : "Token skopiowany.",
+	"Token created." : "Token utworzony.",
+	"Token revoked." : "Token unieważniony.",
+	"Token rotated." : "Token wymieniony.",
+	"Users can now create their own AI tokens." : "Użytkownicy mogą teraz tworzyć własne tokeny AI."
 	}
 );

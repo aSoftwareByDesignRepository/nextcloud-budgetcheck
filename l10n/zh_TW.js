@@ -1654,6 +1654,25 @@ OC.L10N.register(
 	"Pending events are dropped — your AI can register a new endpoint any time." : "待處理的事件將被捨棄——你的 AI 可以隨時註冊新端點。",
 	"Stop notifications to" : "停止向以下位址傳送通知：",
 	"Test" : "測試",
-	"Test notification queued — check your endpoint." : "測試通知已排入佇列——請檢查你的端點。"
+	"Test notification queued — check your endpoint." : "測試通知已排入佇列——請檢查你的端點。",
+	"AI access" : "AI 存取",
+	"AI clients using it stop working within a minute." : "使用它的 AI 用戶端將在一分鐘內停止運作。",
+	"Action failed." : "操作失敗。",
+	"Check the label." : "請檢查標籤。",
+	"Config copied." : "設定已複製。",
+	"Connect an AI assistant with a scoped token. The token works only inside this app — never for your files, mail, or other apps." : "使用範圍受限的權杖連接 AI 助理。該權杖僅在此應用程式內部有效——永遠無法存取你的檔案、郵件或其他應用程式。",
+	"Copy failed — select the text and copy it manually." : "複製失敗——請選取文字並手動複製。",
+	"Could not create the token." : "無法建立權杖。",
+	"Could not save." : "無法儲存。",
+	"Enter a label." : "請輸入標籤。",
+	"Only administrators can connect AI assistants." : "只有管理員才能連接 AI 助理。",
+	"Pick at least one permission." : "請至少選擇一項權限。",
+	"The old token stops working within a minute — you will get a new one." : "舊權杖將在一分鐘內失效——你將獲得一個新權杖。",
+	"This app exposes no individual permissions." : "此應用程式不公開個別權限。",
+	"Token copied." : "權杖已複製。",
+	"Token created." : "權杖已建立。",
+	"Token revoked." : "權杖已撤銷。",
+	"Token rotated." : "權杖已輪換。",
+	"Users can now create their own AI tokens." : "使用者現在可以建立自己的 AI 權杖。"
 	}
 );

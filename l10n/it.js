@@ -1654,6 +1654,25 @@ OC.L10N.register(
 	"Pending events are dropped — your AI can register a new endpoint any time." : "Gli eventi in sospeso vengono eliminati — la tua IA può registrare un nuovo endpoint in qualsiasi momento.",
 	"Stop notifications to" : "Interrompere le notifiche a",
 	"Test" : "Testa",
-	"Test notification queued — check your endpoint." : "Notifica di test in coda — controlla il tuo endpoint."
+	"Test notification queued — check your endpoint." : "Notifica di test in coda — controlla il tuo endpoint.",
+	"AI access" : "Accesso all'IA",
+	"AI clients using it stop working within a minute." : "I client IA che lo utilizzano smettono di funzionare entro un minuto.",
+	"Action failed." : "Azione non riuscita.",
+	"Check the label." : "Controlla l'etichetta.",
+	"Config copied." : "Configurazione copiata.",
+	"Connect an AI assistant with a scoped token. The token works only inside this app — never for your files, mail, or other apps." : "Collega un assistente IA con un token ad ambito limitato. Il token funziona solo all'interno di questa app — mai per i tuoi file, la posta o altre app.",
+	"Copy failed — select the text and copy it manually." : "Copia non riuscita — seleziona il testo e copialo manualmente.",
+	"Could not create the token." : "Impossibile creare il token.",
+	"Could not save." : "Impossibile salvare.",
+	"Enter a label." : "Inserisci un'etichetta.",
+	"Only administrators can connect AI assistants." : "Solo gli amministratori possono collegare assistenti IA.",
+	"Pick at least one permission." : "Scegli almeno un'autorizzazione.",
+	"The old token stops working within a minute — you will get a new one." : "Il vecchio token smette di funzionare entro un minuto — ne riceverai uno nuovo.",
+	"This app exposes no individual permissions." : "Questa app non espone autorizzazioni individuali.",
+	"Token copied." : "Token copiato.",
+	"Token created." : "Token creato.",
+	"Token revoked." : "Token revocato.",
+	"Token rotated." : "Token ruotato.",
+	"Users can now create their own AI tokens." : "Gli utenti possono ora creare i propri token IA."
 	}
 );

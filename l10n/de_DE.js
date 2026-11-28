@@ -1654,6 +1654,25 @@ OC.L10N.register(
 	"Pending events are dropped — your AI can register a new endpoint any time." : "Ausstehende Ereignisse werden verworfen — Ihre KI kann jederzeit einen neuen Endpunkt registrieren.",
 	"Stop notifications to" : "Benachrichtigungen an",
 	"Test" : "Test",
-	"Test notification queued — check your endpoint." : "Testbenachrichtigung eingereiht — prüfen Sie Ihren Endpunkt."
+	"Test notification queued — check your endpoint." : "Testbenachrichtigung eingereiht — prüfen Sie Ihren Endpunkt.",
+	"AI access" : "KI-Zugriff",
+	"AI clients using it stop working within a minute." : "KI-Clients, die es verwenden, funktionieren innerhalb einer Minute nicht mehr.",
+	"Action failed." : "Aktion fehlgeschlagen.",
+	"Check the label." : "Prüfen Sie die Bezeichnung.",
+	"Config copied." : "Konfiguration kopiert.",
+	"Connect an AI assistant with a scoped token. The token works only inside this app — never for your files, mail, or other apps." : "Verbinden Sie einen KI-Assistenten mit einem begrenzten Token. Das Token funktioniert nur innerhalb dieser App — niemals für Ihre Dateien, E-Mails oder andere Apps.",
+	"Copy failed — select the text and copy it manually." : "Kopieren fehlgeschlagen — wählen Sie den Text aus und kopieren Sie ihn manuell.",
+	"Could not create the token." : "Das Token konnte nicht erstellt werden.",
+	"Could not save." : "Speichern fehlgeschlagen.",
+	"Enter a label." : "Geben Sie eine Bezeichnung ein.",
+	"Only administrators can connect AI assistants." : "Nur Administratoren können KI-Assistenten verbinden.",
+	"Pick at least one permission." : "Wählen Sie mindestens eine Berechtigung.",
+	"The old token stops working within a minute — you will get a new one." : "Das alte Token funktioniert innerhalb einer Minute nicht mehr — Sie erhalten ein neues.",
+	"This app exposes no individual permissions." : "Diese App stellt keine einzelnen Berechtigungen bereit.",
+	"Token copied." : "Token kopiert.",
+	"Token created." : "Token erstellt.",
+	"Token revoked." : "Das Token wurde widerrufen.",
+	"Token rotated." : "Token rotiert.",
+	"Users can now create their own AI tokens." : "App-Nutzer können jetzt eigene KI-Tokens erstellen."
 	}
 );

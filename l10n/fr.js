@@ -1654,6 +1654,25 @@ OC.L10N.register(
 	"Pending events are dropped — your AI can register a new endpoint any time." : "Les événements en attente sont abandonnés — votre IA peut enregistrer un nouveau point de terminaison à tout moment.",
 	"Stop notifications to" : "Arrêter les notifications vers",
 	"Test" : "Tester",
-	"Test notification queued — check your endpoint." : "Notification de test mise en file — vérifiez votre point de terminaison."
+	"Test notification queued — check your endpoint." : "Notification de test mise en file — vérifiez votre point de terminaison.",
+	"AI access" : "Accès à l'IA",
+	"AI clients using it stop working within a minute." : "Les clients IA qui l'utilisent cessent de fonctionner en moins d'une minute.",
+	"Action failed." : "Opération échouée.",
+	"Check the label." : "Vérifiez le libellé.",
+	"Config copied." : "Configuration copiée.",
+	"Connect an AI assistant with a scoped token. The token works only inside this app — never for your files, mail, or other apps." : "Connectez un assistant IA avec un jeton à portée limitée. Le jeton ne fonctionne qu'à l'intérieur de cette app — jamais pour vos fichiers, e-mails ou autres apps.",
+	"Copy failed — select the text and copy it manually." : "La copie a échoué — sélectionnez le texte et copiez-le manuellement.",
+	"Could not create the token." : "Le jeton n'a pas pu être créé.",
+	"Could not save." : "Enregistrement impossible.",
+	"Enter a label." : "Saisissez un libellé.",
+	"Only administrators can connect AI assistants." : "Seuls les administrateurs peuvent connecter des assistants IA.",
+	"Pick at least one permission." : "Choisissez au moins une autorisation.",
+	"The old token stops working within a minute — you will get a new one." : "L'ancien jeton cessera de fonctionner en moins d'une minute — vous en obtiendrez un nouveau.",
+	"This app exposes no individual permissions." : "Cette app n'expose aucune autorisation individuelle.",
+	"Token copied." : "Jeton copié.",
+	"Token created." : "Jeton créé.",
+	"Token revoked." : "Jeton révoqué.",
+	"Token rotated." : "Jeton renouvelé.",
+	"Users can now create their own AI tokens." : "Les utilisateurs peuvent désormais créer leurs propres jetons IA."
 	}
 );

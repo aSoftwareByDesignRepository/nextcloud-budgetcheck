@@ -1654,6 +1654,25 @@ OC.L10N.register(
 	"Pending events are dropped — your AI can register a new endpoint any time." : "待处理的事件将被丢弃——你的 AI 可以随时注册新端点。",
 	"Stop notifications to" : "停止向以下地址发送通知：",
 	"Test" : "测试",
-	"Test notification queued — check your endpoint." : "测试通知已排队——请检查你的端点。"
+	"Test notification queued — check your endpoint." : "测试通知已排队——请检查你的端点。",
+	"AI access" : "AI 访问",
+	"AI clients using it stop working within a minute." : "使用它的 AI 客户端将在一分钟内停止工作。",
+	"Action failed." : "操作失败。",
+	"Check the label." : "请检查标签。",
+	"Config copied." : "配置已复制。",
+	"Connect an AI assistant with a scoped token. The token works only inside this app — never for your files, mail, or other apps." : "使用范围受限的令牌连接 AI 助手。该令牌仅在此应用内部有效——永远无法访问你的文件、邮件或其他应用。",
+	"Copy failed — select the text and copy it manually." : "复制失败——请选择文本并手动复制。",
+	"Could not create the token." : "无法创建令牌。",
+	"Could not save." : "无法保存。",
+	"Enter a label." : "请输入标签。",
+	"Only administrators can connect AI assistants." : "只有管理员才能连接 AI 助手。",
+	"Pick at least one permission." : "请至少选择一项权限。",
+	"The old token stops working within a minute — you will get a new one." : "旧令牌将在一分钟内失效——你将获得一个新令牌。",
+	"This app exposes no individual permissions." : "此应用不公开单独的权限。",
+	"Token copied." : "令牌已复制。",
+	"Token created." : "令牌已创建。",
+	"Token revoked." : "令牌已吊销。",
+	"Token rotated." : "令牌已轮换。",
+	"Users can now create their own AI tokens." : "用户现在可以创建自己的 AI 令牌。"
 	}
 );

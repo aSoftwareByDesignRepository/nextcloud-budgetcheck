@@ -1654,6 +1654,25 @@ OC.L10N.register(
 	"Pending events are dropped — your AI can register a new endpoint any time." : "Ventende hendelser forkastes — AI-en din kan registrere et nytt endepunkt når som helst.",
 	"Stop notifications to" : "Stopp varsler til",
 	"Test" : "Test",
-	"Test notification queued — check your endpoint." : "Testvarsel i kø — sjekk endepunktet ditt."
+	"Test notification queued — check your endpoint." : "Testvarsel i kø — sjekk endepunktet ditt.",
+	"AI access" : "AI-tilgang",
+	"AI clients using it stop working within a minute." : "AI-klienter som bruker det slutter å virke innen ett minutt.",
+	"Action failed." : "Handlingen mislyktes.",
+	"Check the label." : "Kontroller etiketten.",
+	"Config copied." : "Konfigurasjon kopiert.",
+	"Connect an AI assistant with a scoped token. The token works only inside this app — never for your files, mail, or other apps." : "Koble en AI-assistent til med et begrenset token. Tokenet virker bare inne i denne appen — aldri for filer, e-post eller andre apper.",
+	"Copy failed — select the text and copy it manually." : "Kopiering mislyktes — merk teksten og kopier den manuelt.",
+	"Could not create the token." : "Tokenet kunne ikke opprettes.",
+	"Could not save." : "Kunne ikke lagre.",
+	"Enter a label." : "Skriv inn en etikett.",
+	"Only administrators can connect AI assistants." : "Bare administratorer kan koble til AI-assistenter.",
+	"Pick at least one permission." : "Velg minst én tillatelse.",
+	"The old token stops working within a minute — you will get a new one." : "Det gamle tokenet slutter å virke innen ett minutt — du får et nytt.",
+	"This app exposes no individual permissions." : "Denne appen eksponerer ingen individuelle tillatelser.",
+	"Token copied." : "Token kopiert.",
+	"Token created." : "Token opprettet.",
+	"Token revoked." : "Token tilbakekalt.",
+	"Token rotated." : "Token rotert.",
+	"Users can now create their own AI tokens." : "Brukere kan nå opprette sine egne AI-tokens."
 	}
 );
