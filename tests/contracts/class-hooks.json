@@ -1,0 +1,5 @@
+{
+	"bc-agent-revoke": "JS hook on styled .bc-btn--danger (agent-access.js token row revoke, delegated click)",
+	"bc-agent-rotate": "JS hook on styled .bc-btn--ghost (agent-access.js token row rotate, delegated click)",
+	"bc-table--cards": "cards-variant marker on styled .bc-agent-table; mobile card transform via .bc-agent-table td[data-cell]::before (pack recipe)"
+}
