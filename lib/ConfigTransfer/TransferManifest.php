@@ -41,6 +41,9 @@ final class TransferManifest extends AbstractTransferManifest
 			// runtime by LocaleFormatService — carried so a tuned test
 			// instance keeps its locale default on prod).
 			'default_locale' => ['class' => 'plain', 'section' => 'defaults'],
+			// ── agent token policy (Settings → AI access) — self-service mint
+			// widens who can mint scoped agent tokens → highlighted grant ──
+			'agent_self_mint' => ['class' => 'plain', 'security' => true, 'section' => 'agent'],
 			// ── per-user app values (oc_preferences — instance-personal,
 			// excluded per spec AS-05; declared so the gate sees them) ──
 			'budgetcheck_last_workspace' => 'internal',
@@ -58,6 +61,10 @@ final class TransferManifest extends AbstractTransferManifest
 			'available_after_savings' => 'internal',
 			'spend_vs_cap' => 'internal',
 			'spend_to_date' => 'internal',
+			// SSRF dev escape hatch (local test stacks only) — opening
+			// http:// webhook targets on a real instance via a transferred
+			// config would be a security regression → never transferable.
+			'agent_webhook_dev_http' => 'internal',
 			// ── internal bookkeeping — never transferred ──
 			'audit_hash_salt' => 'internal',
 			'uninstall_repair_pass' => 'internal',
