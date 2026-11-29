@@ -306,7 +306,7 @@ OC.L10N.register(
 	"Change" : "Variação",
 	"Change in workspace settings" : "Alteração nas configurações do espaço de trabalho",
 	"Changes saved locally. Save the transaction to upload." : "Alterações salvas localmente. Salve a transação para fazer upload.",
-	"Check Partner" : "Verifique o parceiro",
+	"Check Partner" : "Check Partner",
 	"Check your connection and try again. The most recent attempt did not complete." : "Verifique sua conexão e tente novamente. A tentativa mais recente não foi concluída.",
 	"Choose a CSV file" : "Escolha um arquivo CSV",
 	"Choose a category." : "Escolha uma categoria.",

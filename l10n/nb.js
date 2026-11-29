@@ -306,7 +306,7 @@ OC.L10N.register(
 	"Change" : "Endring",
 	"Change in workspace settings" : "Endre i innstillingene for arbeidsområdet",
 	"Changes saved locally. Save the transaction to upload." : "Endringer lagret lokalt. Lagre transaksjonen for å laste opp.",
-	"Check Partner" : "Se partner",
+	"Check Partner" : "Check Partner",
 	"Check your connection and try again. The most recent attempt did not complete." : "Sjekk tilkoblingen og prøv igjen. Det siste forsøket ble ikke fullført.",
 	"Choose a CSV file" : "Velg en CSV-fil",
 	"Choose a category." : "Velg en kategori.",

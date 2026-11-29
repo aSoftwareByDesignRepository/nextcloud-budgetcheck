@@ -306,7 +306,7 @@ OC.L10N.register(
 	"Change" : "Verandering",
 	"Change in workspace settings" : "Wijzigen in werkruimte-instellingen",
 	"Changes saved locally. Save the transaction to upload." : "Wijzigingen lokaal opgeslagen. Sla de boeking op om te uploaden.",
-	"Check Partner" : "Naar partner",
+	"Check Partner" : "Check Partner",
 	"Check your connection and try again. The most recent attempt did not complete." : "Controleer uw verbinding en probeer het opnieuw. De meest recente poging is niet voltooid.",
 	"Choose a CSV file" : "Kies een CSV-bestand",
 	"Choose a category." : "Kies een categorie.",

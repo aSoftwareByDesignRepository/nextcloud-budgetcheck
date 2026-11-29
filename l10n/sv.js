@@ -306,7 +306,7 @@ OC.L10N.register(
 	"Change" : "Förändring",
 	"Change in workspace settings" : "Ändra i arbetsytans inställningar",
 	"Changes saved locally. Save the transaction to upload." : "Ändringar sparade lokalt. Spara transaktionen för att ladda upp.",
-	"Check Partner" : "Visa partner",
+	"Check Partner" : "Check Partner",
 	"Check your connection and try again. The most recent attempt did not complete." : "Kontrollera anslutningen och försök igen. Det senaste försöket slutfördes inte.",
 	"Choose a CSV file" : "Välj en CSV-fil",
 	"Choose a category." : "Välj en kategori.",

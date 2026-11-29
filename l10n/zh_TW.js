@@ -306,7 +306,7 @@ OC.L10N.register(
 	"Change" : "變化",
 	"Change in workspace settings" : "在工作區設定中更改",
 	"Changes saved locally. Save the transaction to upload." : "更改已儲存在本地。儲存交易後即可上傳。",
-	"Check Partner" : "檢視合作夥伴",
+	"Check Partner" : "Check Partner",
 	"Check your connection and try again. The most recent attempt did not complete." : "請檢查網路連線後重試。最近一次嘗試未完成。",
 	"Choose a CSV file" : "選擇 CSV 檔案",
 	"Choose a category." : "請選擇分類。",
