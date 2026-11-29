@@ -1254,7 +1254,7 @@
 		roleSelect.value = member.role;
 		const baseUrl = isGroup
 			? '/apps/budgetcheck/api/workspace-group-members/'
-			: '/apps/budgetcheck/api/workspace-members/';
+			: '/apps/budgetcheck/api/workspace-members/'; // urlgate:ok feeds Api.put (OC.generateUrl in common/api.js)
 		roleSelect.addEventListener('change', async () => {
 			try {
 				await Api.put(baseUrl + member.id, { role: roleSelect.value });
@@ -1446,7 +1446,7 @@
 			selectedWrapSelector: '[data-bc-member-selected-wrap]',
 			selectedSelector: '[data-bc-member-selected]',
 			selectedRoleSelector: '[data-bc-member-selected-role]',
-			searchEndpoint: '/apps/budgetcheck/api/admin/users',
+			searchEndpoint: '/apps/budgetcheck/api/admin/users', // urlgate:ok consumed by Api.get (OC.generateUrl in common/api.js)
 			resultKey: 'users',
 			requireEnabled: true,
 			currentIds: currentMemberUserIds,
@@ -1474,7 +1474,7 @@
 			selectedWrapSelector: '[data-bc-group-selected-wrap]',
 			selectedSelector: '[data-bc-group-selected]',
 			selectedRoleSelector: '[data-bc-group-selected-role]',
-			searchEndpoint: '/apps/budgetcheck/api/admin/groups',
+			searchEndpoint: '/apps/budgetcheck/api/admin/groups', // urlgate:ok consumed by Api.get (OC.generateUrl in common/api.js)
 			resultKey: 'groups',
 			requireEnabled: false,
 			currentIds: currentMemberGroupIds,
@@ -2508,7 +2508,9 @@
 		});
 		const exportLink = document.querySelector('[data-bc-rules-export]');
 		if (exportLink && Ws.workspace) {
-			exportLink.href = '/apps/budgetcheck/api/categorization-rules/export?workspaceId=' + encodeURIComponent(Ws.workspace.id);
+			exportLink.href = OC.generateUrl('/apps/budgetcheck/api/categorization-rules/export?workspaceId={workspaceId}', {
+				workspaceId: Ws.workspace.id,
+			});
 		}
 	}
 

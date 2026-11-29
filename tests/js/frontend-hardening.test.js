@@ -66,6 +66,10 @@ function rel(file) {
 				|| /ctx\.urls && ctx\.urls\.dashboard[\s\S]{0,200}\/apps\/budgetcheck\/dashboard/.test(text),
 				'workspace create must fall back when urls.dashboard is missing'
 			);
+			assert(
+				/OC\.generateUrl\('\/apps\/budgetcheck\/dashboard'\)/.test(text),
+				'workspace create dashboard fallback must route through OC.generateUrl (raw /apps/ 404s on non-rewrite installs)'
+			);
 		}
 
 		// Eager Dates.currentYearMonth() at module top-level state init is fragile.

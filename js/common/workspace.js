@@ -385,7 +385,7 @@
 					if (newId) {
 						const dash = (ctx.urls && ctx.urls.dashboard)
 							? String(ctx.urls.dashboard)
-							: '/apps/budgetcheck/dashboard';
+							: OC.generateUrl('/apps/budgetcheck/dashboard');
 						const sep = dash.indexOf('?') === -1 ? '?' : '&';
 						window.location.href = dash + sep + 'workspaceId=' + encodeURIComponent(String(newId));
 					} else {
