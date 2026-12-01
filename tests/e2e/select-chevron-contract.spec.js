@@ -13,6 +13,8 @@ const { login, credsFromEnv } = require('./helpers/auth.js')
  * a non-zero position and appearance:none in light AND dark.
  * (Companion of tests/js/select-chevron-contract.test.mjs, which pins the
  * static CSS side; mirrors maintenancecheck visual-fix-regressions.)
+ *
+ * Theme is flipped via OCS → serialized in STATEFUL_SPECS.
  */
 
 const APP = '/apps/budgetcheck'

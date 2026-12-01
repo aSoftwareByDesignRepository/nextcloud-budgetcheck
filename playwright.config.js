@@ -14,6 +14,17 @@ function resolveStorageState() {
 	return undefined;
 }
 
+// Specs that mutate shared instance state — the same Nextcloud instance and
+// the same test users as every other parallel spec, so a mutation mid-run
+// bleeds into unrelated tests (here: the user's theme flipped via OCS while
+// siblings assert theme-scoped rendering). These run serialized via project
+// deps below (same recipe as arbeitszeitcheck).
+const STATEFUL_SPECS = [
+	// Flips the fixture user's theme through theming OCS DELETE + PUT — any
+	// parallel spec rendering theme-scoped CSS would observe the flip.
+	/select-chevron-contract\.spec\.js/,
+]
+
 module.exports = defineConfig({
 	globalSetup: require.resolve('./e2e/global-setup.js'),
 	testDir: '.',
@@ -30,4 +41,15 @@ module.exports = defineConfig({
 		storageState: resolveStorageState(),
 	},
 	reporter: [['list'], ['html', { outputFolder: 'playwright-report', open: 'never' }]],
+	projects: [
+		{
+			name: 'chromium',
+			testIgnore: STATEFUL_SPECS,
+		},
+		...STATEFUL_SPECS.map((match, i) => ({
+			name: `stateful-${i}`,
+			testMatch: match,
+			dependencies: [i === 0 ? 'chromium' : `stateful-${i - 1}`],
+		})),
+	],
 });
