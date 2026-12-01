@@ -219,8 +219,29 @@
 			el.hidden = true;
 			if (input) {
 				input.removeAttribute('aria-invalid');
+				if (input.getAttribute('aria-describedby') === el.id) {
+					input.removeAttribute('aria-describedby');
+				}
 			}
 		}
+	}
+
+	/* field_error_stale_on_valid_input: a failed submit paints the inline
+	   error + aria-invalid; editing the field must clear both without a
+	   re-submit round-trip (same wireFieldClearOnEdit idiom as
+	   _shared/field-errors). The scopes error clears only once at least
+	   one chip is checked — toggling to zero keeps the field invalid. */
+	if (labelInput) {
+		labelInput.addEventListener('input', function () {
+			fieldError(labelError, labelInput, '');
+		});
+	}
+	if (chipsBox) {
+		chipsBox.addEventListener('change', function (e) {
+			if (e.target && e.target.name === 'scope' && customScopes().length) {
+				fieldError(scopesError, null, '');
+			}
+		});
 	}
 
 	var mintForm = document.getElementById(prefix + '-agent-mint-form');
