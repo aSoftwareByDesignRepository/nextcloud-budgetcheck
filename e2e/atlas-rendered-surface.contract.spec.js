@@ -135,6 +135,57 @@ test.describe('Rendered-surface contract', () => {
 		}
 	});
 
+	test('agent mint label input fills its form column at 375px', async ({ page }) => {
+		test.skip(
+			!process.env.E2E_USER && !process.env.BASE_URL && !resolveStorageState(),
+			'Set BASE_URL / E2E_USER or storage state',
+		);
+		await page.setViewportSize({ width: 375, height: 812 });
+		await page.goto(`${BASE}/apps/budgetcheck/app-settings/agent`, { waitUntil: 'domcontentloaded' });
+		await page.waitForLoadState('networkidle').catch(() => {});
+		await page.locator('#bc-agent-connect').click();
+		await page.locator('#bc-agent-mint-dialog[open]').waitFor({ timeout: 10_000 });
+
+		const geometry = await page.evaluate(() => {
+			const input = document.getElementById('bc-agent-label');
+			const row = input?.closest('.bc-form-row');
+			if (!(input instanceof HTMLInputElement) || !row) return null;
+			const cs = getComputedStyle(input);
+			const ir = input.getBoundingClientRect();
+			const rr = row.getBoundingClientRect();
+			const canvas = document.createElement('canvas');
+			const context = canvas.getContext('2d');
+			let placeholderWidth = 0;
+			if (context) {
+				context.font = cs.font;
+				placeholderWidth = context.measureText(input.placeholder || '').width;
+			}
+			const placeholderAvailable = ir.width
+				- parseFloat(cs.paddingLeft)
+				- parseFloat(cs.paddingRight)
+				- parseFloat(cs.borderLeftWidth)
+				- parseFloat(cs.borderRightWidth);
+			return {
+				inputWidth: ir.width,
+				rowWidth: rr.width,
+				computedWidth: cs.width,
+				minWidth: cs.minWidth,
+				maxWidth: cs.maxWidth,
+				minHeight: parseFloat(cs.minHeight),
+				boxSizing: cs.boxSizing,
+				placeholderWidth,
+				placeholderAvailable,
+			};
+		});
+		expect(geometry, 'bc-agent-label geometry missing').not.toBeNull();
+		expect(Math.abs(geometry.inputWidth - geometry.rowWidth), `input width ${geometry.inputWidth} must equal row width ${geometry.rowWidth}`).toBeLessThanOrEqual(1);
+		expect(geometry.minWidth).toBe('0px');
+		expect(geometry.maxWidth).toBe('100%');
+		expect(geometry.boxSizing).toBe('border-box');
+		expect(geometry.minHeight).toBeGreaterThanOrEqual(44);
+		expect(geometry.placeholderWidth, `placeholder width ${geometry.placeholderWidth} exceeds usable width ${geometry.placeholderAvailable}`).toBeLessThanOrEqual(geometry.placeholderAvailable + 1);
+	});
+
 	// section_header_controls_crush_title (workflow_step_text_clip sibling):
 	// the desktop grid was `minmax(0,1fr) auto` — an unbounded `auto` second
 	// track. `.bc-input{width:100%}` selects inside the stretched
