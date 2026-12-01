@@ -236,7 +236,7 @@ $isProject = is_array($workspace) && (string)($workspace['type'] ?? '') === 'pro
 
 			<div class="bc-tx-ledger__viewport" data-bc-tx-viewport>
 				<div class="bc-table-scroll bc-tx-ledger__scroll" role="region" aria-label="<?php p($l->t('Transactions')); ?>" tabindex="0">
-					<table class="bc-table bc-tx-table" data-bc-tx-table>
+					<table class="bc-table bc-table--responsive bc-tx-table" data-bc-tx-table><!-- tablecards:ok — bespoke card layout keyed by data-cell slots, stamped by transactions.js renderTxRow() -->
 						<thead>
 							<tr>
 								<th scope="col" class="bc-tx-table__th--date"><?php p($l->t('Date')); ?></th>
@@ -323,7 +323,7 @@ $isProject = is_array($workspace) && (string)($workspace['type'] ?? '') === 'pro
 					class="bc-tx-tabs__panel"
 					data-bc-panel="group">
 					<div class="bc-table-scroll" role="region" aria-label="<?php p($l->t('By group')); ?>" tabindex="0">
-						<table class="bc-table">
+						<table class="bc-table bc-table--cards"><!-- tablecards:ok — tbody rows are JS-rendered by transactions.js, which stamps data-cell on every td -->
 							<thead>
 								<tr>
 									<th scope="col"><?php p($l->t('Group')); ?></th>
@@ -348,7 +348,7 @@ $isProject = is_array($workspace) && (string)($workspace['type'] ?? '') === 'pro
 					data-bc-panel="category"
 					hidden>
 					<div class="bc-table-scroll" role="region" aria-label="<?php p($l->t('By category')); ?>" tabindex="0">
-						<table class="bc-table">
+						<table class="bc-table bc-table--cards"><!-- tablecards:ok — tbody rows are JS-rendered by transactions.js, which stamps data-cell on every td -->
 							<thead>
 								<tr>
 									<th scope="col"><?php p($l->t('Category')); ?></th>
@@ -374,7 +374,7 @@ $isProject = is_array($workspace) && (string)($workspace['type'] ?? '') === 'pro
 					data-bc-panel="month"
 					hidden>
 					<div class="bc-table-scroll" role="region" aria-label="<?php p($l->t('By month')); ?>" tabindex="0">
-						<table class="bc-table">
+						<table class="bc-table bc-table--cards"><!-- tablecards:ok — tbody rows are JS-rendered by transactions.js, which stamps data-cell on every td -->
 							<thead>
 								<tr>
 									<th scope="col"><?php p($l->t('Month')); ?></th>

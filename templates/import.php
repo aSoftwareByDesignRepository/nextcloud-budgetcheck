@@ -55,7 +55,7 @@ $isProject = is_array($workspace) && (string)($workspace['type'] ?? '') === 'pro
 			</div>
 		</header>
 		<div class="bc-table-scroll" role="region" aria-label="<?php p($l->t('Workspace categories')); ?>" tabindex="0">
-			<table class="bc-table" data-bc-import-category-table>
+			<table class="bc-table bc-table--cards" data-bc-import-category-table><!-- tablecards:ok — tbody rows are JS-rendered by import.js, which stamps data-cell on every td -->
 				<thead>
 					<tr>
 						<th scope="col"><?php p($l->t('Category name')); ?></th>
@@ -183,7 +183,7 @@ $isProject = is_array($workspace) && (string)($workspace['type'] ?? '') === 'pro
 		</form>
 		<p class="bc-field__hint bc-import-preview-summary" data-bc-import-preview-summary hidden></p>
 		<div class="bc-table-scroll" role="region" aria-label="<?php p($l->t('Import preview')); ?>" tabindex="0" data-bc-import-preview-wrap hidden>
-			<table class="bc-table">
+			<table class="bc-table bc-table--cards"><!-- tablecards:ok — tbody rows are JS-rendered by import.js, which stamps data-cell on every td -->
 				<thead>
 					<tr>
 						<th scope="col"><?php p($l->t('Line')); ?></th>

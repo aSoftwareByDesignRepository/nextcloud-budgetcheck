@@ -14,7 +14,7 @@
 		</div>
 	</header>
 	<div class="bc-table-scroll" role="region" aria-label="<?php p($l->t('Alert log')); ?>" tabindex="0">
-		<table class="bc-table bc-alertlog-table">
+		<table class="bc-table bc-table--cards bc-alertlog-table"><!-- tablecards:ok — tbody rows are JS-rendered by settings.js, which stamps data-cell on every td -->
 			<thead>
 				<tr>
 					<th scope="col"><?php p($l->t('When')); ?></th>

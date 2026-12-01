@@ -694,16 +694,22 @@
 		}
 		rows.forEach((row) => {
 			const tr = C.createElement('tr');
-			tr.appendChild(C.createElement('td', { text: Dates.formatDisplayDate(row.date, Ws.htmlLang) }));
+			tr.appendChild(C.createElement('td', {
+				text: Dates.formatDisplayDate(row.date, Ws.htmlLang),
+				attrs: { 'data-cell': t('budgetcheck', 'Date') },
+			}));
 			const titleParts = [row.title || ('#' + row.id)];
 			if (row.isSpecial) {
 				titleParts.push('(' + t('budgetcheck', 'Special') + ')');
 			}
-			tr.appendChild(C.createElement('td', { text: titleParts.join(' ') }));
+			tr.appendChild(C.createElement('td', {
+				text: titleParts.join(' '),
+				attrs: { 'data-cell': t('budgetcheck', 'Title') },
+			}));
 			const amountClass = 'bc-table__col--num ' + (row.direction === 'income' ? 'bc-tx-amount--income' : 'bc-tx-amount--expense');
 			const directionPrefix = row.direction === 'income' ? t('budgetcheck', 'Income:') : t('budgetcheck', 'Expense:');
 			const amountText = (row.direction === 'income' ? '+' : '−') + ' ' + Money.formatEnvelope(row.amount, Ws.htmlLang);
-			tr.appendChild(C.createElement('td', { class: amountClass }, [
+			tr.appendChild(C.createElement('td', { class: amountClass, attrs: { 'data-cell': t('budgetcheck', 'Amount') } }, [
 				C.createElement('span', { class: 'bc-sr-only', text: directionPrefix + ' ' }),
 				document.createTextNode(amountText),
 			]));

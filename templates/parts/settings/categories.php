@@ -21,7 +21,7 @@ $canManage = !empty($_['canManageWorkspace']);
 		<?php endif; ?>
 	</header>
 	<div class="bc-table-scroll" role="region" aria-label="<?php p($l->t('Categories')); ?>" tabindex="0">
-		<table class="bc-table bc-categories-table">
+		<table class="bc-table bc-table--cards bc-categories-table"><!-- tablecards:ok — tbody rows are JS-rendered by settings.js renderCategoryRow(), which stamps data-cell on every td -->
 			<thead>
 				<tr>
 					<th scope="col"><?php p($l->t('Name')); ?></th>

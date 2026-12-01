@@ -250,11 +250,18 @@
 					tbody.appendChild(sectionRow);
 				}
 				const tr = C.createElement('tr');
-				tr.appendChild(C.createElement('td', { text: cat.name }));
+				tr.appendChild(C.createElement('td', {
+					text: cat.name,
+					attrs: { 'data-cell': t('budgetcheck', 'Category') },
+				}));
 				tr.appendChild(C.createElement('td', {
 					text: cat.type === 'income' ? t('budgetcheck', 'Income') : t('budgetcheck', 'Expense'),
+					attrs: { 'data-cell': t('budgetcheck', 'Direction') },
 				}));
-				const td = C.createElement('td', { class: 'bc-table__col--num' });
+				const td = C.createElement('td', {
+					class: 'bc-table__col--num',
+					attrs: { 'data-cell': t('budgetcheck', 'Default amount') },
+				});
 				const input = C.createElement('input', {
 					type: 'text',
 					inputmode: 'decimal',
@@ -902,9 +909,18 @@
 
 	function renderBookingStatusRow(status) {
 		const tr = C.createElement('tr');
-		tr.appendChild(C.createElement('td', { text: status.name }));
-		tr.appendChild(C.createElement('td', { text: String(status.sortOrder) }));
-		tr.appendChild(C.createElement('td', { text: status.isActive ? t('budgetcheck', 'Active') : t('budgetcheck', 'Inactive') }));
+		tr.appendChild(C.createElement('td', {
+			text: status.name,
+			attrs: { 'data-cell': t('budgetcheck', 'Name') },
+		}));
+		tr.appendChild(C.createElement('td', {
+			text: String(status.sortOrder),
+			attrs: { 'data-cell': t('budgetcheck', 'Order') },
+		}));
+		tr.appendChild(C.createElement('td', {
+			text: status.isActive ? t('budgetcheck', 'Active') : t('budgetcheck', 'Inactive'),
+			attrs: { 'data-cell': t('budgetcheck', 'Status') },
+		}));
 		if (Ws.canManage) {
 			const actions = C.createElement('td', { class: 'bc-table-actions-cell' });
 			const actionsGroup = C.createElement('div', {
@@ -1004,13 +1020,13 @@
 
 	function renderCategoryRow(cat) {
 		const tr = C.createElement('tr');
-		tr.appendChild(C.createElement('td', { text: cat.name }));
-		tr.appendChild(C.createElement('td', { text: cat.type === 'income' ? t('budgetcheck', 'Income') : t('budgetcheck', 'Expense') }));
-		tr.appendChild(C.createElement('td', { text: categoryGroupKeyLabel(cat.groupKey) }));
-		tr.appendChild(C.createElement('td', { text: cat.isSpecial ? t('budgetcheck', 'Yes') : t('budgetcheck', 'No') }));
-		tr.appendChild(C.createElement('td', { text: cat.isSavingsTransfer ? t('budgetcheck', 'Yes') : t('budgetcheck', 'No') }));
-		tr.appendChild(C.createElement('td', { text: taxHandlingModeLabel(cat.taxHandlingMode) }));
-		tr.appendChild(C.createElement('td', { text: cat.isActive ? t('budgetcheck', 'Active') : t('budgetcheck', 'Inactive') }));
+		tr.appendChild(C.createElement('td', { text: cat.name, attrs: { 'data-cell': t('budgetcheck', 'Name') } }));
+		tr.appendChild(C.createElement('td', { text: cat.type === 'income' ? t('budgetcheck', 'Income') : t('budgetcheck', 'Expense'), attrs: { 'data-cell': t('budgetcheck', 'Direction') } }));
+		tr.appendChild(C.createElement('td', { text: categoryGroupKeyLabel(cat.groupKey), attrs: { 'data-cell': t('budgetcheck', 'Group') } }));
+		tr.appendChild(C.createElement('td', { text: cat.isSpecial ? t('budgetcheck', 'Yes') : t('budgetcheck', 'No'), attrs: { 'data-cell': t('budgetcheck', 'Special') } }));
+		tr.appendChild(C.createElement('td', { text: cat.isSavingsTransfer ? t('budgetcheck', 'Yes') : t('budgetcheck', 'No'), attrs: { 'data-cell': t('budgetcheck', 'Savings transfer') } }));
+		tr.appendChild(C.createElement('td', { text: taxHandlingModeLabel(cat.taxHandlingMode), attrs: { 'data-cell': t('budgetcheck', 'Tax handling') } }));
+		tr.appendChild(C.createElement('td', { text: cat.isActive ? t('budgetcheck', 'Active') : t('budgetcheck', 'Inactive'), attrs: { 'data-cell': t('budgetcheck', 'Status') } }));
 		if (Ws.canManage) {
 			const actions = C.createElement('td', { class: 'bc-table-actions-cell' });
 			const actionsGroup = C.createElement('div', {
@@ -1214,7 +1230,7 @@
 
 		// Member name (+ a small meta note for group size / missing principals)
 		const principalId = isGroup ? member.groupId : member.userId;
-		const nameTd = C.createElement('td');
+		const nameTd = C.createElement('td', { attrs: { 'data-cell': t('budgetcheck', 'Member') } });
 		nameTd.appendChild(C.createElement('span', {
 			class: 'bc-member-name',
 			text: (member.displayName || principalId) + ' (' + principalId + ')',
@@ -1232,7 +1248,7 @@
 		tr.appendChild(nameTd);
 
 		// Type badge
-		const typeTd = C.createElement('td');
+		const typeTd = C.createElement('td', { attrs: { 'data-cell': t('budgetcheck', 'Type') } });
 		typeTd.appendChild(C.createElement('span', {
 			class: 'bc-badge ' + (isGroup ? 'bc-badge--group' : 'bc-badge--user'),
 			text: isGroup ? t('budgetcheck', 'Group') : t('budgetcheck', 'User'),
@@ -1265,12 +1281,13 @@
 				roleSelect.value = member.role;
 			}
 		});
-		const roleTd = C.createElement('td');
+		const roleTd = C.createElement('td', { attrs: { 'data-cell': t('budgetcheck', 'Role') } });
 		roleTd.appendChild(roleSelect);
 		tr.appendChild(roleTd);
 
 		tr.appendChild(C.createElement('td', {
 			text: Dates.formatDisplayDateTime(member.createdAt, Ws.htmlLang),
+			attrs: { 'data-cell': t('budgetcheck', 'Added') },
 		}));
 
 		const actions = C.createElement('td');
@@ -1573,13 +1590,14 @@
 		const ruleLabel = rule.title || ('#' + rule.id);
 		const today = workspaceTodayIso();
 		const isDue = !!rule.isActive && String(rule.nextDueDate || '') <= today;
-		tr.appendChild(C.createElement('td', { text: rule.title }));
-		tr.appendChild(C.createElement('td', { text: rule.direction === 'income' ? t('budgetcheck', 'Income') : t('budgetcheck', 'Expense') }));
+		tr.appendChild(C.createElement('td', { text: rule.title, attrs: { 'data-cell': t('budgetcheck', 'Title') } }));
+		tr.appendChild(C.createElement('td', { text: rule.direction === 'income' ? t('budgetcheck', 'Income') : t('budgetcheck', 'Expense'), attrs: { 'data-cell': t('budgetcheck', 'Type') } }));
 		const isSchedule = rule.frequency === 'schedule';
 		const scheduleEntries = isSchedule && Array.isArray(rule.schedule) ? rule.schedule : [];
 		const hasAmountOverrides = scheduleEntries.some((e) => e && e.amountMinor !== null && e.amountMinor !== undefined);
 		tr.appendChild(C.createElement('td', {
 			class: 'bc-table__col--num',
+			attrs: { 'data-cell': t('budgetcheck', 'Amount') },
 			text: hasAmountOverrides
 				? t('budgetcheck', 'Varies (default {amount})').replace('{amount}', Money.formatEnvelope(rule.amount, Ws.htmlLang))
 				: Money.formatEnvelope(rule.amount, Ws.htmlLang),
@@ -1596,8 +1614,11 @@
 		} else if (rule.intervalCount > 1) {
 			freqText += ' \u00d7 ' + rule.intervalCount;
 		}
-		tr.appendChild(C.createElement('td', { text: freqText }));
-		const nextCell = C.createElement('td', { class: 'bc-recurring-next-cell' });
+		tr.appendChild(C.createElement('td', { text: freqText, attrs: { 'data-cell': t('budgetcheck', 'When') } }));
+		const nextCell = C.createElement('td', {
+			class: 'bc-recurring-next-cell',
+			attrs: { 'data-cell': t('budgetcheck', 'Next due') },
+		});
 		nextCell.appendChild(document.createTextNode(Dates.formatDisplayDate(rule.nextDueDate, Ws.htmlLang)));
 		if (isDue) {
 			nextCell.appendChild(C.createElement('span', {
@@ -1610,8 +1631,8 @@
 			}));
 		}
 		tr.appendChild(nextCell);
-		tr.appendChild(C.createElement('td', { text: recurringPostingModeLabel(rule.postingMode || 'book') }));
-		tr.appendChild(C.createElement('td', { text: rule.isActive ? t('budgetcheck', 'Active') : t('budgetcheck', 'Inactive') }));
+		tr.appendChild(C.createElement('td', { text: recurringPostingModeLabel(rule.postingMode || 'book'), attrs: { 'data-cell': t('budgetcheck', 'How it posts') } }));
+		tr.appendChild(C.createElement('td', { text: rule.isActive ? t('budgetcheck', 'Active') : t('budgetcheck', 'Inactive'), attrs: { 'data-cell': t('budgetcheck', 'Status') } }));
 		const actions = C.createElement('td', { class: 'bc-recurring-actions-cell' });
 		const actionsGroup = C.createElement('div', { class: 'bc-recurring-actions', attrs: { role: 'group', 'aria-label': t('budgetcheck', 'Actions for {title}').replace('{title}', ruleLabel) } });
 		if (rule.isActive) {
@@ -2391,9 +2412,9 @@
 
 	function renderPayeeRow(p) {
 		const tr = C.createElement('tr');
-		tr.appendChild(C.createElement('td', { text: p.name }));
-		tr.appendChild(C.createElement('td', { text: p.bookingCount === null || p.bookingCount === undefined ? '—' : String(p.bookingCount) }));
-		tr.appendChild(C.createElement('td', { text: p.isActive ? t('budgetcheck', 'Active') : t('budgetcheck', 'Inactive') }));
+		tr.appendChild(C.createElement('td', { text: p.name, attrs: { 'data-cell': t('budgetcheck', 'Name') } }));
+		tr.appendChild(C.createElement('td', { text: p.bookingCount === null || p.bookingCount === undefined ? '—' : String(p.bookingCount), attrs: { 'data-cell': t('budgetcheck', 'Bookings') } }));
+		tr.appendChild(C.createElement('td', { text: p.isActive ? t('budgetcheck', 'Active') : t('budgetcheck', 'Inactive'), attrs: { 'data-cell': t('budgetcheck', 'Status') } }));
 		if (Ws.canManage) {
 			const actions = C.createElement('td', { class: 'bc-table-actions-cell' });
 			const group = C.createElement('div', {
@@ -2526,14 +2547,14 @@
 
 	function renderCatRuleRow(r) {
 		const tr = C.createElement('tr');
-		tr.appendChild(C.createElement('td', { text: String(r.priority) }));
-		tr.appendChild(C.createElement('td', { text: catRuleFieldLabel(r.matchField) }));
-		tr.appendChild(C.createElement('td', { text: catRuleMatchLabel(r.matchType) + (r.useRegex ? ' (regex)' : '') }));
-		tr.appendChild(C.createElement('td', { text: r.pattern }));
-		tr.appendChild(C.createElement('td', { text: catRuleDirectionLabel(r.direction) }));
-		tr.appendChild(C.createElement('td', { text: r.categoryName || ('#' + r.categoryId) }));
-		tr.appendChild(C.createElement('td', { text: String(r.hitCount) }));
-		tr.appendChild(C.createElement('td', { text: r.isActive ? t('budgetcheck', 'Active') : t('budgetcheck', 'Inactive') }));
+		tr.appendChild(C.createElement('td', { text: String(r.priority), attrs: { 'data-cell': t('budgetcheck', 'Priority') } }));
+		tr.appendChild(C.createElement('td', { text: catRuleFieldLabel(r.matchField), attrs: { 'data-cell': t('budgetcheck', 'Field') } }));
+		tr.appendChild(C.createElement('td', { text: catRuleMatchLabel(r.matchType) + (r.useRegex ? ' (regex)' : ''), attrs: { 'data-cell': t('budgetcheck', 'Match') } }));
+		tr.appendChild(C.createElement('td', { text: r.pattern, attrs: { 'data-cell': t('budgetcheck', 'Pattern') } }));
+		tr.appendChild(C.createElement('td', { text: catRuleDirectionLabel(r.direction), attrs: { 'data-cell': t('budgetcheck', 'Direction') } }));
+		tr.appendChild(C.createElement('td', { text: r.categoryName || ('#' + r.categoryId), attrs: { 'data-cell': t('budgetcheck', 'Category') } }));
+		tr.appendChild(C.createElement('td', { text: String(r.hitCount), attrs: { 'data-cell': t('budgetcheck', 'Hits') } }));
+		tr.appendChild(C.createElement('td', { text: r.isActive ? t('budgetcheck', 'Active') : t('budgetcheck', 'Inactive'), attrs: { 'data-cell': t('budgetcheck', 'Status') } }));
 		if (Ws.canManage) {
 			const actions = C.createElement('td', { class: 'bc-table-actions-cell' });
 			const group = C.createElement('div', {
@@ -2753,9 +2774,12 @@
 			};
 			alerts.forEach((a) => {
 				const tr = C.createElement('tr');
-				tr.appendChild(C.createElement('td', { text: Dates && Dates.formatDisplayDateTime ? Dates.formatDisplayDateTime(a.firedAt) : String(a.firedAt) }));
-				tr.appendChild(C.createElement('td', { text: typeLabels[a.type] || a.type }));
-				tr.appendChild(C.createElement('td', { text: a.subject }));
+				tr.appendChild(C.createElement('td', {
+					text: Dates && Dates.formatDisplayDateTime ? Dates.formatDisplayDateTime(a.firedAt) : String(a.firedAt),
+					attrs: { 'data-cell': t('budgetcheck', 'When') },
+				}));
+				tr.appendChild(C.createElement('td', { text: typeLabels[a.type] || a.type, attrs: { 'data-cell': t('budgetcheck', 'Type') } }));
+				tr.appendChild(C.createElement('td', { text: a.subject, attrs: { 'data-cell': t('budgetcheck', 'Alert') } }));
 				tbody.appendChild(tr);
 			});
 			if (alerts.length === 0) {

@@ -212,10 +212,13 @@
 				text: row.name,
 				attrs: { title: t('budgetcheck', 'Open in transactions view') },
 			});
-			tr.appendChild(C.createElement('td', null, [categoryLink]));
+			tr.appendChild(C.createElement('td', {
+				attrs: { 'data-cell': t('budgetcheck', 'Category') },
+			}, [categoryLink]));
 			tr.appendChild(C.createElement('td', {
 				class: 'bc-table__col--num',
 				text: hasBudget ? Money.formatEnvelope(row.planned, Ws.htmlLang) : t('budgetcheck', 'No target set'),
+				attrs: { 'data-cell': t('budgetcheck', 'Planned') },
 			}));
 			let actualClass = 'bc-table__col--num';
 			if (direction === 'income' && actualMinor > 0) {
@@ -223,7 +226,11 @@
 			} else if (direction === 'expense' && actualMinor > 0) {
 				actualClass += ' bc-tx-amount--expense';
 			}
-			tr.appendChild(C.createElement('td', { class: actualClass, text: Money.formatEnvelope(row.actual, Ws.htmlLang) }));
+			tr.appendChild(C.createElement('td', {
+				class: actualClass,
+				text: Money.formatEnvelope(row.actual, Ws.htmlLang),
+				attrs: { 'data-cell': t('budgetcheck', 'Actual') },
+			}));
 			let remainingClass = 'bc-table__col--num';
 			if (remainingMinor !== null) {
 				if (direction === 'income') {
@@ -240,6 +247,7 @@
 						row.remaining || { minor: remainingMinor, currency: ws.currencyCode, decimals: activeDecimals() },
 						Ws.htmlLang
 					),
+				attrs: { 'data-cell': t('budgetcheck', 'Remaining') },
 			}));
 		return tr;
 	}
@@ -297,15 +305,31 @@
 			const tr = C.createElement('tr', {
 				class: row.isPlanned ? 'bc-table__row--planned' : '',
 			});
-			tr.appendChild(C.createElement('td', { text: Dates.formatDisplayDate(row.date, Ws.htmlLang) }));
-			tr.appendChild(C.createElement('td', { text: row.title || ('#' + row.id) }));
-			tr.appendChild(C.createElement('td', { text: row.direction === 'income' ? t('budgetcheck', 'Income') : t('budgetcheck', 'Expense') }));
+			tr.appendChild(C.createElement('td', {
+				text: Dates.formatDisplayDate(row.date, Ws.htmlLang),
+				attrs: { 'data-cell': t('budgetcheck', 'Date') },
+			}));
+			tr.appendChild(C.createElement('td', {
+				text: row.title || ('#' + row.id),
+				attrs: { 'data-cell': t('budgetcheck', 'Title') },
+			}));
+			tr.appendChild(C.createElement('td', {
+				text: row.direction === 'income' ? t('budgetcheck', 'Income') : t('budgetcheck', 'Expense'),
+				attrs: { 'data-cell': t('budgetcheck', 'Direction') },
+			}));
 			const amountClass = 'bc-table__col--num ' + (row.direction === 'income' ? 'bc-tx-amount--income' : 'bc-tx-amount--expense');
-			tr.appendChild(C.createElement('td', { class: amountClass, text: Money.formatEnvelope(row.amount, Ws.htmlLang) }));
+			tr.appendChild(C.createElement('td', {
+				class: amountClass,
+				text: Money.formatEnvelope(row.amount, Ws.htmlLang),
+				attrs: { 'data-cell': t('budgetcheck', 'Amount') },
+			}));
 			const tags = [];
 			if (row.isPlanned) tags.push(t('budgetcheck', 'Planned'));
 			if (row.isSpecial) tags.push(t('budgetcheck', 'Special'));
-			tr.appendChild(C.createElement('td', { text: tags.length ? tags.join(', ') : '—' }));
+			tr.appendChild(C.createElement('td', {
+				text: tags.length ? tags.join(', ') : '—',
+				attrs: { 'data-cell': t('budgetcheck', 'Tags') },
+			}));
 			tbody.appendChild(tr);
 		});
 	}

@@ -65,7 +65,7 @@ $canContribute = !empty($_['canContribute']) || $canManage;
 	<?php endif; ?>
 
 	<div class="bc-table-scroll" role="region" aria-label="<?php p($l->t('Recurring rules')); ?>" tabindex="0">
-		<table class="bc-table bc-recurring-table">
+		<table class="bc-table bc-table--cards bc-recurring-table"><!-- tablecards:ok — tbody rows are JS-rendered by settings.js renderRecurringRow(), which stamps data-cell on every td -->
 			<thead>
 				<tr>
 					<th scope="col"><?php p($l->t('Title')); ?></th>

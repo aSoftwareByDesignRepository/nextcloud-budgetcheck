@@ -252,11 +252,18 @@
 		const remainingMinor = (planned.minor || 0) - (actual.minor || 0);
 		const remainingEnv = { minor: remainingMinor, currency: ws.currencyCode, decimals };
 		const tr = C.createElement('tr');
-		tr.appendChild(C.createElement('td', { text: cat.name }));
+		tr.appendChild(C.createElement('td', {
+			text: cat.name,
+			attrs: { 'data-cell': t('budgetcheck', 'Category') },
+		}));
 		tr.appendChild(C.createElement('td', {
 			text: cat.type === 'income' ? t('budgetcheck', 'Income') : t('budgetcheck', 'Expense'),
+			attrs: { 'data-cell': t('budgetcheck', 'Direction') },
 		}));
-		const plannedTd = C.createElement('td', { class: 'bc-table__col--num' });
+		const plannedTd = C.createElement('td', {
+			class: 'bc-table__col--num',
+			attrs: { 'data-cell': t('budgetcheck', 'Planned') },
+		});
 		const input = C.createElement('input', {
 			type: 'text', inputmode: 'decimal', class: 'bc-input',
 			value: planned.minor ? (planned.minor / Math.pow(10, decimals)).toFixed(decimals).replace('.', ',') : '',
@@ -269,10 +276,15 @@
 		});
 		plannedTd.appendChild(input);
 		tr.appendChild(plannedTd);
-		tr.appendChild(C.createElement('td', { class: 'bc-table__col--num', text: Money.formatEnvelope(actual, Ws.htmlLang) }));
+		tr.appendChild(C.createElement('td', {
+			class: 'bc-table__col--num',
+			text: Money.formatEnvelope(actual, Ws.htmlLang),
+			attrs: { 'data-cell': t('budgetcheck', 'Actual') },
+		}));
 		tr.appendChild(C.createElement('td', {
 			class: remainingClassForCategory(cat, remainingMinor),
 			text: Money.formatEnvelope(remainingEnv, Ws.htmlLang),
+			attrs: { 'data-cell': t('budgetcheck', 'Remaining') },
 		}));
 		return tr;
 	}

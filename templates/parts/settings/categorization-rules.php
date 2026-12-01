@@ -21,7 +21,7 @@ $canManage = !empty($_['canManageWorkspace']);
 		<?php endif; ?>
 	</header>
 	<div class="bc-table-scroll" role="region" aria-label="<?php p($l->t('Categorization rules')); ?>" tabindex="0">
-		<table class="bc-table bc-catrules-table">
+		<table class="bc-table bc-table--cards bc-catrules-table"><!-- tablecards:ok — tbody rows are JS-rendered by settings.js renderCatRuleRow(), which stamps data-cell on every td -->
 			<thead>
 				<tr>
 					<th scope="col"><?php p($l->t('Priority')); ?></th>

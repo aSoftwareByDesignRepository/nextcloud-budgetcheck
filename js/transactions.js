@@ -1552,11 +1552,11 @@
 					text: row.groupKey ? BcConst.categoryGroupKeyLabel(row.groupKey) : t('budgetcheck', 'No group'),
 				});
 				groupBtn.addEventListener('click', () => applyAnalyticsDrilldown({ groupKey: row.groupKey || '__none__' }));
-				tr.appendChild(C.createElement('td', null, [groupBtn]));
-				tr.appendChild(C.createElement('td', { class: 'bc-table__col--num', text: Money.formatEnvelope(row.income, Ws.htmlLang) }));
-				tr.appendChild(C.createElement('td', { class: 'bc-table__col--num', text: Money.formatEnvelope(row.expense, Ws.htmlLang) }));
-				tr.appendChild(C.createElement('td', { class: 'bc-table__col--num', text: Money.formatEnvelope(row.net, Ws.htmlLang) }));
-				tr.appendChild(C.createElement('td', { class: 'bc-table__col--num', text: String(row.count || 0) }));
+				tr.appendChild(C.createElement('td', { attrs: { 'data-cell': t('budgetcheck', 'Group') } }, [groupBtn]));
+				tr.appendChild(C.createElement('td', { class: 'bc-table__col--num', text: Money.formatEnvelope(row.income, Ws.htmlLang), attrs: { 'data-cell': t('budgetcheck', 'Income') } }));
+				tr.appendChild(C.createElement('td', { class: 'bc-table__col--num', text: Money.formatEnvelope(row.expense, Ws.htmlLang), attrs: { 'data-cell': t('budgetcheck', 'Expenses') } }));
+				tr.appendChild(C.createElement('td', { class: 'bc-table__col--num', text: Money.formatEnvelope(row.net, Ws.htmlLang), attrs: { 'data-cell': t('budgetcheck', 'Net result') } }));
+				tr.appendChild(C.createElement('td', { class: 'bc-table__col--num', text: String(row.count || 0), attrs: { 'data-cell': t('budgetcheck', 'entries') } }));
 				groupsBody.appendChild(tr);
 			});
 		}
@@ -1580,12 +1580,12 @@
 					text: row.groupKey ? BcConst.categoryGroupKeyLabel(row.groupKey) : t('budgetcheck', 'No group'),
 				});
 				groupBtn.addEventListener('click', () => applyAnalyticsDrilldown({ groupKey: row.groupKey || '__none__' }));
-				tr.appendChild(C.createElement('td', null, [catBtn]));
-				tr.appendChild(C.createElement('td', null, [groupBtn]));
-				tr.appendChild(C.createElement('td', { class: 'bc-table__col--num', text: Money.formatEnvelope(row.income, Ws.htmlLang) }));
-				tr.appendChild(C.createElement('td', { class: 'bc-table__col--num', text: Money.formatEnvelope(row.expense, Ws.htmlLang) }));
-				tr.appendChild(C.createElement('td', { class: 'bc-table__col--num', text: Money.formatEnvelope(row.net, Ws.htmlLang) }));
-				tr.appendChild(C.createElement('td', { class: 'bc-table__col--num', text: String(row.count || 0) }));
+				tr.appendChild(C.createElement('td', { attrs: { 'data-cell': t('budgetcheck', 'Category') } }, [catBtn]));
+				tr.appendChild(C.createElement('td', { attrs: { 'data-cell': t('budgetcheck', 'Group') } }, [groupBtn]));
+				tr.appendChild(C.createElement('td', { class: 'bc-table__col--num', text: Money.formatEnvelope(row.income, Ws.htmlLang), attrs: { 'data-cell': t('budgetcheck', 'Income') } }));
+				tr.appendChild(C.createElement('td', { class: 'bc-table__col--num', text: Money.formatEnvelope(row.expense, Ws.htmlLang), attrs: { 'data-cell': t('budgetcheck', 'Expenses') } }));
+				tr.appendChild(C.createElement('td', { class: 'bc-table__col--num', text: Money.formatEnvelope(row.net, Ws.htmlLang), attrs: { 'data-cell': t('budgetcheck', 'Net result') } }));
+				tr.appendChild(C.createElement('td', { class: 'bc-table__col--num', text: String(row.count || 0), attrs: { 'data-cell': t('budgetcheck', 'entries') } }));
 				categoriesBody.appendChild(tr);
 			});
 		}
@@ -1603,11 +1603,11 @@
 					text: Dates.formatYearMonth(row.yearMonth, Ws.htmlLang),
 				});
 				monthBtn.addEventListener('click', () => applyAnalyticsDrilldown({ yearMonth: row.yearMonth }));
-				tr.appendChild(C.createElement('td', null, [monthBtn]));
-				tr.appendChild(C.createElement('td', { class: 'bc-table__col--num', text: Money.formatEnvelope(row.income, Ws.htmlLang) }));
-				tr.appendChild(C.createElement('td', { class: 'bc-table__col--num', text: Money.formatEnvelope(row.expense, Ws.htmlLang) }));
-				tr.appendChild(C.createElement('td', { class: 'bc-table__col--num', text: Money.formatEnvelope(row.net, Ws.htmlLang) }));
-				tr.appendChild(C.createElement('td', { class: 'bc-table__col--num', text: String(row.count || 0) }));
+				tr.appendChild(C.createElement('td', { attrs: { 'data-cell': t('budgetcheck', 'Month') } }, [monthBtn]));
+				tr.appendChild(C.createElement('td', { class: 'bc-table__col--num', text: Money.formatEnvelope(row.income, Ws.htmlLang), attrs: { 'data-cell': t('budgetcheck', 'Income') } }));
+				tr.appendChild(C.createElement('td', { class: 'bc-table__col--num', text: Money.formatEnvelope(row.expense, Ws.htmlLang), attrs: { 'data-cell': t('budgetcheck', 'Expenses') } }));
+				tr.appendChild(C.createElement('td', { class: 'bc-table__col--num', text: Money.formatEnvelope(row.net, Ws.htmlLang), attrs: { 'data-cell': t('budgetcheck', 'Net result') } }));
+				tr.appendChild(C.createElement('td', { class: 'bc-table__col--num', text: String(row.count || 0), attrs: { 'data-cell': t('budgetcheck', 'entries') } }));
 				monthsBody.appendChild(tr);
 			});
 		}

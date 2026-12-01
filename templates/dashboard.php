@@ -217,7 +217,7 @@ $urls = $_['urls'] ?? [];
 			<p class="bc-loading"><?php p($l->t('Loading…')); ?></p>
 		</div>
 		<div class="bc-table-scroll" role="region" aria-label="<?php p($l->t('This month in the ledger')); ?>" tabindex="0">
-			<table class="bc-table bc-dash-ledger-table">
+			<table class="bc-table bc-table--cards bc-dash-ledger-table"><!-- tablecards:ok — tbody rows are JS-rendered by dashboard.js renderDashLedgerRows(), which stamps data-cell on every td -->
 				<thead>
 					<tr>
 						<th scope="col"><?php p($l->t('Date')); ?></th>

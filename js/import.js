@@ -134,9 +134,13 @@
 		});
 		sorted.forEach((cat) => {
 			const tr = C.createElement('tr');
-			tr.appendChild(C.createElement('td', { text: cat.name }));
+			tr.appendChild(C.createElement('td', {
+				text: cat.name,
+				attrs: { 'data-cell': t('budgetcheck', 'Category name') },
+			}));
 			tr.appendChild(C.createElement('td', {
 				text: cat.type === 'income' ? t('budgetcheck', 'Income') : t('budgetcheck', 'Expense'),
+				attrs: { 'data-cell': t('budgetcheck', 'Type') },
 			}));
 			tbody.appendChild(tr);
 		});
@@ -703,13 +707,31 @@
 			}
 			const tr = C.createElement('tr');
 			if (row._lineNumber) {
-				tr.appendChild(C.createElement('td', { text: String(row._lineNumber) }));
+				tr.appendChild(C.createElement('td', {
+					text: String(row._lineNumber),
+					attrs: { 'data-cell': t('budgetcheck', 'Line') },
+				}));
 			}
-			tr.appendChild(C.createElement('td', { text: row.bookingDate }));
-			tr.appendChild(C.createElement('td', { text: row.title }));
-			tr.appendChild(C.createElement('td', { text: row.direction }));
-			tr.appendChild(C.createElement('td', { text: row.amount }));
-			tr.appendChild(C.createElement('td', { text: cat ? cat.name : '—' }));
+			tr.appendChild(C.createElement('td', {
+				text: row.bookingDate,
+				attrs: { 'data-cell': t('budgetcheck', 'Date') },
+			}));
+			tr.appendChild(C.createElement('td', {
+				text: row.title,
+				attrs: { 'data-cell': t('budgetcheck', 'Title') },
+			}));
+			tr.appendChild(C.createElement('td', {
+				text: row.direction,
+				attrs: { 'data-cell': t('budgetcheck', 'Direction') },
+			}));
+			tr.appendChild(C.createElement('td', {
+				text: row.amount,
+				attrs: { 'data-cell': t('budgetcheck', 'Amount') },
+			}));
+			tr.appendChild(C.createElement('td', {
+				text: cat ? cat.name : '—',
+				attrs: { 'data-cell': t('budgetcheck', 'Category') },
+			}));
 			tbody.appendChild(tr);
 		});
 		if (summary) {

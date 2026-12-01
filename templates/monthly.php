@@ -89,7 +89,7 @@ $canManage = !empty($_['canManageWorkspace']);
 			</div>
 		</header>
 		<div class="bc-table-scroll" role="region" aria-label="<?php p($l->t('Category consumption')); ?>" tabindex="0">
-			<table class="bc-table bc-budget-table">
+			<table class="bc-table bc-table--cards bc-budget-table"><!-- tablecards:ok — tbody rows are JS-rendered by monthly.js, which stamps data-cell on every td -->
 				<thead>
 					<tr>
 						<th scope="col"><?php p($l->t('Category')); ?></th>
@@ -116,7 +116,7 @@ $canManage = !empty($_['canManageWorkspace']);
 			</div>
 		</header>
 		<div class="bc-table-scroll" role="region" aria-label="<?php p($l->t('Transactions this month')); ?>" tabindex="0">
-			<table class="bc-table">
+			<table class="bc-table bc-table--cards"><!-- tablecards:ok — tbody rows are JS-rendered by monthly.js, which stamps data-cell on every td -->
 				<thead>
 					<tr>
 						<th scope="col"><?php p($l->t('Date')); ?></th>

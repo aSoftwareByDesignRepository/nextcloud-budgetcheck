@@ -53,7 +53,7 @@ $canManage = !empty($_['canManageWorkspace']);
 			<p><?php p($l->t('This month is closed. Reopen it to make changes.')); ?></p>
 		</div>
 		<div class="bc-table-scroll" role="region" aria-label="<?php p($l->t('Budgets')); ?>" tabindex="0">
-			<table class="bc-table bc-budget-table">
+			<table class="bc-table bc-table--cards bc-budget-table"><!-- tablecards:ok — tbody rows are JS-rendered by budgets.js renderRow(), which stamps data-cell on every td -->
 				<thead>
 					<tr>
 						<th scope="col"><?php p($l->t('Category')); ?></th>
