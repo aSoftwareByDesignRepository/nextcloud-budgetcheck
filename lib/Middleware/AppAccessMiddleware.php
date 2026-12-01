@@ -11,6 +11,7 @@ use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\JSONResponse;
 use OCP\AppFramework\Http\TemplateResponse;
 use OCP\AppFramework\Middleware;
+use OCP\IL10N;
 use OCP\IRequest;
 use OCP\IUserSession;
 use Psr\Log\LoggerInterface;
@@ -27,6 +28,7 @@ class AppAccessMiddleware extends Middleware
 		private AccessControlService $accessControl,
 		private IRequest $request,
 		private LoggerInterface $logger,
+		private IL10N $l10n,
 	) {
 	}
 
@@ -81,8 +83,8 @@ class AppAccessMiddleware extends Middleware
 		if ($isApi || $wantsJson) {
 			return new JSONResponse([
 				'ok' => false,
-				'message' => 'Not found.',
-				'error' => ['code' => 'NOT_FOUND', 'message' => 'Not found.'],
+				'message' => $this->l10n->t('Not found.'),
+				'error' => ['code' => 'NOT_FOUND', 'message' => $this->l10n->t('Not found.')],
 			], Http::STATUS_NOT_FOUND);
 		}
 

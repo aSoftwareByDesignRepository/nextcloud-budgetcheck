@@ -1417,7 +1417,7 @@ class WorkspaceService
 		$value = trim($value);
 		if (!preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $value, $m)) {
 			throw new ValidationException(
-				$field . ' must be in YYYY-MM-DD format.',
+				'The date must be in YYYY-MM-DD format.',
 				[$field => 'Invalid calendar date.']
 			);
 		}
@@ -1425,7 +1425,7 @@ class WorkspaceService
 		// 2026-03-02); only checkdate rejects them outright.
 		if (!checkdate((int)$m[2], (int)$m[3], (int)$m[1])) {
 			throw new ValidationException(
-				$field . ' is not a valid date.',
+				'The date is not a valid calendar date.',
 				[$field => 'Invalid calendar date.']
 			);
 		}

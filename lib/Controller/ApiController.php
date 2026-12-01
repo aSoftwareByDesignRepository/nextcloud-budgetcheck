@@ -1616,10 +1616,10 @@ class ApiController extends Controller
 		} catch (ValidationException $e) {
 			return new JSONResponse([
 				'ok' => false,
-				'message' => $e->getMessage(),
+				'message' => $this->l10n->t($e->getMessage()),
 				'error' => [
 					'code' => 'invalid_input',
-					'fields' => $e->getFields(),
+					'fields' => array_map(fn (string $m): string => $this->l10n->t($m), $e->getFields()),
 				],
 			], Http::STATUS_BAD_REQUEST);
 		} catch (\InvalidArgumentException $e) {
@@ -1633,7 +1633,7 @@ class ApiController extends Controller
 					'expectedType' => $e->getExpectedType(),
 					'operation' => $e->getOperation(),
 				],
-				'message' => 'This operation does not apply to this workspace type.',
+				'message' => $this->l10n->t('This operation does not apply to this workspace type.'),
 			], 422);
 		} catch (NotAuthenticatedException $e) {
 			$this->recordAccessDenied('not_authenticated');
@@ -1674,7 +1674,7 @@ class ApiController extends Controller
 	{
 		return new JSONResponse([
 			'ok' => false,
-			'message' => $message,
+			'message' => $this->l10n->t($message),
 			'error' => ['code' => $code],
 		], $status);
 	}

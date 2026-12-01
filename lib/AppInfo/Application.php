@@ -100,6 +100,7 @@ class Application extends App implements IBootstrap
 				$c->query(AccessControlService::class),
 				$c->query(\OCP\IRequest::class),
 				$c->query(\Psr\Log\LoggerInterface::class),
+				$c->query(\OCP\IL10N::class),
 			);
 		});
 		$context->registerMiddleware(AppAccessMiddleware::class);

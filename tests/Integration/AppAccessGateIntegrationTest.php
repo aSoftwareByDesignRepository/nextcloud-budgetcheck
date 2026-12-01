@@ -197,6 +197,7 @@ final class AppAccessGateIntegrationTest extends TestCase
 			\OC::$server->get(AccessControlService::class),
 			$request,
 			\OC::$server->get(\Psr\Log\LoggerInterface::class),
+			\OC::$server->get(\OCP\L10N\IFactory::class)->get(\OCA\BudgetCheck\AppInfo\Application::APP_ID),
 		);
 	}
 }

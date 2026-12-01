@@ -597,6 +597,7 @@ final class MobileApiControllerBehaviorTest extends TestCase
 			->willReturn(null);
 
 		$l10n = $this->createMock(IL10N::class);
+		$l10n->method('t')->willReturnCallback(static fn (string $s): string => $s);
 		$controller = new MobileApiController(
 			$this->request,
 			$this->userSession,

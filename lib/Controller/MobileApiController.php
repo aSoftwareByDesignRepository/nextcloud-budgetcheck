@@ -283,7 +283,7 @@ class MobileApiController extends Controller
 					$year = (int)$yearStr;
 					$maxYear = (int)date('Y') + 1;
 					if ($year < 1900 || $year > $maxYear) {
-						throw new ValidationException('year must be between 1900 and ' . $maxYear . '.');
+						throw new ValidationException('year must be between 1900 and next year.');
 					}
 					$fromYm = sprintf('%04d-01', $year);
 					$toYm = sprintf('%04d-12', $year);
@@ -1043,7 +1043,7 @@ class MobileApiController extends Controller
 
 	private function downloadError(string $message, int $status): DataDisplayResponse
 	{
-		$response = new DataDisplayResponse($message, $status);
+		$response = new DataDisplayResponse($this->l10n->t($message), $status);
 		$response->addHeader('X-Content-Type-Options', 'nosniff');
 		return $response;
 	}
@@ -1142,10 +1142,10 @@ class MobileApiController extends Controller
 		} catch (ValidationException $e) {
 			return new JSONResponse([
 				'ok' => false,
-				'message' => $e->getMessage(),
+				'message' => $this->l10n->t($e->getMessage()),
 				'error' => [
 					'code' => 'VALIDATION',
-					'fields' => $e->getFields(),
+					'fields' => array_map(fn (string $m): string => $this->l10n->t($m), $e->getFields()),
 				],
 			], Http::STATUS_BAD_REQUEST);
 		} catch (\InvalidArgumentException $e) {
@@ -1155,7 +1155,7 @@ class MobileApiController extends Controller
 		} catch (WorkspaceTypeMismatchException $e) {
 			return new JSONResponse([
 				'ok' => false,
-				'message' => 'This operation does not apply to this workspace type.',
+				'message' => $this->l10n->t('This operation does not apply to this workspace type.'),
 				'error' => [
 					'code' => 'WORKSPACE_TYPE_MISMATCH',
 					'workspaceType' => $e->getActualType(),
@@ -1194,12 +1194,13 @@ class MobileApiController extends Controller
 
 	private function error(string $message, int $status, string $code): JSONResponse
 	{
+		$localized = $this->l10n->t($message);
 		return new JSONResponse([
 			'ok' => false,
-			'message' => $message,
+			'message' => $localized,
 			'error' => [
 				'code' => $code,
-				'message' => $message,
+				'message' => $localized,
 			],
 		], $status);
 	}
