@@ -64,6 +64,7 @@ $features = [
 			<a class="bc-get-app__play" href="<?php p($playStore); ?>" target="_blank" rel="noopener noreferrer">
 				<span class="bc-get-app__play-icon" aria-hidden="true"><?php print_unescaped(IconCatalog::render('smartphone')); ?></span>
 				<span class="bc-get-app__play-label"><?php p($l->t('Get it on Google Play')); ?></span>
+				<span class="bc-sr-only"><?php p($l->t('(opens in a new tab)')); ?></span>
 			</a>
 			<p class="bc-get-app__price-hint">
 				<?php p($l->t('On Google Play. One-time purchase — price varies by country. No organisation seat licence.')); ?>
@@ -109,6 +110,7 @@ $features = [
 				<a class="bc-get-app__action" href="<?php p((string)$row['href']); ?>" target="_blank" rel="noopener noreferrer">
 					<span class="bc-get-app__action-label"><?php p((string)$row['label']); ?></span>
 					<span class="bc-get-app__action-external" aria-hidden="true">↗</span>
+					<span class="bc-sr-only"><?php p($l->t('(opens in a new tab)')); ?></span>
 				</a>
 			<?php endforeach; ?>
 		</nav>
