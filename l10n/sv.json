@@ -1512,102 +1512,30 @@
 		"Zoom in — scroll wheel up also works.": "Zooma in — mushjulet uppåt fungerar också.",
 		"Zoom out": "Zooma ut",
 		"Zoom out — scroll wheel down also works.": "Zooma ut — mushjulet nedåt fungerar också.",
-		"_%n attachment_::_{count} attachments_": [
-			"%n bilaga",
-			"%n bilagor"
-		],
-		"_%n booking (including planned and deleted drafts)_::_{count} bookings (including planned and deleted drafts)_": [
-			"%n bokföring (inkl. planerade och raderade utkast)",
-			"%n bokföringar (inkl. planerade och raderade utkast)"
-		],
-		"_%n booking falls into this date range. Pick a calendar month to focus one month._::_{count} bookings fall into this date range. Pick a calendar month to focus one month._": [
-			"%n bokföring faller inom det här datumintervallet. Välj en kalendermånad för att fokusera en månad.",
-			"%n bokföringar faller inom det här datumintervallet. Välj en kalendermånad för att fokusera en månad."
-		],
-		"_%n closed month_::_{count} closed months_": [
-			"%n stängd månad",
-			"%n stängda månader"
-		],
-		"_%n occurrence skipped — the month is closed._::_{count} occurrences skipped — the month is closed._": [
-			"%n förekomst hoppades över — månaden är stängd.",
-			"%n förekomster hoppades över — månaden är stängd."
-		],
-		"_%n private workspace (names hidden from administrators who are not members)_::_%n private workspaces (names hidden from administrators who are not members)_": [
-			"%n privat arbetsyta (namn dolda för administratörer som inte är medlemmar)",
-			"%n privata arbetsytor (namn dolda för administratörer som inte är medlemmar)"
-		],
-		"_%n rule needed attention._::_{count} rules needed attention._": [
-			"%n regel behövde åtgärdas.",
-			"%n regler behövde åtgärdas."
-		],
-		"_%n uncategorized expense remains without a category. It counts toward the total but not toward any budget._::_%n uncategorized expenses remain without a category. They count toward the total but not toward any budget._": [
-			"%n okategoriserad utgift saknar kategori. Den räknas in i totalsumman men inte i någon budget.",
-			"%n okategoriserade utgifter saknar kategori. De räknas in i totalsumman men inte i någon budget."
-		],
-		"_%n uncategorized expense remains without a category._::_%n uncategorized expenses remain without a category._": [
-			"%n okategoriserad utgift saknar kategori.",
-			"%n okategoriserade utgifter saknar kategori."
-		],
-		"_%n workspace visible_::_%n workspaces visible_": [
-			"%n arbetsyta synlig",
-			"%n arbetsytor synliga"
-		],
-		"_(1 env-bound value emptied)_::_(%n env-bound values emptied)_": [
-			"(1 instansbundet värde tömt)",
-			"(%n instansbundna värden tömda)"
-		],
-		"_(1 filtered)_::_(%n filtered)_": [
-			"(1 filtrerad)",
-			"(%n filtrerade)"
-		],
-		"_(1 secret redacted)_::_(%n secrets redacted)_": [
-			"(1 hemlighet maskerad)",
-			"(%n hemligheter maskerade)"
-		],
-		"_(1 unresolved ref)_::_(%n unresolved refs)_": [
-			"(1 olöst referens)",
-			"(%n olösta referenser)"
-		],
-		"_1 reference unresolved — see the groups below._::_%n references unresolved — see the groups below._": [
-			"1 referens är olöst — se grupperna nedan.",
-			"%n referenser är olösta — se grupperna nedan."
-		],
-		"_1 row needs a value on this instance_::_%n rows need a value on this instance_": [
-			"1 rad behöver ett värde på den här instansen",
-			"%n rader behöver ett värde på den här instansen"
-		],
-		"_1 row skipped._::_%n rows skipped._": [
-			"1 rad hoppades över.",
-			"%n rader hoppades över."
-		],
-		"_Added %n entry across {rules} rules._::_Added {count} entries across {rules} rules._": [
-			"%n post tillagd över {rules} regler.",
-			"%n poster tillagda över {rules} regler."
-		],
-		"_Imported %n transaction successfully._::_Imported {count} transactions successfully._": [
-			"%n transaktion importerades.",
-			"%n transaktioner importerades."
-		],
-		"_Imported %n transaction. Skipped {skipped} duplicates._::_Imported {created} transactions. Skipped {skipped} duplicates._": [
-			"%n transaktion importerad. {skipped} dubbletter hoppades över.",
-			"%n transaktioner importerade. {skipped} dubbletter hoppades över."
-		],
-		"_Validation failed: %n invalid row. First error: {error}_::_Validation failed: {count} invalid rows. First error: {error}_": [
-			"Validering misslyckades: %n ogiltig rad. Första felet: {error}",
-			"Validering misslyckades: %n ogiltiga rader. Första felet: {error}"
-		],
-		"_Validation passed. %n row is ready to import._::_Validation passed. {count} rows are ready to import._": [
-			"Validering godkänd. %n rad är redo att importeras.",
-			"Validering godkänd. %n rader är redo att importeras."
-		],
-		"_Validation passed. %n row ready; {skipped} duplicates will be skipped._::_Validation passed. {count} rows ready; {skipped} duplicates will be skipped._": [
-			"Validering godkänd. %n rad klar; {skipped} dubbletter hoppas över.",
-			"Validering godkänd. %n rader klara; {skipped} dubbletter hoppas över."
-		],
-		"_Warning: 1 row will be permanently deleted, then the file data is loaded._::_Warning: %n rows will be permanently deleted, then the file data is loaded._": [
-			"Varning: 1 rad raderas permanent, sedan läses filens data in.",
-			"Varning: %n rader raderas permanent, sedan läses filens data in."
-		],
+		"_%n attachment_::_{count} attachments_": ["%n bilaga","%n bilagor"],
+		"_%n booking (including planned and deleted drafts)_::_{count} bookings (including planned and deleted drafts)_": ["%n bokföring (inkl. planerade och raderade utkast)","%n bokföringar (inkl. planerade och raderade utkast)"],
+		"_%n booking falls into this date range. Pick a calendar month to focus one month._::_{count} bookings fall into this date range. Pick a calendar month to focus one month._": ["%n bokföring faller inom det här datumintervallet. Välj en kalendermånad för att fokusera en månad.","%n bokföringar faller inom det här datumintervallet. Välj en kalendermånad för att fokusera en månad."],
+		"_%n closed month_::_{count} closed months_": ["%n stängd månad","%n stängda månader"],
+		"_%n occurrence skipped — the month is closed._::_{count} occurrences skipped — the month is closed._": ["%n förekomst hoppades över — månaden är stängd.","%n förekomster hoppades över — månaden är stängd."],
+		"_%n private workspace (names hidden from administrators who are not members)_::_%n private workspaces (names hidden from administrators who are not members)_": ["%n privat arbetsyta (namn dolda för administratörer som inte är medlemmar)","%n privata arbetsytor (namn dolda för administratörer som inte är medlemmar)"],
+		"_%n rule needed attention._::_{count} rules needed attention._": ["%n regel behövde åtgärdas.","%n regler behövde åtgärdas."],
+		"_%n uncategorized expense remains without a category. It counts toward the total but not toward any budget._::_%n uncategorized expenses remain without a category. They count toward the total but not toward any budget._": ["%n okategoriserad utgift saknar kategori. Den räknas in i totalsumman men inte i någon budget.","%n okategoriserade utgifter saknar kategori. De räknas in i totalsumman men inte i någon budget."],
+		"_%n uncategorized expense remains without a category._::_%n uncategorized expenses remain without a category._": ["%n okategoriserad utgift saknar kategori.","%n okategoriserade utgifter saknar kategori."],
+		"_%n workspace visible_::_%n workspaces visible_": ["%n arbetsyta synlig","%n arbetsytor synliga"],
+		"_(1 env-bound value emptied)_::_(%n env-bound values emptied)_": ["(1 instansbundet värde tömt)","(%n instansbundna värden tömda)"],
+		"_(1 filtered)_::_(%n filtered)_": ["(1 filtrerad)","(%n filtrerade)"],
+		"_(1 secret redacted)_::_(%n secrets redacted)_": ["(1 hemlighet maskerad)","(%n hemligheter maskerade)"],
+		"_(1 unresolved ref)_::_(%n unresolved refs)_": ["(1 olöst referens)","(%n olösta referenser)"],
+		"_1 reference unresolved — see the groups below._::_%n references unresolved — see the groups below._": ["1 referens är olöst — se grupperna nedan.","%n referenser är olösta — se grupperna nedan."],
+		"_1 row needs a value on this instance_::_%n rows need a value on this instance_": ["1 rad behöver ett värde på den här instansen","%n rader behöver ett värde på den här instansen"],
+		"_1 row skipped._::_%n rows skipped._": ["1 rad hoppades över.","%n rader hoppades över."],
+		"_Added %n entry across {rules} rules._::_Added {count} entries across {rules} rules._": ["%n post tillagd över {rules} regler.","%n poster tillagda över {rules} regler."],
+		"_Imported %n transaction successfully._::_Imported {count} transactions successfully._": ["%n transaktion importerades.","%n transaktioner importerades."],
+		"_Imported %n transaction. Skipped {skipped} duplicates._::_Imported {created} transactions. Skipped {skipped} duplicates._": ["%n transaktion importerad. {skipped} dubbletter hoppades över.","%n transaktioner importerade. {skipped} dubbletter hoppades över."],
+		"_Validation failed: %n invalid row. First error: {error}_::_Validation failed: {count} invalid rows. First error: {error}_": ["Validering misslyckades: %n ogiltig rad. Första felet: {error}","Validering misslyckades: %n ogiltiga rader. Första felet: {error}"],
+		"_Validation passed. %n row is ready to import._::_Validation passed. {count} rows are ready to import._": ["Validering godkänd. %n rad är redo att importeras.","Validering godkänd. %n rader är redo att importeras."],
+		"_Validation passed. %n row ready; {skipped} duplicates will be skipped._::_Validation passed. {count} rows ready; {skipped} duplicates will be skipped._": ["Validering godkänd. %n rad klar; {skipped} dubbletter hoppas över.","Validering godkänd. %n rader klara; {skipped} dubbletter hoppas över."],
+		"_Warning: 1 row will be permanently deleted, then the file data is loaded._::_Warning: %n rows will be permanently deleted, then the file data is loaded._": ["Varning: 1 rad raderas permanent, sedan läses filens data in.","Varning: %n rader raderas permanent, sedan läses filens data in."],
 		"add and update; nothing is deleted": "lägg till och uppdatera; inget raderas",
 		"also recognised — for example “Expenses” and “Income”, “Ausgaben” and “Einnahmen”, or “Debit” and “Credit”, with a value in only one of them per row. A minus sign on the expense column is fine.": "känns också igen — till exempel ”Expenses” och ”Income”, ”Ausgaben” och ”Einnahmen” eller ”Debit” och ”Credit”, där bara en av dem har ett värde per rad. Ett minustecken i utgiftskolumnen är okej.",
 		"amount, value, betrag (comma, semicolon, or tab-separated files are supported)": "amount, value, betrag (komma-, semikolon- eller tabbseparerade filer stöds)",
@@ -1672,14 +1600,8 @@
 		"%n settings": "%n inställningar",
 		"1 row": "1 rad",
 		"%n rows": "%n rader",
-		"_1 row_::_%n rows_": [
-			"1 rad",
-			"%n rader"
-		],
-		"_1 setting_::_%n settings_": [
-			"1 inställning",
-			"%n inställningar"
-		],
+		"_1 row_::_%n rows_": ["1 rad","%n rader"],
+		"_1 setting_::_%n settings_": ["1 inställning","%n inställningar"],
 		"This will update %1$s and %2$s — nothing is deleted.": "Detta uppdaterar %1$s och %2$s — inget raderas.",
 		"Import applied. %1$s and %2$s written.": "Importen har tillämpats. %1$s och %2$s skrivna.",
 		"AI access (MCP)": "AI-åtkomst (MCP)",
@@ -1750,7 +1672,45 @@
 		"Token created.": "Tokenet skapat.",
 		"Token revoked.": "Tokenet återkallat.",
 		"Token rotated.": "Tokenet roterat.",
-		"Users can now create their own AI tokens.": "Användare kan nu skapa egna AI-token."
+		"Users can now create their own AI tokens.": "Användare kan nu skapa egna AI-token.",
+		"Agent rate limit exceeded.": "Gräns för agentanrop överskriden.",
+		"Agent tokens are only accepted in the %s header.": "Agent-token accepteras bara i headern %s.",
+		"Agent tokens cannot manage agent tokens.": "Agent-token kan inte hantera agent-token.",
+		"App admin required to create agent tokens.": "App-administratör krävs för att skapa agent-token.",
+		"App admin required.": "App-administratör krävs.",
+		"At least one event is required.": "Minst en händelse krävs.",
+		"At least one scope is required.": "Minst ett omfång krävs.",
+		"Authentication required.": "Autentisering krävs.",
+		"Cannot rotate a revoked token.": "Kan inte rotera en återkallad token.",
+		"Each event must be a string.": "Varje händelse måste vara en sträng.",
+		"Each scope must be a string.": "Varje omfång måste vara en sträng.",
+		"Failed deliveries:": "Misslyckade leveranser:",
+		"Invalid agent token.": "Ogiltig agent-token.",
+		"Invalid scope.": "Ogiltigt omfång.",
+		"Label must be 1–190 characters.": "Etiketten måste vara 1–190 tecken.",
+		"Label must be a string.": "Etiketten måste vara en sträng.",
+		"No app access.": "Ingen app-åtkomst.",
+		"No declared agent tool for this route.": "Inget deklarerat agentverktyg för denna väg.",
+		"Request body is not valid JSON.": "Begäranens body är inte giltig JSON.",
+		"Scope selection exceeds the storage limit.": "Omfångsvalet överskrider lagringsgränsen.",
+		"Subscription is disabled or revoked.": "Prenumerationen är inaktiverad eller återkallad.",
+		"Test delivery from %s": "Testleverans från %s",
+		"This action requires confirm=true.": "Denna åtgärd kräver confirm=true.",
+		"This tool does not support dry_run.": "Detta verktyg stödjer inte dry_run.",
+		"Token lacks scope %s.": "Token saknar omfånget %s.",
+		"Token limit reached — revoke an existing token first.": "Token-gräns nådd — återkalla ett befintligt token först.",
+		"Token not found.": "Token hittades inte.",
+		"Token owner has no app access.": "Token-ägaren har ingen app-åtkomst.",
+		"Undeclared scope.": "Odeklarerat omfång.",
+		"Unknown event.": "Okänd händelse.",
+		"Unknown parameters: %s": "Okända parametrar: %s",
+		"Unknown scope preset.": "Okänd omfångsförinställning.",
+		"Webhook not found.": "Webhook hittades inte.",
+		"Webhook subscription limit reached.": "Gräns för webhook-prenumerationer nådd.",
+		"clientRequestId and client_request_id must not carry different values.": "clientRequestId och client_request_id får inte ha olika värden.",
+		"events must be a list.": "events måste vara en lista.",
+		"scopes must be a list.": "scopes måste vara en lista.",
+		"url must be a string.": "url måste vara en sträng."
 	},
 	"pluralForm": "nplurals=2; plural=(n != 1);"
 }

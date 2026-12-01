@@ -1512,78 +1512,30 @@
 		"Zoom in — scroll wheel up also works.": "放大——也可以向上滾動滾輪。",
 		"Zoom out": "縮小",
 		"Zoom out — scroll wheel down also works.": "縮小——也可以向下滾動滾輪。",
-		"_%n attachment_::_{count} attachments_": [
-			"%n 個附件"
-		],
-		"_%n booking (including planned and deleted drafts)_::_{count} bookings (including planned and deleted drafts)_": [
-			"%n 筆記帳（含計劃和已刪除的草稿）"
-		],
-		"_%n booking falls into this date range. Pick a calendar month to focus one month._::_{count} bookings fall into this date range. Pick a calendar month to focus one month._": [
-			"該日期範圍內有 %n 筆記帳。選擇一個行事曆月份以聚焦某個月。"
-		],
-		"_%n closed month_::_{count} closed months_": [
-			"%n 個已關帳月份"
-		],
-		"_%n occurrence skipped — the month is closed._::_{count} occurrences skipped — the month is closed._": [
-			"已跳過 %n 個週期項——該月已關帳。"
-		],
-		"_%n private workspace (names hidden from administrators who are not members)_::_%n private workspaces (names hidden from administrators who are not members)_": [
-			"%n 個私有工作區（對非成員的管理員隱藏名稱）"
-		],
-		"_%n rule needed attention._::_{count} rules needed attention._": [
-			"%n 條規則需要處理。"
-		],
-		"_%n uncategorized expense remains without a category. It counts toward the total but not toward any budget._::_%n uncategorized expenses remain without a category. They count toward the total but not toward any budget._": [
-			"還有 %n 筆未分類支出尚未歸類。它會計入總額，但不計入任何預算。"
-		],
-		"_%n uncategorized expense remains without a category._::_%n uncategorized expenses remain without a category._": [
-			"還有 %n 筆未分類支出尚未歸類。"
-		],
-		"_%n workspace visible_::_%n workspaces visible_": [
-			"%n 個可見工作區"
-		],
-		"_(1 env-bound value emptied)_::_(%n env-bound values emptied)_": [
-			"（已清空 %n 個實例綁定值）"
-		],
-		"_(1 filtered)_::_(%n filtered)_": [
-			"（已篩選 %n 項）"
-		],
-		"_(1 secret redacted)_::_(%n secrets redacted)_": [
-			"（已遮蔽 %n 個密鑰）"
-		],
-		"_(1 unresolved ref)_::_(%n unresolved refs)_": [
-			"（%n 個參照未解析）"
-		],
-		"_1 reference unresolved — see the groups below._::_%n references unresolved — see the groups below._": [
-			"%n 個參照未能解析——請查看下方群組。"
-		],
-		"_1 row needs a value on this instance_::_%n rows need a value on this instance_": [
-			"%n 列需要在此實例上填寫值"
-		],
-		"_1 row skipped._::_%n rows skipped._": [
-			"已略過 %n 列。"
-		],
-		"_Added %n entry across {rules} rules._::_Added {count} entries across {rules} rules._": [
-			"%n 個條目已新增到 {rules} 條規則中。"
-		],
-		"_Imported %n transaction successfully._::_Imported {count} transactions successfully._": [
-			"已成功匯入 %n 筆交易。"
-		],
-		"_Imported %n transaction. Skipped {skipped} duplicates._::_Imported {created} transactions. Skipped {skipped} duplicates._": [
-			"已匯入 %n 筆交易，跳過 {skipped} 條重複項。"
-		],
-		"_Validation failed: %n invalid row. First error: {error}_::_Validation failed: {count} invalid rows. First error: {error}_": [
-			"校驗失敗：%n 行無效。首個錯誤：{error}"
-		],
-		"_Validation passed. %n row is ready to import._::_Validation passed. {count} rows are ready to import._": [
-			"校驗透過。%n 行可以匯入。"
-		],
-		"_Validation passed. %n row ready; {skipped} duplicates will be skipped._::_Validation passed. {count} rows ready; {skipped} duplicates will be skipped._": [
-			"校驗透過。%n 行就緒；{skipped} 條重複項將被跳過。"
-		],
-		"_Warning: 1 row will be permanently deleted, then the file data is loaded._::_Warning: %n rows will be permanently deleted, then the file data is loaded._": [
-			"警告：%n 列將被永久刪除，然後載入檔案資料。"
-		],
+		"_%n attachment_::_{count} attachments_": ["%n 個附件"],
+		"_%n booking (including planned and deleted drafts)_::_{count} bookings (including planned and deleted drafts)_": ["%n 筆記帳（含計劃和已刪除的草稿）"],
+		"_%n booking falls into this date range. Pick a calendar month to focus one month._::_{count} bookings fall into this date range. Pick a calendar month to focus one month._": ["該日期範圍內有 %n 筆記帳。選擇一個行事曆月份以聚焦某個月。"],
+		"_%n closed month_::_{count} closed months_": ["%n 個已關帳月份"],
+		"_%n occurrence skipped — the month is closed._::_{count} occurrences skipped — the month is closed._": ["已跳過 %n 個週期項——該月已關帳。"],
+		"_%n private workspace (names hidden from administrators who are not members)_::_%n private workspaces (names hidden from administrators who are not members)_": ["%n 個私有工作區（對非成員的管理員隱藏名稱）"],
+		"_%n rule needed attention._::_{count} rules needed attention._": ["%n 條規則需要處理。"],
+		"_%n uncategorized expense remains without a category. It counts toward the total but not toward any budget._::_%n uncategorized expenses remain without a category. They count toward the total but not toward any budget._": ["還有 %n 筆未分類支出尚未歸類。它會計入總額，但不計入任何預算。"],
+		"_%n uncategorized expense remains without a category._::_%n uncategorized expenses remain without a category._": ["還有 %n 筆未分類支出尚未歸類。"],
+		"_%n workspace visible_::_%n workspaces visible_": ["%n 個可見工作區"],
+		"_(1 env-bound value emptied)_::_(%n env-bound values emptied)_": ["（已清空 %n 個實例綁定值）"],
+		"_(1 filtered)_::_(%n filtered)_": ["（已篩選 %n 項）"],
+		"_(1 secret redacted)_::_(%n secrets redacted)_": ["（已遮蔽 %n 個密鑰）"],
+		"_(1 unresolved ref)_::_(%n unresolved refs)_": ["（%n 個參照未解析）"],
+		"_1 reference unresolved — see the groups below._::_%n references unresolved — see the groups below._": ["%n 個參照未能解析——請查看下方群組。"],
+		"_1 row needs a value on this instance_::_%n rows need a value on this instance_": ["%n 列需要在此實例上填寫值"],
+		"_1 row skipped._::_%n rows skipped._": ["已略過 %n 列。"],
+		"_Added %n entry across {rules} rules._::_Added {count} entries across {rules} rules._": ["%n 個條目已新增到 {rules} 條規則中。"],
+		"_Imported %n transaction successfully._::_Imported {count} transactions successfully._": ["已成功匯入 %n 筆交易。"],
+		"_Imported %n transaction. Skipped {skipped} duplicates._::_Imported {created} transactions. Skipped {skipped} duplicates._": ["已匯入 %n 筆交易，跳過 {skipped} 條重複項。"],
+		"_Validation failed: %n invalid row. First error: {error}_::_Validation failed: {count} invalid rows. First error: {error}_": ["校驗失敗：%n 行無效。首個錯誤：{error}"],
+		"_Validation passed. %n row is ready to import._::_Validation passed. {count} rows are ready to import._": ["校驗透過。%n 行可以匯入。"],
+		"_Validation passed. %n row ready; {skipped} duplicates will be skipped._::_Validation passed. {count} rows ready; {skipped} duplicates will be skipped._": ["校驗透過。%n 行就緒；{skipped} 條重複項將被跳過。"],
+		"_Warning: 1 row will be permanently deleted, then the file data is loaded._::_Warning: %n rows will be permanently deleted, then the file data is loaded._": ["警告：%n 列將被永久刪除，然後載入檔案資料。"],
 		"add and update; nothing is deleted": "新增並更新；不刪除任何內容",
 		"also recognised — for example “Expenses” and “Income”, “Ausgaben” and “Einnahmen”, or “Debit” and “Credit”, with a value in only one of them per row. A minus sign on the expense column is fine.": "也可識別——例如「Expenses」和「Income」、「Ausgaben」和「Einnahmen」，或「Debit」和「Credit」，每行只需在其中一列填寫數值。支出列使用負號也可以。",
 		"amount, value, betrag (comma, semicolon, or tab-separated files are supported)": "amount、value、betrag（支援逗號、分號或製表符分隔的檔案）",
@@ -1648,12 +1600,8 @@
 		"%n settings": "%n 項設定",
 		"1 row": "1 列",
 		"%n rows": "%n 列",
-		"_1 row_::_%n rows_": [
-			"%n 列"
-		],
-		"_1 setting_::_%n settings_": [
-			"%n 項設定"
-		],
+		"_1 row_::_%n rows_": ["%n 列"],
+		"_1 setting_::_%n settings_": ["%n 項設定"],
 		"This will update %1$s and %2$s — nothing is deleted.": "這將更新 %1$s 與 %2$s——不會刪除任何內容。",
 		"Import applied. %1$s and %2$s written.": "匯入已套用。已寫入 %1$s 與 %2$s。",
 		"AI access (MCP)": "AI 存取 (MCP)",
@@ -1724,7 +1672,45 @@
 		"Token created.": "權杖已建立。",
 		"Token revoked.": "權杖已撤銷。",
 		"Token rotated.": "權杖已輪換。",
-		"Users can now create their own AI tokens.": "使用者現在可以建立自己的 AI 權杖。"
+		"Users can now create their own AI tokens.": "使用者現在可以建立自己的 AI 權杖。",
+		"Agent rate limit exceeded.": "已超過代理程式速率限制。",
+		"Agent tokens are only accepted in the %s header.": "代理程式權杖僅於 %s 標頭中接受。",
+		"Agent tokens cannot manage agent tokens.": "代理程式權杖無法管理代理程式權杖。",
+		"App admin required to create agent tokens.": "建立代理程式權杖需要應用程式管理員。",
+		"App admin required.": "需要應用程式管理員。",
+		"At least one event is required.": "至少需要一個事件。",
+		"At least one scope is required.": "至少需要一個範圍。",
+		"Authentication required.": "需要驗證。",
+		"Cannot rotate a revoked token.": "無法輪換已撤銷的權杖。",
+		"Each event must be a string.": "每個事件必須是字串。",
+		"Each scope must be a string.": "每個範圍必須是字串。",
+		"Failed deliveries:": "投遞失败：",
+		"Invalid agent token.": "無效的代理程式權杖。",
+		"Invalid scope.": "無效的範圍。",
+		"Label must be 1–190 characters.": "標籤必須為 1–190 個字元。",
+		"Label must be a string.": "標籤必須是字串。",
+		"No app access.": "沒有應用程式存取權限。",
+		"No declared agent tool for this route.": "此路由沒有宣告的代理程式工具。",
+		"Request body is not valid JSON.": "請求內容不是有效的 JSON。",
+		"Scope selection exceeds the storage limit.": "範圍選取超出儲存限制。",
+		"Subscription is disabled or revoked.": "訂閱已停用或已撤銷。",
+		"Test delivery from %s": "來自 %s 的測試傳遞",
+		"This action requires confirm=true.": "此操作需要 confirm=true。",
+		"This tool does not support dry_run.": "此工具不支援 dry_run。",
+		"Token lacks scope %s.": "權杖缺少範圍 %s。",
+		"Token limit reached — revoke an existing token first.": "已達權杖上限 — 請先撤銷現有權杖。",
+		"Token not found.": "找不到權杖。",
+		"Token owner has no app access.": "權杖擁有者沒有應用程式存取權限。",
+		"Undeclared scope.": "未宣告的範圍。",
+		"Unknown event.": "未知事件。",
+		"Unknown parameters: %s": "未知參數：%s",
+		"Unknown scope preset.": "未知的範圍預設。",
+		"Webhook not found.": "找不到 Webhook。",
+		"Webhook subscription limit reached.": "已達 Webhook 訂閱上限。",
+		"clientRequestId and client_request_id must not carry different values.": "clientRequestId 與 client_request_id 不得攜帶不同的值。",
+		"events must be a list.": "events 必須是清單。",
+		"scopes must be a list.": "scopes 必須是清單。",
+		"url must be a string.": "url 必須是字串。"
 	},
 	"pluralForm": "nplurals=1; plural=0;"
 }

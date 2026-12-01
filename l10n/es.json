@@ -1512,102 +1512,30 @@
 		"Zoom in — scroll wheel up also works.": "Ampliar — la rueda del ratón hacia arriba también funciona.",
 		"Zoom out": "Reducir",
 		"Zoom out — scroll wheel down also works.": "Reducir — la rueda del ratón hacia abajo también funciona.",
-		"_%n attachment_::_{count} attachments_": [
-			"%n adjunto",
-			"%n adjuntos"
-		],
-		"_%n booking (including planned and deleted drafts)_::_{count} bookings (including planned and deleted drafts)_": [
-			"%n asiento (incluidos los borradores planificados y eliminados)",
-			"%n asientos (incluidos los borradores planificados y eliminados)"
-		],
-		"_%n booking falls into this date range. Pick a calendar month to focus one month._::_{count} bookings fall into this date range. Pick a calendar month to focus one month._": [
-			"%n asiento cae en este rango de fechas. Elija un mes calendario para centrarse en un mes.",
-			"%n asientos caen en este rango de fechas. Elija un mes calendario para centrarse en un mes."
-		],
-		"_%n closed month_::_{count} closed months_": [
-			"%n mes cerrado",
-			"%n meses cerrados"
-		],
-		"_%n occurrence skipped — the month is closed._::_{count} occurrences skipped — the month is closed._": [
-			"%n ocurrencia omitida — el mes está cerrado.",
-			"%n ocurrencias omitidas — el mes está cerrado."
-		],
-		"_%n private workspace (names hidden from administrators who are not members)_::_%n private workspaces (names hidden from administrators who are not members)_": [
-			"%n espacio de trabajo privado (nombres ocultos para administradores que no son miembros)",
-			"%n espacios de trabajo privados (nombres ocultos para administradores que no son miembros)"
-		],
-		"_%n rule needed attention._::_{count} rules needed attention._": [
-			"%n regla necesitaba atención.",
-			"%n reglas necesitaban atención."
-		],
-		"_%n uncategorized expense remains without a category. It counts toward the total but not toward any budget._::_%n uncategorized expenses remain without a category. They count toward the total but not toward any budget._": [
-			"%n gasto sin categorizar queda sin categoría. Cuente para el total pero no para ningún presupuesto.",
-			"%n gastos sin categorizar quedan sin categoría. Cuentan para el total pero no para ningún presupuesto."
-		],
-		"_%n uncategorized expense remains without a category._::_%n uncategorized expenses remain without a category._": [
-			"%n gasto sin categorizar queda sin categoría.",
-			"%n gastos sin categorizar quedan sin categoría."
-		],
-		"_%n workspace visible_::_%n workspaces visible_": [
-			"%n espacio de trabajo visible",
-			"%n espacios de trabajo visibles"
-		],
-		"_(1 env-bound value emptied)_::_(%n env-bound values emptied)_": [
-			"(1 valor ligado a la instancia vaciado)",
-			"(%n valores ligados a la instancia vaciados)"
-		],
-		"_(1 filtered)_::_(%n filtered)_": [
-			"(1 filtrada)",
-			"(%n filtradas)"
-		],
-		"_(1 secret redacted)_::_(%n secrets redacted)_": [
-			"(1 secreto ocultado)",
-			"(%n secretos ocultados)"
-		],
-		"_(1 unresolved ref)_::_(%n unresolved refs)_": [
-			"(1 referencia sin resolver)",
-			"(%n referencias sin resolver)"
-		],
-		"_1 reference unresolved — see the groups below._::_%n references unresolved — see the groups below._": [
-			"1 referencia sin resolver — consulte los grupos siguientes.",
-			"%n referencias sin resolver — consulte los grupos siguientes."
-		],
-		"_1 row needs a value on this instance_::_%n rows need a value on this instance_": [
-			"1 fila necesita un valor en esta instancia",
-			"%n filas necesitan un valor en esta instancia"
-		],
-		"_1 row skipped._::_%n rows skipped._": [
-			"1 fila omitida.",
-			"%n filas omitidas."
-		],
-		"_Added %n entry across {rules} rules._::_Added {count} entries across {rules} rules._": [
-			"%n asiento agregado en {rules} reglas.",
-			"%n asientos agregados en {rules} reglas."
-		],
-		"_Imported %n transaction successfully._::_Imported {count} transactions successfully._": [
-			"%n movimiento importado correctamente.",
-			"%n movimientos importados correctamente."
-		],
-		"_Imported %n transaction. Skipped {skipped} duplicates._::_Imported {created} transactions. Skipped {skipped} duplicates._": [
-			"%n movimiento importado. {skipped} duplicados omitidos.",
-			"%n movimientos importados. {skipped} duplicados omitidos."
-		],
-		"_Validation failed: %n invalid row. First error: {error}_::_Validation failed: {count} invalid rows. First error: {error}_": [
-			"Validación fallida: %n fila no válida. Primer error: {error}",
-			"Validación fallida: %n filas no válidas. Primer error: {error}"
-		],
-		"_Validation passed. %n row is ready to import._::_Validation passed. {count} rows are ready to import._": [
-			"Validación correcta. %n fila está lista para importar.",
-			"Validación correcta. %n filas están listas para importar."
-		],
-		"_Validation passed. %n row ready; {skipped} duplicates will be skipped._::_Validation passed. {count} rows ready; {skipped} duplicates will be skipped._": [
-			"Validación correcta. %n fila lista; se omitirán {skipped} duplicados.",
-			"Validación correcta. %n filas listas; se omitirán {skipped} duplicados."
-		],
-		"_Warning: 1 row will be permanently deleted, then the file data is loaded._::_Warning: %n rows will be permanently deleted, then the file data is loaded._": [
-			"Advertencia: 1 fila se eliminará permanentemente y después se cargarán los datos del archivo.",
-			"Advertencia: %n filas se eliminarán permanentemente y después se cargarán los datos del archivo."
-		],
+		"_%n attachment_::_{count} attachments_": ["%n adjunto","%n adjuntos"],
+		"_%n booking (including planned and deleted drafts)_::_{count} bookings (including planned and deleted drafts)_": ["%n asiento (incluidos los borradores planificados y eliminados)","%n asientos (incluidos los borradores planificados y eliminados)"],
+		"_%n booking falls into this date range. Pick a calendar month to focus one month._::_{count} bookings fall into this date range. Pick a calendar month to focus one month._": ["%n asiento cae en este rango de fechas. Elija un mes calendario para centrarse en un mes.","%n asientos caen en este rango de fechas. Elija un mes calendario para centrarse en un mes."],
+		"_%n closed month_::_{count} closed months_": ["%n mes cerrado","%n meses cerrados"],
+		"_%n occurrence skipped — the month is closed._::_{count} occurrences skipped — the month is closed._": ["%n ocurrencia omitida — el mes está cerrado.","%n ocurrencias omitidas — el mes está cerrado."],
+		"_%n private workspace (names hidden from administrators who are not members)_::_%n private workspaces (names hidden from administrators who are not members)_": ["%n espacio de trabajo privado (nombres ocultos para administradores que no son miembros)","%n espacios de trabajo privados (nombres ocultos para administradores que no son miembros)"],
+		"_%n rule needed attention._::_{count} rules needed attention._": ["%n regla necesitaba atención.","%n reglas necesitaban atención."],
+		"_%n uncategorized expense remains without a category. It counts toward the total but not toward any budget._::_%n uncategorized expenses remain without a category. They count toward the total but not toward any budget._": ["%n gasto sin categorizar queda sin categoría. Cuente para el total pero no para ningún presupuesto.","%n gastos sin categorizar quedan sin categoría. Cuentan para el total pero no para ningún presupuesto."],
+		"_%n uncategorized expense remains without a category._::_%n uncategorized expenses remain without a category._": ["%n gasto sin categorizar queda sin categoría.","%n gastos sin categorizar quedan sin categoría."],
+		"_%n workspace visible_::_%n workspaces visible_": ["%n espacio de trabajo visible","%n espacios de trabajo visibles"],
+		"_(1 env-bound value emptied)_::_(%n env-bound values emptied)_": ["(1 valor ligado a la instancia vaciado)","(%n valores ligados a la instancia vaciados)"],
+		"_(1 filtered)_::_(%n filtered)_": ["(1 filtrada)","(%n filtradas)"],
+		"_(1 secret redacted)_::_(%n secrets redacted)_": ["(1 secreto ocultado)","(%n secretos ocultados)"],
+		"_(1 unresolved ref)_::_(%n unresolved refs)_": ["(1 referencia sin resolver)","(%n referencias sin resolver)"],
+		"_1 reference unresolved — see the groups below._::_%n references unresolved — see the groups below._": ["1 referencia sin resolver — consulte los grupos siguientes.","%n referencias sin resolver — consulte los grupos siguientes."],
+		"_1 row needs a value on this instance_::_%n rows need a value on this instance_": ["1 fila necesita un valor en esta instancia","%n filas necesitan un valor en esta instancia"],
+		"_1 row skipped._::_%n rows skipped._": ["1 fila omitida.","%n filas omitidas."],
+		"_Added %n entry across {rules} rules._::_Added {count} entries across {rules} rules._": ["%n asiento agregado en {rules} reglas.","%n asientos agregados en {rules} reglas."],
+		"_Imported %n transaction successfully._::_Imported {count} transactions successfully._": ["%n movimiento importado correctamente.","%n movimientos importados correctamente."],
+		"_Imported %n transaction. Skipped {skipped} duplicates._::_Imported {created} transactions. Skipped {skipped} duplicates._": ["%n movimiento importado. {skipped} duplicados omitidos.","%n movimientos importados. {skipped} duplicados omitidos."],
+		"_Validation failed: %n invalid row. First error: {error}_::_Validation failed: {count} invalid rows. First error: {error}_": ["Validación fallida: %n fila no válida. Primer error: {error}","Validación fallida: %n filas no válidas. Primer error: {error}"],
+		"_Validation passed. %n row is ready to import._::_Validation passed. {count} rows are ready to import._": ["Validación correcta. %n fila está lista para importar.","Validación correcta. %n filas están listas para importar."],
+		"_Validation passed. %n row ready; {skipped} duplicates will be skipped._::_Validation passed. {count} rows ready; {skipped} duplicates will be skipped._": ["Validación correcta. %n fila lista; se omitirán {skipped} duplicados.","Validación correcta. %n filas listas; se omitirán {skipped} duplicados."],
+		"_Warning: 1 row will be permanently deleted, then the file data is loaded._::_Warning: %n rows will be permanently deleted, then the file data is loaded._": ["Advertencia: 1 fila se eliminará permanentemente y después se cargarán los datos del archivo.","Advertencia: %n filas se eliminarán permanentemente y después se cargarán los datos del archivo."],
 		"add and update; nothing is deleted": "agregar y actualizar; nada se elimina",
 		"also recognised — for example “Expenses” and “Income”, “Ausgaben” and “Einnahmen”, or “Debit” and “Credit”, with a value in only one of them per row. A minus sign on the expense column is fine.": "también se reconocen — por ejemplo «Expenses» e «Income», «Ausgaben» y «Einnahmen», o «Debit» y «Credit», con un valor en solo una de ellas por fila. Un signo menos en la columna de gastos está permitido.",
 		"amount, value, betrag (comma, semicolon, or tab-separated files are supported)": "amount, value, betrag (se admiten archivos separados por coma, punto y coma o tabulador)",
@@ -1672,14 +1600,8 @@
 		"%n settings": "%n ajustes",
 		"1 row": "1 fila",
 		"%n rows": "%n filas",
-		"_1 row_::_%n rows_": [
-			"1 fila",
-			"%n filas"
-		],
-		"_1 setting_::_%n settings_": [
-			"1 ajuste",
-			"%n ajustes"
-		],
+		"_1 row_::_%n rows_": ["1 fila","%n filas"],
+		"_1 setting_::_%n settings_": ["1 ajuste","%n ajustes"],
 		"This will update %1$s and %2$s — nothing is deleted.": "Esto actualizará %1$s y %2$s — no se eliminará nada.",
 		"Import applied. %1$s and %2$s written.": "Importación aplicada. %1$s y %2$s escritos.",
 		"AI access (MCP)": "Acceso a la IA (MCP)",
@@ -1750,7 +1672,45 @@
 		"Token created.": "Token creado.",
 		"Token revoked.": "Token revocado.",
 		"Token rotated.": "Token rotado.",
-		"Users can now create their own AI tokens.": "Los usuarios ahora pueden crear sus propios tokens de IA."
+		"Users can now create their own AI tokens.": "Los usuarios ahora pueden crear sus propios tokens de IA.",
+		"Agent rate limit exceeded.": "Límite de tasa de agentes excedido.",
+		"Agent tokens are only accepted in the %s header.": "Los tokens de agente solo se aceptan en el encabezado %s.",
+		"Agent tokens cannot manage agent tokens.": "Los tokens de agente no pueden gestionar tokens de agente.",
+		"App admin required to create agent tokens.": "Se requiere administrador de la app para crear tokens de agente.",
+		"App admin required.": "Se requiere administrador de la app.",
+		"At least one event is required.": "Se requiere al menos un evento.",
+		"At least one scope is required.": "Se requiere al menos un ámbito.",
+		"Authentication required.": "Se requiere autenticación.",
+		"Cannot rotate a revoked token.": "No se puede rotar un token revocado.",
+		"Each event must be a string.": "Cada evento debe ser una cadena.",
+		"Each scope must be a string.": "Cada ámbito debe ser una cadena.",
+		"Failed deliveries:": "Entregas fallidas:",
+		"Invalid agent token.": "Token de agente no válido.",
+		"Invalid scope.": "Ámbito no válido.",
+		"Label must be 1–190 characters.": "La etiqueta debe tener entre 1 y 190 caracteres.",
+		"Label must be a string.": "La etiqueta debe ser una cadena.",
+		"No app access.": "Sin acceso a la app.",
+		"No declared agent tool for this route.": "No hay ninguna herramienta de agente declarada para esta ruta.",
+		"Request body is not valid JSON.": "El cuerpo de la solicitud no es JSON válido.",
+		"Scope selection exceeds the storage limit.": "La selección de ámbitos supera el límite de almacenamiento.",
+		"Subscription is disabled or revoked.": "La suscripción está deshabilitada o revocada.",
+		"Test delivery from %s": "Entrega de prueba de %s",
+		"This action requires confirm=true.": "Esta acción requiere confirm=true.",
+		"This tool does not support dry_run.": "Esta herramienta no admite dry_run.",
+		"Token lacks scope %s.": "Al token le falta el ámbito %s.",
+		"Token limit reached — revoke an existing token first.": "Límite de tokens alcanzado: revoque primero un token existente.",
+		"Token not found.": "Token no encontrado.",
+		"Token owner has no app access.": "El propietario del token no tiene acceso a la app.",
+		"Undeclared scope.": "Ámbito no declarado.",
+		"Unknown event.": "Evento desconocido.",
+		"Unknown parameters: %s": "Parámetros desconocidos: %s",
+		"Unknown scope preset.": "Preajuste de ámbito desconocido.",
+		"Webhook not found.": "Webhook no encontrado.",
+		"Webhook subscription limit reached.": "Límite de suscripciones webhook alcanzado.",
+		"clientRequestId and client_request_id must not carry different values.": "clientRequestId y client_request_id no deben llevar valores diferentes.",
+		"events must be a list.": "events debe ser una lista.",
+		"scopes must be a list.": "scopes debe ser una lista.",
+		"url must be a string.": "url debe ser una cadena."
 	},
 	"pluralForm": "nplurals=2; plural=(n != 1);"
 }

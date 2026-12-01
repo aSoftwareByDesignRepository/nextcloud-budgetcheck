@@ -1512,102 +1512,30 @@
 		"Zoom in — scroll wheel up also works.": "Zoom ind — musehjulet op fungerer også.",
 		"Zoom out": "Zoom ud",
 		"Zoom out — scroll wheel down also works.": "Zoom ud — musehjulet ned fungerer også.",
-		"_%n attachment_::_{count} attachments_": [
-			"%n vedhæftning",
-			"%n vedhæftninger"
-		],
-		"_%n booking (including planned and deleted drafts)_::_{count} bookings (including planned and deleted drafts)_": [
-			"%n postering (inkl. planlagte og slettede kladder)",
-			"%n posteringer (inkl. planlagte og slettede kladder)"
-		],
-		"_%n booking falls into this date range. Pick a calendar month to focus one month._::_{count} bookings fall into this date range. Pick a calendar month to focus one month._": [
-			"%n postering falder i denne periode. Vælg en kalendermåned for at fokusere én måned.",
-			"%n posteringer falder i denne periode. Vælg en kalendermåned for at fokusere én måned."
-		],
-		"_%n closed month_::_{count} closed months_": [
-			"%n lukket måned",
-			"%n lukkede måneder"
-		],
-		"_%n occurrence skipped — the month is closed._::_{count} occurrences skipped — the month is closed._": [
-			"%n forekomst sprunget over — måneden er lukket.",
-			"%n forekomster sprunget over — måneden er lukket."
-		],
-		"_%n private workspace (names hidden from administrators who are not members)_::_%n private workspaces (names hidden from administrators who are not members)_": [
-			"%n privat arbejdsområde (navne skjult for administratorer, der ikke er medlemmer)",
-			"%n private arbejdsområder (navne skjult for administratorer, der ikke er medlemmer)"
-		],
-		"_%n rule needed attention._::_{count} rules needed attention._": [
-			"%n regel krævede opmærksomhed.",
-			"%n regler krævede opmærksomhed."
-		],
-		"_%n uncategorized expense remains without a category. It counts toward the total but not toward any budget._::_%n uncategorized expenses remain without a category. They count toward the total but not toward any budget._": [
-			"%n ukategoriseret udgift mangler en kategori. Den tæller med i totalen, men ikke i noget budget.",
-			"%n ukategoriserede udgifter mangler en kategori. De tæller med i totalen, men ikke i noget budget."
-		],
-		"_%n uncategorized expense remains without a category._::_%n uncategorized expenses remain without a category._": [
-			"%n ukategoriseret udgift mangler en kategori.",
-			"%n ukategoriserede udgifter mangler en kategori."
-		],
-		"_%n workspace visible_::_%n workspaces visible_": [
-			"%n arbejdsområde synligt",
-			"%n arbejdsområder synlige"
-		],
-		"_(1 env-bound value emptied)_::_(%n env-bound values emptied)_": [
-			"(1 instansbunden værdi tømt)",
-			"(%n instansbundne værdier tømt)"
-		],
-		"_(1 filtered)_::_(%n filtered)_": [
-			"(1 filtreret)",
-			"(%n filtreret)"
-		],
-		"_(1 secret redacted)_::_(%n secrets redacted)_": [
-			"(1 hemmelighed sløret)",
-			"(%n hemmeligheder sløret)"
-		],
-		"_(1 unresolved ref)_::_(%n unresolved refs)_": [
-			"(1 uopløst reference)",
-			"(%n uopløste referencer)"
-		],
-		"_1 reference unresolved — see the groups below._::_%n references unresolved — see the groups below._": [
-			"1 reference uopløst — se grupperne nedenfor.",
-			"%n referencer uopløst — se grupperne nedenfor."
-		],
-		"_1 row needs a value on this instance_::_%n rows need a value on this instance_": [
-			"1 række kræver en værdi på denne instans",
-			"%n rækker kræver en værdi på denne instans"
-		],
-		"_1 row skipped._::_%n rows skipped._": [
-			"1 række sprunget over.",
-			"%n rækker sprunget over."
-		],
-		"_Added %n entry across {rules} rules._::_Added {count} entries across {rules} rules._": [
-			"%n post tilføjet på tværs af {rules} regler.",
-			"%n poster tilføjet på tværs af {rules} regler."
-		],
-		"_Imported %n transaction successfully._::_Imported {count} transactions successfully._": [
-			"%n transaktion importeret.",
-			"%n transaktioner importeret."
-		],
-		"_Imported %n transaction. Skipped {skipped} duplicates._::_Imported {created} transactions. Skipped {skipped} duplicates._": [
-			"%n transaktion importeret. {skipped} dubletter sprunget over.",
-			"%n transaktioner importeret. {skipped} dubletter sprunget over."
-		],
-		"_Validation failed: %n invalid row. First error: {error}_::_Validation failed: {count} invalid rows. First error: {error}_": [
-			"Validering mislykkedes: %n ugyldig række. Første fejl: {error}",
-			"Validering mislykkedes: %n ugyldige rækker. Første fejl: {error}"
-		],
-		"_Validation passed. %n row is ready to import._::_Validation passed. {count} rows are ready to import._": [
-			"Validering bestået. %n række er klar til import.",
-			"Validering bestået. %n rækker er klar til import."
-		],
-		"_Validation passed. %n row ready; {skipped} duplicates will be skipped._::_Validation passed. {count} rows ready; {skipped} duplicates will be skipped._": [
-			"Validering bestået. %n række klar; {skipped} dubletter springes over.",
-			"Validering bestået. %n rækker klar; {skipped} dubletter springes over."
-		],
-		"_Warning: 1 row will be permanently deleted, then the file data is loaded._::_Warning: %n rows will be permanently deleted, then the file data is loaded._": [
-			"Advarsel: 1 række slettes permanent, derefter indlæses fildataene.",
-			"Advarsel: %n rækker slettes permanent, derefter indlæses fildataene."
-		],
+		"_%n attachment_::_{count} attachments_": ["%n vedhæftning","%n vedhæftninger"],
+		"_%n booking (including planned and deleted drafts)_::_{count} bookings (including planned and deleted drafts)_": ["%n postering (inkl. planlagte og slettede kladder)","%n posteringer (inkl. planlagte og slettede kladder)"],
+		"_%n booking falls into this date range. Pick a calendar month to focus one month._::_{count} bookings fall into this date range. Pick a calendar month to focus one month._": ["%n postering falder i denne periode. Vælg en kalendermåned for at fokusere én måned.","%n posteringer falder i denne periode. Vælg en kalendermåned for at fokusere én måned."],
+		"_%n closed month_::_{count} closed months_": ["%n lukket måned","%n lukkede måneder"],
+		"_%n occurrence skipped — the month is closed._::_{count} occurrences skipped — the month is closed._": ["%n forekomst sprunget over — måneden er lukket.","%n forekomster sprunget over — måneden er lukket."],
+		"_%n private workspace (names hidden from administrators who are not members)_::_%n private workspaces (names hidden from administrators who are not members)_": ["%n privat arbejdsområde (navne skjult for administratorer, der ikke er medlemmer)","%n private arbejdsområder (navne skjult for administratorer, der ikke er medlemmer)"],
+		"_%n rule needed attention._::_{count} rules needed attention._": ["%n regel krævede opmærksomhed.","%n regler krævede opmærksomhed."],
+		"_%n uncategorized expense remains without a category. It counts toward the total but not toward any budget._::_%n uncategorized expenses remain without a category. They count toward the total but not toward any budget._": ["%n ukategoriseret udgift mangler en kategori. Den tæller med i totalen, men ikke i noget budget.","%n ukategoriserede udgifter mangler en kategori. De tæller med i totalen, men ikke i noget budget."],
+		"_%n uncategorized expense remains without a category._::_%n uncategorized expenses remain without a category._": ["%n ukategoriseret udgift mangler en kategori.","%n ukategoriserede udgifter mangler en kategori."],
+		"_%n workspace visible_::_%n workspaces visible_": ["%n arbejdsområde synligt","%n arbejdsområder synlige"],
+		"_(1 env-bound value emptied)_::_(%n env-bound values emptied)_": ["(1 instansbunden værdi tømt)","(%n instansbundne værdier tømt)"],
+		"_(1 filtered)_::_(%n filtered)_": ["(1 filtreret)","(%n filtreret)"],
+		"_(1 secret redacted)_::_(%n secrets redacted)_": ["(1 hemmelighed sløret)","(%n hemmeligheder sløret)"],
+		"_(1 unresolved ref)_::_(%n unresolved refs)_": ["(1 uopløst reference)","(%n uopløste referencer)"],
+		"_1 reference unresolved — see the groups below._::_%n references unresolved — see the groups below._": ["1 reference uopløst — se grupperne nedenfor.","%n referencer uopløst — se grupperne nedenfor."],
+		"_1 row needs a value on this instance_::_%n rows need a value on this instance_": ["1 række kræver en værdi på denne instans","%n rækker kræver en værdi på denne instans"],
+		"_1 row skipped._::_%n rows skipped._": ["1 række sprunget over.","%n rækker sprunget over."],
+		"_Added %n entry across {rules} rules._::_Added {count} entries across {rules} rules._": ["%n post tilføjet på tværs af {rules} regler.","%n poster tilføjet på tværs af {rules} regler."],
+		"_Imported %n transaction successfully._::_Imported {count} transactions successfully._": ["%n transaktion importeret.","%n transaktioner importeret."],
+		"_Imported %n transaction. Skipped {skipped} duplicates._::_Imported {created} transactions. Skipped {skipped} duplicates._": ["%n transaktion importeret. {skipped} dubletter sprunget over.","%n transaktioner importeret. {skipped} dubletter sprunget over."],
+		"_Validation failed: %n invalid row. First error: {error}_::_Validation failed: {count} invalid rows. First error: {error}_": ["Validering mislykkedes: %n ugyldig række. Første fejl: {error}","Validering mislykkedes: %n ugyldige rækker. Første fejl: {error}"],
+		"_Validation passed. %n row is ready to import._::_Validation passed. {count} rows are ready to import._": ["Validering bestået. %n række er klar til import.","Validering bestået. %n rækker er klar til import."],
+		"_Validation passed. %n row ready; {skipped} duplicates will be skipped._::_Validation passed. {count} rows ready; {skipped} duplicates will be skipped._": ["Validering bestået. %n række klar; {skipped} dubletter springes over.","Validering bestået. %n rækker klar; {skipped} dubletter springes over."],
+		"_Warning: 1 row will be permanently deleted, then the file data is loaded._::_Warning: %n rows will be permanently deleted, then the file data is loaded._": ["Advarsel: 1 række slettes permanent, derefter indlæses fildataene.","Advarsel: %n rækker slettes permanent, derefter indlæses fildataene."],
 		"add and update; nothing is deleted": "tilføj og opdatér; intet slettes",
 		"also recognised — for example “Expenses” and “Income”, “Ausgaben” and “Einnahmen”, or “Debit” and “Credit”, with a value in only one of them per row. A minus sign on the expense column is fine.": "genkendes også — f.eks. »Expenses« og »Income«, »Ausgaben« og »Einnahmen« eller »Debit« og »Credit«, hvor kun én af dem har en værdi pr. række. Et minustegn i udgiftskolonnen er i orden.",
 		"amount, value, betrag (comma, semicolon, or tab-separated files are supported)": "amount, value, betrag (komma-, semikolon- eller tabulatorseparerede filer understøttes)",
@@ -1672,14 +1600,8 @@
 		"%n settings": "%n indstillinger",
 		"1 row": "1 række",
 		"%n rows": "%n rækker",
-		"_1 row_::_%n rows_": [
-			"1 række",
-			"%n rækker"
-		],
-		"_1 setting_::_%n settings_": [
-			"1 indstilling",
-			"%n indstillinger"
-		],
+		"_1 row_::_%n rows_": ["1 række","%n rækker"],
+		"_1 setting_::_%n settings_": ["1 indstilling","%n indstillinger"],
 		"This will update %1$s and %2$s — nothing is deleted.": "Dette opdaterer %1$s og %2$s — intet slettes.",
 		"Import applied. %1$s and %2$s written.": "Import anvendt. %1$s og %2$s skrevet.",
 		"AI access (MCP)": "AI-adgang (MCP)",
@@ -1750,7 +1672,45 @@
 		"Token created.": "Token oprettet.",
 		"Token revoked.": "Token tilbagekaldt.",
 		"Token rotated.": "Token roteret.",
-		"Users can now create their own AI tokens.": "Brugere kan nu oprette deres egne AI-tokens."
+		"Users can now create their own AI tokens.": "Brugere kan nu oprette deres egne AI-tokens.",
+		"Agent rate limit exceeded.": "Agent-rategrænse overskredet.",
+		"Agent tokens are only accepted in the %s header.": "Agent-tokens accepteres kun i headeren %s.",
+		"Agent tokens cannot manage agent tokens.": "Agent-tokens kan ikke administrere agent-tokens.",
+		"App admin required to create agent tokens.": "App-administrator kræves for at oprette agent-tokens.",
+		"App admin required.": "App-administrator påkrævet.",
+		"At least one event is required.": "Mindst én hændelse er påkrævet.",
+		"At least one scope is required.": "Mindst ét omfang er påkrævet.",
+		"Authentication required.": "Godkendelse påkrævet.",
+		"Cannot rotate a revoked token.": "Et tilbagekaldt token kan ikke roteres.",
+		"Each event must be a string.": "Hver hændelse skal være en streng.",
+		"Each scope must be a string.": "Hvert omfang skal være en streng.",
+		"Failed deliveries:": "Mislykkede leverancer:",
+		"Invalid agent token.": "Ugyldigt agent-token.",
+		"Invalid scope.": "Ugyldigt omfang.",
+		"Label must be 1–190 characters.": "Etiketten skal være 1–190 tegn.",
+		"Label must be a string.": "Etiketten skal være en streng.",
+		"No app access.": "Ingen app-adgang.",
+		"No declared agent tool for this route.": "Intet deklareret agentværktøj for denne rute.",
+		"Request body is not valid JSON.": "Anmodningens body er ikke gyldig JSON.",
+		"Scope selection exceeds the storage limit.": "Omfangsvalget overskrider lagringsgrænsen.",
+		"Subscription is disabled or revoked.": "Abonnementet er deaktiveret eller tilbagekaldt.",
+		"Test delivery from %s": "Testlevering fra %s",
+		"This action requires confirm=true.": "Denne handling kræver confirm=true.",
+		"This tool does not support dry_run.": "Dette værktøj understøtter ikke dry_run.",
+		"Token lacks scope %s.": "Tokenet mangler omfanget %s.",
+		"Token limit reached — revoke an existing token first.": "Token-grænse nået — tilbagekald først et eksisterende token.",
+		"Token not found.": "Token ikke fundet.",
+		"Token owner has no app access.": "Token-ejeren har ingen app-adgang.",
+		"Undeclared scope.": "Ikke-deklareret omfang.",
+		"Unknown event.": "Ukendt hændelse.",
+		"Unknown parameters: %s": "Ukendte parametre: %s",
+		"Unknown scope preset.": "Ukendt omfangsforudindstilling.",
+		"Webhook not found.": "Webhook ikke fundet.",
+		"Webhook subscription limit reached.": "Grænse for webhook-abonnementer nået.",
+		"clientRequestId and client_request_id must not carry different values.": "clientRequestId og client_request_id må ikke have forskellige værdier.",
+		"events must be a list.": "events skal være en liste.",
+		"scopes must be a list.": "scopes skal være en liste.",
+		"url must be a string.": "url skal være en streng."
 	},
 	"pluralForm": "nplurals=2; plural=(n != 1);"
 }

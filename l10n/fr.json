@@ -1512,102 +1512,30 @@
 		"Zoom in — scroll wheel up also works.": "Zoom avant — la molette vers le haut fonctionne aussi.",
 		"Zoom out": "Zoom arrière",
 		"Zoom out — scroll wheel down also works.": "Zoom arrière — la molette vers le bas fonctionne aussi.",
-		"_%n attachment_::_{count} attachments_": [
-			"%n pièce jointe",
-			"%n pièces jointes"
-		],
-		"_%n booking (including planned and deleted drafts)_::_{count} bookings (including planned and deleted drafts)_": [
-			"%n écriture (y compris les brouillons planifiés et supprimés)",
-			"%n écritures (y compris les brouillons planifiés et supprimés)"
-		],
-		"_%n booking falls into this date range. Pick a calendar month to focus one month._::_{count} bookings fall into this date range. Pick a calendar month to focus one month._": [
-			"%n écriture tombe dans cette période. Choisissez un mois calendaire pour vous concentrer sur un mois.",
-			"%n écritures tombent dans cette période. Choisissez un mois calendaire pour vous concentrer sur un mois."
-		],
-		"_%n closed month_::_{count} closed months_": [
-			"%n mois clôturé",
-			"%n mois clôturés"
-		],
-		"_%n occurrence skipped — the month is closed._::_{count} occurrences skipped — the month is closed._": [
-			"%n occurrence ignorée — le mois est clôturé.",
-			"%n occurrences ignorées — le mois est clôturé."
-		],
-		"_%n private workspace (names hidden from administrators who are not members)_::_%n private workspaces (names hidden from administrators who are not members)_": [
-			"%n espace de travail privé (noms masqués aux administrateurs non membres)",
-			"%n espaces de travail privés (noms masqués aux administrateurs non membres)"
-		],
-		"_%n rule needed attention._::_{count} rules needed attention._": [
-			"%n règle demandait une attention.",
-			"%n règles demandaient une attention."
-		],
-		"_%n uncategorized expense remains without a category. It counts toward the total but not toward any budget._::_%n uncategorized expenses remain without a category. They count toward the total but not toward any budget._": [
-			"%n dépense non catégorisée reste sans catégorie. Elle compte dans le total mais dans aucun budget.",
-			"%n dépenses non catégorisées restent sans catégorie. Elles comptent dans le total mais dans aucun budget."
-		],
-		"_%n uncategorized expense remains without a category._::_%n uncategorized expenses remain without a category._": [
-			"%n dépense non catégorisée reste sans catégorie.",
-			"%n dépenses non catégorisées restent sans catégorie."
-		],
-		"_%n workspace visible_::_%n workspaces visible_": [
-			"%n espace de travail visible",
-			"%n espaces de travail visibles"
-		],
-		"_(1 env-bound value emptied)_::_(%n env-bound values emptied)_": [
-			"(1 valeur liée à l’instance vidée)",
-			"(%n valeurs liées à l’instance vidées)"
-		],
-		"_(1 filtered)_::_(%n filtered)_": [
-			"(1 filtrée)",
-			"(%n filtrées)"
-		],
-		"_(1 secret redacted)_::_(%n secrets redacted)_": [
-			"(1 secret masqué)",
-			"(%n secrets masqués)"
-		],
-		"_(1 unresolved ref)_::_(%n unresolved refs)_": [
-			"(1 référence non résolue)",
-			"(%n références non résolues)"
-		],
-		"_1 reference unresolved — see the groups below._::_%n references unresolved — see the groups below._": [
-			"1 référence non résolue — voir les groupes ci-dessous.",
-			"%n références non résolues — voir les groupes ci-dessous."
-		],
-		"_1 row needs a value on this instance_::_%n rows need a value on this instance_": [
-			"1 ligne nécessite une valeur sur cette instance",
-			"%n lignes nécessitent une valeur sur cette instance"
-		],
-		"_1 row skipped._::_%n rows skipped._": [
-			"1 ligne ignorée.",
-			"%n lignes ignorées."
-		],
-		"_Added %n entry across {rules} rules._::_Added {count} entries across {rules} rules._": [
-			"%n écriture ajoutée sur {rules} règles.",
-			"%n écritures ajoutées sur {rules} règles."
-		],
-		"_Imported %n transaction successfully._::_Imported {count} transactions successfully._": [
-			"%n écriture importée avec succès.",
-			"%n écritures importées avec succès."
-		],
-		"_Imported %n transaction. Skipped {skipped} duplicates._::_Imported {created} transactions. Skipped {skipped} duplicates._": [
-			"%n écriture importée. {skipped} doublons ignorés.",
-			"%n écritures importées. {skipped} doublons ignorés."
-		],
-		"_Validation failed: %n invalid row. First error: {error}_::_Validation failed: {count} invalid rows. First error: {error}_": [
-			"Validation échouée : %n ligne invalide. Première erreur : {error}",
-			"Validation échouée : %n lignes invalides. Première erreur : {error}"
-		],
-		"_Validation passed. %n row is ready to import._::_Validation passed. {count} rows are ready to import._": [
-			"Validation réussie. %n ligne est prête à être importée.",
-			"Validation réussie. %n lignes sont prêtes à être importées."
-		],
-		"_Validation passed. %n row ready; {skipped} duplicates will be skipped._::_Validation passed. {count} rows ready; {skipped} duplicates will be skipped._": [
-			"Validation réussie. %n ligne prête ; {skipped} doublons seront ignorés.",
-			"Validation réussie. %n lignes prêtes ; {skipped} doublons seront ignorés."
-		],
-		"_Warning: 1 row will be permanently deleted, then the file data is loaded._::_Warning: %n rows will be permanently deleted, then the file data is loaded._": [
-			"Avertissement : 1 ligne sera définitivement supprimée, puis les données du fichier seront chargées.",
-			"Avertissement : %n lignes seront définitivement supprimées, puis les données du fichier seront chargées."
-		],
+		"_%n attachment_::_{count} attachments_": ["%n pièce jointe","%n pièces jointes"],
+		"_%n booking (including planned and deleted drafts)_::_{count} bookings (including planned and deleted drafts)_": ["%n écriture (y compris les brouillons planifiés et supprimés)","%n écritures (y compris les brouillons planifiés et supprimés)"],
+		"_%n booking falls into this date range. Pick a calendar month to focus one month._::_{count} bookings fall into this date range. Pick a calendar month to focus one month._": ["%n écriture tombe dans cette période. Choisissez un mois calendaire pour vous concentrer sur un mois.","%n écritures tombent dans cette période. Choisissez un mois calendaire pour vous concentrer sur un mois."],
+		"_%n closed month_::_{count} closed months_": ["%n mois clôturé","%n mois clôturés"],
+		"_%n occurrence skipped — the month is closed._::_{count} occurrences skipped — the month is closed._": ["%n occurrence ignorée — le mois est clôturé.","%n occurrences ignorées — le mois est clôturé."],
+		"_%n private workspace (names hidden from administrators who are not members)_::_%n private workspaces (names hidden from administrators who are not members)_": ["%n espace de travail privé (noms masqués aux administrateurs non membres)","%n espaces de travail privés (noms masqués aux administrateurs non membres)"],
+		"_%n rule needed attention._::_{count} rules needed attention._": ["%n règle demandait une attention.","%n règles demandaient une attention."],
+		"_%n uncategorized expense remains without a category. It counts toward the total but not toward any budget._::_%n uncategorized expenses remain without a category. They count toward the total but not toward any budget._": ["%n dépense non catégorisée reste sans catégorie. Elle compte dans le total mais dans aucun budget.","%n dépenses non catégorisées restent sans catégorie. Elles comptent dans le total mais dans aucun budget."],
+		"_%n uncategorized expense remains without a category._::_%n uncategorized expenses remain without a category._": ["%n dépense non catégorisée reste sans catégorie.","%n dépenses non catégorisées restent sans catégorie."],
+		"_%n workspace visible_::_%n workspaces visible_": ["%n espace de travail visible","%n espaces de travail visibles"],
+		"_(1 env-bound value emptied)_::_(%n env-bound values emptied)_": ["(1 valeur liée à l’instance vidée)","(%n valeurs liées à l’instance vidées)"],
+		"_(1 filtered)_::_(%n filtered)_": ["(1 filtrée)","(%n filtrées)"],
+		"_(1 secret redacted)_::_(%n secrets redacted)_": ["(1 secret masqué)","(%n secrets masqués)"],
+		"_(1 unresolved ref)_::_(%n unresolved refs)_": ["(1 référence non résolue)","(%n références non résolues)"],
+		"_1 reference unresolved — see the groups below._::_%n references unresolved — see the groups below._": ["1 référence non résolue — voir les groupes ci-dessous.","%n références non résolues — voir les groupes ci-dessous."],
+		"_1 row needs a value on this instance_::_%n rows need a value on this instance_": ["1 ligne nécessite une valeur sur cette instance","%n lignes nécessitent une valeur sur cette instance"],
+		"_1 row skipped._::_%n rows skipped._": ["1 ligne ignorée.","%n lignes ignorées."],
+		"_Added %n entry across {rules} rules._::_Added {count} entries across {rules} rules._": ["%n écriture ajoutée sur {rules} règles.","%n écritures ajoutées sur {rules} règles."],
+		"_Imported %n transaction successfully._::_Imported {count} transactions successfully._": ["%n écriture importée avec succès.","%n écritures importées avec succès."],
+		"_Imported %n transaction. Skipped {skipped} duplicates._::_Imported {created} transactions. Skipped {skipped} duplicates._": ["%n écriture importée. {skipped} doublons ignorés.","%n écritures importées. {skipped} doublons ignorés."],
+		"_Validation failed: %n invalid row. First error: {error}_::_Validation failed: {count} invalid rows. First error: {error}_": ["Validation échouée : %n ligne invalide. Première erreur : {error}","Validation échouée : %n lignes invalides. Première erreur : {error}"],
+		"_Validation passed. %n row is ready to import._::_Validation passed. {count} rows are ready to import._": ["Validation réussie. %n ligne est prête à être importée.","Validation réussie. %n lignes sont prêtes à être importées."],
+		"_Validation passed. %n row ready; {skipped} duplicates will be skipped._::_Validation passed. {count} rows ready; {skipped} duplicates will be skipped._": ["Validation réussie. %n ligne prête ; {skipped} doublons seront ignorés.","Validation réussie. %n lignes prêtes ; {skipped} doublons seront ignorés."],
+		"_Warning: 1 row will be permanently deleted, then the file data is loaded._::_Warning: %n rows will be permanently deleted, then the file data is loaded._": ["Avertissement : 1 ligne sera définitivement supprimée, puis les données du fichier seront chargées.","Avertissement : %n lignes seront définitivement supprimées, puis les données du fichier seront chargées."],
 		"add and update; nothing is deleted": "ajouter et mettre à jour ; rien n’est supprimé",
 		"also recognised — for example “Expenses” and “Income”, “Ausgaben” and “Einnahmen”, or “Debit” and “Credit”, with a value in only one of them per row. A minus sign on the expense column is fine.": "également reconnues — par exemple « Expenses » et « Income », « Ausgaben » et « Einnahmen » ou « Debit » et « Credit », avec une valeur dans une seule d’entre elles par ligne. Un signe moins dans la colonne des dépenses est accepté.",
 		"amount, value, betrag (comma, semicolon, or tab-separated files are supported)": "amount, value, betrag (fichiers séparés par virgule, point-virgule ou tabulation pris en charge)",
@@ -1672,14 +1600,8 @@
 		"%n settings": "%n paramètres",
 		"1 row": "1 ligne",
 		"%n rows": "%n lignes",
-		"_1 row_::_%n rows_": [
-			"1 ligne",
-			"%n lignes"
-		],
-		"_1 setting_::_%n settings_": [
-			"1 paramètre",
-			"%n paramètres"
-		],
+		"_1 row_::_%n rows_": ["1 ligne","%n lignes"],
+		"_1 setting_::_%n settings_": ["1 paramètre","%n paramètres"],
 		"This will update %1$s and %2$s — nothing is deleted.": "Cette opération mettra à jour %1$s et %2$s — rien ne sera supprimé.",
 		"Import applied. %1$s and %2$s written.": "Import appliqué. %1$s et %2$s écrits.",
 		"AI access (MCP)": "Accès à l'IA (MCP)",
@@ -1750,7 +1672,45 @@
 		"Token created.": "Jeton créé.",
 		"Token revoked.": "Jeton révoqué.",
 		"Token rotated.": "Jeton renouvelé.",
-		"Users can now create their own AI tokens.": "Les utilisateurs peuvent désormais créer leurs propres jetons IA."
+		"Users can now create their own AI tokens.": "Les utilisateurs peuvent désormais créer leurs propres jetons IA.",
+		"Agent rate limit exceeded.": "Limite de débit des agents dépassée.",
+		"Agent tokens are only accepted in the %s header.": "Les jetons d’agent ne sont acceptés que dans l’en-tête %s.",
+		"Agent tokens cannot manage agent tokens.": "Les jetons d’agent ne peuvent pas gérer de jetons d’agent.",
+		"App admin required to create agent tokens.": "Administrateur de l’app requis pour créer des jetons d’agent.",
+		"App admin required.": "Administrateur de l’app requis.",
+		"At least one event is required.": "Au moins un événement est requis.",
+		"At least one scope is required.": "Au moins une portée est requise.",
+		"Authentication required.": "Authentification requise.",
+		"Cannot rotate a revoked token.": "Impossible de renouveler un jeton révoqué.",
+		"Each event must be a string.": "Chaque événement doit être une chaîne.",
+		"Each scope must be a string.": "Chaque portée doit être une chaîne.",
+		"Failed deliveries:": "Livraisons échouées :",
+		"Invalid agent token.": "Jeton d’agent invalide.",
+		"Invalid scope.": "Portée invalide.",
+		"Label must be 1–190 characters.": "Le libellé doit contenir de 1 à 190 caractères.",
+		"Label must be a string.": "Le libellé doit être une chaîne.",
+		"No app access.": "Aucun accès à l’app.",
+		"No declared agent tool for this route.": "Aucun outil d’agent déclaré pour cette route.",
+		"Request body is not valid JSON.": "Le corps de la requête n’est pas un JSON valide.",
+		"Scope selection exceeds the storage limit.": "La sélection de portées dépasse la limite de stockage.",
+		"Subscription is disabled or revoked.": "L’abonnement est désactivé ou révoqué.",
+		"Test delivery from %s": "Livraison test de %s",
+		"This action requires confirm=true.": "Cette action exige confirm=true.",
+		"This tool does not support dry_run.": "Cet outil ne prend pas en charge dry_run.",
+		"Token lacks scope %s.": "Le jeton n’a pas la portée %s.",
+		"Token limit reached — revoke an existing token first.": "Limite de jetons atteinte — révoquez d’abord un jeton existant.",
+		"Token not found.": "Jeton introuvable.",
+		"Token owner has no app access.": "Le propriétaire du jeton n’a pas accès à l’app.",
+		"Undeclared scope.": "Portée non déclarée.",
+		"Unknown event.": "Événement inconnu.",
+		"Unknown parameters: %s": "Paramètres inconnus : %s",
+		"Unknown scope preset.": "Préréglage de portée inconnu.",
+		"Webhook not found.": "Webhook introuvable.",
+		"Webhook subscription limit reached.": "Limite d’abonnements webhook atteinte.",
+		"clientRequestId and client_request_id must not carry different values.": "clientRequestId et client_request_id ne doivent pas porter de valeurs différentes.",
+		"events must be a list.": "events doit être une liste.",
+		"scopes must be a list.": "scopes doit être une liste.",
+		"url must be a string.": "url doit être une chaîne."
 	},
 	"pluralForm": "nplurals=2; plural=(n > 1);"
 }
