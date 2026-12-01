@@ -24,102 +24,90 @@
 	color: var(--color-text-maxcontrast, var(--bc-muted));
 }
 
-/* Token table — cards by default (mobile), real table ≥768px. */
+/* Token table — stacked card rows below 769px via the bc-table--cards
+ * markup contract (td data-cell labels); on desktop the modifier changes
+ * nothing. The card rules must stay INSIDE @media (max-width: 768.98px) —
+ * view-components.css canon. Writing them unscoped plus a min-width revert
+ * on the bare table class loses: bc-agent-table.bc-table--cards selectors
+ * (0,2,x) always outrank bc-agent-table reverts (0,1,x), which is exactly
+ * how this block once shipped the card layout to desktop. */
 .bc-agent-tablewrap { overflow: visible; }
 .bc-agent-table { width: 100%; border-collapse: collapse; }
-.bc-agent-table thead {
-	position: absolute;
-	width: 1px; height: 1px;
-	margin: -1px; padding: 0;
-	overflow: hidden;
-	clip: rect(0 0 0 0);
-	white-space: nowrap; border: 0;
-}
-.bc-agent-table,
-.bc-agent-table tbody,
-.bc-agent-table tr,
-.bc-agent-table td { display: block; width: 100%; }
-.bc-agent-table tbody tr {
-	display: grid;
-	gap: var(--bc-space-1, 4px);
-	padding: var(--bc-space-3, 12px) var(--bc-space-4, 16px);
-	margin-bottom: var(--bc-space-3, 12px);
-	border: 1px solid var(--color-border-dark, var(--bc-border));
-	border-radius: var(--bc-radius-md, 8px);
-	background: var(--color-main-background, var(--bc-bg-card));
-}
-.bc-agent-table td { border: 0; padding: 0; }
-.bc-agent-table td[data-cell]::before {
-	content: attr(data-cell);
-	display: block;
-	font-size: var(--bc-fs-xs, 0.75rem);
-	font-weight: 700;
-	letter-spacing: 0.04em;
-	text-transform: uppercase;
-	color: var(--color-text-maxcontrast, var(--bc-muted));
-	margin-bottom: 2px;
-}
-.bc-agent-table .bc-row-actions {
-	display: flex;
-	gap: var(--bc-space-2, 8px);
-	flex-wrap: wrap;
-	padding-top: var(--bc-space-2, 8px);
+@media (max-width: 768.98px) {
+	.bc-agent-table.bc-table--cards thead {
+		position: absolute;
+		width: 1px; height: 1px;
+		margin: -1px; padding: 0;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap; border: 0;
+	}
+	.bc-agent-table.bc-table--cards,
+	.bc-agent-table.bc-table--cards tbody,
+	.bc-agent-table.bc-table--cards tr,
+	.bc-agent-table.bc-table--cards td { display: block; width: 100%; }
+	.bc-agent-table.bc-table--cards tbody tr {
+		display: grid;
+		gap: var(--bc-space-1, 4px);
+		padding: var(--bc-space-3, 12px) var(--bc-space-4, 16px);
+		margin-bottom: var(--bc-space-3, 12px);
+		border: 1px solid var(--color-border-dark, var(--bc-border));
+		border-radius: var(--bc-radius-md, 8px);
+		background: var(--color-main-background, var(--bc-bg-card));
+	}
+	.bc-agent-table.bc-table--cards td { border: 0; padding: 0; }
+	.bc-agent-table.bc-table--cards td[data-cell]::before {
+		content: attr(data-cell);
+		display: block;
+		font-size: var(--bc-fs-xs, 0.75rem);
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--color-text-maxcontrast, var(--bc-muted));
+		margin-bottom: 2px;
+	}
+	.bc-agent-table.bc-table--cards .bc-row-actions {
+		display: flex;
+		gap: var(--bc-space-2, 8px);
+		flex-wrap: wrap;
+		padding-top: var(--bc-space-2, 8px);
+	}
 }
 .bc-agent-row--inactive .bc-agent-label,
 .bc-agent-row--inactive .bc-agent-owner {
 	opacity: 0.6;
 }
 
-@media (min-width: 768px) {
-	.bc-agent-table thead {
-		position: static;
-		width: auto; height: auto;
-		margin: 0;
-		overflow: visible;
-		clip: auto;
-		white-space: normal;
-	}
-	.bc-agent-table { display: table; }
-	.bc-agent-table thead { display: table-header-group; }
-	.bc-agent-table tbody { display: table-row-group; }
-	.bc-agent-table tr { display: table-row; }
+@media (min-width: 769px) {
 	.bc-agent-table tbody tr {
-		display: table-row;
-		padding: 0;
-		margin-bottom: 0;
-		border: 0;
 		border-bottom: 1px solid var(--color-border-dark, var(--bc-border));
-		border-radius: 0;
-		background: transparent;
 	}
 	.bc-agent-table td,
 	.bc-agent-table th {
-		display: table-cell;
 		padding: var(--bc-space-2, 8px) var(--bc-space-3, 12px);
 		vertical-align: top;
 		text-align: left;
 	}
-	.bc-agent-table td[data-cell]::before { content: none; }
-	/* clipped_control_text_at_screen_edge: a real-width actions column plus
-	   unbounded elastic cells pushed the table ~107px past the wrap at
-	   1280px — actions clipped at rest, labels clipped when scrolled (DS:
-	   row actions never force sideways scrolling). Bound the two elastic
-	   cells so summed min-contents fit: the label ellipsizes with a title
-	   fallback, scope pills wrap between whole badges inside the capped
-	   cell, and the actions cell returns to a real table-cell (the card
-	   layout's flex rule would otherwise anonymous-wrap it). Buttons keep
-	   normal wrapping: nowrap made the column's min-content the combined
+	/* clipped_control_text_at_screen_edge / cardless_form_table_hidden_mobile:
+	   a real-width actions column plus unbounded elastic cells pushed the
+	   table past the wrap at 1280px (~107px dutycheck, ~172px inventorycheck
+	   where the card affords only ~620px) — actions clipped at rest, labels
+	   clipped when scrolled (DS: row actions never force sideways scrolling).
+	   Bound the two elastic cells tighter so summed min-contents fit: the
+	   label ellipsizes with a title fallback, scope pills wrap between whole
+	   badges inside the capped cell, and the date cells reflow to two lines
+	   instead of pinning a max-content date column. Buttons keep normal
+	   wrapping: nowrap made the column's min-content the combined
 	   Rotate+Revoke width, which alone overran the wrap in long-action
 	   locales (de 'Widerrufen' clipped mid-glyph @1280px); with normal
-	   wrapping auto layout keeps both buttons on one line when space
-	   allows and stacks them when squeezed, so the table's summed
-	   min-content never exceeds the card. */
+	   wrapping auto layout keeps both buttons on one line when space allows
+	   and stacks them when squeezed, so the table's summed min-content never
+	   exceeds the card. */
 	.bc-agent-table td.bc-row-actions {
-		display: table-cell;
 		white-space: normal;
 		text-align: end;
 	}
-	.bc-agent-table td.bc-agent-label-cell { max-width: 14rem; }
+	.bc-agent-table td.bc-agent-label-cell { max-width: 10rem; }
 	.bc-agent-table .bc-agent-label {
 		display: inline-block;
 		max-width: 100%;
@@ -128,7 +116,21 @@
 		white-space: nowrap;
 		vertical-align: bottom;
 	}
-	.bc-agent-table td.bc-agent-scopes-cell { max-width: 12rem; }
+	.bc-agent-table td.bc-agent-scopes-cell { max-width: 8rem; }
+	/* Date cells carry '30 Nov 2026'-style medium dates — nowrap pinned each
+	   to ~110px max-content; letting the three tokens break to a second line
+	   drops the column to its longest word without losing information. */
+	.bc-agent-table td[data-ts] {
+		white-space: normal;
+	}
+	/* Header cells inherit NC core's th nowrap: 'Last used'/'Created' labels
+	   pinned their columns to full header width (~90px each) even after the
+	   data cells wrapped — the residual ~13px that still pushed Rotate+Revoke
+	   past a ~620px settings card (ivc-vis-r43). Header wrap is free space:
+	   two-line labels keep full meaning. */
+	.bc-agent-table th {
+		white-space: normal;
+	}
 }
 
 /* Family app sheets blanket-hide .bc-table-wrap at ≤640px expecting a

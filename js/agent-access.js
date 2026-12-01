@@ -44,25 +44,31 @@
 
 	function api(path, options) {
 		options = options || {};
-		var headers = { 'requesttoken': requestToken() };
-		if (options.body !== undefined) {
-			headers['Content-Type'] = 'application/json';
-		}
-		return fetch(url(path), {
-			method: options.method || 'GET',
-			headers: headers,
-			body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
-			credentials: 'same-origin'
-		}).then(function (resp) {
-			return resp.json().catch(function () { return {}; }).then(function (data) {
-				if (!resp.ok) {
-					var err = new Error((data.error && data.error.message) || resp.statusText || 'error');
-					err.code = data.error && data.error.code;
-					err.fields = data.error && data.error.details && data.error.details.fields;
-					throw err;
+		return new Promise(function (resolve, reject) {
+			var xhr = new XMLHttpRequest();
+			xhr.open(options.method || 'GET', url(path), true);
+			xhr.setRequestHeader('requesttoken', requestToken());
+			if (options.body !== undefined) {
+				xhr.setRequestHeader('Content-Type', 'application/json');
+			}
+			xhr.onreadystatechange = function () {
+				if (xhr.readyState !== 4) {
+					return;
 				}
-				return data;
-			});
+				var data = {};
+				try {
+					data = JSON.parse(xhr.responseText || '{}');
+				} catch (e) { /* non-JSON body — keep {} */ }
+				if (xhr.status >= 200 && xhr.status < 300) {
+					resolve(data);
+					return;
+				}
+				var err = new Error((data.error && data.error.message) || xhr.statusText || 'error');
+				err.code = data.error && data.error.code;
+				err.fields = data.error && data.error.details && data.error.details.fields;
+				reject(err);
+			};
+			xhr.send(options.body !== undefined ? JSON.stringify(options.body) : null);
 		});
 	}
 
@@ -639,6 +645,9 @@
 			if (w.lastStatus === 'failed') {
 				last += ' — ' + t('failed');
 			}
+			if (w.failCount > 0) {
+				last += ' · ' + t('Failed deliveries:') + ' ' + String(w.failCount);
+			}
 			tr.appendChild(cell(t('Last delivery'), last));
 			var actions = document.createElement('td');
 			actions.className = prefix + '-row-actions';
@@ -670,7 +679,7 @@
 		if (inner instanceof Node) {
 			td.appendChild(inner);
 		} else {
-			td.innerHTML = inner;
+			td.textContent = inner == null ? '' : String(inner);
 		}
 		return td;
 	}

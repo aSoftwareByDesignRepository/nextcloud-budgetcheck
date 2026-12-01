@@ -49,7 +49,7 @@ $bc_tokens = is_array($bc_state['tokens']) ? $bc_state['tokens'] : [];
 	</div>
 	<?php else: ?>
 	<div class="bc-table-wrap bc-agent-tablewrap" tabindex="0" role="region" aria-labelledby="bc-agent-h">
-		<table class="bc-agent-table" id="bc-agent-table">
+		<table class="bc-agent-table bc-table--cards" id="bc-agent-table">
 			<thead>
 				<tr>
 					<th scope="col"><?php p($l->t('Label')); ?></th>
@@ -106,7 +106,7 @@ $bc_tokens = is_array($bc_state['tokens']) ? $bc_state['tokens'] : [];
 		<h3 class="bc-agent-sub-h" id="bc-agent-webhooks-h"><?php p($l->t('Webhook endpoints')); ?></h3>
 		<p class="bc-form-row__hint"><?php p($l->t('Your AI assistant can register endpoints that receive a signed notification whenever it changes something here. They belong to you — test or revoke them any time.')); ?></p>
 		<div class="bc-table-wrap bc-agent-tablewrap" tabindex="0" role="region" aria-labelledby="bc-agent-webhooks-h">
-			<table class="bc-agent-table" id="bc-agent-webhook-table">
+			<table class="bc-agent-table bc-table--cards" id="bc-agent-webhook-table"><!-- tablecards:ok — tbody rows are JS-rendered by agent-access.js cell(), which stamps data-cell on every td -->
 				<thead>
 					<tr>
 						<th scope="col"><?php p($l->t('Endpoint')); ?></th>
