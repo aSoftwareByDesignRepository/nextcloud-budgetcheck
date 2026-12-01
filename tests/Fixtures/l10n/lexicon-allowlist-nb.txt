@@ -3,6 +3,7 @@
 # Markers: shared|loanword|proper|abbrev.
 arbeidskø # shared — arbeid+kø compound (work queue)
 atomisk # shared — atomisk (atomic)
+autentisering # shared — standard nb for authentication; identical orthography in sv is not a bleed
 deaktiver # shared — deaktivere imperative
 deaktivert # shared — deaktivere participle
 forespørselstoken # shared — forespørsel+token reviewed compound
