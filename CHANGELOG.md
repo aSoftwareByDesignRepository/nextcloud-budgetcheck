@@ -5,6 +5,49 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.6.0 - 2026-12-03
+
+### Added
+
+- AI agent access administration: scoped per-user agent tokens, token-holder
+  visibility, safer disable behavior that does not wipe tokens, and audit failure
+  handling that does not mask the original error
+- webhook endpoint management in settings, including create/test flows, delivery
+  rate limiting, owner-scoped fan-out, and shared-lock delivery jobs
+- metered agent read access with an atomic 600 requests/minute budget; token
+  scope storage was widened and oversized mint requests now fail validation with
+  422 instead of corrupting the scope set
+- Russian localization catalog
+
+### Fixed
+
+- API error envelopes are routed through the localization layer and no longer
+  expose untranslated English literals at the wire boundary
+- workspace-create redirects are normalized for shared-hosting deployments
+- data tables collapse into accessible mobile cards instead of causing horizontal
+  overflow; cramped agent-auth form controls use the full available row width
+- external Get-the-app links carry screen-reader new-tab hints
+- closed agent dialogs stay hidden when Nextcloud core shim styles would otherwise
+  render them inline
+- webhook creation/test requests are rate-limited and webhook delivery is scoped
+  to the acting owner
+- config-transfer pack synchronization hardens schema caching, positional plural
+  interpolation, localized error envelopes, file-input layout, and transfer API
+  argument wiring
+- localization quality pass across the catalogs: plural arity and `%n` handling,
+  percent escaping, Russian parser/header glosses, formal-register cleanup,
+  Spanish neutral/usted wording, Scandinavian clause corruption, and propagation
+  of agent-auth strings
+- check-shell token and color-scheme regressions repaired, including dark-icon
+  chrome surfaces, dead token references, and plural-aware transfer strings
+- license/support/config-transfer shared-pack layout edge cases repaired at the
+  768 px responsive boundary
+
+### Changed
+
+- App Store description and screenshots refreshed
+- full AGPL-3.0 license text shipped explicitly
+
 ## 1.5.2 - 2026-11-13
 
 ### Fixed
