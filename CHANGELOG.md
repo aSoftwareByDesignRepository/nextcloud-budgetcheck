@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.6.1 - 2026-12-03
+
+### Security
+
+- release packaging excludes local Playwright authentication state and other
+  development-only files; the never-published v1.6.0 GitHub release asset was
+  withdrawn before App Store submission and the affected local test session was
+  invalidated
+
+### Fixed
+
+- the release archive member audit now runs as part of `make release` and rejects
+  development dependencies, test assets, and packaging tooling
+
 ## 1.6.0 - 2026-12-03
 
 ### Added

@@ -18,23 +18,31 @@ release:
 	@mkdir -p $(release_dir)
 	@staging=$$(mktemp -d) && \
 		mkdir -p "$$staging/$(app_name)" && \
-		rsync -a --exclude='.git' --exclude='$(build_dir)' --exclude='.github' \
+		rsync -a --exclude='.git' --exclude='$(build_dir)' --exclude='.github' --exclude='.auth' \
 			--exclude='node_modules' --exclude='tests' --exclude='.phpunit.result.cache' \
-			--exclude='test-results' --exclude='scripts' --exclude='release/*.tar.gz' --exclude='release/*.asc' \
+			--exclude='test-results' --exclude='scripts' --exclude='release' --exclude='release/*.tar.gz' --exclude='release/*.asc' \
 			--exclude='appinfo/signature.json' \
-			--exclude='e2e' --exclude='playwright-report' --exclude='playwright.config.js' \
-			--exclude='docs/atlas' --exclude='ATLAS-PRODUCTION-READINESS.md' \
+			--exclude='e2e' --exclude='playwright-report' --exclude='playwright.config.js' --exclude='*.test.js' \
+			--exclude='docs' --exclude='ATLAS-PRODUCTION-READINESS.md' \
+			--exclude='package.json' --exclude='package-lock.json' --exclude='composer.json' --exclude='composer.lock' \
+			--exclude='Makefile' --exclude='phpunit.xml' --exclude='nc-flow-grant.mjs' \
 			--exclude='*.canvas.tsx' --exclude='vendor' \
 			./ "$$staging/$(app_name)/" && \
 		tar --mode='u+rwX,go+rX,go-w' --owner=0 --group=0 --numeric-owner -czf $(archive_path) -C "$$staging" $(app_name) && \
 		rm -rf "$$staging"
+	@$(MAKE) --no-print-directory verify-release
 	@echo "Created $(archive_path)"
 
 verify-release:
 	@test -f $(archive_path) || (echo "Error: Run 'make release' first"; exit 1)
-	@if tar -tzf $(archive_path) | grep -Eq '/(\.git/|node_modules/|build/|tests/|test-results/|scripts/|e2e/|playwright-report/)'; then \
+	@if tar -tzf $(archive_path) | grep -Eq '/(\.git/|\.github/|\.auth/|node_modules(/|\.broken-)|build/|tests/|test-results/|scripts/|vendor/|docs/|e2e/|playwright-report/|release/)'; then \
 		echo "Error: release archive contains forbidden development paths"; \
-		tar -tzf $(archive_path) | grep -E '/(\.git/|node_modules/|build/|tests/|test-results/|scripts/|e2e/|playwright-report/)' || true; \
+		tar -tzf $(archive_path) | grep -E '/(\.git/|\.github/|\.auth/|node_modules(/|\.broken-)|build/|tests/|test-results/|scripts/|vendor/|docs/|e2e/|playwright-report/|release/)' || true; \
+		exit 1; \
+	fi
+	@if tar -tzf $(archive_path) | grep -Eq '^$(app_name)/(package(-lock)?\.json|composer\.(json|lock)|Makefile|phpunit[^/]*\.xml|playwright\.config\.[^/]*|vitest\.config\.[^/]*|nc-flow-grant\.mjs)$$|\.test\.js$$'; then \
+		echo "Error: release archive contains forbidden development files"; \
+		tar -tzf $(archive_path) | grep -E '^$(app_name)/(package(-lock)?\.json|composer\.(json|lock)|Makefile|phpunit[^/]*\.xml|playwright\.config\.[^/]*|vitest\.config\.[^/]*|nc-flow-grant\.mjs)$$|\.test\.js$$' || true; \
 		exit 1; \
 	fi
 	@echo "Release archive layout looks clean."
