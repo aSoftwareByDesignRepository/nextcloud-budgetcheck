@@ -45,6 +45,10 @@ async function ensureAuth(page) {
 	test.skip(true, 'On login wall without credentials (storage state may be stale)');
 }
 
+function logFilterLeg(leg, needle) {
+	console.log(`PASS atlas_filter.${leg} :: ${needle}`);
+}
+
 /**
  * @param {import('@playwright/test').Page} page
  */
@@ -93,7 +97,7 @@ test.describe('BudgetCheck filter each_value (Atlas 3.5.10)', () => {
 			await txResp;
 			await expect(range).toHaveValue(value);
 			await waitTxSettled(page);
-			console.log(`ATLAS_FILTER_LEG tx.rangePreset value=${value}`);
+			logFilterLeg(`tx.rangePreset.${value}`, `ATLAS_FILTER_LEG tx.rangePreset value=${value}`);
 			// Filter chrome stays; ledger shows rows or honest empty (not fake KPI-only theater).
 			await expect(form).toBeVisible();
 			await expect(page.locator('[data-bc-tx-summary], [data-bc-tx-state]').first()).toBeVisible();
@@ -114,7 +118,7 @@ test.describe('BudgetCheck filter each_value (Atlas 3.5.10)', () => {
 			await txResp;
 			await expect(category).toHaveValue(catValues[0]);
 			await waitTxSettled(page);
-			console.log(`ATLAS_FILTER_LEG tx.categoryId value=${catValues[0]}`);
+			logFilterLeg('tx.categoryId.selected', `ATLAS_FILTER_LEG tx.categoryId value=${catValues[0]}`);
 		}
 
 		// Open advanced panel for group/status/booleans/dates.
@@ -142,7 +146,7 @@ test.describe('BudgetCheck filter each_value (Atlas 3.5.10)', () => {
 			await txResp;
 			await expect(group).toHaveValue(groupPick);
 			await waitTxSettled(page);
-			console.log(`ATLAS_FILTER_LEG tx.groupKey value=${groupPick}`);
+			logFilterLeg('tx.groupKey.selected', `ATLAS_FILTER_LEG tx.groupKey value=${groupPick}`);
 		}
 
 		const status = form.locator('[data-bc-filter="statusId"]');
@@ -159,10 +163,10 @@ test.describe('BudgetCheck filter each_value (Atlas 3.5.10)', () => {
 				await txResp;
 				await expect(status).toHaveValue(statusValues[0]);
 				await waitTxSettled(page);
-				console.log(`ATLAS_FILTER_LEG tx.statusId value=${statusValues[0]}`);
+				logFilterLeg('tx.statusId.selected', `ATLAS_FILTER_LEG tx.statusId value=${statusValues[0]}`);
 			}
 		} else {
-			console.log('ATLAS_FILTER_LEG tx.statusId n_a_household_project_only');
+			logFilterLeg('tx.statusId.n_a_household_project_only', 'ATLAS_FILTER_LEG tx.statusId n_a_household_project_only');
 		}
 		// else: statusId is project-only (templates/transactions.php $isProject) — honest n_a on household.
 
@@ -179,7 +183,7 @@ test.describe('BudgetCheck filter each_value (Atlas 3.5.10)', () => {
 			await txResp;
 			await expect(special).toBeChecked();
 			await waitTxSettled(page);
-			console.log('ATLAS_FILTER_LEG tx.isSpecial value=1');
+			logFilterLeg('tx.isSpecial.value_1', 'ATLAS_FILTER_LEG tx.isSpecial value=1');
 		}
 		{
 			const txResp = page.waitForResponse(
@@ -190,7 +194,7 @@ test.describe('BudgetCheck filter each_value (Atlas 3.5.10)', () => {
 			await txResp;
 			await expect(uncat).toBeChecked();
 			await waitTxSettled(page);
-			console.log('ATLAS_FILTER_LEG tx.uncategorized value=1');
+			logFilterLeg('tx.uncategorized.value_1', 'ATLAS_FILTER_LEG tx.uncategorized value=1');
 		}
 
 		// Reset then prove search empty honesty (q).
@@ -217,7 +221,7 @@ test.describe('BudgetCheck filter each_value (Atlas 3.5.10)', () => {
 		// Filter chrome must remain (not stripped on empty).
 		await expect(form).toBeVisible();
 		await expect(q).toHaveValue('ATLAS-NO-MATCH-FILTER-ZZZ');
-		console.log('ATLAS_FILTER_LEG tx.q empty_honesty value=ATLAS-NO-MATCH-FILTER-ZZZ');
+		logFilterLeg('tx.q.empty_honesty', 'ATLAS_FILTER_LEG tx.q empty_honesty value=ATLAS-NO-MATCH-FILTER-ZZZ');
 
 		// Coupled: rangePreset custom × from/to.
 		await form.locator('button[type="reset"]').click();
@@ -251,7 +255,7 @@ test.describe('BudgetCheck filter each_value (Atlas 3.5.10)', () => {
 		await expect(from).toHaveValue('2020-01-01');
 		await expect(to).toHaveValue('2020-01-31');
 		await expect(range).toHaveValue('custom');
-		console.log('ATLAS_FILTER_LEG tx.rangePreset_custom_from_to rangePreset=custom from=2020-01-01 to=2020-01-31');
+		logFilterLeg('tx.rangePreset_custom_from_to.coupled', 'ATLAS_FILTER_LEG tx.rangePreset_custom_from_to rangePreset=custom from=2020-01-01 to=2020-01-31');
 	});
 
 	test('workspace overview: search/type/role/onlyFavorites toggled + empty honest', async ({ page }) => {
@@ -297,7 +301,7 @@ test.describe('BudgetCheck filter each_value (Atlas 3.5.10)', () => {
 		for (const typeValue of ['household', 'project', 'all']) {
 			await type.selectOption(typeValue);
 			await expect(type).toHaveValue(typeValue);
-			console.log(`ATLAS_FILTER_LEG workspace.type value=${typeValue}`);
+			logFilterLeg(`workspace.type.${typeValue}`, `ATLAS_FILTER_LEG workspace.type value=${typeValue}`);
 			await expect(page.locator('[data-bc-workspace-stats]')).toContainText(/workspace|Arbeitsbereich/i);
 			await assertGridHonest(grid);
 		}
@@ -305,13 +309,13 @@ test.describe('BudgetCheck filter each_value (Atlas 3.5.10)', () => {
 		for (const roleValue of ['manager', 'contributor', 'viewer', 'all']) {
 			await role.selectOption(roleValue);
 			await expect(role).toHaveValue(roleValue);
-			console.log(`ATLAS_FILTER_LEG workspace.role value=${roleValue}`);
+			logFilterLeg(`workspace.role.${roleValue}`, `ATLAS_FILTER_LEG workspace.role value=${roleValue}`);
 			await assertGridHonest(grid);
 		}
 
 		await favorites.check();
 		await expect(favorites).toBeChecked();
-		console.log('ATLAS_FILTER_LEG workspace.onlyFavorites value=1');
+		logFilterLeg('workspace.onlyFavorites.value_1', 'ATLAS_FILTER_LEG workspace.onlyFavorites value=1');
 		await assertGridHonest(grid);
 
 		// Empty honesty: no-match search keeps filter chrome + recovery copy.
@@ -326,7 +330,7 @@ test.describe('BudgetCheck filter each_value (Atlas 3.5.10)', () => {
 		);
 		await expect(root).toBeVisible();
 		await expect(search).toHaveValue('ATLAS-NO-MATCH-WORKSPACE-ZZZ');
-		console.log('ATLAS_FILTER_LEG workspace.search empty_honesty value=ATLAS-NO-MATCH-WORKSPACE-ZZZ');
+		logFilterLeg('workspace.search.empty_honesty', 'ATLAS_FILTER_LEG workspace.search empty_honesty value=ATLAS-NO-MATCH-WORKSPACE-ZZZ');
 
 		// Coupled type × favorites: both active still renders honest empty or cards.
 		await type.selectOption('project');
@@ -338,6 +342,6 @@ test.describe('BudgetCheck filter each_value (Atlas 3.5.10)', () => {
 		await expect(type).toHaveValue('all');
 		await expect(role).toHaveValue('all');
 		await expect(favorites).not.toBeChecked();
-		console.log('ATLAS_FILTER_LEG workspace.filters_reset complete');
+		logFilterLeg('workspace.filters_reset.complete', 'ATLAS_FILTER_LEG workspace.filters_reset complete');
 	});
 });
