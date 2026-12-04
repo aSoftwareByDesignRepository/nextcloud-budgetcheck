@@ -9,6 +9,7 @@ use OCA\BudgetCheck\Service\BudgetPlannedService;
 use OCA\BudgetCheck\Service\BudgetService;
 use OCA\BudgetCheck\Service\CategoryService;
 use OCA\BudgetCheck\Service\SummaryService;
+use OCA\BudgetCheck\Service\WorkspaceDeletionService;
 use OCA\BudgetCheck\Service\WorkspaceService;
 use Test\TestCase;
 
@@ -17,7 +18,10 @@ use Test\TestCase;
  */
 final class PlannedForecastDemoIntegrationTest extends TestCase
 {
-	private const USER = 'root';
+	private const USER = 'admin';
+
+	private ?int $createdWorkspaceId = null;
+	private ?string $createdWorkspaceName = null;
 
 	protected function setUp(): void
 	{
@@ -49,21 +53,33 @@ final class PlannedForecastDemoIntegrationTest extends TestCase
 		$this->assertSame(0, (int)($august['totals']['income']['minor'] ?? -1));
 	}
 
+	protected function tearDown(): void
+	{
+		if ($this->createdWorkspaceId !== null && $this->createdWorkspaceName !== null && class_exists(\OC::class) && isset(\OC::$server)) {
+			try {
+				\OC::$server->get(WorkspaceDeletionService::class)->deleteWorkspace(
+					$this->createdWorkspaceId,
+					self::USER,
+					$this->createdWorkspaceName
+				);
+			} catch (\Throwable) {
+				// Cleanup must not mask the test result; leftover rows are visible in the shared dev database.
+			}
+		}
+		parent::tearDown();
+	}
+
 	private function resolveDemoWorkspaceId(): int
 	{
-		$qb = \OC::$server->get(\OCP\IDBConnection::class)->getQueryBuilder();
-		$qb->select('id')
-			->from('bc_workspaces')
-			->where($qb->expr()->eq('type', $qb->createNamedParameter('household')))
-			->orderBy('id', 'ASC')
-			->setMaxResults(1);
-		$result = $qb->executeQuery();
-		$row = $result->fetch();
-		$result->closeCursor();
-		if ($row === false) {
-			$this->markTestSkipped('No household workspace in database.');
-		}
-		return (int)$row['id'];
+		$this->createdWorkspaceName = 'PF Demo Integration ' . bin2hex(random_bytes(4));
+		$workspace = \OC::$server->get(WorkspaceService::class)->createWorkspace(self::USER, [
+			'name' => $this->createdWorkspaceName,
+			'type' => 'household',
+			'privacyMode' => 'standard',
+			'primaryPlanningYear' => 2026,
+		]);
+		$this->createdWorkspaceId = (int)$workspace['id'];
+		return $this->createdWorkspaceId;
 	}
 
 	private function seeder(): SeedPlannedForecastDemo
