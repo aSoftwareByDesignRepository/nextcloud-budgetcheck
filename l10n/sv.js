@@ -1750,6 +1750,8 @@ OC.L10N.register(
 	"Access denied." : "Åtkomst nekad.",
 	"Idempotency key was reused with a different request." : "Idempotensnyckeln återanvändes med en annan begäran.",
 	"Request could not be completed." : "Begäran kunde inte slutföras.",
-	"Export could not be created." : "Exporten kunde inte skapas."
+	"Export could not be created." : "Exporten kunde inte skapas.",
+	"Revoke webhook endpoint?" : "Återkalla webhook-slutpunkten?",
+	"Rotate token?" : "Rotera token?"
 	}
 );

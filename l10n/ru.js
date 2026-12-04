@@ -1750,6 +1750,8 @@ OC.L10N.register(
 	"Access denied." : "Доступ запрещён.",
 	"Idempotency key was reused with a different request." : "Ключ идемпотентности был повторно использован с другим запросом.",
 	"Request could not be completed." : "Запрос не может быть выполнен.",
-	"Export could not be created." : "Не удалось создать экспорт."
+	"Export could not be created." : "Не удалось создать экспорт.",
+	"Revoke webhook endpoint?" : "Отозвать конечную точку вебхука?",
+	"Rotate token?" : "Обновить токен?"
 	}
 );

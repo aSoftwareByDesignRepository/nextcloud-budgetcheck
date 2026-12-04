@@ -1750,6 +1750,8 @@ OC.L10N.register(
 	"Access denied." : "Erişim reddedildi.",
 	"Idempotency key was reused with a different request." : "İdempotans anahtarı farklı bir istekle yeniden kullanıldı.",
 	"Request could not be completed." : "İstek tamamlanamadı.",
-	"Export could not be created." : "Dışa aktarma oluşturulamadı."
+	"Export could not be created." : "Dışa aktarma oluşturulamadı.",
+	"Revoke webhook endpoint?" : "Webhook uç noktası iptal edilsin mi?",
+	"Rotate token?" : "Token yenilensin mi?"
 	}
 );

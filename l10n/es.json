@@ -1749,7 +1749,9 @@
 		"Access denied.": "Acceso denegado.",
 		"Idempotency key was reused with a different request.": "La clave de idempotencia se reutilizó con una solicitud diferente.",
 		"Request could not be completed.": "No se pudo completar la solicitud.",
-		"Export could not be created.": "No se pudo crear la exportación."
+		"Export could not be created.": "No se pudo crear la exportación.",
+		"Revoke webhook endpoint?": "¿Revocar el endpoint de webhook?",
+		"Rotate token?": "¿Rotar el token?"
 	},
 	"pluralForm": "nplurals=2; plural=(n != 1);"
 }

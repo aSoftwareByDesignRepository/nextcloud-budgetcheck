@@ -1749,7 +1749,9 @@
 		"Access denied.": "存取被拒絕。",
 		"Idempotency key was reused with a different request.": "等冪索引鍵已用於不同的請求。",
 		"Request could not be completed.": "請求無法完成。",
-		"Export could not be created.": "無法建立匯出。"
+		"Export could not be created.": "無法建立匯出。",
+		"Revoke webhook endpoint?": "撤銷 Webhook 端點？",
+		"Rotate token?": "輪換權杖？"
 	},
 	"pluralForm": "nplurals=1; plural=0;"
 }

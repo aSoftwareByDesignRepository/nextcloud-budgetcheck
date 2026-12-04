@@ -1750,6 +1750,8 @@ OC.L10N.register(
 	"Access denied." : "Toegang geweigerd.",
 	"Idempotency key was reused with a different request." : "De idempotentiesleutel is met een ander verzoek hergebruikt.",
 	"Request could not be completed." : "Verzoek kon niet worden voltooid.",
-	"Export could not be created." : "De export kon niet worden gemaakt."
+	"Export could not be created." : "De export kon niet worden gemaakt.",
+	"Revoke webhook endpoint?" : "Webhook-eindpunt herroepen?",
+	"Rotate token?" : "Token roteren?"
 	}
 );

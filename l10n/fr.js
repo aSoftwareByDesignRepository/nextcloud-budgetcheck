@@ -1750,6 +1750,8 @@ OC.L10N.register(
 	"Access denied." : "Accès refusé.",
 	"Idempotency key was reused with a different request." : "La clé d’idempotence a été réutilisée avec une requête différente.",
 	"Request could not be completed." : "La demande n’a pas pu être terminée.",
-	"Export could not be created." : "L’export n’a pas pu être créé."
+	"Export could not be created." : "L’export n’a pas pu être créé.",
+	"Revoke webhook endpoint?" : "Révoquer le point de terminaison webhook ?",
+	"Rotate token?" : "Renouveler le jeton ?"
 	}
 );

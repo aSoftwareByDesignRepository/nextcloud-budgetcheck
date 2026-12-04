@@ -1750,6 +1750,8 @@ OC.L10N.register(
 	"Access denied." : "访问被拒绝。",
 	"Idempotency key was reused with a different request." : "幂等键已用于不同的请求。",
 	"Request could not be completed." : "请求无法完成。",
-	"Export could not be created." : "无法创建导出。"
+	"Export could not be created." : "无法创建导出。",
+	"Revoke webhook endpoint?" : "吊销 Webhook 端点？",
+	"Rotate token?" : "轮换令牌？"
 	}
 );
