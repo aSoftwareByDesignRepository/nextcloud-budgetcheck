@@ -125,8 +125,12 @@ final class AppSettingsPagesContractTest extends TestCase
 	public function testDispatcherKeepsSoftDenialCard(): void
 	{
 		$dispatcher = self::read('templates/app-settings.php');
-		self::assertStringContainsString('if (!$canAdminApp)', $dispatcher);
+		self::assertStringContainsString('if (!$canAdminApp && !$canOpenAppSettingsSection)', $dispatcher);
 		self::assertStringContainsString('You do not have permission to open app settings.', $dispatcher);
+
+		$controller = self::read('lib/Controller/PageController.php');
+		self::assertStringContainsString('$canOpenAgentSection', $controller, 'The AI-access section is the one user-self-service exception to the app-admin settings gate');
+		self::assertStringContainsString("$sectionId !== 'agent'", $controller, 'Non-admin users must not receive labels for privileged sibling sections');
 	}
 
 	/**

@@ -14,10 +14,11 @@
  */
 
 $canAdminApp = !empty($_['canAdminApp']);
+$canOpenAppSettingsSection = !empty($_['canOpenAppSettingsSection']);
 ?>
 <?php include __DIR__ . '/common/page-start.php'; ?>
 
-<?php if (!$canAdminApp): ?>
+<?php if (!$canAdminApp && !$canOpenAppSettingsSection): ?>
 	<section class="bc-card bc-empty">
 		<h2><?php p($l->t('Access denied')); ?></h2>
 		<p><?php p($l->t('You do not have permission to open app settings.')); ?></p>

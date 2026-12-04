@@ -304,11 +304,15 @@ class PageController extends Controller
 	public function appSettings(): RedirectResponse
 	{
 		$userId = $this->access->currentUserId();
-		if (!$this->access->isAppAdmin($userId)) {
-			return new RedirectResponse($this->urlGenerator->linkToRoute('budgetcheck.page.dashboard'));
+		$isAppAdmin = $this->access->isAppAdmin($userId);
+		if (!$isAppAdmin) {
+			$agentAccess = $this->agentSettingsPayloadOrHidden($userId);
+			if (($agentAccess['visible'] ?? false) !== true) {
+				return new RedirectResponse($this->urlGenerator->linkToRoute('budgetcheck.page.dashboard'));
+			}
 		}
 		$ctx = $this->resolveWorkspace();
-		$params = ['section' => AppSettingsSectionCatalog::DEFAULT_SECTION];
+		$params = ['section' => $isAppAdmin ? AppSettingsSectionCatalog::DEFAULT_SECTION : 'agent'];
 		if ($ctx['workspace'] !== null) {
 			$params['workspaceId'] = (int)$ctx['workspace']['id'];
 		}
@@ -330,24 +334,37 @@ class PageController extends Controller
 	public function appSettingsSection(string $section): TemplateResponse|RedirectResponse|NotFoundResponse
 	{
 		$userId = $this->access->currentUserId();
-		if (!$this->access->isAppAdmin($userId)) {
-			return new RedirectResponse($this->urlGenerator->linkToRoute('budgetcheck.page.dashboard'));
-		}
+		$isAppAdmin = $this->access->isAppAdmin($userId);
 		$section = strtolower(trim($section));
 		if (!$this->appSettingsSections->isSection($section)) {
 			return new NotFoundResponse();
 		}
 
-		$ctx = $this->resolveWorkspace();
-		$ctx['canAdminApp'] = true;
-		$ctx['appPolicy'] = $this->access->getAppPolicy();
-		$ctx['settingsSection'] = $section;
+		$agentAccess = null;
 		if ($section === 'agent') {
-			$ctx['agentAccess'] = $this->agentSettings->payload($userId);
+			$agentAccess = $this->agentSettingsPayloadOrHidden($userId);
+		}
+		$canOpenAgentSection = $section === 'agent'
+			&& is_array($agentAccess)
+			&& ($agentAccess['visible'] ?? false) === true;
+		if (!$isAppAdmin && !$canOpenAgentSection) {
+			return new RedirectResponse($this->urlGenerator->linkToRoute('budgetcheck.page.dashboard'));
+		}
+
+		$ctx = $this->resolveWorkspace();
+		$ctx['canAdminApp'] = $isAppAdmin;
+		$ctx['canOpenAppSettingsSection'] = $isAppAdmin || $canOpenAgentSection;
+		$ctx['appPolicy'] = $isAppAdmin ? $this->access->getAppPolicy() : null;
+		$ctx['settingsSection'] = $section;
+		if ($agentAccess !== null) {
+			$ctx['agentAccess'] = $agentAccess;
 		}
 
 		$appSettingsSectionLabels = [];
 		foreach (AppSettingsSectionCatalog::SECTIONS as $sectionId) {
+			if (!$isAppAdmin && $sectionId !== 'agent') {
+				continue;
+			}
 			$appSettingsSectionLabels[$sectionId] = $this->appSettingsSections->navLabel($this->l10n, $sectionId);
 		}
 		$ctx['appSettingsSectionLabels'] = $appSettingsSectionLabels;
@@ -365,6 +382,21 @@ class PageController extends Controller
 			$ctx,
 			'app-settings',
 		);
+	}
+
+	/**
+	 * Agent settings are an optional surface; a missing halfway-upgraded
+	 * agent table must never take ordinary app pages down with it.
+	 *
+	 * @return array<string,mixed>
+	 */
+	private function agentSettingsPayloadOrHidden(string $userId): array
+	{
+		try {
+			return $this->agentSettings->payload($userId);
+		} catch (\Throwable) {
+			return ['visible' => false];
+		}
 	}
 
 	/**
@@ -439,7 +471,14 @@ class PageController extends Controller
 			&& (($selected['capabilities']['canManagePrivacy'] ?? false) === true);
 		$canAdminApp = $this->access->isAppAdmin($userId);
 		$canCreateWorkspace = $this->access->canCreateAnyWorkspace($userId);
-		$navigation = $this->buildNavigation($template, $selected, $canAdminApp, $canManage);
+		$agentAccessForNavigation = is_array($ctx['agentAccess'] ?? null) ? $ctx['agentAccess'] : null;
+		if (!$canAdminApp && $agentAccessForNavigation === null) {
+			$agentAccessForNavigation = $this->agentSettingsPayloadOrHidden($userId);
+		}
+		$canOpenAgentSettings = !$canAdminApp
+			&& is_array($agentAccessForNavigation)
+			&& ($agentAccessForNavigation['visible'] ?? false) === true;
+		$navigation = $this->buildNavigation($template, $selected, $canAdminApp, $canManage, $canOpenAgentSettings);
 
 		$wsQuery = $selected !== null ? ['workspaceId' => (int)$selected['id']] : [];
 		// Only emit app-settings section URLs to app admins — viewers must not
@@ -499,6 +538,7 @@ class PageController extends Controller
 			'canManagePrivacy' => $canManagePrivacy,
 			'canContribute' => $canContribute,
 			'canAdminApp' => $canAdminApp,
+			'canOpenAppSettingsSection' => (bool)($ctx['canOpenAppSettingsSection'] ?? false),
 			'canCreateWorkspace' => $canCreateWorkspace,
 			'appPolicy' => $ctx['appPolicy'] ?? null,
 			'settingsSection' => (string)($ctx['settingsSection'] ?? ''),
@@ -655,7 +695,7 @@ class PageController extends Controller
 	 * @param array<string,mixed>|null $workspace
 	 * @return list<array{id:string,label:string,url:string,icon:string,active:bool,hint:string}>
 	 */
-	private function buildNavigation(string $current, ?array $workspace, bool $canAdminApp, bool $canManageWorkspace): array
+	private function buildNavigation(string $current, ?array $workspace, bool $canAdminApp, bool $canManageWorkspace, bool $canOpenAgentSettings = false): array
 	{
 		$workspaceType = $workspace['type'] ?? null;
 		$workspaceId = $workspace !== null ? (int)$workspace['id'] : null;
@@ -672,7 +712,7 @@ class PageController extends Controller
 			['id' => 'yearly',       'label' => $this->l10n->t('Yearly overview'),'icon' => 'calendar-clock', 'route' => 'budgetcheck.page.yearly',       'show' => $workspaceType === WorkspaceService::TYPE_HOUSEHOLD, 'hint' => $this->l10n->t('Year-at-a-glance')],
 			['id' => 'settings',     'label' => $this->l10n->t('Workspace settings'), 'icon' => 'settings',       'route' => 'budgetcheck.page.settings',     'show' => $workspace !== null, 'hint' => $canManageWorkspace ? $this->l10n->t('Members, categories, tax, and workspace details.') : $this->l10n->t('Your planning view and read-only workspace details.')],
 			['id' => 'get-the-app',  'label' => $this->l10n->t('Get the App'), 'icon' => 'smartphone', 'route' => 'budgetcheck.page.getTheApp', 'show' => true, 'hint' => $this->l10n->t('Android app on Google Play')],
-			['id' => 'app-settings', 'label' => $this->l10n->t('App settings'),   'icon' => 'shield-check',   'route' => 'budgetcheck.page.appSettings',  'show' => $canAdminApp, 'hint' => $this->l10n->t('Directory access, app administrators, and defaults for new workspaces.')],
+			['id' => 'app-settings', 'label' => $canAdminApp ? $this->l10n->t('App settings') : $this->l10n->t('AI access'), 'icon' => 'shield-check', 'route' => 'budgetcheck.page.appSettings', 'show' => $canAdminApp || $canOpenAgentSettings, 'hint' => $canAdminApp ? $this->l10n->t('Directory access, app administrators, and defaults for new workspaces.') : $this->l10n->t('Connect an AI assistant with a scoped token. The token works only inside this app — never for your files, mail, or other apps.')],
 		];
 
 		$out = [];
