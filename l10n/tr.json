@@ -1512,30 +1512,78 @@
 		"Zoom in — scroll wheel up also works.": "Yakınlaştır — kaydırma tekerleği yukarı da çalışır.",
 		"Zoom out": "Uzaklaştır",
 		"Zoom out — scroll wheel down also works.": "Uzaklaştır — kaydırma tekerleği aşağı da çalışır.",
-		"_%n attachment_::_{count} attachments_": ["%n ek"],
-		"_%n booking (including planned and deleted drafts)_::_{count} bookings (including planned and deleted drafts)_": ["%n kayıt (planlanmış ve silinmiş taslaklar dahil)"],
-		"_%n booking falls into this date range. Pick a calendar month to focus one month._::_{count} bookings fall into this date range. Pick a calendar month to focus one month._": ["%n kayıt bu tarih aralığına denk geliyor. Tek bir aya odaklanmak için bir takvim ayı seçin."],
-		"_%n closed month_::_{count} closed months_": ["%n kapanmış ay"],
-		"_%n occurrence skipped — the month is closed._::_{count} occurrences skipped — the month is closed._": ["%n tekrar atlandı — ay kapalı."],
-		"_%n private workspace (names hidden from administrators who are not members)_::_%n private workspaces (names hidden from administrators who are not members)_": ["%n özel çalışma alanı (adları üye olmayan yöneticilerden gizlenir)"],
-		"_%n rule needed attention._::_{count} rules needed attention._": ["%n kural dikkat gerektirdi."],
-		"_%n uncategorized expense remains without a category. It counts toward the total but not toward any budget._::_%n uncategorized expenses remain without a category. They count toward the total but not toward any budget._": ["%n gider kategorisiz kalıyor. Toplama dahil edilir ancak hiçbir bütçeye sayılmaz."],
-		"_%n uncategorized expense remains without a category._::_%n uncategorized expenses remain without a category._": ["%n gider kategorisiz kalıyor."],
-		"_%n workspace visible_::_%n workspaces visible_": ["%n çalışma alanı görünür"],
-		"_(1 env-bound value emptied)_::_(%n env-bound values emptied)_": ["(%n örneğe bağlı değer boşaltıldı)"],
-		"_(1 filtered)_::_(%n filtered)_": ["(%n filtrelendi)"],
-		"_(1 secret redacted)_::_(%n secrets redacted)_": ["(%n sır gizlendi)"],
-		"_(1 unresolved ref)_::_(%n unresolved refs)_": ["(%n çözümlenemeyen başvuru)"],
-		"_1 reference unresolved — see the groups below._::_%n references unresolved — see the groups below._": ["%n başvuru çözümlenemedi — aşağıdaki gruplara bakın."],
-		"_1 row needs a value on this instance_::_%n rows need a value on this instance_": ["%n satırın bu örnekte bir değere ihtiyacı var"],
-		"_1 row skipped._::_%n rows skipped._": ["%n satır atlandı."],
-		"_Added %n entry across {rules} rules._::_Added {count} entries across {rules} rules._": ["{rules} kuralda %n kayıt eklendi."],
-		"_Imported %n transaction successfully._::_Imported {count} transactions successfully._": ["%n işlem başarıyla içe aktarıldı."],
-		"_Imported %n transaction. Skipped {skipped} duplicates._::_Imported {created} transactions. Skipped {skipped} duplicates._": ["%n işlem içe aktarıldı. {skipped} yinelenen atlandı."],
-		"_Validation failed: %n invalid row. First error: {error}_::_Validation failed: {count} invalid rows. First error: {error}_": ["Doğrulama başarısız: %n geçersiz satır. İlk hata: {error}"],
-		"_Validation passed. %n row is ready to import._::_Validation passed. {count} rows are ready to import._": ["Doğrulama başarılı. %n satır içe aktarmaya hazır."],
-		"_Validation passed. %n row ready; {skipped} duplicates will be skipped._::_Validation passed. {count} rows ready; {skipped} duplicates will be skipped._": ["Doğrulama başarılı. %n satır hazır; {skipped} yinelenen atlanacak."],
-		"_Warning: 1 row will be permanently deleted, then the file data is loaded._::_Warning: %n rows will be permanently deleted, then the file data is loaded._": ["Uyarı: %n satır kalıcı olarak silinecek, ardından dosya verileri yüklenecek."],
+		"_%n attachment_::_{count} attachments_": [
+			"%n ek"
+		],
+		"_%n booking (including planned and deleted drafts)_::_{count} bookings (including planned and deleted drafts)_": [
+			"%n kayıt (planlanmış ve silinmiş taslaklar dahil)"
+		],
+		"_%n booking falls into this date range. Pick a calendar month to focus one month._::_{count} bookings fall into this date range. Pick a calendar month to focus one month._": [
+			"%n kayıt bu tarih aralığına denk geliyor. Tek bir aya odaklanmak için bir takvim ayı seçin."
+		],
+		"_%n closed month_::_{count} closed months_": [
+			"%n kapanmış ay"
+		],
+		"_%n occurrence skipped — the month is closed._::_{count} occurrences skipped — the month is closed._": [
+			"%n tekrar atlandı — ay kapalı."
+		],
+		"_%n private workspace (names hidden from administrators who are not members)_::_%n private workspaces (names hidden from administrators who are not members)_": [
+			"%n özel çalışma alanı (adları üye olmayan yöneticilerden gizlenir)"
+		],
+		"_%n rule needed attention._::_{count} rules needed attention._": [
+			"%n kural dikkat gerektirdi."
+		],
+		"_%n uncategorized expense remains without a category. It counts toward the total but not toward any budget._::_%n uncategorized expenses remain without a category. They count toward the total but not toward any budget._": [
+			"%n gider kategorisiz kalıyor. Toplama dahil edilir ancak hiçbir bütçeye sayılmaz."
+		],
+		"_%n uncategorized expense remains without a category._::_%n uncategorized expenses remain without a category._": [
+			"%n gider kategorisiz kalıyor."
+		],
+		"_%n workspace visible_::_%n workspaces visible_": [
+			"%n çalışma alanı görünür"
+		],
+		"_(1 env-bound value emptied)_::_(%n env-bound values emptied)_": [
+			"(%n örneğe bağlı değer boşaltıldı)"
+		],
+		"_(1 filtered)_::_(%n filtered)_": [
+			"(%n filtrelendi)"
+		],
+		"_(1 secret redacted)_::_(%n secrets redacted)_": [
+			"(%n sır gizlendi)"
+		],
+		"_(1 unresolved ref)_::_(%n unresolved refs)_": [
+			"(%n çözümlenemeyen başvuru)"
+		],
+		"_1 reference unresolved — see the groups below._::_%n references unresolved — see the groups below._": [
+			"%n başvuru çözümlenemedi — aşağıdaki gruplara bakın."
+		],
+		"_1 row needs a value on this instance_::_%n rows need a value on this instance_": [
+			"%n satırın bu örnekte bir değere ihtiyacı var"
+		],
+		"_1 row skipped._::_%n rows skipped._": [
+			"%n satır atlandı."
+		],
+		"_Added %n entry across {rules} rules._::_Added {count} entries across {rules} rules._": [
+			"{rules} kuralda %n kayıt eklendi."
+		],
+		"_Imported %n transaction successfully._::_Imported {count} transactions successfully._": [
+			"%n işlem başarıyla içe aktarıldı."
+		],
+		"_Imported %n transaction. Skipped {skipped} duplicates._::_Imported {created} transactions. Skipped {skipped} duplicates._": [
+			"%n işlem içe aktarıldı. {skipped} yinelenen atlandı."
+		],
+		"_Validation failed: %n invalid row. First error: {error}_::_Validation failed: {count} invalid rows. First error: {error}_": [
+			"Doğrulama başarısız: %n geçersiz satır. İlk hata: {error}"
+		],
+		"_Validation passed. %n row is ready to import._::_Validation passed. {count} rows are ready to import._": [
+			"Doğrulama başarılı. %n satır içe aktarmaya hazır."
+		],
+		"_Validation passed. %n row ready; {skipped} duplicates will be skipped._::_Validation passed. {count} rows ready; {skipped} duplicates will be skipped._": [
+			"Doğrulama başarılı. %n satır hazır; {skipped} yinelenen atlanacak."
+		],
+		"_Warning: 1 row will be permanently deleted, then the file data is loaded._::_Warning: %n rows will be permanently deleted, then the file data is loaded._": [
+			"Uyarı: %n satır kalıcı olarak silinecek, ardından dosya verileri yüklenecek."
+		],
 		"add and update; nothing is deleted": "ekle ve güncelle; hiçbir şey silinmez",
 		"also recognised — for example “Expenses” and “Income”, “Ausgaben” and “Einnahmen”, or “Debit” and “Credit”, with a value in only one of them per row. A minus sign on the expense column is fine.": "ayrıca tanınır — örneğin “Expenses” ve “Income”, “Ausgaben” ve “Einnahmen” veya “Debit” ve “Credit”, satır başına yalnızca birinde değer olmak üzere. Gider sütunundaki eksi işareti sorun değildir.",
 		"amount, value, betrag (comma, semicolon, or tab-separated files are supported)": "amount, value, betrag (virgül, noktalı virgül veya sekmeyle ayrılmış dosyalar desteklenir)",
@@ -1600,8 +1648,12 @@
 		"%n settings": "%n ayar",
 		"1 row": "1 satır",
 		"%n rows": "%n satır",
-		"_1 row_::_%n rows_": ["%n satır"],
-		"_1 setting_::_%n settings_": ["%n ayar"],
+		"_1 row_::_%n rows_": [
+			"%n satır"
+		],
+		"_1 setting_::_%n settings_": [
+			"%n ayar"
+		],
 		"This will update %1$s and %2$s — nothing is deleted.": "Bu işlem %1$s ve %2$s güncelleyecek — hiçbir şey silinmeyecek.",
 		"Import applied. %1$s and %2$s written.": "İçe aktarma uygulandı. %1$s ve %2$s yazıldı.",
 		"AI access (MCP)": "Yapay zeka erişimi (MCP)",
@@ -1609,7 +1661,7 @@
 		"Claude on my laptop": "Dizüstü bilgisayarımdaki Claude",
 		"Client config": "İstemci yapılandırması",
 		"Connect an AI assistant to this app with a scoped token. The token works only for this app — never for your files, mail, or other apps.": "Sınırlı kapsamlı bir token ile bu uygulamaya bir yapay zeka asistanı bağlayın. Token yalnızca bu uygulama için çalışır — dosyalarınız, postanız veya diğer uygulamalarınız için asla çalışmaz.",
-		"Connect your AI": "Yapay zekânı bağla",
+		"Connect your AI": "Yapay zekânızı bağlayın",
 		"Copy": "Kopyala",
 		"Copy config": "Yapılandırmayı kopyala",
 		"Copy this config into your AI client now — the token is shown only once.": "Bu yapılandırmayı şimdi yapay zeka istemcinize kopyalayın — token yalnızca bir kez gösterilir.",
@@ -1641,9 +1693,9 @@
 		"Your AI assistant can register endpoints that receive a signed notification whenever it changes something here. They belong to you — test or revoke them any time.": "Yapay zekâ asistanınız, burada bir şeyi değiştirdiğinde imzalı bildirim alan uç noktalar kaydedebilir. Bunlar size aittir — istediğiniz zaman test edin veya iptal edin.",
 		"Your AI is connected": "Yapay zekânız bağlandı",
 		"never": "hiç",
-		"pick each permission yourself": "her izni kendin seç",
-		"read and make changes — payments and legal stays with you": "okuma ve değişiklik yapma — ödemeler ve hukuki işler sende kalır",
-		"see your data, never change it": "verilerini gör, asla değiştirme",
+		"pick each permission yourself": "her izni kendiniz seçin",
+		"read and make changes — payments and legal stays with you": "okuma ve değişiklik yapma — ödemeler ve hukuki işler sizde kalır",
+		"see your data, never change it": "verilerinizi görün, asla değiştirmeyin",
 		"All events": "Tüm olaylar",
 		"Could not queue the test.": "Test kuyruğa alınamadı.",
 		"Disabled": "Devre dışı",
