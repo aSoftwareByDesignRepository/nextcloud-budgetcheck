@@ -9,7 +9,12 @@
 }
 .bc-date-field > input[type="date"] {
 	width: 100%;
-	color: transparent;
+	/* !important is load-bearing: app sheets set color on
+	 * `#app-content.bc-app input[type='date']` (ID-level specificity) and
+	 * would otherwise re-show the native text → double paint with the
+	 * .bc-date-display overlay (engines where the webkit pseudos below
+	 * do not carry the text). */
+	color: transparent !important;
 	caret-color: var(--color-main-text, #222);
 	padding-right: 3rem;
 }

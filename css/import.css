@@ -168,8 +168,18 @@
 		box-shadow 0.15s ease;
 }
 
+/* Clipped, not display:none — the surface label forwards activation, and a
+   clipped input stays keyboard-focusable so the :focus-visible ring above
+   actually fires (display:none made it unreachable + dead CSS). */
 .bc-file-picker__input {
-	display: none;
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	border: 0;
 }
 
 .bc-file-picker__icon,

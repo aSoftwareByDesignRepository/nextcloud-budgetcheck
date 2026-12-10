@@ -153,6 +153,7 @@ $isProject = is_array($workspace) && (string)($workspace['type'] ?? '') === 'pro
 							accept=".csv,.txt,text/csv,text/plain"
 							class="bc-file-picker__input"
 							data-bc-import-file
+							data-file-input-styled="custom"
 							required
 							aria-labelledby="bc-import-file-label"
 							aria-describedby="bc-import-file-hint bc-import-file-name">
