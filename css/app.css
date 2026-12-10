@@ -5259,6 +5259,34 @@ textarea {
 }
 .bc-insight__list .bc-insight__row { list-style: decimal; }
 
+/* FIRE card (fire-mode-2026-12-10): hero number + progress track. The bar is
+   decorative-carrier-free — the % text row above it carries the meaning. */
+.bc-fire__number {
+	font-size: var(--bc-fs-2xl);
+	font-weight: 700;
+	line-height: 1.2;
+	font-variant-numeric: tabular-nums;
+	margin: 0 0 var(--bc-space-1, 4px);
+}
+.bc-fire__track {
+	display: block;
+	height: var(--bc-space-3);
+	border-radius: var(--bc-radius-pill);
+	background: color-mix(in srgb, var(--color-primary-element) 15%, var(--color-main-background));
+	overflow: hidden;
+	margin: 0 0 var(--bc-space-3, 12px);
+}
+.bc-fire__fill {
+	display: block;
+	height: 100%;
+	width: 0;
+	background: var(--color-primary-element);
+}
+@media (forced-colors: active) {
+	.bc-fire__fill { background: Highlight; }
+	.bc-fire__track { border: 1px solid CanvasText; }
+}
+
 /* Category trend: DOM bars, numbers are the semantic carrier (NN-03). */
 .bc-trend-bars {
 	display: flex;

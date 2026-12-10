@@ -50,6 +50,28 @@ class WorkspaceService
 	private const TAX_BUDGET_BASES = ['net', 'gross'];
 	private const SAVINGS_TARGET_MODES = ['percentage', 'absolute', 'hybrid'];
 
+	/** FIRE mode (fire-mode-2026-12-10): opt-in household gimmick, off by default. */
+	public const FIRE_DEFAULT_WITHDRAWAL_BP = 400;
+	public const FIRE_DEFAULT_RETURN_BP = 700;
+	public const FIRE_WITHDRAWAL_MIN_BP = 100;
+	public const FIRE_WITHDRAWAL_MAX_BP = 1000;
+	public const FIRE_RETURN_MIN_BP = 0;
+	public const FIRE_RETURN_MAX_BP = 1500;
+	public const FIRE_COAST_MIN_YEARS = 1;
+	public const FIRE_COAST_MAX_YEARS = 60;
+	public const FIRE_EXCLUDED_MAX = 50;
+
+	/** @var list<string> */
+	private const FIRE_FIELDS = [
+		'fireModeEnabled',
+		'fireWithdrawalRateBp',
+		'fireExpectedReturnBp',
+		'fireInvestedMinor',
+		'fireAnnualSpendingOverrideMinor',
+		'fireCoastHorizonYears',
+		'fireExcludedCategoryIds',
+	];
+
 	public function __construct(
 		private IDBConnection $db,
 		private AccessControlService $access,
@@ -195,6 +217,13 @@ class WorkspaceService
 						$primaryPlanningYear,
 						$primaryPlanningYear === null ? \PDO::PARAM_NULL : \PDO::PARAM_INT
 					),
+					'fire_mode_enabled' => $qb->createNamedParameter(false, \PDO::PARAM_BOOL),
+					'fire_withdrawal_rate_bp' => $qb->createNamedParameter(self::FIRE_DEFAULT_WITHDRAWAL_BP, \PDO::PARAM_INT),
+					'fire_expected_return_bp' => $qb->createNamedParameter(self::FIRE_DEFAULT_RETURN_BP, \PDO::PARAM_INT),
+					'fire_invested_minor' => $qb->createNamedParameter(null, \PDO::PARAM_NULL),
+					'fire_annual_spending_override_minor' => $qb->createNamedParameter(null, \PDO::PARAM_NULL),
+					'fire_coast_horizon_years' => $qb->createNamedParameter(null, \PDO::PARAM_NULL),
+					'fire_excluded_category_ids' => $qb->createNamedParameter(null, \PDO::PARAM_NULL),
 					'created_by' => $qb->createNamedParameter($userId),
 					'created_at' => $qb->createNamedParameter($now),
 					'updated_at' => $qb->createNamedParameter($now),
@@ -457,6 +486,23 @@ class WorkspaceService
 			}
 		}
 
+		// FIRE mode: household-only opt-in (spec fire-mode-2026-12-10 §9).
+		if (($workspace['type'] ?? '') === self::TYPE_PROJECT) {
+			foreach (self::FIRE_FIELDS as $fireField) {
+				if (array_key_exists($fireField, $payload) && $payload[$fireField] !== null && $payload[$fireField] !== '') {
+					throw new \InvalidArgumentException('Project workspaces do not use FIRE settings.');
+				}
+			}
+		} elseif ($workspace['type'] === self::TYPE_HOUSEHOLD) {
+			[$fireUpdates, $fireLog] = $this->normaliseFireSettings($payload, $workspace);
+			foreach ($fireUpdates as $col => $value) {
+				$updates[$col] = $value;
+			}
+			foreach ($fireLog as $key => $value) {
+				$logChanges[$key] = $value;
+			}
+		}
+
 		$privacyRaw = $payload['privacyMode'] ?? $payload['privacy_mode'] ?? null;
 		if ($privacyRaw !== null && $privacyRaw !== '') {
 			$nextPrivacy = $this->access->normalisePrivacyMode($privacyRaw);
@@ -472,6 +518,23 @@ class WorkspaceService
 			return $workspace;
 		}
 		$updates['updated_at'] = $this->utcNow();
+
+		// FIRE tracker: this save records a snapshot iff FIRE ends up enabled
+		// with an invested amount and (the amount changed or FIRE was just
+		// switched on) — spec fire-tracker-mobile MH-FT-02 / NN-FT-05. Pure
+		// decision; the row is written inside the transaction below.
+		$fireWasEnabled = (bool)($workspace['fireModeEnabled'] ?? false);
+		$fireIsEnabled = array_key_exists('fire_mode_enabled', $updates)
+			? (bool)$updates['fire_mode_enabled']
+			: $fireWasEnabled;
+		$fireOldInvested = isset($workspace['fireInvestedMinor']) && $workspace['fireInvestedMinor'] !== null
+			? (int)$workspace['fireInvestedMinor']
+			: null;
+		$fireNewInvested = array_key_exists('fire_invested_minor', $updates)
+			? ($updates['fire_invested_minor'] !== null ? (int)$updates['fire_invested_minor'] : null)
+			: $fireOldInvested;
+		$fireSnapshotDue = ($workspace['type'] ?? '') === self::TYPE_HOUSEHOLD
+			&& self::fireSnapshotDue($fireWasEnabled, $fireIsEnabled, $fireOldInvested, $fireNewInvested);
 
 		$this->db->beginTransaction();
 		try {
@@ -509,6 +572,17 @@ class WorkspaceService
 			}
 			$qb->where($qb->expr()->eq('id', $qb->createNamedParameter($workspaceId, \PDO::PARAM_INT)));
 			$qb->executeStatement();
+			if ($fireSnapshotDue && $fireNewInvested !== null && $this->db->tableExists('bc_fire_snapshots')) {
+				$ins = $this->db->getQueryBuilder();
+				$ins->insert('bc_fire_snapshots')
+					->values([
+						'workspace_id' => $ins->createNamedParameter($workspaceId, \PDO::PARAM_INT),
+						'invested_minor' => $ins->createNamedParameter($fireNewInvested, \PDO::PARAM_INT),
+						'fire_number_minor' => $ins->createNamedParameter($this->fireNumberMinorAtSnapshot($workspaceId, $workspace, $updates), \PDO::PARAM_INT),
+						'created_at' => $ins->createNamedParameter($updates['updated_at'], \PDO::PARAM_STR),
+					])
+					->executeStatement();
+			}
 			$this->db->commit();
 		} catch (\Throwable $e) {
 			if ($this->db->inTransaction()) {
@@ -1097,6 +1171,23 @@ class WorkspaceService
 				: null,
 			'includeSpecialsInTotalsDefault' => (bool)($row['include_specials_default'] ?? false),
 			'generatePlannedFromBudgetsDefault' => (bool)($row['gen_planned_budget'] ?? false),
+			'fireModeEnabled' => (bool)($row['fire_mode_enabled'] ?? false),
+			'fireWithdrawalRateBp' => isset($row['fire_withdrawal_rate_bp']) && $row['fire_withdrawal_rate_bp'] !== null
+				? (int)$row['fire_withdrawal_rate_bp']
+				: self::FIRE_DEFAULT_WITHDRAWAL_BP,
+			'fireExpectedReturnBp' => isset($row['fire_expected_return_bp']) && $row['fire_expected_return_bp'] !== null
+				? (int)$row['fire_expected_return_bp']
+				: self::FIRE_DEFAULT_RETURN_BP,
+			'fireInvestedMinor' => isset($row['fire_invested_minor']) && $row['fire_invested_minor'] !== null
+				? (int)$row['fire_invested_minor']
+				: null,
+			'fireAnnualSpendingOverrideMinor' => isset($row['fire_annual_spending_override_minor']) && $row['fire_annual_spending_override_minor'] !== null
+				? (int)$row['fire_annual_spending_override_minor']
+				: null,
+			'fireCoastHorizonYears' => isset($row['fire_coast_horizon_years']) && $row['fire_coast_horizon_years'] !== null
+				? (int)$row['fire_coast_horizon_years']
+				: null,
+			'fireExcludedCategoryIds' => self::decodeFireExcludedCategoryIds($row['fire_excluded_category_ids'] ?? null),
 		];
 	}
 
@@ -1343,6 +1434,272 @@ class WorkspaceService
 			}
 		}
 		return [$mode, $percent, $minor];
+	}
+
+	/**
+	 * FIRE tracker snapshot decision (pure, spec fire-tracker-mobile MH-FT-02):
+	 * snapshot iff FIRE ends enabled, invested ends set, and either FIRE was
+	 * just switched on (baseline) or the invested amount actually changed.
+	 * Clearing invested, editing while disabled, or no-op saves never snapshot.
+	 */
+	public static function fireSnapshotDue(bool $wasEnabled, bool $isEnabled, ?int $oldInvestedMinor, ?int $newInvestedMinor): bool
+	{
+		if (!$isEnabled || $newInvestedMinor === null) {
+			return false;
+		}
+		if (!$wasEnabled) {
+			return true;
+		}
+		return $newInvestedMinor !== $oldInvestedMinor;
+	}
+
+	/**
+	 * FI basis (minor) at snapshot time, from the post-save settings: spending
+	 * override if set, else trailing-12 expense via FireService semantics.
+	 * 0 when there is no basis yet (history row stays honest, progress null).
+	 *
+	 * @param array<string,mixed> $workspace hydrated workspace (pre-save)
+	 * @param array<string,mixed> $updates   pending column updates
+	 */
+	private function fireNumberMinorAtSnapshot(int $workspaceId, array $workspace, array $updates): int
+	{
+		$withdrawalBp = (int)($updates['fire_withdrawal_rate_bp']
+			?? $workspace['fireWithdrawalRateBp']
+			?? self::FIRE_DEFAULT_WITHDRAWAL_BP);
+		$override = array_key_exists('fire_annual_spending_override_minor', $updates)
+			? $updates['fire_annual_spending_override_minor']
+			: ($workspace['fireAnnualSpendingOverrideMinor'] ?? null);
+		if ($override !== null) {
+			$annual = (int)$override;
+		} else {
+			$after = $workspace;
+			if (array_key_exists('tax_mode_enabled', $updates)) {
+				$after['taxModeEnabled'] = (bool)$updates['tax_mode_enabled'];
+			}
+			if (array_key_exists('tax_budget_basis', $updates)) {
+				$after['taxBudgetBasis'] = $updates['tax_budget_basis'];
+			}
+			$now = $this->timeFactory->getDateTime();
+			$today = $now->format('Y-m-d');
+			$start = (new \DateTimeImmutable($now->format('Y-m-01')))
+				->modify('-' . (FireService::WINDOW_MONTHS - 1) . ' months')
+				->format('Y-m-d');
+			$qb = $this->db->getQueryBuilder();
+			$qb->select('*')->from('bc_transactions')
+				->where($qb->expr()->eq('workspace_id', $qb->createNamedParameter($workspaceId, \PDO::PARAM_INT)))
+				->andWhere($qb->expr()->isNull('deleted_at'))
+				->andWhere($qb->expr()->gte('booking_date', $qb->createNamedParameter($start, \PDO::PARAM_STR)))
+				->andWhere($qb->expr()->lte('booking_date', $qb->createNamedParameter($today, \PDO::PARAM_STR)));
+			$result = $qb->executeQuery();
+			$rows = $result->fetchAll();
+			$result->closeCursor();
+			$excludedIds = array_key_exists('fire_excluded_category_ids', $updates)
+				? self::decodeFireExcludedCategoryIds($updates['fire_excluded_category_ids'])
+				: (is_array($workspace['fireExcludedCategoryIds'] ?? null)
+					? array_values(array_map('intval', $workspace['fireExcludedCategoryIds']))
+					: []);
+			$totals = FireService::aggregateTrailing($rows, $after, $excludedIds, $today);
+			$annual = $totals['expenseMinor'];
+		}
+		if ($annual <= 0 || $withdrawalBp <= 0) {
+			return 0;
+		}
+		return (int)round($annual * 10000 / $withdrawalBp);
+	}
+
+	/**
+	 * FIRE settings diff for updateWorkspace (household only; caller gates type).
+	 * Returns [dbUpdates, auditLogChanges] containing only changed columns.
+	 * Unset money fields persist NULL — never coerced to 0 (spec NN-04).
+	 * Range violations throw ValidationException with per-field messages so the
+	 * client can pin aria-invalid on the named control (AC-VAL-1).
+	 *
+	 * @param array<string,mixed> $payload
+	 * @param array<string,mixed> $workspace hydrated workspace row
+	 * @return array{0:array<string,mixed>,1:array<string,mixed>}
+	 */
+	private function normaliseFireSettings(array $payload, array $workspace): array
+	{
+		$updates = [];
+		$log = [];
+		$errors = [];
+
+		if (array_key_exists('fireModeEnabled', $payload)) {
+			$enabled = StrictBool::field($payload, 'fireModeEnabled');
+			if ($enabled !== (bool)($workspace['fireModeEnabled'] ?? false)) {
+				$updates['fire_mode_enabled'] = $enabled;
+				$log['fireModeEnabled'] = $enabled;
+			}
+		}
+
+		$bpSpecs = [
+			'fireWithdrawalRateBp' => ['fire_withdrawal_rate_bp', self::FIRE_WITHDRAWAL_MIN_BP, self::FIRE_WITHDRAWAL_MAX_BP, 'Withdrawal rate must be between 1% and 10%.'],
+			'fireExpectedReturnBp' => ['fire_expected_return_bp', self::FIRE_RETURN_MIN_BP, self::FIRE_RETURN_MAX_BP, 'Expected return must be between 0% and 15%.'],
+		];
+		foreach ($bpSpecs as $field => [$column, $min, $max, $message]) {
+			if (!array_key_exists($field, $payload) || $payload[$field] === null || $payload[$field] === '') {
+				continue;
+			}
+			$value = $this->strictNonNegativeInt($payload[$field]);
+			if ($value === null || $value < $min || $value > $max) {
+				$errors[$field] = $message;
+				continue;
+			}
+			$current = isset($workspace[$field]) && $workspace[$field] !== null
+				? (int)$workspace[$field]
+				: ($field === 'fireWithdrawalRateBp' ? self::FIRE_DEFAULT_WITHDRAWAL_BP : self::FIRE_DEFAULT_RETURN_BP);
+			if ($value !== $current) {
+				$updates[$column] = $value;
+				$log[$field] = $value;
+			}
+		}
+
+		$moneySpecs = [
+			'fireInvestedMinor' => ['fire_invested_minor', false, 'Invested amount must be zero or more.'],
+			'fireAnnualSpendingOverrideMinor' => ['fire_annual_spending_override_minor', true, 'Annual spending must be more than zero — or leave it empty to use the last 12 months.'],
+		];
+		foreach ($moneySpecs as $field => [$column, $mustBePositive, $message]) {
+			if (!array_key_exists($field, $payload)) {
+				continue;
+			}
+			$raw = $payload[$field];
+			if ($raw === null || $raw === '') {
+				$value = null;
+			} else {
+				$value = $this->strictNonNegativeInt($raw);
+				if ($value === null || ($mustBePositive && $value <= 0)) {
+					$errors[$field] = $message;
+					continue;
+				}
+			}
+			$current = isset($workspace[$field]) && $workspace[$field] !== null ? (int)$workspace[$field] : null;
+			if ($value !== $current) {
+				$updates[$column] = $value;
+				// Money amounts never enter audit payloads (NN-FT-02): the log
+				// records that the field changed, never the amount itself.
+				$log[$field] = true;
+			}
+		}
+
+		// Coast horizon: optional whole years until contributions stop (1–60).
+		if (array_key_exists('fireCoastHorizonYears', $payload)) {
+			$raw = $payload['fireCoastHorizonYears'];
+			if ($raw === null || $raw === '') {
+				$value = null;
+			} else {
+				$value = $this->strictNonNegativeInt($raw);
+				if ($value === null || $value < self::FIRE_COAST_MIN_YEARS || $value > self::FIRE_COAST_MAX_YEARS) {
+					$errors['fireCoastHorizonYears'] = 'Coast horizon must be between 1 and 60 years — or empty for no Coast number.';
+					$value = null;
+				}
+			}
+			if (!isset($errors['fireCoastHorizonYears'])) {
+				$current = isset($workspace['fireCoastHorizonYears']) && $workspace['fireCoastHorizonYears'] !== null
+					? (int)$workspace['fireCoastHorizonYears']
+					: null;
+				if ($value !== $current) {
+					$updates['fire_coast_horizon_years'] = $value;
+					$log['fireCoastHorizonYears'] = $value;
+				}
+			}
+		}
+
+		// Excluded categories: costs of earning are not living costs (US-FIRE-6).
+		// Structural validation is pure; workspace membership is checked via
+		// CategoryService when it is injected (production DI always is).
+		if (array_key_exists('fireExcludedCategoryIds', $payload)) {
+			[$ids, $idsError] = self::normaliseFireExcludedIds($payload['fireExcludedCategoryIds']);
+			if ($idsError !== null) {
+				$errors['fireExcludedCategoryIds'] = $idsError;
+			} else {
+				$workspaceId = (int)($workspace['id'] ?? 0);
+				if ($ids !== [] && $workspaceId > 0 && isset($this->categories)) {
+					foreach ($ids as $categoryId) {
+						if ($this->categories->loadForWorkspace($categoryId, $workspaceId) === null) {
+							$errors['fireExcludedCategoryIds'] = 'One of the excluded categories does not belong to this workspace.';
+							break;
+						}
+					}
+				}
+				if (!isset($errors['fireExcludedCategoryIds'])) {
+					$current = $workspace['fireExcludedCategoryIds'] ?? [];
+					$currentIds = is_array($current) ? array_values(array_map('intval', $current)) : [];
+					if ($ids !== $currentIds) {
+						$updates['fire_excluded_category_ids'] = $ids === [] ? null : json_encode($ids);
+						$log['fireExcludedCategoryIds'] = $ids;
+					}
+				}
+			}
+		}
+
+		if ($errors !== []) {
+			throw new ValidationException('Invalid FIRE settings.', $errors);
+		}
+		return [$updates, $log];
+	}
+
+	/**
+	 * Structural validation of the excluded-category list (no DB): array of
+	 * positive ints, deduped in first-seen order, at most FIRE_EXCLUDED_MAX.
+	 * null/''/[] mean "no exclusions" and persist as NULL (NN-04 parity).
+	 *
+	 * @return array{0:list<int>,1:?string}
+	 */
+	public static function normaliseFireExcludedIds(mixed $raw): array
+	{
+		if ($raw === null || $raw === '' || $raw === []) {
+			return [[], null];
+		}
+		if (!is_array($raw)) {
+			return [[], 'Excluded categories must be a list of category ids.'];
+		}
+		if (count($raw) > self::FIRE_EXCLUDED_MAX) {
+			return [[], 'Too many excluded categories — pick at most ' . self::FIRE_EXCLUDED_MAX . '.'];
+		}
+		$ids = [];
+		foreach ($raw as $entry) {
+			if (is_string($entry) && preg_match('/^\d+$/', trim($entry))) {
+				$entry = (int)trim($entry);
+			}
+			if (!is_int($entry) || $entry <= 0) {
+				return [[], 'Excluded categories must be a list of category ids.'];
+			}
+			if (!in_array($entry, $ids, true)) {
+				$ids[] = $entry;
+			}
+		}
+		return [$ids, null];
+	}
+
+	/** @return list<int> */
+	private static function decodeFireExcludedCategoryIds(mixed $raw): array
+	{
+		if (!is_string($raw) || $raw === '') {
+			return [];
+		}
+		$decoded = json_decode($raw, true);
+		if (!is_array($decoded)) {
+			return [];
+		}
+		$ids = [];
+		foreach ($decoded as $entry) {
+			if (is_int($entry) && $entry > 0) {
+				$ids[] = $entry;
+			}
+		}
+		return $ids;
+	}
+
+	/** Strict non-negative int: rejects floats, float-strings ("2.9"), signs, exponents. */
+	private function strictNonNegativeInt(mixed $value): ?int
+	{
+		if (is_int($value)) {
+			return $value >= 0 ? $value : null;
+		}
+		if (!is_string($value) || !preg_match('/^\d+$/', trim($value))) {
+			return null;
+		}
+		return (int)trim($value);
 	}
 
 	/**

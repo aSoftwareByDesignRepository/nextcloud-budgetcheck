@@ -2,5 +2,98 @@
   "schemaVersion": 1,
   "appId": "budgetcheck",
   "companionDir": "mobile/budgetcheck",
-  "contracts": []
+  "contracts": [
+    {
+      "id": "fire-workspace-settings",
+      "param": "fireModeEnabled",
+      "description": "FIRE opt-in (fire-mode-2026-12-10 + tracker fire-tracker-mobile-2026-12-10): household-only workspace settings write + fire-summary read (web and mobile) + mobile invested-amount write. Server never requires fire fields; all optional/defaulted.",
+      "errorCodes": [
+        "invalid fire settings"
+      ],
+      "server": [
+        {
+          "file": "lib/Service/WorkspaceService.php",
+          "needles": [
+            "FIRE_FIELDS",
+            "normaliseFireSettings",
+            "fire_mode_enabled",
+            "fire_withdrawal_rate_bp",
+            "fire_excluded_category_ids"
+          ]
+        },
+        {
+          "file": "lib/Controller/ApiController.php",
+          "needles": [
+            "fireSummary"
+          ]
+        },
+        {
+          "file": "lib/Controller/MobileApiController.php",
+          "needles": [
+            "function fireSummary",
+            "fireInvestedMinor",
+            "'fireSummary' => $this->fire !== null"
+          ]
+        }
+      ],
+      "web": [
+        {
+          "file": "templates/parts/settings/workspace.php",
+          "needles": [
+            "name=\"fireModeEnabled\"",
+            "name=\"fireWithdrawalRatePercent\"",
+            "name=\"fireExpectedReturnPercent\"",
+            "name=\"fireInvestedAmount\"",
+            "name=\"fireAnnualSpendingOverrideAmount\"",
+            "name=\"fireCoastHorizonYears\"",
+            "data-bc-fire-excluded"
+          ]
+        },
+        {
+          "file": "js/settings.js",
+          "needles": [
+            "payload.fireModeEnabled",
+            "payload.fireWithdrawalRateBp",
+            "payload.fireExpectedReturnBp",
+            "payload.fireInvestedMinor",
+            "payload.fireAnnualSpendingOverrideMinor",
+            "payload.fireCoastHorizonYears",
+            "payload.fireExcludedCategoryIds"
+          ]
+        },
+        {
+          "file": "js/dashboard.js",
+          "needles": [
+            "/apps/budgetcheck/api/fire-summary",
+            "renderFire"
+          ]
+        }
+      ],
+      "mobile": [
+        {
+          "file": "src/api/client.ts",
+          "needles": [
+            "fetchFireSummary",
+            "updateWorkspaceFireInvested",
+            "/fire-summary"
+          ]
+        },
+        {
+          "file": "src/ui/FireCard.tsx",
+          "needles": [
+            "fire.card",
+            "fire.invested",
+            "fire.saveAmount"
+          ]
+        },
+        {
+          "file": "src/types.ts",
+          "needles": [
+            "fireSummary",
+            "FireSummary"
+          ]
+        }
+      ]
+    }
+  ]
 }

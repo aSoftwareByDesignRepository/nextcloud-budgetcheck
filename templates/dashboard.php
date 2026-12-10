@@ -198,6 +198,12 @@ $urls = $_['urls'] ?? [];
 					</div>
 				</div>
 			</article>
+			<article class="bc-insight" data-bc-insight="fire" hidden>
+				<h3 class="bc-insight__title"><?php p($l->t('FIRE number')); ?></h3>
+				<div class="bc-insight__body" data-bc-insight-fire>
+					<p class="bc-loading"><?php p($l->t('Loading…')); ?></p>
+				</div>
+			</article>
 		</div>
 	</section>
 	<?php endif; ?>

@@ -19,6 +19,7 @@ use OCA\BudgetCheck\Exception\WorkspaceTypeMismatchException;
 use OCA\BudgetCheck\Service\AccessControlService;
 use OCA\BudgetCheck\Service\BookingStatusService;
 use OCA\BudgetCheck\Service\CategoryService;
+use OCA\BudgetCheck\Service\FireService;
 use OCA\BudgetCheck\Service\MobileErrorCodes;
 use OCA\BudgetCheck\Service\MobileHomeKpi;
 use OCA\BudgetCheck\Service\MobileIdempotencyService;
@@ -88,6 +89,7 @@ class MobileApiController extends Controller
 		private readonly ?\OCP\ICacheFactory $cacheFactory = null,
 		private readonly ?\OCP\IAppConfig $appConfig = null,
 		private readonly ?\OCA\BudgetCheck\Agent\AgentContext $agentContext = null,
+		private readonly ?FireService $fire = null,
 	) {
 		parent::__construct(Application::APP_ID, $request);
 	}
@@ -119,6 +121,7 @@ class MobileApiController extends Controller
 					'payees' => true,
 					'categorizationRules' => true,
 					'monthForecast' => true,
+					'fireSummary' => $this->fire !== null,
 					'topPayees' => true,
 					'canCreateWorkspace' => $this->access->canCreateAnyWorkspace($userId),
 					'canCreateStandardWorkspace' => $this->access->canCreateWorkspace($userId, AccessControlService::PRIVACY_STANDARD),
@@ -182,10 +185,10 @@ class MobileApiController extends Controller
 	/**
 	 * Update workspace fields exposed to the companion.
 	 *
-	 * Privacy-only surface: companions must not mutate currency/timezone/project
-	 * dates via this channel (those stay on web settings). Privacy transitions
-	 * still run through WorkspaceService guards (individual manager, no-groups,
-	 * no groups, row lock).
+	 * Privacy + FIRE-invested surface: companions must not mutate
+	 * currency/timezone/project dates or full FIRE settings via this channel
+	 * (those stay on web settings). Privacy transitions and invested writes
+	 * still run through WorkspaceService guards (manager, row lock).
 	 */
 	#[NoAdminRequired]
 	#[NoCSRFRequired]
@@ -201,8 +204,13 @@ class MobileApiController extends Controller
 					$payload['privacyMode'] ?? $payload['privacy_mode']
 				);
 			}
+			// FIRE tracker: mobile may record today's invested total (and only
+			// that). Same WorkspaceService validation + snapshot hook as web.
+			if (array_key_exists('fireInvestedMinor', $payload)) {
+				$patch['fireInvestedMinor'] = $payload['fireInvestedMinor'];
+			}
 			if ($patch === []) {
-				throw new ValidationException('No supported fields to update. Send privacyMode.');
+				throw new ValidationException('No supported fields to update. Send privacyMode or fireInvestedMinor.');
 			}
 			$this->rateLimit->assertAllowed($userId, 'workspace_update', 30, 300);
 			$workspace = $this->workspaces->updateWorkspace($workspaceId, $userId, $patch);
@@ -561,6 +569,21 @@ class MobileApiController extends Controller
 			$workspaceId = $this->validateId($workspaceId);
 			$this->workspaces->getForUser($workspaceId, $userId);
 			return ['forecast' => $this->analytics->monthForecast($workspaceId, $userId)];
+		});
+	}
+
+	#[NoAdminRequired]
+	#[NoCSRFRequired]
+	#[PublicPage]
+	public function fireSummary(int $workspaceId): JSONResponse
+	{
+		return $this->safe(function (string $userId) use ($workspaceId): array {
+			$workspaceId = $this->validateId($workspaceId);
+			$this->workspaces->getForUser($workspaceId, $userId);
+			if ($this->fire === null) {
+				throw new InternalErrorException();
+			}
+			return ['fire' => $this->fire->summary($workspaceId, $userId)];
 		});
 	}
 

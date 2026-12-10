@@ -411,6 +411,7 @@
 			const specialsDefault = form.querySelector('input[name="includeSpecialsInTotalsDefault"]');
 			if (specialsDefault) specialsDefault.checked = !!Ws.workspace.includeSpecialsInTotalsDefault;
 			hydrateDefaultSavingsUi(form);
+			hydrateFireUi(form);
 		} else {
 			setVal(form, 'projectStartDate', Ws.workspace.projectStartDate ? String(Ws.workspace.projectStartDate) : '');
 			setVal(form, 'projectEndDate', Ws.workspace.projectEndDate ? String(Ws.workspace.projectEndDate) : '');
@@ -447,6 +448,103 @@
 				: '';
 		}
 		syncDefaultSavingsUi(form);
+	}
+
+	function formatPercentBp(bp) {
+		return String((Number(bp) / 100).toFixed(2)).replace(/\.?0+$/, '');
+	}
+
+	/** Forgiving percent parser: "4", "4,5", "4.5" → basis points; null when invalid. */
+	function parsePercentBp(raw) {
+		const str = String(raw || '').trim().replace(',', '.');
+		if (!/^\d+(?:\.\d{1,2})?$/.test(str)) return null;
+		return Math.round(Number.parseFloat(str) * 100);
+	}
+
+	function hydrateFireUi(form) {
+		const toggle = form.querySelector('input[name="fireModeEnabled"]');
+		if (!toggle) return;
+		toggle.checked = !!Ws.workspace?.fireModeEnabled;
+		const setPercent = (name, bp) => {
+			const input = form.querySelector('input[name="' + name + '"]');
+			if (input) input.value = typeof bp === 'number' ? formatPercentBp(bp) : '';
+		};
+		setPercent('fireWithdrawalRatePercent', Ws.workspace?.fireWithdrawalRateBp);
+		setPercent('fireExpectedReturnPercent', Ws.workspace?.fireExpectedReturnBp);
+		const setMoney = (name, minor) => {
+			const input = form.querySelector('input[name="' + name + '"]');
+			if (input) {
+				input.value = typeof minor === 'number'
+					? formatMinorForInput(minor, workspaceCurrencyDecimals())
+					: '';
+			}
+		};
+		setMoney('fireInvestedAmount', Ws.workspace?.fireInvestedMinor);
+		setMoney('fireAnnualSpendingOverrideAmount', Ws.workspace?.fireAnnualSpendingOverrideMinor);
+		const coastInput = form.querySelector('input[name="fireCoastHorizonYears"]');
+		if (coastInput) {
+			coastInput.value = typeof Ws.workspace?.fireCoastHorizonYears === 'number'
+				? String(Ws.workspace.fireCoastHorizonYears)
+				: '';
+		}
+		syncFireUi(form);
+		void loadFireExcludedCategories(form);
+	}
+
+	/**
+	 * Earning-cost categories (US-FIRE-6): rendered as one forgiving checkbox
+	 * per category. The container only gets data-loaded="1" after a successful
+	 * fetch, so submit can refuse to wipe exclusions when loading failed.
+	 * Inactive categories stay listed so a stored exclusion never vanishes.
+	 */
+	async function loadFireExcludedCategories(form) {
+		const host = form.querySelector('[data-bc-fire-excluded]');
+		if (!host || !Ws.workspace) return;
+		try {
+			const data = await Api.get('/apps/budgetcheck/api/categories', { workspaceId: Ws.workspace.id, includeInactive: '1' });
+			const excluded = new Set((Ws.workspace.fireExcludedCategoryIds || []).map((id) => Number(id)));
+			const nodes = (data.categories || []).map((cat) => {
+				const input = C.createElement('input', {
+					type: 'checkbox',
+					name: 'fireExcludedCategoryId',
+					value: String(cat.id),
+					checked: excluded.has(Number(cat.id)),
+				});
+				const typeLabel = cat.type === 'income'
+					? t('budgetcheck', 'Income')
+					: t('budgetcheck', 'Expense');
+				return C.createElement('label', { class: 'bc-field bc-field--boolean' }, [
+					C.createElement('span', { class: 'bc-boolean-control' }, [
+						input,
+						C.createElement('span', {
+							class: 'bc-boolean-control__text',
+							text: cat.name + ' · ' + typeLabel,
+						}),
+					]),
+				]);
+			});
+			if (nodes.length === 0) {
+				nodes.push(C.createElement('p', { class: 'bc-field__hint', text: t('budgetcheck', 'No categories yet.') }));
+			}
+			host.replaceChildren(...nodes);
+			host.dataset.loaded = '1';
+		} catch (err) {
+			host.replaceChildren(C.createElement('p', {
+				class: 'bc-field__hint',
+				text: t('budgetcheck', 'Categories could not be loaded. Your saved exclusions stay unchanged.'),
+			}));
+		}
+		syncFireUi(form);
+	}
+
+	function syncFireUi(form) {
+		const toggle = form.querySelector('input[name="fireModeEnabled"]');
+		const fields = form.querySelector('[data-bc-fire-fields]');
+		if (!toggle || !fields) return;
+		fields.hidden = !toggle.checked;
+		fields.querySelectorAll('input').forEach((input) => {
+			input.disabled = !toggle.checked || !Ws.canManage;
+		});
 	}
 
 	function syncDefaultSavingsUi(form) {
@@ -600,6 +698,60 @@
 						payload.defaultSavingsTargetMinor = null;
 					}
 				}
+				// FIRE (opt-in): disabling sends only the toggle so stored
+				// assumptions survive a hide/show cycle untouched.
+				const fireEnabled = !!form.querySelector('input[name="fireModeEnabled"]')?.checked;
+				payload.fireModeEnabled = fireEnabled;
+				if (fireEnabled) {
+					const withdrawalBp = parsePercentBp(getVal(form, 'fireWithdrawalRatePercent'));
+					if (withdrawalBp === null || withdrawalBp < 100 || withdrawalBp > 1000) {
+						Msg.announce(t('budgetcheck', 'Withdrawal rate must be between 1% and 10%.'), 'error');
+						form.querySelector('input[name="fireWithdrawalRatePercent"]')?.focus();
+						return;
+					}
+					payload.fireWithdrawalRateBp = withdrawalBp;
+					const returnBp = parsePercentBp(getVal(form, 'fireExpectedReturnPercent'));
+					if (returnBp === null || returnBp < 0 || returnBp > 1500) {
+						Msg.announce(t('budgetcheck', 'Expected return must be between 0% and 15%.'), 'error');
+						form.querySelector('input[name="fireExpectedReturnPercent"]')?.focus();
+						return;
+					}
+					payload.fireExpectedReturnBp = returnBp;
+					const fireMoney = (inputName, mustBePositive) => {
+						const raw = getVal(form, inputName).trim();
+						if (raw === '') return null;
+						const minor = Money.parseHuman(raw, workspaceCurrencyDecimals());
+						if (mustBePositive && minor <= 0) {
+							throw new Error(t('budgetcheck', 'Annual spending must be more than zero — or leave it empty to use the last 12 months.'));
+						}
+						return minor;
+					};
+					try {
+						payload.fireInvestedMinor = fireMoney('fireInvestedAmount', false);
+						payload.fireAnnualSpendingOverrideMinor = fireMoney('fireAnnualSpendingOverrideAmount', true);
+					} catch (err) {
+						Msg.announce(err.message || t('budgetcheck', 'Amount is not a valid number.'), 'error');
+						return;
+					}
+					const coastRaw = getVal(form, 'fireCoastHorizonYears').trim();
+					if (coastRaw === '') {
+						payload.fireCoastHorizonYears = null;
+					} else if (!/^\d+$/.test(coastRaw) || Number(coastRaw) < 1 || Number(coastRaw) > 60) {
+						Msg.announce(t('budgetcheck', 'Coast horizon must be between 1 and 60 years — or empty for no Coast number.'), 'error');
+						form.querySelector('input[name="fireCoastHorizonYears"]')?.focus();
+						return;
+					} else {
+						payload.fireCoastHorizonYears = Number(coastRaw);
+					}
+					// Only send exclusions when the picker actually loaded —
+					// a failed fetch must never silently wipe saved choices.
+					const excludedHost = form.querySelector('[data-bc-fire-excluded]');
+					if (excludedHost && excludedHost.dataset.loaded === '1') {
+						payload.fireExcludedCategoryIds = Array.from(
+							form.querySelectorAll('input[name="fireExcludedCategoryId"]:checked'),
+						).map((input) => Number(input.value)).filter((id) => Number.isInteger(id) && id > 0);
+					}
+				}
 			} else {
 				const startRaw = getVal(form, 'projectStartDate').trim();
 				const endRaw = getVal(form, 'projectEndDate').trim();
@@ -670,6 +822,8 @@
 			radio.addEventListener('change', () => syncDefaultSavingsUi(form));
 		});
 		syncDefaultSavingsUi(form);
+		form.querySelector('input[name="fireModeEnabled"]')?.addEventListener('change', () => syncFireUi(form));
+		syncFireUi(form);
 		wireWorkspaceDelete();
 	}
 

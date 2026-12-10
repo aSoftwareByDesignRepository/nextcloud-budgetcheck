@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.7.0 - 2026-12-10
+
+### Added
+
+- **FIRE mode (opt-in, household workspaces):** a "Financial independence" fieldset in the workspace settings adds a FIRE card to the dashboard Insights grid — FI number (annual spending ÷ withdrawal rate), progress against a user-declared invested amount, years-to-go at the trailing-12-month saving pace, savings rate, and Lean/Fat/Coast FIRE variants derived from the same spending basis. Off by default with zero UI trace and zero range scans; every figure carries its method label and an explicit "estimate, not financial advice" note. Earning-cost categories can be excluded symmetrically from income and expense sides. `GET /api/fire-summary?workspaceId=` (viewer+ read; project workspaces and non-members rejected per existing conventions).
+- **FIRE tracker + mobile companion:** saving a new invested amount while FIRE is on records a dated snapshot (no modelled history); the card shows recorded progress plus capital change split into booked savings transfers vs growth ("after booked savings transfers" — deposits never pose as returns). The mobile companion gains a capability-gated FIRE card on Home — standing, Lean/Fat/Coast, and history — where managers can enter today's invested total from their phone (`GET /api/mobile/v1/workspaces/{id}/fire-summary`, invested-only workspace update). Old servers and disabled FIRE show nothing; full FIRE settings stay on web.
+
+### Fixed
+
+- **Insights amounts rendered as `—`:** the forecast, top-payees and category-trend cards now format amounts through `Money.formatEnvelope` (the server envelope carries `{minor,currency,decimal,decimals}` — there never was a `formatted` field), so real values appear instead of em-dashes.
+
 ## 1.6.1 - 2026-12-03
 
 ### Security

@@ -113,6 +113,7 @@ return [
 		['name' => 'api#categoryTrend',      'url' => '/api/category-trend',                'verb' => 'GET'],
 		['name' => 'api#topPayees',          'url' => '/api/top-payees',                    'verb' => 'GET'],
 		['name' => 'api#monthForecast',      'url' => '/api/month-forecast',                'verb' => 'GET'],
+		['name' => 'api#fireSummary',        'url' => '/api/fire-summary',                  'verb' => 'GET'],
 
 		// Alert preferences + alert center (per-user)
 		['name' => 'api#getAlertPreferences', 'url' => '/api/workspaces/{workspaceId}/alert-preferences', 'verb' => 'GET', 'requirements' => ['workspaceId' => '\\d+']],
@@ -154,6 +155,7 @@ return [
 		['name' => 'mobile_api#yearlyCategoryCompare', 'url' => '/api/mobile/v1/workspaces/{workspaceId}/yearly-category-compare', 'verb' => 'GET', 'requirements' => ['workspaceId' => '\\d+']],
 		['name' => 'mobile_api#listPayees', 'url' => '/api/mobile/v1/workspaces/{workspaceId}/payees', 'verb' => 'GET', 'requirements' => ['workspaceId' => '\\d+']],
 		['name' => 'mobile_api#monthForecast', 'url' => '/api/mobile/v1/workspaces/{workspaceId}/month-forecast', 'verb' => 'GET', 'requirements' => ['workspaceId' => '\\d+']],
+		['name' => 'mobile_api#fireSummary', 'url' => '/api/mobile/v1/workspaces/{workspaceId}/fire-summary', 'verb' => 'GET', 'requirements' => ['workspaceId' => '\\d+']],
 		['name' => 'mobile_api#topPayees', 'url' => '/api/mobile/v1/workspaces/{workspaceId}/top-payees', 'verb' => 'GET', 'requirements' => ['workspaceId' => '\\d+']],
 		['name' => 'mobile_api#periodSummary', 'url' => '/api/mobile/v1/workspaces/{workspaceId}/period-summary', 'verb' => 'GET', 'requirements' => ['workspaceId' => '\\d+']],
 		['name' => 'mobile_api#listCategories', 'url' => '/api/mobile/v1/workspaces/{workspaceId}/categories', 'verb' => 'GET', 'requirements' => ['workspaceId' => '\\d+']],

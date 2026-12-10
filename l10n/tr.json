@@ -72,6 +72,7 @@
 		"A projection, not a promise: month-to-date pace plus scheduled recurring bookings.": "Bir vaat değil, bir öngörü: ay başından bugüne tempo artı zamanlanmış tekrarlayan kayıtlar.",
 		"A recurring rule failed to post — review the rule.": "Bir tekrarlayan kural kaydedilemedi — kuralı gözden geçirin.",
 		"A reminder booking from a Plan-mode recurring rule or from category budget targets. Recurring plans match amount; budget plans match category (any amount). A matching real booking removes the plan. Book-mode recurring rules write real transactions instead.": "Plan modundaki tekrarlayan bir kuraldan veya kategori bütçe hedeflerinden gelen hatırlatma kaydı. Tekrarlayan planlar tutarla; bütçe planları kategoriyle eşleşir (herhangi bir tutar). Eşleşen gerçek bir kayıt planı kaldırır. Kaydet modundaki tekrarlayan kurallar bunun yerine gerçek işlemler yazar.",
+		"A rough freedom meter for the dashboard: your FI number is annual spending divided by the withdrawal rate. An estimate for motivation, not financial advice. Off by default.": "A rough freedom meter for the dashboard: your FI number is annual spending divided by the withdrawal rate. An estimate for motivation, not financial advice. Off by default.",
 		"A schedule can include at most {count} dates.": "Bir zamanlama en fazla {count} tarih içerebilir.",
 		"A scoped change with acceptance criteria and a delivery date — billed as project work.": "Kabul ölçütleri ve teslim tarihi olan kapsamlı bir değişiklik — proje işi olarak faturalandırılır.",
 		"A single income or expense is enough to see the dashboard come alive.": "Panonun canlandığını görmek için tek bir gelir veya gider yeterlidir.",
@@ -83,6 +84,7 @@
 		"A workspace for month-by-month income, expenses, budgets, savings targets, and monthly close.": "Ay ay gelir, gider, bütçe, birikim hedefleri ve aylık kapanış için bir çalışma alanı.",
 		"A workspace with start and end dates for bounded spend; no monthly close flow.": "Sınırlı harcama için başlangıç ve bitiş tarihli bir çalışma alanı; aylık kapanış akışı yoktur.",
 		"A yearly pack of hours you can book with us, plus priority email replies for your organisation. This is invoiceable service — not a donation.": "Bizden satın alabileceğiniz yıllık saat paketi ve kurumunuz için öncelikli e-posta yanıtları. Bu, faturalandırılabilir bir hizmettir — bağış değildir.",
+		"About {years} years to go at your current saving pace.": "About {years} years to go at your current saving pace.",
 		"Above savings target": "Birikim hedefinin üstünde",
 		"Absolute amount": "Sabit tutar",
 		"Access": "Erişim",
@@ -135,6 +137,7 @@
 		"Add to workspace": "Çalışma alanına ekle",
 		"Add transaction": "İşlem ekle",
 		"Add what is due today. Managers create and edit the rules; you press the button when money should land on Transactions.": "Bugün vadesi gelenleri ekleyin. Yöneticiler kuralları oluşturur ve düzenler; paranın İşlemler sayfasına düşmesi gerektiğinde düğmeye siz basarsınız.",
+		"Add what you have already invested in workspace settings to see your progress.": "Add what you have already invested in workspace settings to see your progress.",
 		"Add your first booking": "İlk kaydınızı ekleyin",
 		"Added": "Eklendi",
 		"Added %n entry across {rules} rules.": "{rules} kuralda %n kayıt eklendi.",
@@ -142,6 +145,7 @@
 		"Adding a user or group here only lets them open the app. To actually see or edit a ledger, they must be a member of a workspace. Add people or groups to a workspace from that workspace's “Members” section.": "Buraya bir kullanıcı veya grup eklemek yalnızca uygulamayı açabilmelerini sağlar. Bir defteri gerçekten görmek veya düzenlemek için bir çalışma alanının üyesi olmaları gerekir. Kişileri veya grupları ilgili çalışma alanının “Üyeler” bölümünden ekleyin.",
 		"Additional invoiceable options": "Ek faturalandırılabilir seçenekler",
 		"Additional support options": "Ek destek seçenekleri",
+		"Adjust FIRE settings": "Adjust FIRE settings",
 		"Advanced": "Gelişmiş",
 		"After income − expenses − savings target": "Gelir − giderler − birikim hedefi sonrası",
 		"After saving, next due date will be {date}.": "Kaydettikten sonra sonraki vade tarihi {date} olacak.",
@@ -165,6 +169,8 @@
 		"Allowed groups (when restriction is on)": "İzin verilen gruplar (kısıtlama açıkken)",
 		"Allowed users": "İzin verilen kullanıcılar",
 		"Allowed users (when restriction is on)": "İzin verilen kullanıcılar (kısıtlama açıkken)",
+		"Already invested": "Already invested",
+		"Already invested (optional)": "Already invested (optional)",
 		"Also create planned ledger entries when saving": "Kaydederken planlanmış defter kayıtları da oluştur",
 		"Also email me": "Bana e-posta da gönder",
 		"Also skip rows that match date, amount, direction, and title": "Tarih, tutar, yön ve başlığı eşleşen satırları da atla",
@@ -180,10 +186,15 @@
 		"Amount must be a positive number.": "Tutar pozitif bir sayı olmalı.",
 		"Amount must be positive.": "Tutar pozitif olmalı.",
 		"Amount reserved by your savings target before everyday spending. Percentage targets reserve a share of net income; absolute targets reserve a fixed amount.": "Günlük harcamalardan önce birikim hedefinizin ayırdığı tutar. Yüzde hedefleri net gelirin bir payını; sabit hedefler belirli bir tutarı ayırır.",
+		"An estimate for motivation, not financial advice. Assumptions live in workspace settings.": "An estimate for motivation, not financial advice. Assumptions live in workspace settings.",
 		"Android app on Google Play": "Google Play'deki Android uygulaması",
 		"Annual hour pack + priority response — details in the offer / on our site.": "Yıllık saat paketi + öncelikli yanıt — ayrıntılar teklifte / sitemizde.",
 		"Annual hour packs — Small, Standard, or Premium — with priority email for your organisation. This is invoiceable service — not a donation. See packages on our support page.": "Yıllık saat paketleri — Small, Standard veya Premium — kurumunuz için öncelikli e-posta ile. Bu, faturalandırılabilir bir hizmettir — bağış değildir. Paketler için destek sayfamıza bakın.",
 		"Annual overview grid → use the yearly overview for the household story.": "Yıllık genel bakış ızgarası → hane hikâyesi için yıllık genel bakışı kullanın.",
+		"Annual spending (last 12 months)": "Annual spending (last 12 months)",
+		"Annual spending (optional)": "Annual spending (optional)",
+		"Annual spending (your setting)": "Annual spending (your setting)",
+		"Annual spending must be more than zero — or leave it empty to use the last 12 months.": "Annual spending must be more than zero — or leave it empty to use the last 12 months.",
 		"Annual totals": "Yıllık toplamlar",
 		"Annual totals explained": "Yıllık toplamların açıklaması",
 		"Any": "Tümü",
@@ -208,6 +219,7 @@
 		"Ask about setup or training": "Kurulum veya eğitim için sorun",
 		"Ask for a partner offer": "İş ortağı teklifi isteyin",
 		"At least 12 characters. Without this passphrase the file cannot be restored — store it safely.": "En az 12 karakter. Bu parola olmadan dosya geri yüklenemez — güvenli saklayın.",
+		"At your current pace you spend what you earn. Save a little each month and this turns into years.": "At your current pace you spend what you earn. Save a little each month and this turns into years.",
 		"Attach photos or PDF receipts directly to this booking. Only workspace members can view them.": "Fotoğrafları veya PDF fişleri doğrudan bu kayda ekleyin. Yalnızca çalışma alanı üyeleri görüntüleyebilir.",
 		"Attach photos or PDF receipts to this booking. Add them below — they upload when you save. Only workspace members can view them.": "Fotoğrafları veya PDF fişleri bu kayda ekleyin. Aşağıdan ekleyin — kaydettiğinizde yüklenirler. Yalnızca çalışma alanı üyeleri görüntüleyebilir.",
 		"Attach photos, PDF receipts, or XML e-invoices to this booking. Add them below — they upload when you save. Only workspace members can view them.": "Fotoğrafları, PDF fişleri veya XML e-faturaları bu kayda ekleyin. Aşağıdan ekleyin — kaydettiğinizde yüklenirler. Yalnızca çalışma alanı üyeleri görüntüleyebilir.",
@@ -286,7 +298,9 @@
 		"Cap: {cap}": "Üst sınır: {cap}",
 		"Cash flow": "Nakit akışı",
 		"Categories": "Kategoriler",
+		"Categories could not be loaded. Your saved exclusions stay unchanged.": "Categories could not be loaded. Your saved exclusions stay unchanged.",
 		"Categories pin transactions to budgets. Start with rent, groceries, and salary.": "Kategoriler işlemleri bütçelere bağlar. Kira, market ve maaşla başlayın.",
+		"Categories to leave out of FIRE": "Categories to leave out of FIRE",
 		"Categories — year over year": "Kategoriler — yıldan yıla",
 		"Categorization rules": "Kategorilendirme kuralları",
 		"Category": "Kategori",
@@ -336,6 +350,7 @@
 		"Clear selection": "Seçimi temizle",
 		"Clear status filter": "Durum filtresini temizle",
 		"Clear timezone selection": "Saat dilimi seçimini temizle",
+		"Click to choose a transfer file": "Click to choose a transfer file",
 		"Close": "Kapat",
 		"Close and review months": "Ayları kapat ve gözden geçir",
 		"Close gallery": "Galeriyi kapat",
@@ -346,6 +361,11 @@
 		"Closed": "Kapalı",
 		"Closing locks the ledger for this month and stores an immutable snapshot.": "Kapatma, bu ayın defterini kilitler ve değiştirilemez bir anlık görüntü saklar.",
 		"Closing locks the ledger for {month} and stores an immutable snapshot. Reopening requires a manager.": "Kapatma, {month} ayının defterini kilitler ve değiştirilemez bir anlık görüntü saklar. Yeniden açma bir yönetici gerektirir.",
+		"Coast FIRE": "Coast FIRE",
+		"Coast FIRE in {years} years": "Coast FIRE in {years} years",
+		"Coast horizon in years (optional)": "Coast horizon in years (optional)",
+		"Coast horizon must be between 1 and 60 years — or empty for no Coast number.": "Coast horizon must be between 1 and 60 years — or empty for no Coast number.",
+		"Coast progress": "Coast progress",
 		"Column names like “Date”, “Description”, and “Amount” are recognised automatically.": "“Date”, “Description” ve “Amount” (Tarih, Açıklama, Tutar) gibi sütun adları otomatik olarak tanınır.",
 		"Columns BudgetCheck does not need — like a running balance — are simply ignored.": "BudgetCheck'in ihtiyaç duymadığı sütunlar — örneğin işleyen bakiye — yok sayılır.",
 		"Commissioned feature": "Özel geliştirilen özellik",
@@ -363,6 +383,7 @@
 		"Copy a name into a “category” column, or rely on the default pickers below. IDs are not required.": "Bir adı “category” sütununa kopyalayın veya aşağıdaki varsayılan seçicilere güvenin. Kimlik gerekmez.",
 		"Copy all settings, catalogues and data between a test and a production instance — one encrypted file, dry-run before anything is written.": "Bir test ve bir üretim ortamı arasında tüm ayarları, katalogları ve verileri kopyalayın — tek şifreli dosya, yazmadan önce deneme çalıştırması.",
 		"Copy last month's budget when opening a new month": "Yeni ay açılırken geçen ayın bütçesini kopyala",
+		"Costs of earning — like a side-business tax — are not living costs. Tick them here and they stop inflating your FI number.": "Costs of earning — like a side-business tax — are not living costs. Tick them here and they stop inflating your FI number.",
 		"Could not build CSV template.": "CSV şablonu oluşturulamadı.",
 		"Could not load attachments.": "Ekler yüklenemedi.",
 		"Could not load document.": "Belge yüklenemedi.",
@@ -505,9 +526,13 @@
 		"Example: weekly groceries": "Örnek: haftalık market",
 		"Excluded special expense: {amount}": "Hariç tutulan özel gider: {amount}",
 		"Excluded special income: {amount}": "Hariç tutulan özel gelir: {amount}",
+		"Excludes {amount} in one non-living-cost category.": "Excludes {amount} in one non-living-cost category.",
+		"Excludes {amount} in {count} non-living-cost categories.": "Excludes {amount} in {count} non-living-cost categories.",
 		"Existing transactions generated from this rule remain.": "Bu kuraldan oluşturulan mevcut işlemler kalır.",
 		"Exit crop mode": "Kırpma modundan çık",
 		"Expected (plan)": "Beklenen (plan)",
+		"Expected return (%%)": "Expected return (%%)",
+		"Expected return must be between 0% and 15%.": "Expected return must be between 0% and 15%.",
 		"Expense": "Gider",
 		"Expense bookings": "Gider kayıtları",
 		"Expense means money leaving the workspace; income means money arriving. The category list updates when you change this.": "Gider, çalışma alanından çıkan para demektir; gelir, gelen para demektir. Bunu değiştirdiğinizde kategori listesi güncellenir.",
@@ -528,7 +553,9 @@
 		"Export yearly workbook (Excel)": "Yıllık çalışma kitabını dışa aktar (Excel)",
 		"Exported from %1$s at %2$s": "%1$s konumundan %2$s tarihinde dışa aktarıldı",
 		"Extra columns:": "Ek sütunlar:",
+		"FIRE number": "FIRE number",
 		"Failed": "Başarısız",
+		"Fat FIRE (130% of spending)": "Fat FIRE (130% of spending)",
 		"Field": "Alan",
 		"File": "Dosya",
 		"File actions": "Dosya işlemleri",
@@ -541,6 +568,7 @@
 		"Files are read as UTF-8 first. Older bank exports in Windows-1252 or Latin-1 are converted automatically when needed.": "Dosyalar önce UTF-8 olarak okunur. Gerektiğinde Windows-1252 veya Latin-1 eski banka dışa aktarımları otomatik dönüştürülür.",
 		"Filter analysis": "Filtre analizi",
 		"Filter transactions": "İşlemleri filtrele",
+		"Financial independence (FIRE) — optional": "Financial independence (FIRE) — optional",
 		"Find and pin workspaces quickly": "Çalışma alanlarını hızlıca bulun ve sabitleyin",
 		"Find group": "Grup bul",
 		"Find transactions": "İşlem bul",
@@ -589,6 +617,7 @@
 		"Hide this panel permanently": "Bu paneli kalıcı olarak gizle",
 		"Hide tips": "İpuçlarını gizle",
 		"Historical entries keep using it; new transactions cannot pick it.": "Geçmiş kayıtlar onu kullanmaya devam eder; yeni işlemler onu seçemez.",
+		"History starts with your next saved invested amount.": "History starts with your next saved invested amount.",
 		"Hits": "Eşleşmeler",
 		"Household": "Hane",
 		"Household (monthly rhythm)": "Hane (aylık düzen)",
@@ -663,6 +692,16 @@
 		"Invalid calendar date.": "Geçersiz takvim tarihi.",
 		"Invalid upload parameters.": "Geçersiz yükleme parametreleri.",
 		"Invite a member": "Üye davet et",
+		"Lean FIRE (70% of spending)": "Lean FIRE (70% of spending)",
+		"Leave empty to use your actual spending of the last 12 months.": "Leave empty to use your actual spending of the last 12 months.",
+		"Loading categories…": "Loading categories…",
+		"Not enough spending recorded yet. Log expenses for a few months — or set your annual spending in workspace settings.": "Not enough spending recorded yet. Log expenses for a few months — or set your annual spending in workspace settings.",
+		"Often 4%%. FI number = annual spending ÷ this rate.": "Often 4%%. FI number = annual spending ÷ this rate.",
+		"Progress towards your FIRE number": "Progress towards your FIRE number",
+		"Recorded progress": "Recorded progress",
+		"Saving a new invested amount while FIRE is on records a dated snapshot for your progress history.": "Saving a new invested amount while FIRE is on records a dated snapshot for your progress history.",
+		"Savings rate": "Savings rate",
+		"Show my FIRE number on the dashboard": "Show my FIRE number on the dashboard",
 		"The invoicing app": "Faturalama uygulaması",
 		"The invoicing app invoices remain, but BudgetCheck settlement links will break.": "Faturalama uygulamasındaki faturalar kalır, ancak BudgetCheck mahsup bağlantıları kopar.",
 		"The invoicing app invoices that used expenses from this project stay in the invoicing app, but settlement links in BudgetCheck will break.": "Bu projedeki giderleri kullanan faturalama uygulamasındaki faturalar orada kalır, ancak BudgetCheck'teki mahsup bağlantıları kopar.",
@@ -1451,6 +1490,7 @@
 		"What changed per category versus the comparison year.": "Karşılaştırma yılına göre kategori başına ne değişti.",
 		"What happens when you close this month": "Bu ayı kapattığınızda ne olur",
 		"What you can do": "Neler yapabilirsiniz",
+		"What you have saved/invested towards independence. Leave empty to skip progress.": "What you have saved/invested towards independence. Leave empty to skip progress.",
 		"When": "Ne zaman",
 		"When a category is marked as savings transfer, progress uses those bookings. Otherwise it uses income minus everyday expenses.": "Bir kategori birikim aktarımı olarak işaretlendiğinde ilerleme o kayıtları kullanır. Aksi halde gelir eksi günlük giderleri kullanır.",
 		"When disabled, new entries are stored without net/VAT/gross split. Existing tax split values are removed automatically when you save disabled mode.": "Devre dışıyken yeni kayıtlar net/KDV/brüt ayrımı olmadan saklanır. Devre dışı modu kaydettiğinizde mevcut vergi ayrımı değerleri otomatik kaldırılır.",
@@ -1463,6 +1503,8 @@
 		"Who can see this workspace": "Bu çalışma alanını kimler görebilir",
 		"Who may open the app, delegated administrators, and defaults for new workspaces.": "Uygulamayı kimler açabilir, yetki verilen yöneticiler ve yeni çalışma alanları için varsayılanlar.",
 		"Will be added as: {role}": "Şu rolle eklenecek: {role}",
+		"Withdrawal rate (%%)": "Withdrawal rate (%%)",
+		"Withdrawal rate must be between 1% and 10%.": "Withdrawal rate must be between 1% and 10%.",
 		"Words we use": "Kullandığımız terimler",
 		"Workspace": "Çalışma alanı",
 		"Workspace categories": "Çalışma alanı kategorileri",
@@ -1487,6 +1529,7 @@
 		"Year-at-a-glance": "Yıla genel bakış",
 		"Yearly": "Yıllık",
 		"Yearly overview": "Yıllık genel bakış",
+		"Years until you stop adding money. Leave empty to hide Coast FIRE.": "Years until you stop adding money. Leave empty to hide Coast FIRE.",
 		"Yes": "Evet",
 		"Yes, close month": "Evet, ayı kapat",
 		"Yes, reopen month": "Evet, ayı yeniden aç",
@@ -1500,7 +1543,11 @@
 		"You do not have access to BudgetCheck. Your account is not among the users or groups allowed to use this app. Ask a server or app administrator if you need access.": "BudgetCheck'e erişiminiz yok. Hesabınız, bu uygulamayı kullanmasına izin verilen kullanıcılar veya gruplar arasında değil. Erişime ihtiyacınız varsa bir sunucu veya uygulama yöneticisine sorun.",
 		"You do not have permission to open app settings.": "Uygulama ayarlarını açma izniniz yok.",
 		"You do not have the rights for this action.": "Bu işlem için yetkiniz yok.",
+		"You have reached your FIRE number. Congratulations — your spending is covered at your withdrawal rate.": "You have reached your FIRE number. Congratulations — your spending is covered at your withdrawal rate.",
 		"You need contributor or manager access to import transactions into this workspace.": "Bu çalışma alanına işlem içe aktarmak için katkıda bulunan veya yönetici erişimine ihtiyacınız var.",
+		"You save per month": "You save per month",
+		"Your FIRE number: annual spending ÷ withdrawal rate. From then on, spending is covered by withdrawals.": "Your FIRE number: annual spending ÷ withdrawal rate. From then on, spending is covered by withdrawals.",
+		"Your assumption for invested money, before inflation. Often 7%%.": "Your assumption for invested money, before inflation. Often 7%%.",
 		"Your categories": "Kategorileriniz",
 		"Your import choices are remembered for this workspace on this device.": "İçe aktarma seçimleriniz bu aygıtta bu çalışma alanı için hatırlanır.",
 		"Your import choices are saved to your account for this workspace and sync across devices.": "İçe aktarma seçimleriniz bu çalışma alanı için hesabınıza kaydedilir ve aygıtlar arasında eşitlenir.",
@@ -1512,78 +1559,30 @@
 		"Zoom in — scroll wheel up also works.": "Yakınlaştır — kaydırma tekerleği yukarı da çalışır.",
 		"Zoom out": "Uzaklaştır",
 		"Zoom out — scroll wheel down also works.": "Uzaklaştır — kaydırma tekerleği aşağı da çalışır.",
-		"_%n attachment_::_{count} attachments_": [
-			"%n ek"
-		],
-		"_%n booking (including planned and deleted drafts)_::_{count} bookings (including planned and deleted drafts)_": [
-			"%n kayıt (planlanmış ve silinmiş taslaklar dahil)"
-		],
-		"_%n booking falls into this date range. Pick a calendar month to focus one month._::_{count} bookings fall into this date range. Pick a calendar month to focus one month._": [
-			"%n kayıt bu tarih aralığına denk geliyor. Tek bir aya odaklanmak için bir takvim ayı seçin."
-		],
-		"_%n closed month_::_{count} closed months_": [
-			"%n kapanmış ay"
-		],
-		"_%n occurrence skipped — the month is closed._::_{count} occurrences skipped — the month is closed._": [
-			"%n tekrar atlandı — ay kapalı."
-		],
-		"_%n private workspace (names hidden from administrators who are not members)_::_%n private workspaces (names hidden from administrators who are not members)_": [
-			"%n özel çalışma alanı (adları üye olmayan yöneticilerden gizlenir)"
-		],
-		"_%n rule needed attention._::_{count} rules needed attention._": [
-			"%n kural dikkat gerektirdi."
-		],
-		"_%n uncategorized expense remains without a category. It counts toward the total but not toward any budget._::_%n uncategorized expenses remain without a category. They count toward the total but not toward any budget._": [
-			"%n gider kategorisiz kalıyor. Toplama dahil edilir ancak hiçbir bütçeye sayılmaz."
-		],
-		"_%n uncategorized expense remains without a category._::_%n uncategorized expenses remain without a category._": [
-			"%n gider kategorisiz kalıyor."
-		],
-		"_%n workspace visible_::_%n workspaces visible_": [
-			"%n çalışma alanı görünür"
-		],
-		"_(1 env-bound value emptied)_::_(%n env-bound values emptied)_": [
-			"(%n örneğe bağlı değer boşaltıldı)"
-		],
-		"_(1 filtered)_::_(%n filtered)_": [
-			"(%n filtrelendi)"
-		],
-		"_(1 secret redacted)_::_(%n secrets redacted)_": [
-			"(%n sır gizlendi)"
-		],
-		"_(1 unresolved ref)_::_(%n unresolved refs)_": [
-			"(%n çözümlenemeyen başvuru)"
-		],
-		"_1 reference unresolved — see the groups below._::_%n references unresolved — see the groups below._": [
-			"%n başvuru çözümlenemedi — aşağıdaki gruplara bakın."
-		],
-		"_1 row needs a value on this instance_::_%n rows need a value on this instance_": [
-			"%n satırın bu örnekte bir değere ihtiyacı var"
-		],
-		"_1 row skipped._::_%n rows skipped._": [
-			"%n satır atlandı."
-		],
-		"_Added %n entry across {rules} rules._::_Added {count} entries across {rules} rules._": [
-			"{rules} kuralda %n kayıt eklendi."
-		],
-		"_Imported %n transaction successfully._::_Imported {count} transactions successfully._": [
-			"%n işlem başarıyla içe aktarıldı."
-		],
-		"_Imported %n transaction. Skipped {skipped} duplicates._::_Imported {created} transactions. Skipped {skipped} duplicates._": [
-			"%n işlem içe aktarıldı. {skipped} yinelenen atlandı."
-		],
-		"_Validation failed: %n invalid row. First error: {error}_::_Validation failed: {count} invalid rows. First error: {error}_": [
-			"Doğrulama başarısız: %n geçersiz satır. İlk hata: {error}"
-		],
-		"_Validation passed. %n row is ready to import._::_Validation passed. {count} rows are ready to import._": [
-			"Doğrulama başarılı. %n satır içe aktarmaya hazır."
-		],
-		"_Validation passed. %n row ready; {skipped} duplicates will be skipped._::_Validation passed. {count} rows ready; {skipped} duplicates will be skipped._": [
-			"Doğrulama başarılı. %n satır hazır; {skipped} yinelenen atlanacak."
-		],
-		"_Warning: 1 row will be permanently deleted, then the file data is loaded._::_Warning: %n rows will be permanently deleted, then the file data is loaded._": [
-			"Uyarı: %n satır kalıcı olarak silinecek, ardından dosya verileri yüklenecek."
-		],
+		"_%n attachment_::_{count} attachments_": ["%n ek"],
+		"_%n booking (including planned and deleted drafts)_::_{count} bookings (including planned and deleted drafts)_": ["%n kayıt (planlanmış ve silinmiş taslaklar dahil)"],
+		"_%n booking falls into this date range. Pick a calendar month to focus one month._::_{count} bookings fall into this date range. Pick a calendar month to focus one month._": ["%n kayıt bu tarih aralığına denk geliyor. Tek bir aya odaklanmak için bir takvim ayı seçin."],
+		"_%n closed month_::_{count} closed months_": ["%n kapanmış ay"],
+		"_%n occurrence skipped — the month is closed._::_{count} occurrences skipped — the month is closed._": ["%n tekrar atlandı — ay kapalı."],
+		"_%n private workspace (names hidden from administrators who are not members)_::_%n private workspaces (names hidden from administrators who are not members)_": ["%n özel çalışma alanı (adları üye olmayan yöneticilerden gizlenir)"],
+		"_%n rule needed attention._::_{count} rules needed attention._": ["%n kural dikkat gerektirdi."],
+		"_%n uncategorized expense remains without a category. It counts toward the total but not toward any budget._::_%n uncategorized expenses remain without a category. They count toward the total but not toward any budget._": ["%n gider kategorisiz kalıyor. Toplama dahil edilir ancak hiçbir bütçeye sayılmaz."],
+		"_%n uncategorized expense remains without a category._::_%n uncategorized expenses remain without a category._": ["%n gider kategorisiz kalıyor."],
+		"_%n workspace visible_::_%n workspaces visible_": ["%n çalışma alanı görünür"],
+		"_(1 env-bound value emptied)_::_(%n env-bound values emptied)_": ["(%n örneğe bağlı değer boşaltıldı)"],
+		"_(1 filtered)_::_(%n filtered)_": ["(%n filtrelendi)"],
+		"_(1 secret redacted)_::_(%n secrets redacted)_": ["(%n sır gizlendi)"],
+		"_(1 unresolved ref)_::_(%n unresolved refs)_": ["(%n çözümlenemeyen başvuru)"],
+		"_1 reference unresolved — see the groups below._::_%n references unresolved — see the groups below._": ["%n başvuru çözümlenemedi — aşağıdaki gruplara bakın."],
+		"_1 row needs a value on this instance_::_%n rows need a value on this instance_": ["%n satırın bu örnekte bir değere ihtiyacı var"],
+		"_1 row skipped._::_%n rows skipped._": ["%n satır atlandı."],
+		"_Added %n entry across {rules} rules._::_Added {count} entries across {rules} rules._": ["{rules} kuralda %n kayıt eklendi."],
+		"_Imported %n transaction successfully._::_Imported {count} transactions successfully._": ["%n işlem başarıyla içe aktarıldı."],
+		"_Imported %n transaction. Skipped {skipped} duplicates._::_Imported {created} transactions. Skipped {skipped} duplicates._": ["%n işlem içe aktarıldı. {skipped} yinelenen atlandı."],
+		"_Validation failed: %n invalid row. First error: {error}_::_Validation failed: {count} invalid rows. First error: {error}_": ["Doğrulama başarısız: %n geçersiz satır. İlk hata: {error}"],
+		"_Validation passed. %n row is ready to import._::_Validation passed. {count} rows are ready to import._": ["Doğrulama başarılı. %n satır içe aktarmaya hazır."],
+		"_Validation passed. %n row ready; {skipped} duplicates will be skipped._::_Validation passed. {count} rows ready; {skipped} duplicates will be skipped._": ["Doğrulama başarılı. %n satır hazır; {skipped} yinelenen atlanacak."],
+		"_Warning: 1 row will be permanently deleted, then the file data is loaded._::_Warning: %n rows will be permanently deleted, then the file data is loaded._": ["Uyarı: %n satır kalıcı olarak silinecek, ardından dosya verileri yüklenecek."],
 		"add and update; nothing is deleted": "ekle ve güncelle; hiçbir şey silinmez",
 		"also recognised — for example “Expenses” and “Income”, “Ausgaben” and “Einnahmen”, or “Debit” and “Credit”, with a value in only one of them per row. A minus sign on the expense column is fine.": "ayrıca tanınır — örneğin “Expenses” ve “Income”, “Ausgaben” ve “Einnahmen” veya “Debit” ve “Credit”, satır başına yalnızca birinde değer olmak üzere. Gider sütunundaki eksi işareti sorun değildir.",
 		"amount, value, betrag (comma, semicolon, or tab-separated files are supported)": "amount, value, betrag (virgül, noktalı virgül veya sekmeyle ayrılmış dosyalar desteklenir)",
@@ -1608,6 +1607,7 @@
 		"more": "daha fazla",
 		"new": "yeni",
 		"or drag and drop here": "veya buraya sürükleyip bırakın",
+		"or drag and drop the .nctransfer file here": "or drag and drop the .nctransfer file here",
 		"removed from the list": "listeden kaldırıldı",
 		"savings transfer": "birikim aktarımı",
 		"set it on this instance": "bu ortamda ayarla",
@@ -1615,6 +1615,8 @@
 		"unchanged": "değişmedi",
 		"undo via snapshot": "anlık görüntüyle geri al",
 		"will be skipped": "atlanacak",
+		"{amount} after booked savings transfers ({contributions} paid in)": "{amount} after booked savings transfers ({contributions} paid in)",
+		"{amount} since {date}": "{amount} since {date}",
 		"{count} attachments": "{count} ek",
 		"{count} attachments added.": "{count} ek eklendi.",
 		"{count} bookings": "{count} kayıt",
@@ -1648,12 +1650,8 @@
 		"%n settings": "%n ayar",
 		"1 row": "1 satır",
 		"%n rows": "%n satır",
-		"_1 row_::_%n rows_": [
-			"%n satır"
-		],
-		"_1 setting_::_%n settings_": [
-			"%n ayar"
-		],
+		"_1 row_::_%n rows_": ["%n satır"],
+		"_1 setting_::_%n settings_": ["%n ayar"],
 		"This will update %1$s and %2$s — nothing is deleted.": "Bu işlem %1$s ve %2$s güncelleyecek — hiçbir şey silinmeyecek.",
 		"Import applied. %1$s and %2$s written.": "İçe aktarma uygulandı. %1$s ve %2$s yazıldı.",
 		"AI access (MCP)": "Yapay zeka erişimi (MCP)",

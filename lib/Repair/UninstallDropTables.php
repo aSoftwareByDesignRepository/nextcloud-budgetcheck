@@ -52,6 +52,7 @@ final class UninstallDropTables implements IRepairStep
 		'bc_budgets',
 		'bc_categories',
 		'bc_category_rules',
+		'bc_fire_snapshots',
 		'bc_idempotency',
 		'bc_mobile_push',
 		'bc_monthly_snapshots',

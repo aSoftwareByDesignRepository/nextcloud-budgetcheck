@@ -72,6 +72,7 @@
 		"A projection, not a promise: month-to-date pace plus scheduled recurring bookings.": "Prognoza, nie obietnica: dotychczasowe tempo miesiąca plus zaplanowane księgowania cykliczne.",
 		"A recurring rule failed to post — review the rule.": "Reguła cykliczna nie zaksięgowała — sprawdź regułę.",
 		"A reminder booking from a Plan-mode recurring rule or from category budget targets. Recurring plans match amount; budget plans match category (any amount). A matching real booking removes the plan. Book-mode recurring rules write real transactions instead.": "Przypomnienie z reguły cyklicznej w trybie Plan lub z budżetów kategorii. Plany cykliczne dopasowują kwotę; budżetowe — kategorię (dowolna kwota). Pasujący prawdziwy księgowanie usuwa plan. Reguły w trybie Księguj tworzą prawdziwe księgowania.",
+		"A rough freedom meter for the dashboard: your FI number is annual spending divided by the withdrawal rate. An estimate for motivation, not financial advice. Off by default.": "A rough freedom meter for the dashboard: your FI number is annual spending divided by the withdrawal rate. An estimate for motivation, not financial advice. Off by default.",
 		"A schedule can include at most {count} dates.": "Harmonogram może zawierać co najwyżej {count} dat.",
 		"A scoped change with acceptance criteria and a delivery date — billed as project work.": "Ograniczona zmiana z kryteriami odbioru i terminem dostawy — rozliczana jako praca projektowa.",
 		"A single income or expense is enough to see the dashboard come alive.": "Wystarczy jeden przychód lub wydatek, by pulpit ożył.",
@@ -83,6 +84,7 @@
 		"A workspace for month-by-month income, expenses, budgets, savings targets, and monthly close.": "Obszar roboczy dla przychodów, wydatków, budżetów, celów oszczędnościowych i zamknięcia miesiąca — miesiąc po miesiącu.",
 		"A workspace with start and end dates for bounded spend; no monthly close flow.": "Obszar roboczy z datami rozpoczęcia i zakończenia dla ograniczonych wydatków; bez miesięcznego zamknięcia.",
 		"A yearly pack of hours you can book with us, plus priority email replies for your organisation. This is invoiceable service — not a donation.": "Roczny pakiet godzin do rezerwacji u nas oraz priorytetowe odpowiedzi e-mail dla organizacji. To usługa na fakturze — nie darowizna.",
+		"About {years} years to go at your current saving pace.": "About {years} years to go at your current saving pace.",
 		"Above savings target": "Powyżej celu oszczędnościowego",
 		"Absolute amount": "Kwota stała",
 		"Access": "Dostęp",
@@ -135,6 +137,7 @@
 		"Add to workspace": "Dodaj do obszaru roboczego",
 		"Add transaction": "Dodaj księgowanie",
 		"Add what is due today. Managers create and edit the rules; you press the button when money should land on Transactions.": "Dodaj to, co jest wymagalne dziś. Menedżerowie tworzą i edytują reguły; przyciskiem dodajesz wpis, gdy kwota ma trafić do Księgowań.",
+		"Add what you have already invested in workspace settings to see your progress.": "Add what you have already invested in workspace settings to see your progress.",
 		"Add your first booking": "Dodaj pierwszy księgowanie",
 		"Added": "Dodano",
 		"Added %n entry across {rules} rules.": "Dodano %n wpis w {rules} regułach.",
@@ -142,6 +145,7 @@
 		"Adding a user or group here only lets them open the app. To actually see or edit a ledger, they must be a member of a workspace. Add people or groups to a workspace from that workspace's “Members” section.": "Dodanie tutaj użytkownika lub grupy pozwala tylko otworzyć aplikację. Aby zobaczyć lub edytować księgę, muszą być członkami obszaru roboczego. Dodaj osoby lub grupy w sekcji «Członkowie» danego obszaru.",
 		"Additional invoiceable options": "Dodatkowe opcje na fakturze",
 		"Additional support options": "Dodatkowe opcje wsparcia",
+		"Adjust FIRE settings": "Adjust FIRE settings",
 		"Advanced": "Zaawansowane",
 		"After income − expenses − savings target": "Po przychodach − wydatkach − celu oszczędnościowym",
 		"After saving, next due date will be {date}.": "Po zapisaniu następny termin będzie {date}.",
@@ -165,6 +169,8 @@
 		"Allowed groups (when restriction is on)": "Dozwolone grupy (gdy ograniczenie jest włączone)",
 		"Allowed users": "Dozwoleni użytkownicy",
 		"Allowed users (when restriction is on)": "Dozwoleni użytkownicy (gdy ograniczenie jest włączone)",
+		"Already invested": "Already invested",
+		"Already invested (optional)": "Already invested (optional)",
 		"Also create planned ledger entries when saving": "Przy księgowaniu utwórz też zaplanowane wpisy księgowe",
 		"Also email me": "Wysyłaj też e-mailem",
 		"Also skip rows that match date, amount, direction, and title": "Pomijaj też wiersze zgodne pod względem daty, kwoty, kierunku i tytułu",
@@ -180,10 +186,15 @@
 		"Amount must be a positive number.": "Kwota musi być liczbą dodatnią.",
 		"Amount must be positive.": "Kwota musi być dodatnia.",
 		"Amount reserved by your savings target before everyday spending. Percentage targets reserve a share of net income; absolute targets reserve a fixed amount.": "Kwota zarezerwowana przez cel oszczędnościowy przed bieżącymi wydatkami. Cele procentowe rezerwują część dochodu netto; cele bezwzględne rezerwują stałą kwotę.",
+		"An estimate for motivation, not financial advice. Assumptions live in workspace settings.": "An estimate for motivation, not financial advice. Assumptions live in workspace settings.",
 		"Android app on Google Play": "Aplikacja Android w Google Play",
 		"Annual hour pack + priority response — details in the offer / on our site.": "Roczny pakiet godzin + priorytetowa odpowiedź — szczegóły w ofercie / na stronie.",
 		"Annual hour packs — Small, Standard, or Premium — with priority email for your organisation. This is invoiceable service — not a donation. See packages on our support page.": "Roczne pakiety godzin — Small, Standard lub Premium — z priorytetowym e-mailem dla organizacji. Usługa na fakturze, nie darowizna. Pakiety na stronie wsparcia.",
 		"Annual overview grid → use the yearly overview for the household story.": "Siatka roczna → użyj przeglądu rocznego dla historii gospodarstwa domowego.",
+		"Annual spending (last 12 months)": "Annual spending (last 12 months)",
+		"Annual spending (optional)": "Annual spending (optional)",
+		"Annual spending (your setting)": "Annual spending (your setting)",
+		"Annual spending must be more than zero — or leave it empty to use the last 12 months.": "Annual spending must be more than zero — or leave it empty to use the last 12 months.",
 		"Annual totals": "Sumy roczne",
 		"Annual totals explained": "Wyjaśnienie sum rocznych",
 		"Any": "Dowolny",
@@ -208,6 +219,7 @@
 		"Ask about setup or training": "Zapytaj o wdrożenie lub szkolenie",
 		"Ask for a partner offer": "Poproś o ofertę partnerską",
 		"At least 12 characters. Without this passphrase the file cannot be restored — store it safely.": "Co najmniej 12 znaków. Bez tego hasła pliku nie da się odtworzyć — przechowaj je bezpiecznie.",
+		"At your current pace you spend what you earn. Save a little each month and this turns into years.": "At your current pace you spend what you earn. Save a little each month and this turns into years.",
 		"Attach photos or PDF receipts directly to this booking. Only workspace members can view them.": "Dołącz zdjęcia lub paragony PDF bezpośrednio do tego wpisu. Tylko członkowie przestrzeni mogą je przeglądać.",
 		"Attach photos or PDF receipts to this booking. Add them below — they upload when you save. Only workspace members can view them.": "Dołącz zdjęcia lub paragony PDF do tego księgowania. Dodaj je poniżej — wczytają się przy zapisie. Widzą je tylko członkowie obszaru roboczego.",
 		"Attach photos, PDF receipts, or XML e-invoices to this booking. Add them below — they upload when you save. Only workspace members can view them.": "Dołącz zdjęcia, paragony PDF lub e-faktury XML do tego księgowania. Dodaj je poniżej — wczytają się przy zapisie. Widzą je tylko członkowie obszaru roboczego.",
@@ -286,7 +298,9 @@
 		"Cap: {cap}": "Limit: {cap}",
 		"Cash flow": "Przepływy pieniężne",
 		"Categories": "Kategorie",
+		"Categories could not be loaded. Your saved exclusions stay unchanged.": "Categories could not be loaded. Your saved exclusions stay unchanged.",
 		"Categories pin transactions to budgets. Start with rent, groceries, and salary.": "Kategorie łączą księgowania z budżetami. Zacznij od czynszu, zakupów spożywczych i wynagrodzenia.",
+		"Categories to leave out of FIRE": "Categories to leave out of FIRE",
 		"Categories — year over year": "Kategorie — rok do roku",
 		"Categorization rules": "Reguły kategoryzacji",
 		"Category": "Kategoria",
@@ -336,6 +350,7 @@
 		"Clear selection": "Wyczyść zaznaczenie",
 		"Clear status filter": "Wyczyść filtr statusu",
 		"Clear timezone selection": "Wyczyść wybór strefy czasowej",
+		"Click to choose a transfer file": "Click to choose a transfer file",
 		"Close": "Zamknij",
 		"Close and review months": "Przeglądaj i zamykaj miesiące",
 		"Close gallery": "Zamknij galerię",
@@ -346,6 +361,11 @@
 		"Closed": "Zamknięty",
 		"Closing locks the ledger for this month and stores an immutable snapshot.": "Zamknięcie blokuje księgę dla tego miesiąca i zapisuje niezmienny snapshot.",
 		"Closing locks the ledger for {month} and stores an immutable snapshot. Reopening requires a manager.": "Zamknięcie blokuje księgę dla {month} i zapisuje niezmienny snapshot. Ponowne otwarcie wymaga menedżera.",
+		"Coast FIRE": "Coast FIRE",
+		"Coast FIRE in {years} years": "Coast FIRE in {years} years",
+		"Coast horizon in years (optional)": "Coast horizon in years (optional)",
+		"Coast horizon must be between 1 and 60 years — or empty for no Coast number.": "Coast horizon must be between 1 and 60 years — or empty for no Coast number.",
+		"Coast progress": "Coast progress",
 		"Column names like “Date”, “Description”, and “Amount” are recognised automatically.": "Nazwy kolumn takie jak «Date», «Description» i «Amount» (lub Data, Opis, Kwota) są rozpoznawane automatycznie.",
 		"Columns BudgetCheck does not need — like a running balance — are simply ignored.": "Kolumny, których BudgetCheck nie potrzebuje — jak bieżące saldo — są po prostu ignorowane.",
 		"Commissioned feature": "Funkcja na zlecenie",
@@ -363,6 +383,7 @@
 		"Copy a name into a “category” column, or rely on the default pickers below. IDs are not required.": "Wpisz nazwę w kolumnie «category» albo skorzystaj z selektorów poniżej. Identyfikatory nie są wymagane.",
 		"Copy all settings, catalogues and data between a test and a production instance — one encrypted file, dry-run before anything is written.": "Skopiuj wszystkie ustawienia, katalogi i dane między instancją testową a produkcyjną — jeden zaszyfrowany plik, próba przed jakimkolwiek zapisem.",
 		"Copy last month's budget when opening a new month": "Kopiuj budżet z poprzedniego miesiąca przy otwieraniu nowego miesiąca",
+		"Costs of earning — like a side-business tax — are not living costs. Tick them here and they stop inflating your FI number.": "Costs of earning — like a side-business tax — are not living costs. Tick them here and they stop inflating your FI number.",
 		"Could not build CSV template.": "Nie udało się utworzyć szablonu CSV.",
 		"Could not load attachments.": "Nie udało się wczytać załączników.",
 		"Could not load document.": "Nie udało się wczytać dokumentu.",
@@ -505,9 +526,13 @@
 		"Example: weekly groceries": "Przykład: cotygodniowe zakupy",
 		"Excluded special expense: {amount}": "Wyłączony specjalny wydatek: {amount}",
 		"Excluded special income: {amount}": "Wyłączony specjalny przychód: {amount}",
+		"Excludes {amount} in one non-living-cost category.": "Excludes {amount} in one non-living-cost category.",
+		"Excludes {amount} in {count} non-living-cost categories.": "Excludes {amount} in {count} non-living-cost categories.",
 		"Existing transactions generated from this rule remain.": "Istniejące księgowania wygenerowane z tej reguły pozostają.",
 		"Exit crop mode": "Wyjdź z trybu przycinania",
 		"Expected (plan)": "Oczekiwane (plan)",
+		"Expected return (%%)": "Expected return (%%)",
+		"Expected return must be between 0% and 15%.": "Expected return must be between 0% and 15%.",
 		"Expense": "Wydatek",
 		"Expense bookings": "Księgowania wydatków",
 		"Expense means money leaving the workspace; income means money arriving. The category list updates when you change this.": "Wydatek oznacza pieniądze wychodzące z obszaru roboczego; przychód oznacza pieniądze wpływające. Lista kategorii aktualizuje się po zmianie tego ustawienia.",
@@ -528,7 +553,9 @@
 		"Export yearly workbook (Excel)": "Eksportuj skoroszyt roczny (Excel)",
 		"Exported from %1$s at %2$s": "Wyeksportowano z %1$s o %2$s",
 		"Extra columns:": "Dodatkowe kolumny:",
+		"FIRE number": "FIRE number",
 		"Failed": "Niepowodzenie",
+		"Fat FIRE (130% of spending)": "Fat FIRE (130% of spending)",
 		"Field": "Pole",
 		"File": "Plik",
 		"File actions": "Akcje pliku",
@@ -541,6 +568,7 @@
 		"Files are read as UTF-8 first. Older bank exports in Windows-1252 or Latin-1 are converted automatically when needed.": "Pliki są najpierw czytane jako UTF-8. Starsze eksporty bankowe w Windows-1252 lub Latin-1 są w razie potrzeby konwertowane automatycznie.",
 		"Filter analysis": "Analiza filtrów",
 		"Filter transactions": "Filtruj księgowania",
+		"Financial independence (FIRE) — optional": "Financial independence (FIRE) — optional",
 		"Find and pin workspaces quickly": "Szybko znajdź i przypnij obszary robocze",
 		"Find group": "Znajdź grupę",
 		"Find transactions": "Znajdź księgowania",
@@ -589,6 +617,7 @@
 		"Hide this panel permanently": "Ukryj ten panel na stałe",
 		"Hide tips": "Ukryj wskazówki",
 		"Historical entries keep using it; new transactions cannot pick it.": "Historyczne wpisy nadal go używają; nowe księgowania nie mogą go wybrać.",
+		"History starts with your next saved invested amount.": "History starts with your next saved invested amount.",
 		"Hits": "Trafienia",
 		"Household": "Gospodarstwo domowe",
 		"Household (monthly rhythm)": "Gospodarstwo domowe (rytm miesięczny)",
@@ -663,6 +692,16 @@
 		"Invalid calendar date.": "Nieprawidłowa data.",
 		"Invalid upload parameters.": "Nieprawidłowe parametry wczytywania.",
 		"Invite a member": "Zaproś członka",
+		"Lean FIRE (70% of spending)": "Lean FIRE (70% of spending)",
+		"Leave empty to use your actual spending of the last 12 months.": "Leave empty to use your actual spending of the last 12 months.",
+		"Loading categories…": "Loading categories…",
+		"Not enough spending recorded yet. Log expenses for a few months — or set your annual spending in workspace settings.": "Not enough spending recorded yet. Log expenses for a few months — or set your annual spending in workspace settings.",
+		"Often 4%%. FI number = annual spending ÷ this rate.": "Often 4%%. FI number = annual spending ÷ this rate.",
+		"Progress towards your FIRE number": "Progress towards your FIRE number",
+		"Recorded progress": "Recorded progress",
+		"Saving a new invested amount while FIRE is on records a dated snapshot for your progress history.": "Saving a new invested amount while FIRE is on records a dated snapshot for your progress history.",
+		"Savings rate": "Savings rate",
+		"Show my FIRE number on the dashboard": "Show my FIRE number on the dashboard",
 		"The invoicing app": "Aplikacja do fakturowania",
 		"The invoicing app invoices remain, but BudgetCheck settlement links will break.": "Faktury z aplikacji do fakturowania pozostaną, ale linki rozliczeniowe BudgetCheck zostaną zerwane.",
 		"The invoicing app invoices that used expenses from this project stay in the invoicing app, but settlement links in BudgetCheck will break.": "Faktury z aplikacji do fakturowania korzystające z wydatków z tego projektu pozostaną w aplikacji do fakturowania, ale linki rozliczeniowe w BudgetCheck zostaną zerwane.",
@@ -1451,6 +1490,7 @@
 		"What changed per category versus the comparison year.": "Co zmieniło się w kategoriach względem roku porównawczego.",
 		"What happens when you close this month": "Co się dzieje po zamknięciu tego miesiąca",
 		"What you can do": "Co można zrobić",
+		"What you have saved/invested towards independence. Leave empty to skip progress.": "What you have saved/invested towards independence. Leave empty to skip progress.",
 		"When": "Kiedy",
 		"When a category is marked as savings transfer, progress uses those bookings. Otherwise it uses income minus everyday expenses.": "Gdy kategoria jest oznaczona jako przelew oszczędnościowy, postęp opiera się na tych zapisach. W przeciwnym razie używane są przychody minus codzienne wydatki.",
 		"When disabled, new entries are stored without net/VAT/gross split. Existing tax split values are removed automatically when you save disabled mode.": "Po wyłączeniu nowe wpisy są zapisywane bez podziału netto/VAT/brutto. Istniejące wartości podziału podatkowego są automatycznie usuwane przy zapisie w trybie wyłączonym.",
@@ -1463,6 +1503,8 @@
 		"Who can see this workspace": "Kto może zobaczyć tę przestrzeń roboczą",
 		"Who may open the app, delegated administrators, and defaults for new workspaces.": "Kto może otworzyć aplikację, administratorzy delegowani i ustawienia domyślne dla nowych obszarów roboczych.",
 		"Will be added as: {role}": "Zostanie dodany jako: {role}",
+		"Withdrawal rate (%%)": "Withdrawal rate (%%)",
+		"Withdrawal rate must be between 1% and 10%.": "Withdrawal rate must be between 1% and 10%.",
 		"Words we use": "Używane terminy",
 		"Workspace": "Obszar roboczy",
 		"Workspace categories": "Kategorie obszaru roboczego",
@@ -1487,6 +1529,7 @@
 		"Year-at-a-glance": "Rok w skrócie",
 		"Yearly": "Rocznie",
 		"Yearly overview": "Przegląd roczny",
+		"Years until you stop adding money. Leave empty to hide Coast FIRE.": "Years until you stop adding money. Leave empty to hide Coast FIRE.",
 		"Yes": "Tak",
 		"Yes, close month": "Tak, zamknij miesiąc",
 		"Yes, reopen month": "Tak, otwórz miesiąc ponownie",
@@ -1500,7 +1543,11 @@
 		"You do not have access to BudgetCheck. Your account is not among the users or groups allowed to use this app. Ask a server or app administrator if you need access.": "Brak dostępu do BudgetCheck. To konto nie należy do użytkowników ani grup uprawnionych do korzystania z tej aplikacji. W razie potrzeby skontaktuj się z administratorem serwera lub aplikacji.",
 		"You do not have permission to open app settings.": "Nie mają Państwo uprawnień do otwarcia ustawień aplikacji.",
 		"You do not have the rights for this action.": "Nie mają Państwo uprawnień do tej czynności.",
+		"You have reached your FIRE number. Congratulations — your spending is covered at your withdrawal rate.": "You have reached your FIRE number. Congratulations — your spending is covered at your withdrawal rate.",
 		"You need contributor or manager access to import transactions into this workspace.": "Do importu księgowań w tym obszarze roboczym potrzebny jest dostęp współpracownika lub menedżera.",
+		"You save per month": "You save per month",
+		"Your FIRE number: annual spending ÷ withdrawal rate. From then on, spending is covered by withdrawals.": "Your FIRE number: annual spending ÷ withdrawal rate. From then on, spending is covered by withdrawals.",
+		"Your assumption for invested money, before inflation. Often 7%%.": "Your assumption for invested money, before inflation. Often 7%%.",
 		"Your categories": "Kategorie",
 		"Your import choices are remembered for this workspace on this device.": "Wybory importu są zapamiętywane dla tego obszaru roboczego na tym urządzeniu.",
 		"Your import choices are saved to your account for this workspace and sync across devices.": "Wybory importu są zapisywane na koncie dla tego obszaru roboczego i synchronizowane między urządzeniami.",
@@ -1512,126 +1559,30 @@
 		"Zoom in — scroll wheel up also works.": "Powiększ — kółko myszy w górę też działa.",
 		"Zoom out": "Pomniejsz",
 		"Zoom out — scroll wheel down also works.": "Pomniejsz — kółko myszy w dół też działa.",
-		"_%n attachment_::_{count} attachments_": [
-			"%n załącznik",
-			"%n załączniki",
-			"%n załączników"
-		],
-		"_%n booking (including planned and deleted drafts)_::_{count} bookings (including planned and deleted drafts)_": [
-			"%n księgowanie (w tym zaplanowane i usunięte szkice)",
-			"%n księgowania (w tym zaplanowane i usunięte szkice)",
-			"%n księgowań (w tym zaplanowane i usunięte szkice)"
-		],
-		"_%n booking falls into this date range. Pick a calendar month to focus one month._::_{count} bookings fall into this date range. Pick a calendar month to focus one month._": [
-			"%n księgowanie mieści się w tym zakresie dat. Wybierz miesiąc kalendarzowy, aby skupić się na jednym miesiącu.",
-			"%n księgowania mieszczą się w tym zakresie dat. Wybierz miesiąc kalendarzowy, aby skupić się na jednym miesiącu.",
-			"%n księgowań mieści się w tym zakresie dat. Wybierz miesiąc kalendarzowy, aby skupić się na jednym miesiącu."
-		],
-		"_%n closed month_::_{count} closed months_": [
-			"%n zamknięty miesiąc",
-			"%n zamknięte miesiące",
-			"%n zamkniętych miesięcy"
-		],
-		"_%n occurrence skipped — the month is closed._::_{count} occurrences skipped — the month is closed._": [
-			"Pominięto %n wystąpienie — miesiąc jest zamknięty.",
-			"Pominięto %n wystąpienia — miesiąc jest zamknięty.",
-			"Pominięto %n wystąpień — miesiąc jest zamknięty."
-		],
-		"_%n private workspace (names hidden from administrators who are not members)_::_%n private workspaces (names hidden from administrators who are not members)_": [
-			"%n prywatna przestrzeń robocza (nazwy ukryte przed administratorami niebędącymi członkami)",
-			"%n prywatne przestrzenie robocze (nazwy ukryte przed administratorami niebędącymi członkami)",
-			"%n prywatnych przestrzeni roboczych (nazwy ukryte przed administratorami niebędącymi członkami)"
-		],
-		"_%n rule needed attention._::_{count} rules needed attention._": [
-			"%n reguła wymagała uwagi.",
-			"%n reguły wymagały uwagi.",
-			"%n reguł wymagało uwagi."
-		],
-		"_%n uncategorized expense remains without a category. It counts toward the total but not toward any budget._::_%n uncategorized expenses remain without a category. They count toward the total but not toward any budget._": [
-			"%n nieskategoryzowany wydatek pozostaje bez kategorii. Wlicza się do sumy, ale nie do żadnego budżetu.",
-			"%n nieskategoryzowane wydatki pozostają bez kategorii. Wliczają się do sumy, ale nie do żadnego budżetu.",
-			"%n nieskategoryzowanych wydatków pozostaje bez kategorii. Wliczają się do sumy, ale nie do żadnego budżetu."
-		],
-		"_%n uncategorized expense remains without a category._::_%n uncategorized expenses remain without a category._": [
-			"%n nieskategoryzowany wydatek pozostaje bez kategorii.",
-			"%n nieskategoryzowane wydatki pozostają bez kategorii.",
-			"%n nieskategoryzowanych wydatków pozostaje bez kategorii."
-		],
-		"_%n workspace visible_::_%n workspaces visible_": [
-			"%n widoczny obszar roboczy",
-			"%n widoczne obszary robocze",
-			"%n widocznych obszarów roboczych"
-		],
-		"_(1 env-bound value emptied)_::_(%n env-bound values emptied)_": [
-			"(1 opróżniona wartość związana z instancją)",
-			"(%n opróżnione wartości związane z instancją)",
-			"(%n opróżnionych wartości związanych z instancją)"
-		],
-		"_(1 filtered)_::_(%n filtered)_": [
-			"(1 odfiltrowane)",
-			"(%n odfiltrowane)",
-			"(%n odfiltrowanych)"
-		],
-		"_(1 secret redacted)_::_(%n secrets redacted)_": [
-			"(1 ukryty sekret)",
-			"(%n ukryte sekrety)",
-			"(%n ukrytych sekretów)"
-		],
-		"_(1 unresolved ref)_::_(%n unresolved refs)_": [
-			"(1 nierozwiązane odwołanie)",
-			"(%n nierozwiązane odwołania)",
-			"(%n nierozwiązanych odwołań)"
-		],
-		"_1 reference unresolved — see the groups below._::_%n references unresolved — see the groups below._": [
-			"Nierozwiązano 1 odwołanie — zobacz grupy poniżej.",
-			"Nierozwiązano %n odwołania — zobacz grupy poniżej.",
-			"Nierozwiązano %n odwołań — zobacz grupy poniżej."
-		],
-		"_1 row needs a value on this instance_::_%n rows need a value on this instance_": [
-			"1 wiersz wymaga wartości na tej instancji",
-			"%n wiersze wymagają wartości na tej instancji",
-			"%n wierszy wymaga wartości na tej instancji"
-		],
-		"_1 row skipped._::_%n rows skipped._": [
-			"Pominięto 1 wiersz.",
-			"Pominięto %n wiersze.",
-			"Pominięto %n wierszy."
-		],
-		"_Added %n entry across {rules} rules._::_Added {count} entries across {rules} rules._": [
-			"Dodano %n wpis w ramach {rules} reguł.",
-			"Dodano %n wpisy w ramach {rules} reguł.",
-			"Dodano %n wpisów w ramach {rules} reguł."
-		],
-		"_Imported %n transaction successfully._::_Imported {count} transactions successfully._": [
-			"Pomyślnie zaimportowano %n transakcję.",
-			"Pomyślnie zaimportowano %n transakcje.",
-			"Pomyślnie zaimportowano %n transakcji."
-		],
-		"_Imported %n transaction. Skipped {skipped} duplicates._::_Imported {created} transactions. Skipped {skipped} duplicates._": [
-			"Zaimportowano %n transakcję. Pominięto {skipped} duplikatów.",
-			"Zaimportowano %n transakcje. Pominięto {skipped} duplikatów.",
-			"Zaimportowano %n transakcji. Pominięto {skipped} duplikatów."
-		],
-		"_Validation failed: %n invalid row. First error: {error}_::_Validation failed: {count} invalid rows. First error: {error}_": [
-			"Walidacja nie powiodła się: %n nieprawidłowy wiersz. Pierwszy błąd: {error}",
-			"Walidacja nie powiodła się: %n nieprawidłowe wiersze. Pierwszy błąd: {error}",
-			"Walidacja nie powiodła się: %n nieprawidłowych wierszy. Pierwszy błąd: {error}"
-		],
-		"_Validation passed. %n row is ready to import._::_Validation passed. {count} rows are ready to import._": [
-			"Walidacja powiodła się. %n wiersz jest gotowy do importu.",
-			"Walidacja powiodła się. %n wiersze są gotowe do importu.",
-			"Walidacja powiodła się. %n wierszy jest gotowych do importu."
-		],
-		"_Validation passed. %n row ready; {skipped} duplicates will be skipped._::_Validation passed. {count} rows ready; {skipped} duplicates will be skipped._": [
-			"Walidacja powiodła się. %n wiersz gotowy; {skipped} duplikatów zostanie pominiętych.",
-			"Walidacja powiodła się. %n wiersze gotowe; {skipped} duplikatów zostanie pominiętych.",
-			"Walidacja powiodła się. %n wierszy gotowych; {skipped} duplikatów zostanie pominiętych."
-		],
-		"_Warning: 1 row will be permanently deleted, then the file data is loaded._::_Warning: %n rows will be permanently deleted, then the file data is loaded._": [
-			"Ostrzeżenie: 1 wiersz zostanie trwale usunięty, a następnie dane z pliku zostaną wczytane.",
-			"Ostrzeżenie: %n wiersze zostaną trwale usunięte, a następnie dane z pliku zostaną wczytane.",
-			"Ostrzeżenie: %n wierszy zostanie trwale usuniętych, a następnie dane z pliku zostaną wczytane."
-		],
+		"_%n attachment_::_{count} attachments_": ["%n załącznik","%n załączniki","%n załączników"],
+		"_%n booking (including planned and deleted drafts)_::_{count} bookings (including planned and deleted drafts)_": ["%n księgowanie (w tym zaplanowane i usunięte szkice)","%n księgowania (w tym zaplanowane i usunięte szkice)","%n księgowań (w tym zaplanowane i usunięte szkice)"],
+		"_%n booking falls into this date range. Pick a calendar month to focus one month._::_{count} bookings fall into this date range. Pick a calendar month to focus one month._": ["%n księgowanie mieści się w tym zakresie dat. Wybierz miesiąc kalendarzowy, aby skupić się na jednym miesiącu.","%n księgowania mieszczą się w tym zakresie dat. Wybierz miesiąc kalendarzowy, aby skupić się na jednym miesiącu.","%n księgowań mieści się w tym zakresie dat. Wybierz miesiąc kalendarzowy, aby skupić się na jednym miesiącu."],
+		"_%n closed month_::_{count} closed months_": ["%n zamknięty miesiąc","%n zamknięte miesiące","%n zamkniętych miesięcy"],
+		"_%n occurrence skipped — the month is closed._::_{count} occurrences skipped — the month is closed._": ["Pominięto %n wystąpienie — miesiąc jest zamknięty.","Pominięto %n wystąpienia — miesiąc jest zamknięty.","Pominięto %n wystąpień — miesiąc jest zamknięty."],
+		"_%n private workspace (names hidden from administrators who are not members)_::_%n private workspaces (names hidden from administrators who are not members)_": ["%n prywatna przestrzeń robocza (nazwy ukryte przed administratorami niebędącymi członkami)","%n prywatne przestrzenie robocze (nazwy ukryte przed administratorami niebędącymi członkami)","%n prywatnych przestrzeni roboczych (nazwy ukryte przed administratorami niebędącymi członkami)"],
+		"_%n rule needed attention._::_{count} rules needed attention._": ["%n reguła wymagała uwagi.","%n reguły wymagały uwagi.","%n reguł wymagało uwagi."],
+		"_%n uncategorized expense remains without a category. It counts toward the total but not toward any budget._::_%n uncategorized expenses remain without a category. They count toward the total but not toward any budget._": ["%n nieskategoryzowany wydatek pozostaje bez kategorii. Wlicza się do sumy, ale nie do żadnego budżetu.","%n nieskategoryzowane wydatki pozostają bez kategorii. Wliczają się do sumy, ale nie do żadnego budżetu.","%n nieskategoryzowanych wydatków pozostaje bez kategorii. Wliczają się do sumy, ale nie do żadnego budżetu."],
+		"_%n uncategorized expense remains without a category._::_%n uncategorized expenses remain without a category._": ["%n nieskategoryzowany wydatek pozostaje bez kategorii.","%n nieskategoryzowane wydatki pozostają bez kategorii.","%n nieskategoryzowanych wydatków pozostaje bez kategorii."],
+		"_%n workspace visible_::_%n workspaces visible_": ["%n widoczny obszar roboczy","%n widoczne obszary robocze","%n widocznych obszarów roboczych"],
+		"_(1 env-bound value emptied)_::_(%n env-bound values emptied)_": ["(1 opróżniona wartość związana z instancją)","(%n opróżnione wartości związane z instancją)","(%n opróżnionych wartości związanych z instancją)"],
+		"_(1 filtered)_::_(%n filtered)_": ["(1 odfiltrowane)","(%n odfiltrowane)","(%n odfiltrowanych)"],
+		"_(1 secret redacted)_::_(%n secrets redacted)_": ["(1 ukryty sekret)","(%n ukryte sekrety)","(%n ukrytych sekretów)"],
+		"_(1 unresolved ref)_::_(%n unresolved refs)_": ["(1 nierozwiązane odwołanie)","(%n nierozwiązane odwołania)","(%n nierozwiązanych odwołań)"],
+		"_1 reference unresolved — see the groups below._::_%n references unresolved — see the groups below._": ["Nierozwiązano 1 odwołanie — zobacz grupy poniżej.","Nierozwiązano %n odwołania — zobacz grupy poniżej.","Nierozwiązano %n odwołań — zobacz grupy poniżej."],
+		"_1 row needs a value on this instance_::_%n rows need a value on this instance_": ["1 wiersz wymaga wartości na tej instancji","%n wiersze wymagają wartości na tej instancji","%n wierszy wymaga wartości na tej instancji"],
+		"_1 row skipped._::_%n rows skipped._": ["Pominięto 1 wiersz.","Pominięto %n wiersze.","Pominięto %n wierszy."],
+		"_Added %n entry across {rules} rules._::_Added {count} entries across {rules} rules._": ["Dodano %n wpis w ramach {rules} reguł.","Dodano %n wpisy w ramach {rules} reguł.","Dodano %n wpisów w ramach {rules} reguł."],
+		"_Imported %n transaction successfully._::_Imported {count} transactions successfully._": ["Pomyślnie zaimportowano %n transakcję.","Pomyślnie zaimportowano %n transakcje.","Pomyślnie zaimportowano %n transakcji."],
+		"_Imported %n transaction. Skipped {skipped} duplicates._::_Imported {created} transactions. Skipped {skipped} duplicates._": ["Zaimportowano %n transakcję. Pominięto {skipped} duplikatów.","Zaimportowano %n transakcje. Pominięto {skipped} duplikatów.","Zaimportowano %n transakcji. Pominięto {skipped} duplikatów."],
+		"_Validation failed: %n invalid row. First error: {error}_::_Validation failed: {count} invalid rows. First error: {error}_": ["Walidacja nie powiodła się: %n nieprawidłowy wiersz. Pierwszy błąd: {error}","Walidacja nie powiodła się: %n nieprawidłowe wiersze. Pierwszy błąd: {error}","Walidacja nie powiodła się: %n nieprawidłowych wierszy. Pierwszy błąd: {error}"],
+		"_Validation passed. %n row is ready to import._::_Validation passed. {count} rows are ready to import._": ["Walidacja powiodła się. %n wiersz jest gotowy do importu.","Walidacja powiodła się. %n wiersze są gotowe do importu.","Walidacja powiodła się. %n wierszy jest gotowych do importu."],
+		"_Validation passed. %n row ready; {skipped} duplicates will be skipped._::_Validation passed. {count} rows ready; {skipped} duplicates will be skipped._": ["Walidacja powiodła się. %n wiersz gotowy; {skipped} duplikatów zostanie pominiętych.","Walidacja powiodła się. %n wiersze gotowe; {skipped} duplikatów zostanie pominiętych.","Walidacja powiodła się. %n wierszy gotowych; {skipped} duplikatów zostanie pominiętych."],
+		"_Warning: 1 row will be permanently deleted, then the file data is loaded._::_Warning: %n rows will be permanently deleted, then the file data is loaded._": ["Ostrzeżenie: 1 wiersz zostanie trwale usunięty, a następnie dane z pliku zostaną wczytane.","Ostrzeżenie: %n wiersze zostaną trwale usunięte, a następnie dane z pliku zostaną wczytane.","Ostrzeżenie: %n wierszy zostanie trwale usuniętych, a następnie dane z pliku zostaną wczytane."],
 		"add and update; nothing is deleted": "dodaj i zaktualizuj; nic nie jest usuwane",
 		"also recognised — for example “Expenses” and “Income”, “Ausgaben” and “Einnahmen”, or “Debit” and “Credit”, with a value in only one of them per row. A minus sign on the expense column is fine.": "również rozpoznawane — na przykład „Expenses” i „Income”, „Ausgaben” i „Einnahmen” albo „Debit” i „Credit”, z wartością tylko w jednej z nich w wierszu. Znak minus w kolumnie wydatków jest dopuszczalny.",
 		"amount, value, betrag (comma, semicolon, or tab-separated files are supported)": "amount, value, betrag (obsługiwane są pliki rozdzielane przecinkiem, średnikiem lub tabulatorem)",
@@ -1656,6 +1607,7 @@
 		"more": "więcej",
 		"new": "nowa",
 		"or drag and drop here": "albo przeciągnij i upuść tutaj",
+		"or drag and drop the .nctransfer file here": "or drag and drop the .nctransfer file here",
 		"removed from the list": "usunięto z listy",
 		"savings transfer": "oszczędności",
 		"set it on this instance": "ustaw je na tej instancji",
@@ -1663,6 +1615,8 @@
 		"unchanged": "bez zmian",
 		"undo via snapshot": "cofnij przez migawka",
 		"will be skipped": "zostanie pominięte",
+		"{amount} after booked savings transfers ({contributions} paid in)": "{amount} after booked savings transfers ({contributions} paid in)",
+		"{amount} since {date}": "{amount} since {date}",
 		"{count} attachments": "{count} załączniki",
 		"{count} attachments added.": "Dodano {count} załączników.",
 		"{count} bookings": "{count} księgowania",
@@ -1696,16 +1650,8 @@
 		"%n settings": "%n ustawienia",
 		"1 row": "1 wiersz",
 		"%n rows": "%n wiersze",
-		"_1 row_::_%n rows_": [
-			"1 wiersz",
-			"%n wiersze",
-			"%n wierszy"
-		],
-		"_1 setting_::_%n settings_": [
-			"1 ustawienie",
-			"%n ustawienia",
-			"%n ustawień"
-		],
+		"_1 row_::_%n rows_": ["1 wiersz","%n wiersze","%n wierszy"],
+		"_1 setting_::_%n settings_": ["1 ustawienie","%n ustawienia","%n ustawień"],
 		"This will update %1$s and %2$s — nothing is deleted.": "Spowoduje to aktualizację %1$s i %2$s — nic nie zostanie usunięte.",
 		"Import applied. %1$s and %2$s written.": "Import zastosowany. Zapisano %1$s i %2$s.",
 		"AI access (MCP)": "Dostęp do AI (MCP)",

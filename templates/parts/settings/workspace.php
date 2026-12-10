@@ -135,6 +135,51 @@ $bcHtmlLang = $bcHtmlLang ?? (string)(($_['clientHints']['htmlLang'] ?? null) ?:
 					</label>
 				</div>
 			</fieldset>
+			<fieldset class="bc-fieldset bc-fieldset--mode-group bc-field--full-width" data-bc-fire-fieldset>
+				<legend class="bc-fieldset__legend"><?php p($l->t('Financial independence (FIRE) — optional')); ?></legend>
+				<p class="bc-field__hint bc-field__hint--block"><?php p($l->t('A rough freedom meter for the dashboard: your FI number is annual spending divided by the withdrawal rate. An estimate for motivation, not financial advice. Off by default.')); ?></p>
+				<label class="bc-field bc-field--boolean">
+					<span class="bc-boolean-control">
+						<input type="checkbox" name="fireModeEnabled" value="1" <?php p($canManage ? '' : 'disabled'); ?>>
+						<span class="bc-boolean-control__text"><?php p($l->t('Show my FIRE number on the dashboard')); ?></span>
+					</span>
+				</label>
+				<div class="bc-form-grid" data-bc-fire-fields hidden>
+					<label class="bc-field">
+						<span class="bc-field__label"><?php p($l->t('Withdrawal rate (%%)')); ?></span>
+						<input type="text" inputmode="decimal" name="fireWithdrawalRatePercent" class="bc-input" <?php p($canManage ? '' : 'disabled'); ?> aria-describedby="bc-fire-withdrawal-hint">
+						<span id="bc-fire-withdrawal-hint" class="bc-field__hint"><?php p($l->t('Often 4%%. FI number = annual spending ÷ this rate.')); ?></span>
+					</label>
+					<label class="bc-field">
+						<span class="bc-field__label"><?php p($l->t('Expected return (%%)')); ?></span>
+						<input type="text" inputmode="decimal" name="fireExpectedReturnPercent" class="bc-input" <?php p($canManage ? '' : 'disabled'); ?> aria-describedby="bc-fire-return-hint">
+						<span id="bc-fire-return-hint" class="bc-field__hint"><?php p($l->t('Your assumption for invested money, before inflation. Often 7%%.')); ?></span>
+					</label>
+					<label class="bc-field">
+						<span class="bc-field__label"><?php p($l->t('Already invested (optional)')); ?></span>
+						<input type="text" inputmode="decimal" name="fireInvestedAmount" class="bc-input" <?php p($canManage ? '' : 'disabled'); ?> aria-describedby="bc-fire-invested-hint">
+						<span id="bc-fire-invested-hint" class="bc-field__hint"><?php p($l->t('What you have saved/invested towards independence. Leave empty to skip progress.')); ?></span>
+					</label>
+					<label class="bc-field">
+						<span class="bc-field__label"><?php p($l->t('Annual spending (optional)')); ?></span>
+						<input type="text" inputmode="decimal" name="fireAnnualSpendingOverrideAmount" class="bc-input" <?php p($canManage ? '' : 'disabled'); ?> aria-describedby="bc-fire-spending-hint">
+						<span id="bc-fire-spending-hint" class="bc-field__hint"><?php p($l->t('Leave empty to use your actual spending of the last 12 months.')); ?></span>
+					</label>
+					<label class="bc-field">
+						<span class="bc-field__label"><?php p($l->t('Coast horizon in years (optional)')); ?></span>
+						<input type="number" min="1" max="60" step="1" inputmode="numeric" name="fireCoastHorizonYears" class="bc-input" <?php p($canManage ? '' : 'disabled'); ?> aria-describedby="bc-fire-coast-hint">
+						<span id="bc-fire-coast-hint" class="bc-field__hint"><?php p($l->t('Years until you stop adding money. Leave empty to hide Coast FIRE.')); ?></span>
+					</label>
+					<div class="bc-field bc-field--full-width">
+						<span class="bc-field__label" id="bc-fire-excluded-label"><?php p($l->t('Categories to leave out of FIRE')); ?></span>
+						<div data-bc-fire-excluded role="group" aria-labelledby="bc-fire-excluded-label">
+							<p class="bc-field__hint"><?php p($l->t('Loading categories…')); ?></p>
+						</div>
+						<span class="bc-field__hint" id="bc-fire-excluded-hint"><?php p($l->t('Costs of earning — like a side-business tax — are not living costs. Tick them here and they stop inflating your FI number.')); ?></span>
+					</div>
+				</div>
+				<p class="bc-field__hint bc-field__hint--block"><?php p($l->t('Saving a new invested amount while FIRE is on records a dated snapshot for your progress history.')); ?></p>
+			</fieldset>
 		<?php else: ?>
 			<fieldset class="bc-fieldset bc-fieldset--mode-group bc-field--full-width">
 				<legend class="bc-fieldset__legend"><?php p($l->t('Project period')); ?></legend>

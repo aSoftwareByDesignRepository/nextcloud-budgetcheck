@@ -28,6 +28,7 @@ final class SchemaTableCatalog
 		'bc_budgets',
 		'bc_categories',
 		'bc_category_rules',
+		'bc_fire_snapshots',
 		'bc_idempotency',
 		'bc_monthly_snapshots',
 		'bc_payees',

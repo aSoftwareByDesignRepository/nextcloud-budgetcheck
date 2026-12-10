@@ -105,6 +105,7 @@ class ApiController extends Controller
 		private ?\OCA\BudgetCheck\Service\AnalyticsService $analytics = null,
 		private ?\OCA\BudgetCheck\Service\AlertPreferencesService $alertPrefs = null,
 		private ?\OCA\BudgetCheck\Service\AlertDispatchService $alertDispatch = null,
+		private ?\OCA\BudgetCheck\Service\FireService $fire = null,
 	) {
 		parent::__construct($appName, $request);
 	}
@@ -1158,6 +1159,20 @@ class ApiController extends Controller
 			$workspaceId = $this->resolveWorkspaceId();
 			$this->rateLimit->assertAllowed($userId, 'analytics_read', 120, 300);
 			return ['forecast' => $this->analytics->monthForecast($workspaceId, $userId)];
+		});
+	}
+
+	#[NoAdminRequired]
+	#[NoCSRFRequired]
+	public function fireSummary(): JSONResponse
+	{
+		return $this->safe(function (string $userId): array {
+			$workspaceId = $this->resolveWorkspaceId();
+			$this->rateLimit->assertAllowed($userId, 'analytics_read', 120, 300);
+			if ($this->fire === null) {
+				throw new InternalErrorException();
+			}
+			return ['fire' => $this->fire->summary($workspaceId, $userId)];
 		});
 	}
 

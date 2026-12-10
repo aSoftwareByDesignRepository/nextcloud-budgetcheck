@@ -40,6 +40,7 @@ class WorkspaceDeletionService
 		'bc_idempotency',
 		'bc_workspace_members',
 		'bc_workspace_groups',
+		'bc_fire_snapshots',
 	];
 
 	public function __construct(

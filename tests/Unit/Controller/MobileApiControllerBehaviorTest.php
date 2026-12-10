@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace OCA\BudgetCheck\Tests\Unit\Controller;
 
 use OCA\BudgetCheck\Controller\MobileApiController;
+use OCA\BudgetCheck\Exception\AccessDeniedException;
+use OCA\BudgetCheck\Service\FireService;
 use OCA\BudgetCheck\Service\AccessControlService;
 use OCA\BudgetCheck\Service\BookingStatusService;
 use OCA\BudgetCheck\Service\CategoryService;
@@ -307,6 +309,116 @@ final class MobileApiControllerBehaviorTest extends TestCase
 		self::assertTrue($data['workspace']['isFavorite']);
 		self::assertTrue($data['workspace']['capabilities']['canManagePrivacy']);
 		self::assertFalse($data['workspace']['capabilities']['canAssignGroups']);
+	}
+
+	/** Tracker NN-FT-03: mobile fire-summary is member-gated, capability dynamic. */
+	public function testFireSummaryReturnsServerSummaryForMember(): void
+	{
+		$this->access->method('currentUserId')->willReturn('alice');
+		$workspaces = $this->createMock(WorkspaceService::class);
+		$workspaces->method('getForUser')->willReturn(['id' => 9, 'type' => 'household']);
+		$fire = $this->createMock(FireService::class);
+		$fire->method('summary')->with(9, 'alice')->willReturn(['enabled' => true, 'history' => []]);
+		$controller = $this->controllerWithFire($workspaces, $fire);
+
+		$response = $controller->fireSummary(9);
+		self::assertSame(Http::STATUS_OK, $response->getStatus());
+		self::assertTrue($response->getData()['fire']['enabled']);
+	}
+
+	public function testFireSummaryDeniedForNonMemberNeverCallsService(): void
+	{
+		$this->access->method('currentUserId')->willReturn('alice');
+		$workspaces = $this->createMock(WorkspaceService::class);
+		$workspaces->method('getForUser')->willThrowException(new AccessDeniedException());
+		$fire = $this->createMock(FireService::class);
+		$fire->expects(self::never())->method('summary');
+		$controller = $this->controllerWithFire($workspaces, $fire);
+
+		$response = $controller->fireSummary(9);
+		self::assertSame(Http::STATUS_FORBIDDEN, $response->getStatus());
+	}
+
+	public function testBootstrapFireSummaryCapabilityFollowsWiring(): void
+	{
+		$this->access->method('currentUserId')->willReturn('alice');
+		$workspaces = $this->createMock(WorkspaceService::class);
+
+		$unwired = $this->controller->bootstrap();
+		self::assertFalse($unwired->getData()['capabilities']['fireSummary']);
+
+		$wired = $this->controllerWithFire($workspaces, $this->createMock(FireService::class))->bootstrap();
+		self::assertTrue($wired->getData()['capabilities']['fireSummary']);
+	}
+
+	public function testUpdateWorkspaceForwardsFireInvestedMinorOnly(): void
+	{
+		$this->access->method('currentUserId')->willReturn('alice');
+		$this->access->method('favoriteWorkspaceIds')->with('alice')->willReturn([]);
+		$this->request->method('getHeader')->willReturnCallback(
+			static function (string $name): string {
+				if (strcasecmp($name, 'Authorization') === 0) {
+					return 'Basic ' . base64_encode('alice:app-password');
+				}
+				return '';
+			}
+		);
+		$this->request->method('getParam')->willReturn(null);
+		$this->request->method('getParams')->willReturn(['fireInvestedMinor' => 26_000_000]);
+
+		$workspaces = $this->createMock(WorkspaceService::class);
+		$workspaces->expects(self::once())
+			->method('updateWorkspace')
+			->with(9, 'alice', self::callback(static function (array $payload): bool {
+				return ($payload['fireInvestedMinor'] ?? null) === 26_000_000
+					&& count($payload) === 1;
+			}))
+			->willReturn([
+				'id' => 9,
+				'name' => 'Home',
+				'type' => 'household',
+				'privacyMode' => 'standard',
+				'role' => 'manager',
+				'currencyCode' => 'EUR',
+				'currencyDecimals' => 2,
+				'timezone' => 'Europe/Berlin',
+				'capabilities' => [
+					'canManagePrivacy' => false,
+					'canAssignGroups' => false,
+				],
+			]);
+		$controller = $this->controllerWithFire($workspaces, $this->createMock(FireService::class));
+
+		$response = $controller->updateWorkspace(9);
+		self::assertSame(Http::STATUS_OK, $response->getStatus());
+		self::assertTrue($response->getData()['ok']);
+	}
+
+	private function controllerWithFire(WorkspaceService $workspaces, FireService $fire): MobileApiController
+	{
+		$l10n = $this->createMock(IL10N::class);
+		$l10n->method('t')->willReturnCallback(static fn (string $s): string => $s);
+		return new MobileApiController(
+			$this->request,
+			$this->userSession,
+			$this->userManager,
+			$this->createMock(IProvider::class),
+			$this->access,
+			$workspaces,
+			$this->createMock(\OCA\BudgetCheck\Service\WorkspaceDeletionService::class),
+			$this->createMock(CategoryService::class),
+			$this->transactions,
+			$this->createMock(BookingStatusService::class),
+			$this->createMock(SummaryService::class),
+			$this->createMock(RecurringRuleService::class),
+			$this->createMock(MobileIdempotencyService::class),
+			$this->createMock(RateLimitService::class),
+			$this->createMock(TransactionAttachmentService::class),
+			$this->createMock(TransactionExportService::class),
+			$l10n,
+			$this->createMock(LoggerInterface::class),
+			fire: $fire,
+		);
 	}
 
 	public function testDeleteWorkspaceRequiresConfirmNameAndCallsDeletionService(): void

@@ -359,6 +359,9 @@ final class ApiControllerInvokeCoverageTest extends TestCase
 		$alertDispatch = $this->createMock(\OCA\BudgetCheck\Service\AlertDispatchService::class);
 		$alertDispatch->method('listForUser')->willReturn([]);
 
+		$fire = $this->createMock(\OCA\BudgetCheck\Service\FireService::class);
+		$fire->method('summary')->willReturn(['enabled' => false]);
+
 		$this->idempotency = $this->createMock(MobileIdempotencyService::class);
 
 		$this->controller = new ApiController(
@@ -395,6 +398,7 @@ final class ApiControllerInvokeCoverageTest extends TestCase
 			$analytics,
 			$alertPrefs,
 			$alertDispatch,
+			$fire,
 		);
 	}
 
@@ -709,6 +713,8 @@ final class ApiControllerInvokeCoverageTest extends TestCase
 		$invoked[] = 'topPayees';
 		$this->assertOk($this->controller->monthForecast(), 'monthForecast');
 		$invoked[] = 'monthForecast';
+		$this->assertOk($this->controller->fireSummary(), 'fireSummary');
+		$invoked[] = 'fireSummary';
 		$this->assertOk($this->controller->listAlerts(7), 'listAlerts');
 		$invoked[] = 'listAlerts';
 		$this->assertOk($this->controller->getAlertPreferences(7), 'getAlertPreferences');
@@ -858,6 +864,8 @@ final class ApiControllerInvokeCoverageTest extends TestCase
 		}
 		$alertDispatch = $this->createMock(\OCA\BudgetCheck\Service\AlertDispatchService::class);
 		$alertDispatch->method('listForUser')->willReturnCallback($deny);
+		$fire = $this->createMock(\OCA\BudgetCheck\Service\FireService::class);
+		$fire->method('summary')->willReturnCallback($deny);
 
 		return new ApiController(
 			'budgetcheck',
@@ -902,6 +910,7 @@ final class ApiControllerInvokeCoverageTest extends TestCase
 			$analytics,
 			$alertPrefs,
 			$alertDispatch,
+			$fire,
 		);
 	}
 
@@ -1062,6 +1071,8 @@ final class ApiControllerInvokeCoverageTest extends TestCase
 		$this->assertForbidden($c->yearlyCategoryCompare(), 'yearlyCategoryCompare');
 		$this->params = ['workspaceId' => 7];
 		$this->assertForbidden($c->projectPeriodSummary(), 'projectPeriodSummary');
+		$this->params = ['workspaceId' => 7];
+		$this->assertForbidden($c->fireSummary(), 'fireSummary');
 		$this->params = ['workspaceId' => 7];
 		$this->assertForbidden($c->listBookingStatuses(), 'listBookingStatuses');
 		$this->params = ['workspaceId' => 7];
