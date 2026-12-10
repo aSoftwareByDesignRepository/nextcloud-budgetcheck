@@ -55,6 +55,7 @@ use OCP\INavigationManager;
 use OCP\L10N\IFactory;
 use OCP\Group\Events\GroupDeletedEvent;
 use OCP\User\Events\UserDeletedEvent;
+use OCA\BudgetCheck\Repair\VerifyDeployedTree;
 
 /**
  * BudgetCheck application bootstrap.
@@ -80,6 +81,9 @@ class Application extends App implements IBootstrap
 
 	public function register(IRegistrationContext $context): void
 	{
+		$context->registerService(VerifyDeployedTree::class, function ($c): VerifyDeployedTree {
+			return new VerifyDeployedTree();
+		});
 		// --- Cross-cutting access middleware --------------------------------
 		$context->registerService(AccessControlService::class, function ($c): AccessControlService {
 			return new AccessControlService(

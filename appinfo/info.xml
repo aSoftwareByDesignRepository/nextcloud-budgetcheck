@@ -277,6 +277,7 @@ Vi forbedrer denne appen med bruk i praksis. Feilrapporter, friksjon og idéer h
 			<step>OCA\BudgetCheck\Repair\UninstallAgentTables</step>
 		</uninstall>
 		<pre-migration>
+			<step>OCA\BudgetCheck\Repair\VerifyDeployedTree</step>
 			<step>OCA\BudgetCheck\Repair\BackupBeforeUpdate</step>
 		</pre-migration>
 </repair-steps>
