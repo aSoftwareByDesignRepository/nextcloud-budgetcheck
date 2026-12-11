@@ -1803,7 +1803,26 @@
 		"Request could not be completed.": "请求无法完成。",
 		"Export could not be created.": "无法创建导出。",
 		"Revoke webhook endpoint?": "吊销 Webhook 端点？",
-		"Rotate token?": "轮换令牌？"
+		"Rotate token?": "轮换令牌？",
+		"Financial independence (FIRE)": "Financial independence (FIRE)",
+		"FIRE": "FIRE",
+		"Optional: your FIRE number on the dashboard. Enter your own target, or let spending calculate it. Off by default.": "Optional: your FIRE number on the dashboard. Enter your own target, or let spending calculate it. Off by default.",
+		"Your goal": "Your goal",
+		"My own FIRE number (optional)": "My own FIRE number (optional)",
+		"Already know your target? Enter it here — it replaces the calculated number everywhere. Leave empty to calculate it from your spending.": "Already know your target? Enter it here — it replaces the calculated number everywhere. Leave empty to calculate it from your spending.",
+		"Your money": "Your money",
+		"Assumptions": "Assumptions",
+		"Only needed for the calculated number and the years-to-go estimate.": "Only needed for the calculated number and the years-to-go estimate.",
+		"Save FIRE settings": "Save FIRE settings",
+		"Your FIRE settings live on their own page:": "Your FIRE settings live on their own page:",
+		"Your own FIRE number must be more than zero — or leave it empty to calculate it from your spending.": "Your own FIRE number must be more than zero — or leave it empty to calculate it from your spending.",
+		"FIRE settings saved.": "FIRE settings saved.",
+		"Your own FIRE number — the target you set yourself.": "Your own FIRE number — the target you set yourself.",
+		"Calculated from spending": "Calculated from spending",
+		"Not enough spending recorded yet. Log expenses for a few months — or set your own FIRE number in the FIRE settings.": "Not enough spending recorded yet. Log expenses for a few months — or set your own FIRE number in the FIRE settings.",
+		"You have reached your FIRE number. Congratulations — your goal is within your invested amount.": "You have reached your FIRE number. Congratulations — your goal is within your invested amount.",
+		"An estimate for motivation, not financial advice. Assumptions live in the FIRE settings.": "An estimate for motivation, not financial advice. Assumptions live in the FIRE settings.",
+		"Add what you have already invested in the FIRE settings to see your progress.": "Add what you have already invested in the FIRE settings to see your progress."
 	},
 	"pluralForm": "nplurals=1; plural=0;"
 }

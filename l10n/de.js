@@ -1804,6 +1804,25 @@ OC.L10N.register(
 	"Request could not be completed." : "Die Anfrage konnte nicht abgeschlossen werden.",
 	"Export could not be created." : "Der Export konnte nicht erstellt werden.",
 	"Revoke webhook endpoint?" : "Webhook-Endpunkt widerrufen?",
-	"Rotate token?" : "Token rotieren?"
+	"Rotate token?" : "Token rotieren?",
+	"Financial independence (FIRE)" : "Finanzielle Unabhängigkeit (FIRE)",
+	"FIRE" : "FIRE",
+	"Optional: your FIRE number on the dashboard. Enter your own target, or let spending calculate it. Off by default." : "Optional: Ihre FIRE-Zahl auf dem Dashboard. Geben Sie Ihr eigenes Ziel ein oder lassen Sie sie aus Ihren Ausgaben berechnen. Standardmäßig deaktiviert.",
+	"Your goal" : "Ihr Ziel",
+	"My own FIRE number (optional)" : "Meine eigene FIRE-Zahl (optional)",
+	"Already know your target? Enter it here — it replaces the calculated number everywhere. Leave empty to calculate it from your spending." : "Kennen Sie Ihr Ziel bereits? Geben Sie es hier ein — es ersetzt die berechnete Zahl überall. Lassen Sie das Feld leer, um sie aus Ihren Ausgaben berechnen zu lassen.",
+	"Your money" : "Ihr Geld",
+	"Assumptions" : "Annahmen",
+	"Only needed for the calculated number and the years-to-go estimate." : "Nur für die berechnete Zahl und die Schätzung der Zeit bis zum Ziel erforderlich.",
+	"Save FIRE settings" : "FIRE-Einstellungen speichern",
+	"Your FIRE settings live on their own page:" : "Ihre FIRE-Einstellungen haben eine eigene Seite:",
+	"Your own FIRE number must be more than zero — or leave it empty to calculate it from your spending." : "Ihre eigene FIRE-Zahl muss größer als null sein — oder lassen Sie das Feld leer, um sie aus Ihren Ausgaben berechnen zu lassen.",
+	"FIRE settings saved." : "FIRE-Einstellungen gespeichert.",
+	"Your own FIRE number — the target you set yourself." : "Ihre eigene FIRE-Zahl — das von Ihnen selbst festgelegte Ziel.",
+	"Calculated from spending" : "Aus Ausgaben berechnet",
+	"Not enough spending recorded yet. Log expenses for a few months — or set your own FIRE number in the FIRE settings." : "Noch nicht genug Ausgaben erfasst. Erfassen Sie einige Monate Ausgaben — oder legen Sie Ihre eigene FIRE-Zahl in den FIRE-Einstellungen fest.",
+	"You have reached your FIRE number. Congratulations — your goal is within your invested amount." : "Sie haben Ihre FIRE-Zahl erreicht. Herzlichen Glückwunsch — Ihr Ziel liegt innerhalb Ihres investierten Betrags.",
+	"An estimate for motivation, not financial advice. Assumptions live in the FIRE settings." : "Eine Schätzung zur Motivation, keine Finanzberatung. Die Annahmen finden Sie in den FIRE-Einstellungen.",
+	"Add what you have already invested in the FIRE settings to see your progress." : "Tragen Sie in den FIRE-Einstellungen ein, was Sie bereits investiert haben, um Ihren Fortschritt zu sehen."
 	}
 );

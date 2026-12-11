@@ -14,9 +14,25 @@ async function login(page, { username, password }) {
     }
     throw new Error('Login form not ready (Vue #login)')
   }
-  await userInput.fill(username)
-  await passInput.fill(password)
-  await page.locator('button[type="submit"], input[type="submit"]').first().click()
+  const submit = page.locator('button[type="submit"], input[type="submit"]').first()
+  // NC35 Vue mounts the login form after domcontentloaded with an empty model:
+  // filling before hydration gets clobbered on mount and the submit stays
+  // disabled forever. Fill, wait for the enabled submit, refill if clobbered.
+  for (let attempt = 0; attempt < 3; attempt++) {
+    await userInput.fill(username)
+    await passInput.fill(password)
+    try {
+      await page.waitForFunction(
+        (el) => !!el && !el.disabled,
+        await submit.elementHandle(),
+        { timeout: 10_000 },
+      )
+      break
+    } catch {
+      // Not enabled yet (hydration pending or fields clobbered) — refill.
+    }
+  }
+  await submit.click()
   await page.waitForURL((url) => !url.pathname.includes('/login'), { timeout: 30000 })
   await page.waitForLoadState('domcontentloaded')
 }

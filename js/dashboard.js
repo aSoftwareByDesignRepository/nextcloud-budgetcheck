@@ -483,13 +483,15 @@
 		const nodes = [];
 
 		if (fire.status === 'no_data') {
-			nodes.push(hint(t('budgetcheck', 'Not enough spending recorded yet. Log expenses for a few months — or set your annual spending in workspace settings.')));
+			nodes.push(hint(t('budgetcheck', 'Not enough spending recorded yet. Log expenses for a few months — or set your own FIRE number in the FIRE settings.')));
 			body.replaceChildren(...nodes);
 			return true;
 		}
 
 		nodes.push(C.createElement('p', { class: 'bc-fire__number', text: fmt(fire.fireNumber) }));
-		nodes.push(hint(t('budgetcheck', 'Your FIRE number: annual spending ÷ withdrawal rate. From then on, spending is covered by withdrawals.')));
+		nodes.push(hint(fire.fireNumberSource === 'yours'
+			? t('budgetcheck', 'Your own FIRE number — the target you set yourself.')
+			: t('budgetcheck', 'Your FIRE number: annual spending ÷ withdrawal rate. From then on, spending is covered by withdrawals.')));
 
 		if (fire.progressRatio !== null && fire.progressRatio !== undefined) {
 			const pct = Math.round(fire.progressRatio * 100);
@@ -511,16 +513,24 @@
 			nodes.push(row(t('budgetcheck', 'Already invested'), pct + '%'));
 			nodes.push(track);
 		} else {
-			nodes.push(hint(t('budgetcheck', 'Add what you have already invested in workspace settings to see your progress.')));
+			nodes.push(hint(t('budgetcheck', 'Add what you have already invested in the FIRE settings to see your progress.')));
 		}
 
 		if (fire.status === 'reached') {
-			nodes.push(hint(t('budgetcheck', 'You have reached your FIRE number. Congratulations — your spending is covered at your withdrawal rate.')));
+			nodes.push(C.createElement('p', {
+				class: 'bc-fire__years',
+				text: t('budgetcheck', 'You have reached your FIRE number. Congratulations — your goal is within your invested amount.'),
+			}));
 		} else if (fire.status === 'never') {
 			nodes.push(hint(t('budgetcheck', 'At your current pace you spend what you earn. Save a little each month and this turns into years.')));
 		} else if (fire.yearsToFi !== null && fire.yearsToFi !== undefined) {
 			const years = Number(fire.yearsToFi).toLocaleString(Ws.htmlLang || 'en', { maximumFractionDigits: 1 });
-			nodes.push(hint(t('budgetcheck', 'About {years} years to go at your current saving pace.').replace('{years}', years)));
+			// Years-to-FIRE is the card's motivating verdict — hero-adjacent
+			// hierarchy, not a footnote (Bachus parity with the mobile card).
+			nodes.push(C.createElement('p', {
+				class: 'bc-fire__years',
+				text: t('budgetcheck', 'About {years} years to go at your current saving pace.').replace('{years}', years),
+			}));
 		}
 
 		nodes.push(row(
@@ -529,6 +539,9 @@
 				: t('budgetcheck', 'Annual spending (last 12 months)'),
 			fmt(fire.annualSpending),
 		));
+		if (fire.fireNumberSource === 'yours' && fire.calculatedFireNumber && fire.calculatedFireNumber.minor > 0) {
+			nodes.push(row(t('budgetcheck', 'Calculated from spending'), fmt(fire.calculatedFireNumber)));
+		}
 		nodes.push(row(t('budgetcheck', 'You save per month'), fmt(fire.monthlySavings)));
 		if (fire.savingsRateRatio !== null && fire.savingsRateRatio !== undefined) {
 			nodes.push(row(t('budgetcheck', 'Savings rate'), Math.round(fire.savingsRateRatio * 100) + '%'));
@@ -588,12 +601,16 @@
 				.replace('{amount}', fmt(fire.excludedSpending))
 				.replace('{count}', String(fire.excludedCategoryCount))));
 		}
-		nodes.push(hint(t('budgetcheck', 'An estimate for motivation, not financial advice. Assumptions live in workspace settings.')));
+		nodes.push(hint(t('budgetcheck', 'An estimate for motivation, not financial advice. Assumptions live in the FIRE settings.')));
 		if (Ws.canManage) {
+			// Deep-link straight to the FIRE settings page when the catalog
+			// emitted its URL (household); fall back to the generic settings
+			// landing only where it did not.
+			const fireSettingsUrl = Ws.urls?.settingsSections?.fire || '';
 			nodes.push(C.createElement('a', {
 				class: 'bc-inline-link',
-				href: '#',
-				attrs: { 'data-bc-link': 'settings' },
+				href: fireSettingsUrl || '#',
+				attrs: fireSettingsUrl ? {} : { 'data-bc-link': 'settings' },
 				text: t('budgetcheck', 'Adjust FIRE settings'),
 			}));
 		}

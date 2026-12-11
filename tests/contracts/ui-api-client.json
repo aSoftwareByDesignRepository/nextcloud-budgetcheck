@@ -38,11 +38,12 @@
       ],
       "web": [
         {
-          "file": "templates/parts/settings/workspace.php",
+          "file": "templates/parts/settings/fire.php",
           "needles": [
             "name=\"fireModeEnabled\"",
             "name=\"fireWithdrawalRatePercent\"",
             "name=\"fireExpectedReturnPercent\"",
+            "name=\"fireFireNumberAmount\"",
             "name=\"fireInvestedAmount\"",
             "name=\"fireAnnualSpendingOverrideAmount\"",
             "name=\"fireCoastHorizonYears\"",
@@ -57,6 +58,7 @@
             "payload.fireExpectedReturnBp",
             "payload.fireInvestedMinor",
             "payload.fireAnnualSpendingOverrideMinor",
+            "payload.fireNumberOverrideMinor",
             "payload.fireCoastHorizonYears",
             "payload.fireExcludedCategoryIds"
           ]
@@ -65,7 +67,9 @@
           "file": "js/dashboard.js",
           "needles": [
             "/apps/budgetcheck/api/fire-summary",
-            "renderFire"
+            "renderFire",
+            "fireNumberSource",
+            "yearsToFi"
           ]
         }
       ],
@@ -83,14 +87,19 @@
           "needles": [
             "fire.card",
             "fire.invested",
-            "fire.saveAmount"
+            "fire.saveAmount",
+            "fireNumberSource",
+            "fire.years",
+            "fire.calculated",
+            "fire.ownNumberHint"
           ]
         },
         {
           "file": "src/types.ts",
           "needles": [
             "fireSummary",
-            "FireSummary"
+            "FireSummary",
+            "fireNumberSource"
           ]
         }
       ]

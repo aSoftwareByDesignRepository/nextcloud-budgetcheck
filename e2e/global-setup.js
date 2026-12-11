@@ -30,12 +30,37 @@ module.exports = async function globalSetup() {
 	const browser = await chromium.launch({ headless: true });
 	const context = await browser.newContext();
 	const page = await context.newPage();
+	page.on('pageerror', (err) => console.warn(`[budgetcheck:e2e] login pageerror: ${String(err).slice(0, 300)}`));
+	page.on('console', (msg) => {
+		if (msg.type() === 'error') console.warn(`[budgetcheck:e2e] login console: ${msg.text().slice(0, 300)}`);
+	});
+	page.on('requestfailed', (req) => console.warn(`[budgetcheck:e2e] login reqfail: ${req.method()} ${req.url().slice(0, 120)} ${req.failure()?.errorText}`));
+	try {
+		const cdp = await context.newCDPSession(page);
+		await cdp.send('Network.enable');
+		cdp.on('Network.requestWillBeSent', (e) => {
+			if (e.request.method === 'POST') {
+				console.warn(`[budgetcheck:e2e] CDP POST ${e.request.url} wall=${new Date(e.wallTime * 1000).toISOString()} initiator=${JSON.stringify(e.initiator?.stack?.callFrames?.slice(0, 8) ?? e.initiator)}`);
+			}
+		});
+	} catch (err) {
+		console.warn(`[budgetcheck:e2e] CDP attach failed: ${err.message}`);
+	}
+	page.on('response', (res) => {
+		if (res.status() >= 400) console.warn(`[budgetcheck:e2e] login http${res.status()}: ${res.url().slice(0, 120)}`);
+	});
+	const dbgT0 = Date.now();
+	const dbg = (m) => console.log(`[budgetcheck:e2e] +${Date.now() - dbgT0}ms ${new Date().toISOString()} ${m}`);
 	await page.goto(loginUrl, { waitUntil: 'domcontentloaded' });
+	dbg('goto done');
+	console.log(`[budgetcheck:e2e] login target: ${page.url()} ua=${await page.evaluate(() => navigator.userAgent)}`);
+	console.log(`[budgetcheck:e2e] env: ${JSON.stringify(Object.fromEntries(Object.entries(process.env).filter(([k]) => /PLAYWRIGHT|PWTEST|HEADLESS|^CI$|CHROM/i.test(k))))} version=${browser.version()}`);
 
 	const accountField = page.locator('input#user, input[name="user"]').first();
 	const passwordField = page.locator('input#password, input[name="password"]').first();
 	try {
 		await accountField.waitFor({ state: 'visible', timeout: 30_000 });
+		dbg('account visible');
 	} catch (err) {
 		await browser.close();
 		// Credentials were provided — fail hard so CI cannot false-green.
@@ -56,18 +81,44 @@ module.exports = async function globalSetup() {
 				break;
 			}
 		}
-		await accountField.fill(agentUser);
-		await passwordField.fill(agentPass);
 		await submitButton.waitFor({ state: 'visible', timeout: 15000 });
-		if (await submitButton.isDisabled().catch(() => false)) {
-			await submitButton.waitFor({ state: 'attached' });
-			await page.waitForFunction(
-				(el) => el && !el.disabled,
-				await submitButton.elementHandle(),
-				{ timeout: 15000 },
-			).catch(() => {});
+		// NC35 Vue mounts the login form after domcontentloaded with an empty
+		// model: a pre-hydration fill is clobbered on mount and the submit
+		// stays disabled forever. Fill, wait for the enabled submit, refill
+		// if clobbered (same race + fix as tests/e2e/helpers/auth.js).
+		for (let fillAttempt = 0; fillAttempt < 3; fillAttempt++) {
+			await accountField.fill(agentUser);
+			dbg(`fillAttempt ${fillAttempt} user filled`);
+			await passwordField.fill(agentPass);
+			dbg(`fillAttempt ${fillAttempt} password filled`);
+			try {
+				await page.waitForFunction(
+					(el) => !!el && !el.disabled,
+					await submitButton.elementHandle(),
+					{ timeout: 10000 },
+				);
+				break;
+			} catch {
+				// Not enabled yet (hydration pending or fields clobbered) — refill.
+				const probe = await page.evaluate(() => ({
+					passLen: document.querySelector('input#password, input[name="password"]')?.value.length,
+					origin: location.origin,
+					href: location.href,
+					formAction: document.querySelector('form')?.action,
+					forms: document.querySelectorAll('form').length,
+					alerts: [...document.querySelectorAll('[role="alert"], .text-error, .error')].slice(0, 3).map((el) => el.textContent?.trim().slice(0, 120)),
+				})).catch(() => ({}));
+				console.warn(`[budgetcheck:e2e] login fill attempt ${fillAttempt}: userVal=${JSON.stringify(await accountField.inputValue().catch(() => '?'))} disabled=${await submitButton.isDisabled().catch(() => '?')} probe=${JSON.stringify(probe)}`);
+			}
 		}
-		await submitButton.click();
+		if (await submitButton.isDisabled().catch(() => false)) {
+			// NC35 login Vue keeps the submit disabled in some runner contexts
+			// despite retained values; submit the form element directly.
+			console.warn('[budgetcheck:e2e] login submit still disabled — requestSubmit() fallback');
+			await page.locator('form').first().evaluate((f) => f.requestSubmit());
+		} else {
+			await submitButton.click();
+		}
 		try {
 			await page.waitForURL((url) => !url.pathname.includes('/login'), { timeout: 30_000 });
 			loggedIn = true;

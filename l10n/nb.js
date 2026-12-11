@@ -1804,6 +1804,25 @@ OC.L10N.register(
 	"Request could not be completed." : "Forespørselen kunne ikke fullføres.",
 	"Export could not be created." : "Eksporten kunne ikke opprettes.",
 	"Revoke webhook endpoint?" : "Tilbakekall webhook-endepunktet?",
-	"Rotate token?" : "Roter tokenet?"
+	"Rotate token?" : "Roter tokenet?",
+	"Financial independence (FIRE)" : "Økonomisk uavhengighet (FIRE)",
+	"FIRE" : "FIRE",
+	"Optional: your FIRE number on the dashboard. Enter your own target, or let spending calculate it. Off by default." : "Valgfritt: ditt FIRE-tall på dashbordet. Angi ditt eget mål, eller la det beregnes ut fra utgiftene dine. Som standard deaktivert.",
+	"Your goal" : "Ditt mål",
+	"My own FIRE number (optional)" : "Mitt eget FIRE-tall (valgfritt)",
+	"Already know your target? Enter it here — it replaces the calculated number everywhere. Leave empty to calculate it from your spending." : "Kjenner du allerede målet ditt? Angi det her — det erstatter det beregnede tallet overalt. La feltet stå tomt for å beregne det ut fra utgiftene dine.",
+	"Your money" : "Dine penger",
+	"Assumptions" : "Forutsetninger",
+	"Only needed for the calculated number and the years-to-go estimate." : "Kun nødvendig for det beregnede tallet og estimatet for årene frem til målet.",
+	"Save FIRE settings" : "Lagre FIRE-innstillingene",
+	"Your FIRE settings live on their own page:" : "Dine FIRE-innstillinger har sin egen side:",
+	"Your own FIRE number must be more than zero — or leave it empty to calculate it from your spending." : "Ditt eget FIRE-tall må være større enn null — eller la feltet stå tomt for å beregne det ut fra utgiftene dine.",
+	"FIRE settings saved." : "FIRE-innstillingene er lagret.",
+	"Your own FIRE number — the target you set yourself." : "Ditt eget FIRE-tall — målet du selv har satt.",
+	"Calculated from spending" : "Beregnet ut fra utgifter",
+	"Not enough spending recorded yet. Log expenses for a few months — or set your own FIRE number in the FIRE settings." : "Det er ennå ikke registrert nok utgifter. Registrer utgifter i noen måneder — eller angi ditt eget FIRE-tall i FIRE-innstillingene.",
+	"You have reached your FIRE number. Congratulations — your goal is within your invested amount." : "Du har nådd FIRE-tallet ditt. Gratulerer — målet ditt er innenfor det investerte beløpet.",
+	"An estimate for motivation, not financial advice. Assumptions live in the FIRE settings." : "Et estimat for motivasjon, ikke økonomisk rådgivning. Forutsetningene finner du i FIRE-innstillingene.",
+	"Add what you have already invested in the FIRE settings to see your progress." : "Legg til det du allerede har investert i FIRE-innstillingene for å se fremdriften din."
 	}
 );

@@ -14,6 +14,7 @@ const ALL_SECTIONS = [
   'planning-view',
   'workspace',
   'tax',
+  'fire',
   'categories',
   'payees',
   'categorization-rules',
@@ -38,7 +39,7 @@ let resolvedWorkspace = null;
  */
 function visibleSections(type, canManage) {
   return ALL_SECTIONS.filter((section) => {
-    if (section === 'planning-view') return type === 'household';
+    if (section === 'planning-view' || section === 'fire') return type === 'household';
     if (section === 'budget-defaults') return type === 'household' && canManage;
     if (section === 'booking-statuses') return type === 'project';
     if (section === 'members' || section === 'recurring' || section === 'categorization-rules') return canManage;

@@ -75,6 +75,12 @@
 			return;
 		}
 
+		if (section === 'fire') {
+			hydrateFireForm();
+			wireFireForm();
+			return;
+		}
+
 		if (section === 'planning-view') {
 			await initSummaryViewPreferences();
 			return;
@@ -411,7 +417,6 @@
 			const specialsDefault = form.querySelector('input[name="includeSpecialsInTotalsDefault"]');
 			if (specialsDefault) specialsDefault.checked = !!Ws.workspace.includeSpecialsInTotalsDefault;
 			hydrateDefaultSavingsUi(form);
-			hydrateFireUi(form);
 		} else {
 			setVal(form, 'projectStartDate', Ws.workspace.projectStartDate ? String(Ws.workspace.projectStartDate) : '');
 			setVal(form, 'projectEndDate', Ws.workspace.projectEndDate ? String(Ws.workspace.projectEndDate) : '');
@@ -461,6 +466,14 @@
 		return Math.round(Number.parseFloat(str) * 100);
 	}
 
+	/** Own FIRE settings page (fire-settings-block spec): hydrate its form. */
+	function hydrateFireForm() {
+		if (!Ws.workspace || Ws.workspace.type !== 'household') return;
+		const form = document.querySelector('[data-bc-fire-form]');
+		if (!form) return;
+		hydrateFireUi(form);
+	}
+
 	function hydrateFireUi(form) {
 		const toggle = form.querySelector('input[name="fireModeEnabled"]');
 		if (!toggle) return;
@@ -479,6 +492,7 @@
 					: '';
 			}
 		};
+		setMoney('fireFireNumberAmount', Ws.workspace?.fireNumberOverrideMinor);
 		setMoney('fireInvestedAmount', Ws.workspace?.fireInvestedMinor);
 		setMoney('fireAnnualSpendingOverrideAmount', Ws.workspace?.fireAnnualSpendingOverrideMinor);
 		const coastInput = form.querySelector('input[name="fireCoastHorizonYears"]');
@@ -698,63 +712,8 @@
 						payload.defaultSavingsTargetMinor = null;
 					}
 				}
-				// FIRE (opt-in): disabling sends only the toggle so stored
-				// assumptions survive a hide/show cycle untouched.
-				const fireEnabled = !!form.querySelector('input[name="fireModeEnabled"]')?.checked;
-				payload.fireModeEnabled = fireEnabled;
-				if (fireEnabled) {
-					const withdrawalBp = parsePercentBp(getVal(form, 'fireWithdrawalRatePercent'));
-					if (withdrawalBp === null || withdrawalBp < 100 || withdrawalBp > 1000) {
-						// Inline field error (aria-invalid + .bc-field-error), not a banner alone (US-FIRE-4 AC-1).
-						Msg.fieldError('fireWithdrawalRatePercent', t('budgetcheck', 'Withdrawal rate must be between 1% and 10%.'));
-						return;
-					}
-					payload.fireWithdrawalRateBp = withdrawalBp;
-					const returnBp = parsePercentBp(getVal(form, 'fireExpectedReturnPercent'));
-					if (returnBp === null || returnBp < 0 || returnBp > 1500) {
-						Msg.fieldError('fireExpectedReturnPercent', t('budgetcheck', 'Expected return must be between 0% and 15%.'));
-						return;
-					}
-					payload.fireExpectedReturnBp = returnBp;
-					const fireMoney = (inputName, mustBePositive) => {
-						const raw = getVal(form, inputName).trim();
-						if (raw === '') return null;
-						const minor = Money.parseHuman(raw, workspaceCurrencyDecimals());
-						if (mustBePositive && minor <= 0) {
-							throw new Error(t('budgetcheck', 'Annual spending must be more than zero — or leave it empty to use the last 12 months.'));
-						}
-						return minor;
-					};
-					try {
-						payload.fireInvestedMinor = fireMoney('fireInvestedAmount', false);
-					} catch (err) {
-						Msg.fieldError('fireInvestedAmount', err.message || t('budgetcheck', 'Amount is not a valid number.'));
-						return;
-					}
-					try {
-						payload.fireAnnualSpendingOverrideMinor = fireMoney('fireAnnualSpendingOverrideAmount', true);
-					} catch (err) {
-						Msg.fieldError('fireAnnualSpendingOverrideAmount', err.message || t('budgetcheck', 'Amount is not a valid number.'));
-						return;
-					}
-					const coastRaw = getVal(form, 'fireCoastHorizonYears').trim();
-					if (coastRaw === '') {
-						payload.fireCoastHorizonYears = null;
-					} else if (!/^\d+$/.test(coastRaw) || Number(coastRaw) < 1 || Number(coastRaw) > 60) {
-						Msg.fieldError('fireCoastHorizonYears', t('budgetcheck', 'Coast horizon must be between 1 and 60 years — or empty for no Coast number.'));
-						return;
-					} else {
-						payload.fireCoastHorizonYears = Number(coastRaw);
-					}
-					// Only send exclusions when the picker actually loaded —
-					// a failed fetch must never silently wipe saved choices.
-					const excludedHost = form.querySelector('[data-bc-fire-excluded]');
-					if (excludedHost && excludedHost.dataset.loaded === '1') {
-						payload.fireExcludedCategoryIds = Array.from(
-							form.querySelectorAll('input[name="fireExcludedCategoryId"]:checked'),
-						).map((input) => Number(input.value)).filter((id) => Number.isInteger(id) && id > 0);
-					}
-				}
+				// FIRE settings live on their own page (Workspace settings → FIRE)
+				// and are intentionally not part of this form's payload.
 			} else {
 				const startRaw = getVal(form, 'projectStartDate').trim();
 				const endRaw = getVal(form, 'projectEndDate').trim();
@@ -825,8 +784,6 @@
 			radio.addEventListener('change', () => syncDefaultSavingsUi(form));
 		});
 		syncDefaultSavingsUi(form);
-		form.querySelector('input[name="fireModeEnabled"]')?.addEventListener('change', () => syncFireUi(form));
-		syncFireUi(form);
 		wireWorkspaceDelete();
 	}
 
@@ -991,6 +948,98 @@
 				Msg.handleApiError(err);
 			}
 		});
+	}
+
+	/**
+	 * Own FIRE settings page submit (fire-settings-block spec): sends only
+	 * fire* keys (partial workspace update). Disabling sends only the toggle
+	 * so stored assumptions survive a hide/show cycle untouched.
+	 */
+	function wireFireForm() {
+		const form = document.querySelector('[data-bc-fire-form]');
+		if (!form || !Ws.workspace || Ws.workspace.type !== 'household') return;
+		form.addEventListener('submit', async (e) => {
+			e.preventDefault();
+			if (!Ws.canManage) return;
+			const payload = {
+				fireModeEnabled: !!form.querySelector('input[name="fireModeEnabled"]')?.checked,
+			};
+			if (payload.fireModeEnabled) {
+				const withdrawalBp = parsePercentBp(getVal(form, 'fireWithdrawalRatePercent'));
+				if (withdrawalBp === null || withdrawalBp < 100 || withdrawalBp > 1000) {
+					Msg.fieldError('fireWithdrawalRatePercent', t('budgetcheck', 'Withdrawal rate must be between 1% and 10%.'));
+					return;
+				}
+				payload.fireWithdrawalRateBp = withdrawalBp;
+				const returnBp = parsePercentBp(getVal(form, 'fireExpectedReturnPercent'));
+				if (returnBp === null || returnBp < 0 || returnBp > 1500) {
+					Msg.fieldError('fireExpectedReturnPercent', t('budgetcheck', 'Expected return must be between 0% and 15%.'));
+					return;
+				}
+				payload.fireExpectedReturnBp = returnBp;
+				const fireMoney = (inputName, mustBePositive, positiveMessage) => {
+					const raw = getVal(form, inputName).trim();
+					if (raw === '') return null;
+					const minor = Money.parseHuman(raw, workspaceCurrencyDecimals());
+					if (mustBePositive && minor <= 0) {
+						throw new Error(positiveMessage);
+					}
+					return minor;
+				};
+				try {
+					payload.fireInvestedMinor = fireMoney('fireInvestedAmount', false, '');
+				} catch (err) {
+					Msg.fieldError('fireInvestedAmount', err.message || t('budgetcheck', 'Amount is not a valid number.'));
+					return;
+				}
+				try {
+					payload.fireAnnualSpendingOverrideMinor = fireMoney(
+						'fireAnnualSpendingOverrideAmount',
+						true,
+						t('budgetcheck', 'Annual spending must be more than zero — or leave it empty to use the last 12 months.'),
+					);
+				} catch (err) {
+					Msg.fieldError('fireAnnualSpendingOverrideAmount', err.message || t('budgetcheck', 'Amount is not a valid number.'));
+					return;
+				}
+				try {
+					payload.fireNumberOverrideMinor = fireMoney(
+						'fireFireNumberAmount',
+						true,
+						t('budgetcheck', 'Your own FIRE number must be more than zero — or leave it empty to calculate it from your spending.'),
+					);
+				} catch (err) {
+					Msg.fieldError('fireFireNumberAmount', err.message || t('budgetcheck', 'Amount is not a valid number.'));
+					return;
+				}
+				const coastRaw = getVal(form, 'fireCoastHorizonYears').trim();
+				if (coastRaw === '') {
+					payload.fireCoastHorizonYears = null;
+				} else if (!/^\d+$/.test(coastRaw) || Number(coastRaw) < 1 || Number(coastRaw) > 60) {
+					Msg.fieldError('fireCoastHorizonYears', t('budgetcheck', 'Coast horizon must be between 1 and 60 years — or empty for no Coast number.'));
+					return;
+				} else {
+					payload.fireCoastHorizonYears = Number(coastRaw);
+				}
+				// Only send exclusions when the picker actually loaded —
+				// a failed fetch must never silently wipe saved choices.
+				const excludedHost = form.querySelector('[data-bc-fire-excluded]');
+				if (excludedHost && excludedHost.dataset.loaded === '1') {
+					payload.fireExcludedCategoryIds = Array.from(
+						form.querySelectorAll('input[name="fireExcludedCategoryId"]:checked'),
+					).map((input) => Number(input.value)).filter((id) => Number.isInteger(id) && id > 0);
+				}
+			}
+			try {
+				await Api.put('/apps/budgetcheck/api/workspaces/' + Ws.workspace.id, payload);
+				Msg.announce(t('budgetcheck', 'FIRE settings saved.'), 'success');
+				window.setTimeout(() => window.location.reload(), 600);
+			} catch (err) {
+				Msg.handleApiError(err);
+			}
+		});
+		form.querySelector('input[name="fireModeEnabled"]')?.addEventListener('change', () => syncFireUi(form));
+		syncFireUi(form);
 	}
 
 	function taxHandlingModeLabel(mode) {

@@ -30,6 +30,7 @@ $currencyChangeAllowed = array_key_exists('currencyChangeAllowed', $_)
 		'planning-view' => 'planning-view.php',
 		'workspace' => 'workspace.php',
 		'tax' => 'tax.php',
+		'fire' => 'fire.php',
 		'categories' => 'categories.php',
 		'payees' => 'payees.php',
 		'categorization-rules' => 'categorization-rules.php',

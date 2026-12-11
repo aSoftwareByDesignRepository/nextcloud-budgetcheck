@@ -20,7 +20,7 @@ return [
 		// Keep the requirement literal (route files load without the app autoloader).
 		// tests/Unit/Controller/WorkspaceSettingsPagesContractTest pins it to WorkspaceSettingsSectionCatalog::routeRequirement().
 		['name' => 'page#settingsSection', 'url' => '/settings/{section}', 'verb' => 'GET',
-			'requirements' => ['section' => 'planning-view|workspace|tax|categories|payees|categorization-rules|budget-defaults|booking-statuses|members|recurring|notifications|alerts|help']],
+			'requirements' => ['section' => 'planning-view|workspace|tax|fire|categories|payees|categorization-rules|budget-defaults|booking-statuses|members|recurring|notifications|alerts|help']],
 		['name' => 'page#appSettings',  'url' => '/app-settings', 'verb' => 'GET'],
 		// Keep the requirement literal (route files load without the app autoloader).
 		// tests/Unit/Controller/AppSettingsPagesContractTest pins it to AppSettingsSectionCatalog::routeRequirement().

@@ -1803,7 +1803,26 @@
 		"Request could not be completed.": "Anmodningen kunne ikke fuldføres.",
 		"Export could not be created.": "Eksporten kunne ikke oprettes.",
 		"Revoke webhook endpoint?": "Tilbagekald webhook-slutpunktet?",
-		"Rotate token?": "Rotér tokenet?"
+		"Rotate token?": "Rotér tokenet?",
+		"Financial independence (FIRE)": "Økonomisk uafhængighed (FIRE)",
+		"FIRE": "FIRE",
+		"Optional: your FIRE number on the dashboard. Enter your own target, or let spending calculate it. Off by default.": "Valgfrit: dit FIRE-tal på oversigten. Angiv dit eget mål, eller lad det blive beregnet ud fra dine udgifter. Som standard deaktiveret.",
+		"Your goal": "Dit mål",
+		"My own FIRE number (optional)": "Mit eget FIRE-tal (valgfrit)",
+		"Already know your target? Enter it here — it replaces the calculated number everywhere. Leave empty to calculate it from your spending.": "Kender du allerede dit mål? Angiv det her — det erstatter det beregnede tal overalt. Lad feltet stå tomt for at beregne det ud fra dine udgifter.",
+		"Your money": "Dine penge",
+		"Assumptions": "Forudsætninger",
+		"Only needed for the calculated number and the years-to-go estimate.": "Kun nødvendigt for det beregnede tal og estimatet for årene til målet.",
+		"Save FIRE settings": "Gem FIRE-indstillinger",
+		"Your FIRE settings live on their own page:": "Dine FIRE-indstillinger har deres egen side:",
+		"Your own FIRE number must be more than zero — or leave it empty to calculate it from your spending.": "Dit eget FIRE-tal skal være større end nul — eller lad feltet stå tomt for at beregne det ud fra dine udgifter.",
+		"FIRE settings saved.": "FIRE-indstillinger gemt.",
+		"Your own FIRE number — the target you set yourself.": "Dit eget FIRE-tal — det mål, du selv har fastsat.",
+		"Calculated from spending": "Beregnet ud fra udgifter",
+		"Not enough spending recorded yet. Log expenses for a few months — or set your own FIRE number in the FIRE settings.": "Der er endnu ikke registreret nok udgifter. Registrér udgifter i nogle måneder — eller angiv dit eget FIRE-tal i FIRE-indstillingerne.",
+		"You have reached your FIRE number. Congratulations — your goal is within your invested amount.": "Du har nået dit FIRE-tal. Tillykke — dit mål er inden for dit investerede beløb.",
+		"An estimate for motivation, not financial advice. Assumptions live in the FIRE settings.": "Et estimat til motivation, ikke økonomisk rådgivning. Forudsætningerne findes i FIRE-indstillingerne.",
+		"Add what you have already invested in the FIRE settings to see your progress.": "Tilføj det, du allerede har investeret, i FIRE-indstillingerne for at se dine fremskridt."
 	},
 	"pluralForm": "nplurals=2; plural=(n != 1);"
 }

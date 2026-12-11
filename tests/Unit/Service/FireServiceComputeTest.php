@@ -132,6 +132,41 @@ final class FireServiceComputeTest extends TestCase
 		self::assertSame(100_000_000, $calc['fireNumberMinor']);
 	}
 
+	public function testOwnNumberReplacesCalculatedHeroAndDerivesVariants(): void
+	{
+		// Own target €850k replaces the calculated €1M hero; variants and
+		// coast derive from the effective (own) target, calculated stays visible.
+		$calc = FireService::compute(4_000_000, 400, 700, 25_000_000, 6_000_000, 4_000_000, 10, 85_000_000);
+		self::assertSame(85_000_000, $calc['fireNumberMinor']);
+		self::assertSame(100_000_000, $calc['calculatedFireNumberMinor']);
+		self::assertSame(85_000_000, $calc['fireNumberOverrideMinor']);
+		self::assertSame(0.2941, $calc['progressRatio']);
+		self::assertSame(59_500_000, $calc['leanFireNumberMinor']);
+		self::assertSame(110_500_000, $calc['fatFireNumberMinor']);
+		self::assertSame(43_209_690, $calc['coastFireNumberMinor']);
+	}
+
+	public function testOwnNumberWithNoSpendingIsNotNoData(): void
+	{
+		// Zero spending basis + own number: honest never/reached, never no_data.
+		$calc = FireService::compute(0, 400, 700, 0, 0, 0, null, 85_000_000);
+		self::assertSame('never', $calc['status']);
+		self::assertSame(85_000_000, $calc['fireNumberMinor']);
+		self::assertSame(0, $calc['calculatedFireNumberMinor']);
+
+		$reached = FireService::compute(0, 400, 700, 85_000_000, 0, 0, null, 85_000_000);
+		self::assertSame('reached', $reached['status']);
+		self::assertSame(0.0, $reached['yearsToFi']);
+	}
+
+	public function testZeroOwnNumberFallsBackToCalculated(): void
+	{
+		$calc = FireService::compute(4_000_000, 400, 700, null, 6_000_000, 4_000_000, null, 0);
+		self::assertNull($calc['fireNumberOverrideMinor']);
+		self::assertSame(100_000_000, $calc['fireNumberMinor']);
+		self::assertSame(70_000_000, $calc['leanFireNumberMinor']);
+	}
+
 	public function testAggregateTrailingExcludesEarningCostCategories(): void
 	{
 		// €20k side-business tax (cat 9) is not a living cost (AC-NUM-10):

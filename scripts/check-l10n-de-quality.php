@@ -44,6 +44,7 @@ $de = json_decode((string) file_get_contents($base . '/de.json'), true, 512, JSO
 	// string.
 	'Phase: %s' => true,
 	'Test' => true, // "der Test" is the correct German word — identical by nature
+	'FIRE' => true, // acronym (Financial Independence, Retire Early) — used unchanged in German FIRE copy
 	'Token' => true, // "das Token" is the correct German word — identical by nature
 	// Literal occ CLI command shown to admins as the remediation hint — the
 	// command itself is locale-invariant, identity is the correct "translation".

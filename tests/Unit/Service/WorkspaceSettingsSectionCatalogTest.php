@@ -48,7 +48,7 @@ final class WorkspaceSettingsSectionCatalogTest extends TestCase
 	{
 		$sections = WorkspaceSettingsSectionCatalog::SECTIONS;
 		self::assertSame($sections, array_values(array_unique($sections)), 'Section slugs must be unique');
-		self::assertCount(13, $sections);
+		self::assertCount(14, $sections);
 		foreach ($sections as $section) {
 			self::assertMatchesRegularExpression(
 				'/^[a-z]+(-[a-z]+)*$/',
@@ -120,6 +120,7 @@ final class WorkspaceSettingsSectionCatalogTest extends TestCase
 			'planning-view' => ['household' => [true, true], 'project' => [false, false]],
 			'workspace' => ['household' => [true, true], 'project' => [true, true]],
 			'tax' => ['household' => [true, true], 'project' => [true, true]],
+			'fire' => ['household' => [true, true], 'project' => [false, false]],
 			'categories' => ['household' => [true, true], 'project' => [true, true]],
 			'payees' => ['household' => [true, true], 'project' => [true, true]],
 			'categorization-rules' => ['household' => [true, false], 'project' => [true, false]],
@@ -185,6 +186,7 @@ final class WorkspaceSettingsSectionCatalogTest extends TestCase
 			'planning-view' => 'T:Your planning view',
 			'workspace' => 'T:Workspace details',
 			'tax' => 'T:Tax mode',
+			'fire' => 'T:Financial independence (FIRE)',
 			'categories' => 'T:Categories',
 			'payees' => 'T:Payees',
 			'categorization-rules' => 'T:Categorization rules',
@@ -209,6 +211,7 @@ final class WorkspaceSettingsSectionCatalogTest extends TestCase
 			'planning-view' => 'T:Planning view',
 			'workspace' => 'T:Workspace',
 			'tax' => 'T:Tax',
+			'fire' => 'T:FIRE',
 			'categories' => 'T:Categories',
 			'payees' => 'T:Payees',
 			'categorization-rules' => 'T:Rules',
@@ -247,6 +250,7 @@ final class WorkspaceSettingsSectionCatalogTest extends TestCase
 			'planning-view' => 'for you only',
 			'workspace' => 'currency and timezone',
 			'tax' => 'net/gross/VAT',
+			'fire' => 'your FIRE number on the dashboard',
 			'categories' => 'not bank hierarchy',
 			'budget-defaults' => 'baseline for months',
 			'booking-statuses' => 'Project-only workflow',

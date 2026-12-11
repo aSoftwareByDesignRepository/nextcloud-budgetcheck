@@ -68,6 +68,7 @@ class WorkspaceService
 		'fireExpectedReturnBp',
 		'fireInvestedMinor',
 		'fireAnnualSpendingOverrideMinor',
+		'fireNumberOverrideMinor',
 		'fireCoastHorizonYears',
 		'fireExcludedCategoryIds',
 	];
@@ -222,6 +223,7 @@ class WorkspaceService
 					'fire_expected_return_bp' => $qb->createNamedParameter(self::FIRE_DEFAULT_RETURN_BP, \PDO::PARAM_INT),
 					'fire_invested_minor' => $qb->createNamedParameter(null, \PDO::PARAM_NULL),
 					'fire_annual_spending_override_minor' => $qb->createNamedParameter(null, \PDO::PARAM_NULL),
+					'fire_number_override_minor' => $qb->createNamedParameter(null, \PDO::PARAM_NULL),
 					'fire_coast_horizon_years' => $qb->createNamedParameter(null, \PDO::PARAM_NULL),
 					'fire_excluded_category_ids' => $qb->createNamedParameter(null, \PDO::PARAM_NULL),
 					'created_by' => $qb->createNamedParameter($userId),
@@ -1189,6 +1191,9 @@ class WorkspaceService
 			'fireAnnualSpendingOverrideMinor' => isset($row['fire_annual_spending_override_minor']) && $row['fire_annual_spending_override_minor'] !== null
 				? (int)$row['fire_annual_spending_override_minor']
 				: null,
+			'fireNumberOverrideMinor' => isset($row['fire_number_override_minor']) && $row['fire_number_override_minor'] !== null
+				? (int)$row['fire_number_override_minor']
+				: null,
 			'fireCoastHorizonYears' => isset($row['fire_coast_horizon_years']) && $row['fire_coast_horizon_years'] !== null
 				? (int)$row['fire_coast_horizon_years']
 				: null,
@@ -1468,6 +1473,13 @@ class WorkspaceService
 	 */
 	private function fireNumberMinorAtSnapshot(int $workspaceId, array $workspace, array $updates): int
 	{
+		// Own FIRE number (post-save) wins outright — no trailing scan needed.
+		$ownNumber = array_key_exists('fire_number_override_minor', $updates)
+			? $updates['fire_number_override_minor']
+			: ($workspace['fireNumberOverrideMinor'] ?? null);
+		if ($ownNumber !== null && (int)$ownNumber > 0) {
+			return (int)$ownNumber;
+		}
 		$withdrawalBp = (int)($updates['fire_withdrawal_rate_bp']
 			?? $workspace['fireWithdrawalRateBp']
 			?? self::FIRE_DEFAULT_WITHDRAWAL_BP);
@@ -1564,6 +1576,7 @@ class WorkspaceService
 		$moneySpecs = [
 			'fireInvestedMinor' => ['fire_invested_minor', false, 'Invested amount must be zero or more.'],
 			'fireAnnualSpendingOverrideMinor' => ['fire_annual_spending_override_minor', true, 'Annual spending must be more than zero — or leave it empty to use the last 12 months.'],
+			'fireNumberOverrideMinor' => ['fire_number_override_minor', true, 'Your own FIRE number must be more than zero — or leave it empty to calculate it from your spending.'],
 		];
 		foreach ($moneySpecs as $field => [$column, $mustBePositive, $message]) {
 			if (!array_key_exists($field, $payload)) {

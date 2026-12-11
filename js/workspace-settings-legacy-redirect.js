@@ -26,6 +26,7 @@
 		'bc-primary-year-hint': 'workspace',
 		'bc-summary-default-hint': 'workspace',
 		'bc-tax-title': 'tax',
+		'bc-fire-title': 'fire',
 		'bc-categories-title': 'categories',
 		'bc-payees-title': 'payees',
 		'bc-catrules-title': 'categorization-rules',

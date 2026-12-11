@@ -62,7 +62,7 @@ const MANAGER_ROUTES = [
 	{ id: 'get-the-app', path: `/apps/budgetcheck/get-the-app${W}` },
 ]
 const SETTINGS_SECTIONS = [
-	'workspace', 'planning-view', 'tax', 'categories', 'payees',
+	'workspace', 'planning-view', 'tax', 'fire', 'categories', 'payees',
 	'categorization-rules', 'budget-defaults', 'booking-statuses', 'members',
 	'recurring', 'notifications', 'alerts', 'help',
 ]

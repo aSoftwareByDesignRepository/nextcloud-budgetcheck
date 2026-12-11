@@ -18,7 +18,7 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const DASHBOARD = fs.readFileSync(path.join(ROOT, 'js', 'dashboard.js'), 'utf8');
 const SETTINGS = fs.readFileSync(path.join(ROOT, 'js', 'settings.js'), 'utf8');
-const TEMPLATE = fs.readFileSync(path.join(ROOT, 'templates', 'parts', 'settings', 'workspace.php'), 'utf8');
+const TEMPLATE = fs.readFileSync(path.join(ROOT, 'templates', 'parts', 'settings', 'fire.php'), 'utf8');
 
 let failures = 0;
 function assert(cond, msg) {
@@ -49,6 +49,15 @@ assert(!/fc\.mtd.*formatted|\.total\.formatted|s\.actual\.formatted/.test(DASHBO
 assert(count(DASHBOARD, 'Money.formatEnvelope') >= 4,
 	'Money.formatEnvelope used at F-1 sites + FIRE card (found ' + count(DASHBOARD, 'Money.formatEnvelope') + ')');
 
+// ── own FIRE number (fire-settings-block) ──────────────────────────────
+assert(DASHBOARD.includes("fire.fireNumberSource === 'yours'"), 'own-number hero label switches on fireNumberSource');
+assert(DASHBOARD.includes('fire.calculatedFireNumber') && DASHBOARD.includes('Calculated from spending'),
+	'calculated comparison row rendered when own number is set');
+assert(DASHBOARD.includes('settingsSections?.fire'), 'dashboard deep-links to the FIRE settings page');
+assert(DASHBOARD.includes('fire.yearsToFi') && DASHBOARD.includes('bc-fire__years') && DASHBOARD.includes('years to go at your current saving pace'),
+	'years-to-FIRE rendered as a prominent verdict line (mobile fire.years parity)');
+assert(DASHBOARD.includes('the FIRE settings'), 'settings hints point at the FIRE page');
+
 // ── variants + exclusions disclosure ───────────────────────────────────
 assert(DASHBOARD.includes('variants.lean') && DASHBOARD.includes('variants.fat'), 'lean/fat rows rendered');
 assert(DASHBOARD.includes('variants.coast'), 'coast row handled');
@@ -63,7 +72,7 @@ assert(DASHBOARD.includes('Math.min(100, pct)'), 'huge invested caps bar width, 
 
 // ── settings payload contract ───────────────────────────────────────────
 ['fireModeEnabled', 'fireWithdrawalRateBp', 'fireExpectedReturnBp', 'fireInvestedMinor',
-	'fireAnnualSpendingOverrideMinor', 'fireCoastHorizonYears', 'fireExcludedCategoryIds',
+	'fireAnnualSpendingOverrideMinor', 'fireNumberOverrideMinor', 'fireCoastHorizonYears', 'fireExcludedCategoryIds',
 ].forEach((key) => {
 	assert(SETTINGS.includes('payload.' + key), 'settings payload sends ' + key);
 });
@@ -72,7 +81,7 @@ assert(SETTINGS.includes('parsePercentBp'), 'forgiving percent parser present');
 // US-FIRE-4 AC-1 / AC-UI-2: invalid FIRE input pins an inline field error
 // (aria-invalid + .bc-field-error via Msg.fieldError), never a banner alone.
 ['fireWithdrawalRatePercent', 'fireExpectedReturnPercent', 'fireInvestedAmount',
-	'fireAnnualSpendingOverrideAmount', 'fireCoastHorizonYears',
+	'fireAnnualSpendingOverrideAmount', 'fireFireNumberAmount', 'fireCoastHorizonYears',
 ].forEach((name) => {
 	assert(SETTINGS.includes("Msg.fieldError('" + name + "'"), 'client validation pins inline error on ' + name);
 });
@@ -80,7 +89,7 @@ assert(SETTINGS.includes('parsePercentBp'), 'forgiving percent parser present');
 // template inputs carry data-field aliases so the shared field-errors
 // renderer resolves them (name alone would miss 5 of 6 FIRE controls).
 ['fireWithdrawalRateBp', 'fireExpectedReturnBp', 'fireInvestedMinor',
-	'fireAnnualSpendingOverrideMinor', 'fireExcludedCategoryIds',
+	'fireAnnualSpendingOverrideMinor', 'fireNumberOverrideMinor', 'fireExcludedCategoryIds',
 ].forEach((key) => {
 	assert(TEMPLATE.includes('data-field="' + key + '"'), 'template aliases server field key ' + key);
 });
@@ -88,8 +97,8 @@ assert(SETTINGS.includes("dataset.loaded === '1'"), 'failed category fetch never
 
 // ── template needles (webMustContain per contract registry) ────────────
 ['name="fireModeEnabled"', 'name="fireWithdrawalRatePercent"', 'name="fireExpectedReturnPercent"',
-	'name="fireInvestedAmount"', 'name="fireAnnualSpendingOverrideAmount"', 'name="fireCoastHorizonYears"',
-	'data-bc-fire-excluded',
+	'name="fireInvestedAmount"', 'name="fireAnnualSpendingOverrideAmount"', 'name="fireFireNumberAmount"',
+	'name="fireCoastHorizonYears"', 'data-bc-fire-excluded', 'data-bc-fire-form',
 ].forEach((needle) => {
 	assert(TEMPLATE.includes(needle), 'settings template contains ' + needle);
 });

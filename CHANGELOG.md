@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## 1.8.0 - 2026-12-11
+
+### Added
+
+- **FIRE gets its own settings page + your own FIRE number:** FIRE settings
+  move out of the Workspace-details form into a dedicated "Financial
+  independence (FIRE)" block under Workspace settings (household only),
+  grouped as Your goal / Your money / Assumptions / Categories to leave out.
+  A new optional "My own FIRE number" entry replaces the calculated target
+  everywhere (hero number, progress, years-to-go, Lean/Fat/Coast, tracker
+  snapshots) while the calculated number stays visible as a comparison;
+  leaving it empty keeps the spending÷withdrawal calculation unchanged.
+  The dashboard card now deep-links straight to the FIRE settings page.
+  Years-to-FIRE is promoted to a prominent verdict line on web and mobile,
+  and the companion app's FIRE card now shows the same own-number state
+  (your-number label + calculated comparison) as the web dashboard.
+
 ### Fixed
 
 - **FIRE settings field errors never reached the form:** the backend emitted

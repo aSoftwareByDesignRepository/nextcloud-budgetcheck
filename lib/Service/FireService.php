@@ -24,6 +24,7 @@ class FireService
 {
 	public const METHOD_TRAILING12 = 'fire_number_trailing12';
 	public const METHOD_OVERRIDE = 'fire_number_override';
+	public const METHOD_YOURS = 'fire_number_yours';
 	public const PROJECTION_METHOD = 'compound_annual_contributions';
 	public const WINDOW_MONTHS = 12;
 	/** Lean/Fat spending factors (bp of the regular basis): 0.70× / 1.30×. */
@@ -45,7 +46,8 @@ class FireService
 	 * Pure FIRE calculator. All money in minor units; floats only in the
 	 * display-grade outputs (progressRatio, savingsRateRatio, yearsToFi).
 	 *
-	 * @return array{fireNumberMinor:int, investedMinor:int, investedSet:bool,
+	 * @return array{fireNumberMinor:int, calculatedFireNumberMinor:int,
+	 *   fireNumberOverrideMinor:?int, investedMinor:int, investedSet:bool,
 	 *   progressRatio:?float, monthlySavingsMinor:int, savingsRateRatio:?float,
 	 *   yearsToFi:?float, status:string, leanFireNumberMinor:int,
 	 *   fatFireNumberMinor:int, coastFireNumberMinor:?int,
@@ -59,13 +61,21 @@ class FireService
 		int $trailingIncomeMinor,
 		int $trailingExpenseMinor,
 		?int $coastHorizonYears = null,
+		?int $fireNumberOverrideMinor = null,
 	): array {
 		$investedSet = $investedMinor !== null;
 		$principal = max(0, $investedMinor ?? 0);
-		$fireNumber = 0;
+		$calculatedFireNumber = 0;
 		if ($annualSpendingMinor > 0 && $withdrawalRateBp > 0) {
-			$fireNumber = (int)round($annualSpendingMinor * 10000 / $withdrawalRateBp);
+			$calculatedFireNumber = (int)round($annualSpendingMinor * 10000 / $withdrawalRateBp);
 		}
+		// Own FIRE number (fire-settings-block spec): a positive user-entered
+		// target replaces the calculated hero number everywhere derived;
+		// unset/zero keeps the exact 1.7.0 calculation.
+		$ownNumber = ($fireNumberOverrideMinor !== null && $fireNumberOverrideMinor > 0)
+			? $fireNumberOverrideMinor
+			: null;
+		$fireNumber = $ownNumber ?? $calculatedFireNumber;
 
 		$trailingNet = $trailingIncomeMinor - $trailingExpenseMinor;
 		$monthlySavings = (int)round($trailingNet / self::WINDOW_MONTHS);
@@ -78,7 +88,7 @@ class FireService
 
 		$status = 'projected';
 		$yearsToFi = null;
-		if ($annualSpendingMinor <= 0 || $fireNumber <= 0) {
+		if ($fireNumber <= 0) {
 			$status = 'no_data';
 		} elseif ($principal >= $fireNumber) {
 			$status = 'reached';
@@ -107,9 +117,13 @@ class FireService
 		// Variants (US-FIRE-5): same basis, named factors; Coast discounts the
 		// regular target by the horizon's growth so "stop saving in N years"
 		// becomes a reachable-today number. r=0 → coast equals regular.
-		$variant = static fn (int $factorBp): int => ($annualSpendingMinor > 0 && $withdrawalRateBp > 0)
-			? (int)round($annualSpendingMinor * $factorBp / $withdrawalRateBp)
-			: 0;
+		// With an own number the variants derive from that effective target;
+		// without one the legacy spending formula is preserved exactly.
+		$variant = static fn (int $factorBp): int => $ownNumber !== null
+			? (int)round($fireNumber * $factorBp / 10000)
+			: (($annualSpendingMinor > 0 && $withdrawalRateBp > 0)
+				? (int)round($annualSpendingMinor * $factorBp / $withdrawalRateBp)
+				: 0);
 		$horizon = ($coastHorizonYears !== null && $coastHorizonYears >= 1 && $coastHorizonYears <= 60)
 			? $coastHorizonYears
 			: null;
@@ -126,6 +140,8 @@ class FireService
 
 		return [
 			'fireNumberMinor' => $fireNumber,
+			'calculatedFireNumberMinor' => $calculatedFireNumber,
+			'fireNumberOverrideMinor' => $ownNumber,
 			'investedMinor' => $principal,
 			'investedSet' => $investedSet,
 			'progressRatio' => $progressRatio,
@@ -420,7 +436,10 @@ class FireService
 			? (int)$workspace['fireCoastHorizonYears']
 			: null;
 
-		$calc = self::compute($annualSpending, $withdrawalBp, $returnBp, $invested, $income, $expense, $horizon);
+		$ownFireNumber = isset($workspace['fireNumberOverrideMinor']) && $workspace['fireNumberOverrideMinor'] !== null
+			? (int)$workspace['fireNumberOverrideMinor']
+			: null;
+		$calc = self::compute($annualSpending, $withdrawalBp, $returnBp, $invested, $income, $expense, $horizon, $ownFireNumber);
 		$currency = (string)$workspace['currencyCode'];
 
 		// Tracker history (spec fire-tracker-mobile): recorded snapshots only —
@@ -482,6 +501,11 @@ class FireService
 			'invested' => $invested !== null ? $this->money->envelope($invested, $currency) : null,
 			'investedSet' => $calc['investedSet'],
 			'fireNumber' => $this->money->envelope($calc['fireNumberMinor'], $currency),
+			'fireNumberSource' => $calc['fireNumberOverrideMinor'] !== null ? 'yours' : 'calculated',
+			'fireNumberOverride' => $calc['fireNumberOverrideMinor'] !== null
+				? $this->money->envelope($calc['fireNumberOverrideMinor'], $currency)
+				: null,
+			'calculatedFireNumber' => $this->money->envelope($calc['calculatedFireNumberMinor'], $currency),
 			'progressRatio' => $calc['progressRatio'],
 			'monthlySavings' => $this->money->envelope($calc['monthlySavingsMinor'], $currency),
 			'savingsRateRatio' => $calc['savingsRateRatio'],
@@ -511,7 +535,9 @@ class FireService
 			'withdrawalRateBp' => $withdrawalBp,
 			'expectedReturnBp' => $returnBp,
 			'window' => ['from' => $start->format('Y-m-d'), 'to' => $today],
-			'method' => $override !== null ? self::METHOD_OVERRIDE : self::METHOD_TRAILING12,
+			'method' => $calc['fireNumberOverrideMinor'] !== null
+				? self::METHOD_YOURS
+				: ($override !== null ? self::METHOD_OVERRIDE : self::METHOD_TRAILING12),
 			'projectionMethod' => self::PROJECTION_METHOD,
 		];
 	}

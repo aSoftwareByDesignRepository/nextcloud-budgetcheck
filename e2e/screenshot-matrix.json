@@ -1,0 +1,23 @@
+{
+  "prefix": "bc",
+  "outDir": "craft/web",
+  "viewports": [
+    { "name": "mobile", "width": 320, "height": 800 },
+    { "name": "tablet", "width": 768, "height": 800 },
+    { "name": "desktop", "width": 1280, "height": 800 }
+  ],
+  "surfaces": [
+    { "id": "dashboard", "path": "/dashboard?workspaceId={WS}", "states": ["populated", "empty"], "dark": true },
+    { "id": "fire", "path": "/dashboard?workspaceId={FIRE_WS}", "states": ["populated"], "dark": true },
+    { "id": "transactions", "path": "/transactions?workspaceId={WS}", "states": ["populated"], "dark": true },
+    { "id": "budgets", "path": "/budgets?workspaceId={WS}", "states": ["populated"], "dark": true },
+    { "id": "monthly", "path": "/monthly?workspaceId={WS}", "states": ["populated"], "dark": true },
+    { "id": "period", "path": "/period?workspaceId={WS}", "states": ["populated"], "dark": true },
+    { "id": "yearly", "path": "/yearly?workspaceId={WS}", "states": ["populated"], "dark": true },
+    { "id": "import", "path": "/import?workspaceId={WS}", "states": ["current"], "dark": true },
+    { "id": "workspaces", "path": "/workspaces", "states": ["current"], "dark": true },
+    { "id": "settings-workspace", "path": "/settings/workspace?workspaceId={WS}", "states": ["current"], "dark": true },
+    { "id": "settings-workspace-fire", "path": "/settings/workspace?workspaceId={FIRE_WS}", "states": ["current"], "dark": true },
+    { "id": "get-the-app", "path": "/get-the-app", "states": ["current"], "dark": true }
+  ]
+}

@@ -32,6 +32,7 @@ class WorkspaceServiceFireSettingsTest extends TestCase
 			'fireExpectedReturnBp' => 700,
 			'fireInvestedMinor' => null,
 			'fireAnnualSpendingOverrideMinor' => null,
+			'fireNumberOverrideMinor' => null,
 			'fireCoastHorizonYears' => null,
 			'fireExcludedCategoryIds' => [],
 		], $overrides);
@@ -59,11 +60,29 @@ class WorkspaceServiceFireSettingsTest extends TestCase
 	public function testMoneyAuditLogRedactsAmounts(): void
 	{
 		[$updates, $log] = $this->invokeNormalise(
-			['fireInvestedMinor' => 25_000_000, 'fireAnnualSpendingOverrideMinor' => 4_000_000],
+			['fireInvestedMinor' => 25_000_000, 'fireAnnualSpendingOverrideMinor' => 4_000_000, 'fireNumberOverrideMinor' => 85_000_000],
 			$this->household(),
 		);
-		self::assertSame(['fire_invested_minor' => 25_000_000, 'fire_annual_spending_override_minor' => 4_000_000], $updates);
-		self::assertSame(['fireInvestedMinor' => true, 'fireAnnualSpendingOverrideMinor' => true], $log);
+		self::assertSame(['fire_invested_minor' => 25_000_000, 'fire_annual_spending_override_minor' => 4_000_000, 'fire_number_override_minor' => 85_000_000], $updates);
+		self::assertSame(['fireInvestedMinor' => true, 'fireAnnualSpendingOverrideMinor' => true, 'fireNumberOverrideMinor' => true], $log);
+	}
+
+	/** Own FIRE number: positive only when set; empty clears back to calculated. */
+	public function testOwnFireNumberValidation(): void
+	{
+		foreach ([0, -5, '8.5', 'abc'] as $bad) {
+			try {
+				$this->invokeNormalise(['fireNumberOverrideMinor' => $bad], $this->household());
+				self::fail('expected ValidationException for ' . var_export($bad, true));
+			} catch (ValidationException $e) {
+				self::assertArrayHasKey('fireNumberOverrideMinor', $e->getFields());
+			}
+		}
+		[$updates] = $this->invokeNormalise(
+			['fireNumberOverrideMinor' => ''],
+			$this->household(['fireNumberOverrideMinor' => 85_000_000]),
+		);
+		self::assertSame(['fire_number_override_minor' => null], $updates);
 	}
 
 	/** Unset on an already-null column produces no write at all. */
@@ -183,6 +202,7 @@ class WorkspaceServiceFireSettingsTest extends TestCase
 			'fireExpectedReturnBp',
 			'fireInvestedMinor',
 			'fireAnnualSpendingOverrideMinor',
+			'fireNumberOverrideMinor',
 			'fireCoastHorizonYears',
 			'fireExcludedCategoryIds',
 		] as $expected) {
