@@ -4,37 +4,44 @@ async function login(page, { username, password }) {
   if (!page.url().includes('/login')) {
     return
   }
-  const userInput = page.locator('input#user, input[name="user"]').first()
-  const passInput = page.locator('input#password, input[name="password"]').first()
-  try {
-    await userInput.waitFor({ state: 'visible', timeout: 30_000 })
-  } catch {
-    if (!page.url().includes('/login')) {
+  // API login via the page's request jar (shares cookies with the page).
+  // The NC35 Vue login form wedges its submit button (`loading` stuck true
+  // after a CSP-blocked implicit submit) when filled in runner contexts —
+  // see e2e/global-setup.js. The form POST yields the identical session and
+  // MUST send a trusted Origin header (NC35 tryLogin rejects Origin-less
+  // POSTs). Clear cookies first: a stale storage-state session (config
+  // resolves the storage path before global-setup refreshes the file)
+  // otherwise poisons the login POST. Verify on /cloud/user (capabilities
+  // is public), retry once on a clean jar.
+  for (let attempt = 0; attempt < 2; attempt++) {
+    await page.context().clearCookies()
+    await page.goto('/login', { waitUntil: 'domcontentloaded' })
+    const requestToken = await page.evaluate(() => (
+      document.querySelector('head[data-requesttoken]')?.getAttribute('data-requesttoken')
+      || (window.OC && window.OC.requestToken)
+      || ''
+    ))
+    const res = await page.request.post('/index.php/login', {
+      form: { user: username, password, requesttoken: requestToken },
+      headers: { Origin: new URL(page.url()).origin },
+      maxRedirects: 0,
+    })
+    if (res.status() !== 302 && res.status() !== 303) {
+      throw new Error(`Login failed (HTTP ${res.status()}) — check NC_ADMIN/E2E credentials`)
+    }
+    const verify = await page.request.get('/ocs/v2.php/cloud/user', {
+      headers: { 'OCS-APIRequest': 'true', Accept: 'application/json' },
+    })
+    if (verify.ok()) {
+      await page.goto('/login', { waitUntil: 'domcontentloaded' })
+      if (page.url().includes('/login')) {
+        throw new Error('Login failed: still on the login page after API login')
+      }
+      await page.waitForLoadState('domcontentloaded')
       return
     }
-    throw new Error('Login form not ready (Vue #login)')
   }
-  const submit = page.locator('button[type="submit"], input[type="submit"]').first()
-  // NC35 Vue mounts the login form after domcontentloaded with an empty model:
-  // filling before hydration gets clobbered on mount and the submit stays
-  // disabled forever. Fill, wait for the enabled submit, refill if clobbered.
-  for (let attempt = 0; attempt < 3; attempt++) {
-    await userInput.fill(username)
-    await passInput.fill(password)
-    try {
-      await page.waitForFunction(
-        (el) => !!el && !el.disabled,
-        await submit.elementHandle(),
-        { timeout: 10_000 },
-      )
-      break
-    } catch {
-      // Not enabled yet (hydration pending or fields clobbered) — refill.
-    }
-  }
-  await submit.click()
-  await page.waitForURL((url) => !url.pathname.includes('/login'), { timeout: 30000 })
-  await page.waitForLoadState('domcontentloaded')
+  throw new Error('Login failed: session not established after API login (check NC_ADMIN/E2E credentials)')
 }
 
 function credsFromEnv(role) {
