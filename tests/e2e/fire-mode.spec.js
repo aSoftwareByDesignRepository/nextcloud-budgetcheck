@@ -228,7 +228,8 @@ test.describe('BudgetCheck FIRE mode (opt-in)', () => {
 			expect(of.fireNumberOverride.minor).toBe(85_000_000);
 			expect(of.calculatedFireNumber.minor).toBe(100_000_000);
 			expect(of.method).toBe('fire_number_yours');
-			expect(of.progressRatio).toBeCloseTo(26_000_000 / 85_000_000, 6);
+			// Server rounds display ratios to 4dp (FireService::compute).
+			expect(of.progressRatio).toBeCloseTo(26_000_000 / 85_000_000, 4);
 			expect(of.variants.lean.fireNumber.minor).toBe(59_500_000);
 			expect(of.variants.fat.fireNumber.minor).toBe(110_500_000);
 			expect(of.variants.coast.fireNumber.minor).toBe(43_209_690);
