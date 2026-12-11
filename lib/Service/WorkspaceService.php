@@ -572,7 +572,12 @@ class WorkspaceService
 			}
 			$qb->where($qb->expr()->eq('id', $qb->createNamedParameter($workspaceId, \PDO::PARAM_INT)));
 			$qb->executeStatement();
-			if ($fireSnapshotDue && $fireNewInvested !== null && $this->db->tableExists('bc_fire_snapshots')) {
+			// No tableExists guard on the WRITE path (spec §6 Observability):
+			// a failed snapshot insert must fail the whole update inside this
+			// transaction — invested value and history never diverge silently.
+			// (The pre-upgrade never-500 rule covers READ paths only; reads
+			// degrade to history: [] in FireService::loadSnapshots.) DEV-FT-2.
+			if ($fireSnapshotDue && $fireNewInvested !== null) {
 				$ins = $this->db->getQueryBuilder();
 				$ins->insert('bc_fire_snapshots')
 					->values([
@@ -1533,8 +1538,10 @@ class WorkspaceService
 		}
 
 		$bpSpecs = [
-			'fireWithdrawalRateBp' => ['fire_withdrawal_rate_bp', self::FIRE_WITHDRAWAL_MIN_BP, self::FIRE_WITHDRAWAL_MAX_BP, 'Withdrawal rate must be between 1% and 10%.'],
-			'fireExpectedReturnBp' => ['fire_expected_return_bp', self::FIRE_RETURN_MIN_BP, self::FIRE_RETURN_MAX_BP, 'Expected return must be between 0% and 15%.'],
+			// PHP msgids escape % as %% (controllers run fields through
+			// l10n->t() → vsprintf; a bare % crashes the 400 path into a 500).
+			'fireWithdrawalRateBp' => ['fire_withdrawal_rate_bp', self::FIRE_WITHDRAWAL_MIN_BP, self::FIRE_WITHDRAWAL_MAX_BP, 'Withdrawal rate must be between 1%% and 10%%.'],
+			'fireExpectedReturnBp' => ['fire_expected_return_bp', self::FIRE_RETURN_MIN_BP, self::FIRE_RETURN_MAX_BP, 'Expected return must be between 0%% and 15%%.'],
 		];
 		foreach ($bpSpecs as $field => [$column, $min, $max, $message]) {
 			if (!array_key_exists($field, $payload) || $payload[$field] === null || $payload[$field] === '') {

@@ -244,7 +244,8 @@ class SavingsTargetService
 		$bp = (int)$value;
 		// 0% to 100% — values >100% would imply saving more than you earn, which we reject.
 		if ($bp < 0 || $bp > 10000) {
-			throw new \InvalidArgumentException('targetPercentBp must be between 0 and 10000 (0% to 100%).');
+			// %% escaped: controllers localize this message via l10n->t() (vsprintf).
+			throw new \InvalidArgumentException('targetPercentBp must be between 0 and 10000 (0%% to 100%%).');
 		}
 		return $bp;
 	}

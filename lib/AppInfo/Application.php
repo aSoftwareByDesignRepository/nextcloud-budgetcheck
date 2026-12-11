@@ -136,7 +136,9 @@ class Application extends App implements IBootstrap
 				$c->query(\OCA\BudgetCheck\Agent\AgentAuditMapper::class),
 				$c->query(\Psr\Log\LoggerInterface::class),
 				'budgetcheck',
-				$c->query(\OCA\BudgetCheck\Agent\AgentWebhookDispatcher::class)
+				$c->query(\OCA\BudgetCheck\Agent\AgentWebhookDispatcher::class),
+				$c->query(\OCA\BudgetCheck\Agent\AgentAccessGate::class),
+				$c->query(\OCP\L10N\IFactory::class),
 			);
 		});
 		$context->registerMiddleware(\OCA\BudgetCheck\Middleware\AgentAuthMiddleware::class);
@@ -270,6 +272,7 @@ class Application extends App implements IBootstrap
 				$c->query(AccessControlService::class),
 				$c->query(\OCP\IDBConnection::class),
 				$c->query(SnapshotService::class),
+				$c->query(\OCP\AppFramework\Utility\ITimeFactory::class),
 			);
 		});
 
@@ -579,7 +582,9 @@ class Application extends App implements IBootstrap
 				$c->query(\Psr\Log\LoggerInterface::class),
 			);
 		});
-		$context->registerService(\OCA\BudgetCheck\ConfigTransfer\TransferPendingStore::class, fn ($c) => new \OCA\BudgetCheck\ConfigTransfer\TransferPendingStore($c->query(IRootFolder::class), $c->query(\OCP\IConfig::class), self::APP_ID));
+		$context->registerService(\OCA\BudgetCheck\ConfigTransfer\TransferPendingStore::class, fn ($c) => new \OCA\BudgetCheck\ConfigTransfer\TransferPendingStore($c->query(IRootFolder::class), $c->query(\OCP\IConfig::class), self::APP_ID,
+			$c->query(\Psr\Log\LoggerInterface::class),
+		));
 		$context->registerService(\OCA\BudgetCheck\ConfigTransfer\TransferReceiptStore::class, fn ($c) => new \OCA\BudgetCheck\ConfigTransfer\TransferReceiptStore($c->query(\OCP\IConfig::class), self::APP_ID));
 		$context->registerService(\OCA\BudgetCheck\ConfigTransfer\TransferService::class, function ($c): \OCA\BudgetCheck\ConfigTransfer\TransferService {
 			return new \OCA\BudgetCheck\ConfigTransfer\TransferService(

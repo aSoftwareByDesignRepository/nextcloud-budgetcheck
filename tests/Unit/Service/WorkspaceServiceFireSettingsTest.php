@@ -77,12 +77,15 @@ class WorkspaceServiceFireSettingsTest extends TestCase
 	/** AC-VAL-1: swr outside 100–1000bp rejected with named field message. */
 	public function testWithdrawalRateOutOfRange(): void
 	{
-		foreach ([99, 1001, 'abc', '4.5'] as $bad) {
+		foreach ([0, 99, 1001, 2000, 'abc', '4.5'] as $bad) {
 			try {
 				$this->invokeNormalise(['fireWithdrawalRateBp' => $bad], $this->household());
 				self::fail('expected ValidationException for ' . var_export($bad, true));
 			} catch (ValidationException $e) {
 				self::assertArrayHasKey('fireWithdrawalRateBp', $e->getFields());
+				// Controllers localize field messages via l10n->t() (vsprintf):
+				// a bare % in the msgid crashes the 400 path into an HTML 500.
+				self::assertStringContainsString('%%', $e->getFields()['fireWithdrawalRateBp']);
 			}
 		}
 	}
@@ -90,12 +93,13 @@ class WorkspaceServiceFireSettingsTest extends TestCase
 	/** AC-VAL-1: expected return outside 0–1500bp rejected. */
 	public function testExpectedReturnOutOfRange(): void
 	{
-		foreach ([1501, -1] as $bad) {
+		foreach ([1501, 2000, -1] as $bad) {
 			try {
 				$this->invokeNormalise(['fireExpectedReturnBp' => $bad], $this->household());
 				self::fail('expected ValidationException for ' . var_export($bad, true));
 			} catch (ValidationException $e) {
 				self::assertArrayHasKey('fireExpectedReturnBp', $e->getFields());
+				self::assertStringContainsString('%%', $e->getFields()['fireExpectedReturnBp']);
 			}
 		}
 		$ok = $this->invokeNormalise(['fireExpectedReturnBp' => 0], $this->household());

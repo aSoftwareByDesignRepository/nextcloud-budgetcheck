@@ -297,6 +297,68 @@ class FireService
 	}
 
 	/**
+	 * First-ever snapshot (one LIMIT 1 ASC read), or null pre-upgrade /
+	 * without DB. Only queried when the loaded window hit the 36 cap, so
+	 * `changeSinceFirst` can baseline on the true first snapshot (MH-FT-03)
+	 * instead of the first *loaded* row (DEV-FT-1 fix).
+	 *
+	 * @return ?array{recordedAt:string,investedMinor:int,fireNumberMinor:int}
+	 */
+	private function loadFirstSnapshot(int $workspaceId): ?array
+	{
+		if ($this->db === null) {
+			return null;
+		}
+		try {
+			if (!$this->db->tableExists('bc_fire_snapshots')) {
+				return null;
+			}
+		} catch (\Throwable $e) {
+			return null;
+		}
+		$qb = $this->db->getQueryBuilder();
+		$qb->select('invested_minor', 'fire_number_minor', 'created_at')
+			->from('bc_fire_snapshots')
+			->where($qb->expr()->eq('workspace_id', $qb->createNamedParameter($workspaceId, \PDO::PARAM_INT)))
+			->orderBy('created_at', 'ASC')
+			->addOrderBy('id', 'ASC')
+			->setMaxResults(1);
+		$result = $qb->executeQuery();
+		$row = $result->fetch();
+		$result->closeCursor();
+		if ($row === false) {
+			return null;
+		}
+		return [
+			'recordedAt' => substr((string)$row['created_at'], 0, 10),
+			'investedMinor' => (int)$row['invested_minor'],
+			'fireNumberMinor' => (int)$row['fire_number_minor'],
+		];
+	}
+
+	/**
+	 * Pure endpoint selection for `changeSinceFirst` (MH-FT-03): with ≥2
+	 * snapshots the stats baseline is the first-*ever* snapshot and the
+	 * target is the latest loaded one — even when the 36-row history cap
+	 * hides the first-ever row from `history` itself. Falls back to the
+	 * loaded window when no first-ever row was fetched (≤36 snapshots).
+	 *
+	 * @param list<array{recordedAt:string,investedMinor:int,fireNumberMinor:int}> $snapshots ascending, latest ≤36
+	 * @param ?array{recordedAt:string,investedMinor:int,fireNumberMinor:int} $firstEver
+	 * @return list<array{recordedAt:string,investedMinor:int,fireNumberMinor:int}>
+	 */
+	public static function snapshotChangeEndpoints(array $snapshots, ?array $firstEver): array
+	{
+		if ($snapshots === [] || $firstEver === null) {
+			return $snapshots;
+		}
+		if (count($snapshots) < 2) {
+			return [$snapshots[0]];
+		}
+		return [$firstEver, $snapshots[count($snapshots) - 1]];
+	}
+
+	/**
 	 * @return list<int> ids of this workspace's savings-transfer categories
 	 */
 	private function savingsTransferCategoryIds(int $workspaceId): array
@@ -378,10 +440,14 @@ class FireService
 		}
 		$changeSinceFirst = null;
 		if ($snapshots !== []) {
-			$first = $snapshots[0];
-			$last = $snapshots[count($snapshots) - 1];
+			// Beyond the 36-row cap the stats baseline must still be the
+			// first-ever snapshot (MH-FT-03), fetched with one ASC LIMIT 1.
+			$firstEver = count($snapshots) >= 36 ? $this->loadFirstSnapshot($workspaceId) : null;
+			$endpoints = self::snapshotChangeEndpoints($snapshots, $firstEver);
+			$first = $endpoints[0];
+			$last = $endpoints[count($endpoints) - 1];
 			$contributions = 0;
-			if (count($snapshots) >= 2) {
+			if (count($endpoints) >= 2) {
 				$rangeRows = $this->summaries->loadTransactionsForRange(
 					$workspaceId,
 					new \DateTimeImmutable($first['recordedAt']),
@@ -396,7 +462,7 @@ class FireService
 					$today
 				);
 			}
-			$stats = self::changeStatsMinor($snapshots, $contributions);
+			$stats = self::changeStatsMinor($endpoints, $contributions);
 			if ($stats !== null) {
 				$changeSinceFirst = [
 					'from' => $stats['from'],

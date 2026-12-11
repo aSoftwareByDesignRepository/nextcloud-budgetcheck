@@ -69,6 +69,21 @@ assert(DASHBOARD.includes('Math.min(100, pct)'), 'huge invested caps bar width, 
 });
 assert(/fields\.hidden = !toggle\.checked/.test(SETTINGS), 'untick hides fields (progressive disclosure)');
 assert(SETTINGS.includes('parsePercentBp'), 'forgiving percent parser present');
+// US-FIRE-4 AC-1 / AC-UI-2: invalid FIRE input pins an inline field error
+// (aria-invalid + .bc-field-error via Msg.fieldError), never a banner alone.
+['fireWithdrawalRatePercent', 'fireExpectedReturnPercent', 'fireInvestedAmount',
+	'fireAnnualSpendingOverrideAmount', 'fireCoastHorizonYears',
+].forEach((name) => {
+	assert(SETTINGS.includes("Msg.fieldError('" + name + "'"), 'client validation pins inline error on ' + name);
+});
+// Server 400 `fields` keys are payload names (fireWithdrawalRateBp …); the
+// template inputs carry data-field aliases so the shared field-errors
+// renderer resolves them (name alone would miss 5 of 6 FIRE controls).
+['fireWithdrawalRateBp', 'fireExpectedReturnBp', 'fireInvestedMinor',
+	'fireAnnualSpendingOverrideMinor', 'fireExcludedCategoryIds',
+].forEach((key) => {
+	assert(TEMPLATE.includes('data-field="' + key + '"'), 'template aliases server field key ' + key);
+});
 assert(SETTINGS.includes("dataset.loaded === '1'"), 'failed category fetch never wipes exclusions');
 
 // ── template needles (webMustContain per contract registry) ────────────

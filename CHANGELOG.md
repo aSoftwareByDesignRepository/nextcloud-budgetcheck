@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Fixed
+
+- **FIRE settings field errors never reached the form:** the backend emitted
+  field-error keys (`fireWithdrawalRateBp`, …) that the settings form did not
+  map to inputs, so invalid FIRE values failed silently with no per-field
+  message (WCAG 3.3.1). Keys now round-trip from validation to the field.
+- **FIRE tracker baseline/cap:** change-since-first now baselines on the first
+  recorded snapshot within the 36-row read window, and the silent
+  snapshot-skip guard that could drop a legitimate goalpost snapshot without
+  a trace is removed.
+
 ## 1.7.0 - 2026-12-10
 
 ### Added

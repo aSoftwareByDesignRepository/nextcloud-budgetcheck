@@ -31,7 +31,7 @@ class Version1026Date20261026100000 extends SimpleMigrationStep
 			$t->addColumn('user_id', 'string', ['length' => 64, 'notnull' => true]);
 			$t->addColumn('alert_type', 'string', ['length' => 24, 'notnull' => true]);
 			$t->addColumn('dedupe_key', 'string', ['length' => 80, 'notnull' => true]);
-			$t->addColumn('subject', 'string', ['length' => 255, 'notnull' => true, 'default' => '']);
+			$t->addColumn('subject', 'string', ['length' => 255, 'notnull' => false]);
 			$t->addColumn('link_route', 'string', ['length' => 255, 'notnull' => false]);
 			$t->addColumn('fired_at', 'datetime', ['notnull' => true]);
 			$t->addColumn('created_at', 'datetime', ['notnull' => true]);

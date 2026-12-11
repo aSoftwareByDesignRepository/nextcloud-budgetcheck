@@ -206,6 +206,41 @@ final class FireServiceComputeTest extends TestCase
 		self::assertNull(FireService::changeStatsMinor([], 0));
 	}
 
+	public function testSnapshotChangeEndpointsUsesFirstEverBeyondLoadedWindow(): void
+	{
+		// MH-FT-03 / DEV-FT-1: history caps at the latest 36, but
+		// changeSinceFirst baselines on the first-EVER snapshot. Simulate
+		// 44 recorded snapshots: loaded window = rows 9..44 ascending.
+		$loaded = [];
+		for ($i = 9; $i <= 44; $i++) {
+			$loaded[] = [
+				'recordedAt' => sprintf('2026-%02d-01', intdiv($i - 1, 4) + 1),
+				'investedMinor' => 1_000_000 + $i * 100_000,
+				'fireNumberMinor' => 100_000_000,
+			];
+		}
+		$firstEver = ['recordedAt' => '2025-01-01', 'investedMinor' => 1_100_000, 'fireNumberMinor' => 100_000_000];
+		$endpoints = FireService::snapshotChangeEndpoints($loaded, $firstEver);
+		self::assertSame([$firstEver, $loaded[count($loaded) - 1]], $endpoints);
+		$stats = FireService::changeStatsMinor($endpoints, 0);
+		self::assertNotNull($stats);
+		self::assertSame('2025-01-01', $stats['from']);
+		// 44th row invested (1,000,000 + 44*100,000) minus first-ever 1,100,000.
+		self::assertSame(5_400_000 - 1_100_000, $stats['changeMinor']);
+	}
+
+	public function testSnapshotChangeEndpointsFallsBackToLoadedWindow(): void
+	{
+		$loaded = [
+			['recordedAt' => '2026-01-01', 'investedMinor' => 25_000_000, 'fireNumberMinor' => 0],
+			['recordedAt' => '2026-07-01', 'investedMinor' => 27_000_000, 'fireNumberMinor' => 0],
+		];
+		self::assertSame($loaded, FireService::snapshotChangeEndpoints($loaded, null));
+		self::assertSame([], FireService::snapshotChangeEndpoints([], ['recordedAt' => '2026-01-01', 'investedMinor' => 1, 'fireNumberMinor' => 0]));
+		$single = [$loaded[0]];
+		self::assertSame($single, FireService::snapshotChangeEndpoints($single, $loaded[0]));
+	}
+
 	/** @return array<string,mixed> */
 	private function row(
 		string $direction,

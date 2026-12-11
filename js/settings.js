@@ -705,15 +705,14 @@
 				if (fireEnabled) {
 					const withdrawalBp = parsePercentBp(getVal(form, 'fireWithdrawalRatePercent'));
 					if (withdrawalBp === null || withdrawalBp < 100 || withdrawalBp > 1000) {
-						Msg.announce(t('budgetcheck', 'Withdrawal rate must be between 1% and 10%.'), 'error');
-						form.querySelector('input[name="fireWithdrawalRatePercent"]')?.focus();
+						// Inline field error (aria-invalid + .bc-field-error), not a banner alone (US-FIRE-4 AC-1).
+						Msg.fieldError('fireWithdrawalRatePercent', t('budgetcheck', 'Withdrawal rate must be between 1% and 10%.'));
 						return;
 					}
 					payload.fireWithdrawalRateBp = withdrawalBp;
 					const returnBp = parsePercentBp(getVal(form, 'fireExpectedReturnPercent'));
 					if (returnBp === null || returnBp < 0 || returnBp > 1500) {
-						Msg.announce(t('budgetcheck', 'Expected return must be between 0% and 15%.'), 'error');
-						form.querySelector('input[name="fireExpectedReturnPercent"]')?.focus();
+						Msg.fieldError('fireExpectedReturnPercent', t('budgetcheck', 'Expected return must be between 0% and 15%.'));
 						return;
 					}
 					payload.fireExpectedReturnBp = returnBp;
@@ -728,17 +727,21 @@
 					};
 					try {
 						payload.fireInvestedMinor = fireMoney('fireInvestedAmount', false);
+					} catch (err) {
+						Msg.fieldError('fireInvestedAmount', err.message || t('budgetcheck', 'Amount is not a valid number.'));
+						return;
+					}
+					try {
 						payload.fireAnnualSpendingOverrideMinor = fireMoney('fireAnnualSpendingOverrideAmount', true);
 					} catch (err) {
-						Msg.announce(err.message || t('budgetcheck', 'Amount is not a valid number.'), 'error');
+						Msg.fieldError('fireAnnualSpendingOverrideAmount', err.message || t('budgetcheck', 'Amount is not a valid number.'));
 						return;
 					}
 					const coastRaw = getVal(form, 'fireCoastHorizonYears').trim();
 					if (coastRaw === '') {
 						payload.fireCoastHorizonYears = null;
 					} else if (!/^\d+$/.test(coastRaw) || Number(coastRaw) < 1 || Number(coastRaw) > 60) {
-						Msg.announce(t('budgetcheck', 'Coast horizon must be between 1 and 60 years — or empty for no Coast number.'), 'error');
-						form.querySelector('input[name="fireCoastHorizonYears"]')?.focus();
+						Msg.fieldError('fireCoastHorizonYears', t('budgetcheck', 'Coast horizon must be between 1 and 60 years — or empty for no Coast number.'));
 						return;
 					} else {
 						payload.fireCoastHorizonYears = Number(coastRaw);

@@ -147,22 +147,22 @@ $bcHtmlLang = $bcHtmlLang ?? (string)(($_['clientHints']['htmlLang'] ?? null) ?:
 				<div class="bc-form-grid" data-bc-fire-fields hidden>
 					<label class="bc-field">
 						<span class="bc-field__label"><?php p($l->t('Withdrawal rate (%%)')); ?></span>
-						<input type="text" inputmode="decimal" name="fireWithdrawalRatePercent" class="bc-input" <?php p($canManage ? '' : 'disabled'); ?> aria-describedby="bc-fire-withdrawal-hint">
+						<input type="text" inputmode="decimal" name="fireWithdrawalRatePercent" data-field="fireWithdrawalRateBp" class="bc-input" <?php p($canManage ? '' : 'disabled'); ?> aria-describedby="bc-fire-withdrawal-hint">
 						<span id="bc-fire-withdrawal-hint" class="bc-field__hint"><?php p($l->t('Often 4%%. FI number = annual spending ÷ this rate.')); ?></span>
 					</label>
 					<label class="bc-field">
 						<span class="bc-field__label"><?php p($l->t('Expected return (%%)')); ?></span>
-						<input type="text" inputmode="decimal" name="fireExpectedReturnPercent" class="bc-input" <?php p($canManage ? '' : 'disabled'); ?> aria-describedby="bc-fire-return-hint">
+						<input type="text" inputmode="decimal" name="fireExpectedReturnPercent" data-field="fireExpectedReturnBp" class="bc-input" <?php p($canManage ? '' : 'disabled'); ?> aria-describedby="bc-fire-return-hint">
 						<span id="bc-fire-return-hint" class="bc-field__hint"><?php p($l->t('Your assumption for invested money, before inflation. Often 7%%.')); ?></span>
 					</label>
 					<label class="bc-field">
 						<span class="bc-field__label"><?php p($l->t('Already invested (optional)')); ?></span>
-						<input type="text" inputmode="decimal" name="fireInvestedAmount" class="bc-input" <?php p($canManage ? '' : 'disabled'); ?> aria-describedby="bc-fire-invested-hint">
+						<input type="text" inputmode="decimal" name="fireInvestedAmount" data-field="fireInvestedMinor" class="bc-input" <?php p($canManage ? '' : 'disabled'); ?> aria-describedby="bc-fire-invested-hint">
 						<span id="bc-fire-invested-hint" class="bc-field__hint"><?php p($l->t('What you have saved/invested towards independence. Leave empty to skip progress.')); ?></span>
 					</label>
 					<label class="bc-field">
 						<span class="bc-field__label"><?php p($l->t('Annual spending (optional)')); ?></span>
-						<input type="text" inputmode="decimal" name="fireAnnualSpendingOverrideAmount" class="bc-input" <?php p($canManage ? '' : 'disabled'); ?> aria-describedby="bc-fire-spending-hint">
+						<input type="text" inputmode="decimal" name="fireAnnualSpendingOverrideAmount" data-field="fireAnnualSpendingOverrideMinor" class="bc-input" <?php p($canManage ? '' : 'disabled'); ?> aria-describedby="bc-fire-spending-hint">
 						<span id="bc-fire-spending-hint" class="bc-field__hint"><?php p($l->t('Leave empty to use your actual spending of the last 12 months.')); ?></span>
 					</label>
 					<label class="bc-field">
@@ -172,7 +172,7 @@ $bcHtmlLang = $bcHtmlLang ?? (string)(($_['clientHints']['htmlLang'] ?? null) ?:
 					</label>
 					<div class="bc-field bc-field--full-width">
 						<span class="bc-field__label" id="bc-fire-excluded-label"><?php p($l->t('Categories to leave out of FIRE')); ?></span>
-						<div data-bc-fire-excluded role="group" aria-labelledby="bc-fire-excluded-label">
+						<div data-bc-fire-excluded data-field="fireExcludedCategoryIds" role="group" aria-labelledby="bc-fire-excluded-label">
 							<p class="bc-field__hint"><?php p($l->t('Loading categories…')); ?></p>
 						</div>
 						<span class="bc-field__hint" id="bc-fire-excluded-hint"><?php p($l->t('Costs of earning — like a side-business tax — are not living costs. Tick them here and they stop inflating your FI number.')); ?></span>

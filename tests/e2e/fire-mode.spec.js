@@ -73,8 +73,9 @@ test.describe('BudgetCheck FIRE mode (opt-in)', () => {
 		await page.waitForSelector('[data-bc-insights-grid]', { timeout: 30_000 }).catch(() => {});
 
 		// Fixture: household workspace + one earning-cost category.
+		const workspaceName = 'FIRE E2E ' + Date.now();
 		const created = await api(page, 'POST', '/apps/budgetcheck/api/workspaces', {
-			name: 'FIRE E2E ' + Date.now(),
+			name: workspaceName,
 			type: 'household',
 			currencyCode: 'EUR',
 		});
@@ -182,6 +183,20 @@ test.describe('BudgetCheck FIRE mode (opt-in)', () => {
 				.analyze();
 			expect(settingsAxe.violations, JSON.stringify(settingsAxe.violations, null, 2)).toEqual([]);
 
+			// Inline field error (US-FIRE-4 AC-1 / AC-UI-2): an out-of-range
+			// withdrawal rate pins aria-invalid + .bc-field-error on the named
+			// input and never submits.
+			await page.fill('input[name="fireWithdrawalRatePercent"]', '20');
+			await page.click('[data-bc-workspace-form] button[type="submit"]');
+			const withdrawalInput = page.locator('input[name="fireWithdrawalRatePercent"]');
+			await expect(withdrawalInput).toHaveAttribute('aria-invalid', 'true', { timeout: 10_000 });
+			await expect(page.locator('.bc-field-error')).toContainText(/1% and 10%|1 % and 10 %/);
+			// Nothing was written: reload shows the stored 4% again.
+			await page.reload({ waitUntil: 'domcontentloaded' });
+			await page.waitForSelector('[data-bc-fire-fieldset]', { timeout: 30_000 });
+			const afterReload = await api(page, 'GET', `/apps/budgetcheck/api/fire-summary?workspaceId=${workspaceId}`);
+			expect(afterReload.json.fire.withdrawalRateBp).toBe(400);
+
 			// Off-switch: summary short-circuits and the card disappears.
 			const disabled = await api(page, 'PUT', `/apps/budgetcheck/api/workspaces/${workspaceId}`, {
 				fireModeEnabled: false,
@@ -200,7 +215,11 @@ test.describe('BudgetCheck FIRE mode (opt-in)', () => {
 
 			expect(pageErrors.filter((m) => /reading ['"]workspace['"]|fire/i.test(m)), pageErrors.join('\n')).toEqual([]);
 		} finally {
-			await api(page, 'DELETE', `/apps/budgetcheck/api/workspaces/${workspaceId}`).catch(() => {});
+			// deleteWorkspace requires an exact confirmName — without it the
+			// fixture workspace leaked on the shared instance (400 swallowed).
+			await api(page, 'DELETE', `/apps/budgetcheck/api/workspaces/${workspaceId}`, {
+				confirmName: workspaceName,
+			}).catch(() => {});
 		}
 	});
 });

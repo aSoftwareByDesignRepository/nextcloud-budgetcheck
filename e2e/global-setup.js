@@ -41,12 +41,41 @@ module.exports = async function globalSetup() {
 		// Credentials were provided — fail hard so CI cannot false-green.
 		throw new Error('[budgetcheck:e2e] global-setup: login form not ready with E2E_USER set');
 	}
-	await accountField.fill(agentUser);
-	await passwordField.fill(agentPass);
-	await page.locator('button[type="submit"], input[type="submit"]').first().click();
-	try {
-		await page.waitForURL((url) => !url.pathname.includes('/login'), { timeout: 30_000 });
-	} catch {
+	const submitButton = page.locator('button[type="submit"], input[type="submit"]').first();
+	const loginHeading = page.getByRole('heading', { name: /log in to nextcloud|bei nextcloud anmelden/i });
+	// Older NC renders the submit disabled until Vue hydrates; on NC35 it is
+	// always enabled, so wait only when it actually reports disabled.
+	let loggedIn = false;
+	for (let attempt = 0; attempt < 2 && !loggedIn; attempt++) {
+		if (attempt > 0) {
+			// NC bruteforce throttling can delay a correct login by seconds;
+			// re-submit only if the form is still up.
+			await page.waitForTimeout(5000);
+			if (!(await loginHeading.isVisible({ timeout: 2000 }).catch(() => false))) {
+				loggedIn = true;
+				break;
+			}
+		}
+		await accountField.fill(agentUser);
+		await passwordField.fill(agentPass);
+		await submitButton.waitFor({ state: 'visible', timeout: 15000 });
+		if (await submitButton.isDisabled().catch(() => false)) {
+			await submitButton.waitFor({ state: 'attached' });
+			await page.waitForFunction(
+				(el) => el && !el.disabled,
+				await submitButton.elementHandle(),
+				{ timeout: 15000 },
+			).catch(() => {});
+		}
+		await submitButton.click();
+		try {
+			await page.waitForURL((url) => !url.pathname.includes('/login'), { timeout: 30_000 });
+			loggedIn = true;
+		} catch {
+			loggedIn = await loginHeading.isVisible({ timeout: 1000 }).then((v) => !v).catch(() => false);
+		}
+	}
+	if (!loggedIn) {
 		await browser.close();
 		throw new Error('[budgetcheck:e2e] global-setup: login failed with E2E_USER set');
 	}
