@@ -6,8 +6,8 @@
 <info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
 	<id>budgetcheck</id>
 	<name>BudgetCheck</name>
-	<summary>Scoped household and project finance with auditable monthly close, budgets, and savings targets</summary>
-	<summary lang="de">Haushalts- und Projektfinanzen mit nachvollziehbarem Monatsabschluss, Budgets und Sparzielen</summary>
+	<summary>Keep household and project money strictly separate in your Nextcloud with budgets, savings targets and an auditable monthly close</summary>
+	<summary lang="de">Führen Sie Haushalts- und Projektfinanzen mit nachvollziehbarem Monatsabschluss, Budgets und Sparzielen in Ihrer Nextcloud</summary>
 	<summary lang="fr">Finances domestiques et de projet avec clôture mensuelle vérifiable, budgets et objectifs d'épargne</summary>
 	<summary lang="da">Husholdnings- og projektøkonomi med verificerbar månedlig afslutning, budgetter og sparemål</summary>
 	<summary lang="es">Finanzas domésticas y de proyecto con cierre mensual verificable, presupuestos y metas de ahorro</summary>
@@ -22,20 +22,20 @@
 	<summary lang="zh-hans">分域的家庭与项目财务：可审计的月度封存、预算与储蓄目标</summary>
 	<summary lang="zh-hant">分域的家庭與專案財務：可稽核的月度封存、預算與儲蓄目標</summary>
 	<description><![CDATA[
-# BudgetCheck: money with edges, on your own server
+# Keep household and project money separate with an auditable monthly close
 
-Two kinds of money, kept strictly apart: **household** workspaces run a monthly rhythm with budgets, savings targets and a yearly overview; **project** workspaces track spend against a bounded window with an optional cap warning. Each workspace gets its own ledger, categories, members and tax settings. Every total is computed on the server, in integer minor units, never floating point.
+Run **household** workspaces on a monthly rhythm with budgets, savings targets and a yearly overview, and run **project** workspaces against a bounded window with an optional cap warning. Give each workspace its own ledger, categories, members and tax settings, and compute every total on the server in integer minor units, never floating point.
 
-Month-end is not a screenshot in a spreadsheet: **monthly close** freezes an immutable snapshot with a verifiable calculation hash. Reopen deliberately, with a reason.
+Close the month with **monthly close**, which freezes an immutable snapshot with a verifiable calculation hash, and reopen it deliberately with a reason.
 
 ## Why people install it
 
-- **Two scopes that never mix**: household vs. bounded project, separate ledgers and members
-- **Real budgets**: per-category budgets, savings targets, yearly overview
-- **A close you can defend**: immutable monthly snapshot, calculation hash, controlled reopen
-- **Tax-aware when needed**: net or gross entry with deterministic VAT conversion
-- **Server-computed amounts**: integer minor units end to end; no float drift
-- **Accessible by design**: WCAG 2.1 AA target, full keyboard, responsive from 320 px
+- **Keep two scopes that never mix**: household vs. bounded project, with separate ledgers and members
+- **Plan with real budgets**: set per-category budgets and savings targets, and review the yearly overview
+- **Defend your month-end close**: freeze an immutable monthly snapshot with a calculation hash, and reopen it in a controlled way
+- **Enter amounts tax-aware when needed**: record net or gross entry with deterministic VAT conversion
+- **Compute amounts on the server**: use integer minor units end to end, with no float drift
+- **Use an accessible design**: meet the WCAG 2.1 AA target, with full keyboard support and a responsive layout from 320 px
 
 ## Clear limits
 
@@ -46,27 +46,26 @@ Month-end is not a screenshot in a spreadsheet: **monthly close** freezes an imm
 
 - Nextcloud 32–35
 - PHP 8.2–8.5
-- MySQL or PostgreSQL
-	]]></description>
+- MySQL or PostgreSQL]]></description>
 	<description lang="de"><![CDATA[
-# BudgetCheck: Geld mit Kanten, auf dem eigenen Server
+# Führen Sie Haushalts- und Projektfinanzen getrennt auf Ihrem eigenen Server.
 
-Zwei Geldarten, strikt getrennt: **Haushalts-Workspaces** laufen im Monatsrhythmus mit Budgets, Sparzielen und Jahresübersicht; **Projekt-Workspaces** verfolgen Ausgaben in einem begrenzten Zeitfenster mit optionaler Cap-Warnung. Jeder Workspace hat eigenes Ledger, eigene Kategorien, Mitglieder und Steuer-Einstellungen. Jede Summe wird serverseitig in ganzen Cent-Einheiten gerechnet, nie mit Float.
+Zwei Bereiche, strikt getrennt: **Haushaltsbereiche** laufen im Monatsrhythmus mit Budgets, Sparzielen und Jahresübersicht; **Projektbereiche** verfolgen Ausgaben in einem begrenzten Zeitfenster mit optionaler Obergrenzen-Warnung. Jeder Bereich hat eigenes Kassenbuch, eigene Kategorien, Mitglieder und Steuereinstellungen. Jede Summe berechnet der Server in ganzen Cent-Beträgen, nie mit Gleitkommazahlen.
 
-Monatsende ist kein Screenshot in einer Tabelle: Der **Monatsabschluss** friert einen unveränderlichen Snapshot mit prüfbarem Rechen-Hash ein. Wiedereröffnung bewusst, mit Begründung.
+Der **Monatsabschluss** friert eine unveränderliche Momentaufnahme mit prüfbarem Rechenschlüssel ein – nachvollziehbar statt als Screenshot in einer Tabelle. Sie öffnen einen abgeschlossenen Monat nur bewusst und mit Begründung wieder.
 
 ## Warum Menschen es installieren
 
-- **Zwei Scopes, die sich nie mischen**: Haushalt vs. begrenztes Projekt, getrennte Ledgers und Mitglieder
+- **Trennen Sie zwei Bereiche sauber**: Haushalt und begrenztes Projekt mit getrennten Kassenbüchern und Mitgliedern
 - **Echte Budgets**: Budgets je Kategorie, Sparziele, Jahresübersicht
 - **Ein Abschluss, hinter dem Sie stehen**: unveränderlicher Monats-Snapshot, Rechen-Hash, kontrollierte Wiedereröffnung
-- **Steuer-fähig bei Bedarf**: Netto- oder Bruttoeingabe mit deterministischer USt-Umrechnung
-- **Serverseitig gerechnete Beträge**: Integer-Minor-Units durchgehend; kein Float-Drift
+- **Rechnen Sie mit Steuern, wenn nötig**: Netto- oder Bruttoeingabe mit deterministischer USt-Umrechnung
+- **Lassen Sie Beträge serverseitig rechnen**: ganze Cent-Beträge durchgehend, ohne Rundungsdrift
 - **Barrierefrei by design**: WCAG 2.1 AA Ziel, volle Tastatur, responsive ab 320 px
 
 ## Klare Grenzen
 
-- BudgetCheck trackt und beweist Zahlen; es ist kein Bank-Abruf und keine doppelte Buchführung (kein SKR/HGB).
+- BudgetCheck erfasst und belegt Zahlen; es ist kein Bankabruf und keine doppelte Buchführung (kein SKR/HGB).
 - Deklarierte Datenbanken: MySQL und PostgreSQL.
 
 ## Voraussetzungen
