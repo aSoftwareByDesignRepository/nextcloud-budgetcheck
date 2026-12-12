@@ -16,6 +16,11 @@
 	<summary lang="pl">Finanse domowe i projektowe z weryfikowalnym zamknięciem miesiąca, budżetami i celami oszczędnościowymi</summary>
 	<summary lang="sv">Hushålls- och projektekonomi med verifierbar månadsavslutning, budgetar och sparmål</summary>
 	<summary lang="nb">Husholdnings- og prosjektøkonomi med verifiserbar månedlig avslutning, budsjetter og sparemål</summary>
+	<summary lang="pt">Finanças domésticas e de projeto com âmbito próprio: fecho mensal auditável, orçamentos e metas de poupança</summary>
+	<summary lang="ru">Домашние и проектные финансы с разделением: аудируемое закрытие месяца, бюджеты и цели накоплений</summary>
+	<summary lang="tr">Kapsamlı hane ve proje finansı: denetlenebilir ay kapanışı, bütçeler ve birikim hedefleri</summary>
+	<summary lang="zh-hans">分域的家庭与项目财务：可审计的月度封存、预算与储蓄目标</summary>
+	<summary lang="zh-hant">分域的家庭與專案財務：可稽核的月度封存、預算與儲蓄目標</summary>
 	<description><![CDATA[
 # BudgetCheck: money with edges, on your own server
 
@@ -221,6 +226,141 @@ Vi forbedrer denne appen med bruk i praksis. Feilrapporter, friksjon og idéer h
 - Nextcloud 32–35
 - PHP 8.2–8.5
 - MySQL eller PostgreSQL
+	]]></description>
+	<description lang="pt"><![CDATA[
+# BudgetCheck: dinheiro com bordas, no seu próprio servidor
+
+Dois tipos de dinheiro, mantidos rigorosamente separados: os espaços **domésticos** correm um ritmo mensal com orçamentos, metas de poupança e uma visão anual; os espaços de **projeto** acompanham gastos dentro de uma janela limitada com aviso de teto opcional. Cada espaço tem o seu próprio livro-razão, categorias, membros e configurações fiscais. Todos os totais são calculados no servidor, em unidades mínimas inteiras, nunca em vírgula flutuante.
+
+O fim do mês não é uma captura de ecrã numa folha de cálculo: o **fecho mensal** congela um snapshot imutável com um hash de cálculo verificável. Reabra deliberadamente, com um motivo.
+
+## Porque as pessoas a instalam
+
+- **Dois âmbitos que nunca se misturam**: doméstico vs. projeto limitado, livros e membros separados
+- **Orçamentos a sério**: orçamentos por categoria, metas de poupança, visão anual
+- **Um fecho que consegue defender**: snapshot mensal imutável, hash de cálculo, reabertura controlada
+- **Ciente de impostos quando precisa**: entrada líquida ou bruta com conversão de IVA determinista
+- **Valores calculados no servidor**: unidades mínimas inteiras de ponta a ponta; sem deriva de floats
+- **Acessível por desígnio**: alvo WCAG 2.1 AA, teclado completo, responsivo a partir de 320 px
+
+## Limites claros
+
+- O BudgetCheck acompanha e prova números; não é um feed bancário nem contabilidade de partidas dobradas (sem SKR/HGB).
+- Bases de dados declaradas: MySQL e PostgreSQL.
+
+## Requisitos
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL ou PostgreSQL
+	]]></description>
+	<description lang="ru"><![CDATA[
+# BudgetCheck: деньги с границами, на собственном сервере
+
+Два вида денег, строго разделённые: **домашние** пространства живут месячным ритмом с бюджетами, целями накоплений и годовым обзором; **проектные** пространства отслеживают расходы в ограниченном окне с опциональным предупреждением о потолке. У каждого пространства свой журнал, категории, участники и налоговые настройки. Каждый итог считается на сервере в целых минимальных единицах, никогда в плавающей точке.
+
+Конец месяца: не скриншот в таблице, **закрытие месяца** замораживает неизменяемый снимок с проверяемым расчётным хэшем. Переоткрывайте осознанно, с причиной.
+
+## Почему её ставят
+
+- **Два пространства, которые не смешиваются**: дом vs. ограниченный проект, отдельные журналы и участники
+- **Настоящие бюджеты**: бюджеты по категориям, цели накоплений, годовой обзор
+- **Закрытие, которое можно защитить**: неизменяемый месячный снимок, расчётный хэш, контролируемое переоткрытие
+- **Налоги когда нужно**: ввод нетто или брутто с детерминированной конверсией НДС
+- **Суммы считает сервер**: целые минимальные единицы от края до края; без дрейфа float
+- **Доступность по дизайну**: цель WCAG 2.1 AA, полная клавиатура, адаптивность от 320 px
+
+## Чёткие границы
+
+- BudgetCheck отслеживает и доказывает цифры; это не банковский фид и не двойная запись (нет SKR/HGB).
+- Заявленные базы данных: MySQL и PostgreSQL.
+
+## Требования
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL или PostgreSQL
+	]]></description>
+	<description lang="tr"><![CDATA[
+# BudgetCheck: kenarları olan para, kendi sunucunuzda
+
+İki tür para, kesinlikle ayrı tutulur: **hane** çalışma alanları bütçeler, birikim hedefleri ve yıllık genel bakışla aylık bir ritim işler; **proje** çalışma alanları sınırlı bir pencere içinde harcamayı isteğe bağlı tavan uyarısıyla izler. Her çalışma alanının kendi defteri, kategorileri, üyeleri ve vergi ayarları vardır. Her toplam sunucuda, tam sayı alt birimlerle hesaplanır, asla kayan nokta ile değil.
+
+Ay sonu bir tablodaki ekran görüntüsü değildir: **ay kapanışı** doğrulanabilir bir hesaplama hash'i ile değiştirilemez bir anlık görüntü dondurur. Bilinçli olarak, bir gerekçeyle yeniden açın.
+
+## İnsanlar neden kuruyor
+
+- **Asla karışmayan iki kapsam**: hane vs. sınırlı proje, ayrı defterler ve üyeler
+- **Gerçek bütçeler**: kategori başına bütçeler, birikim hedefleri, yıllık genel bakış
+- **Savunabildiğiniz bir kapanış**: değiştirilemez aylık anlık görüntü, hesaplama hash'i, kontrollü yeniden açılış
+- **Gerektiğinde vergi farkında**: deterministik KDV dönüşümüyle net veya brüt giriş
+- **Sunucuda hesaplanan tutarlar**: uçtan uca tam sayı alt birimler; float kayması yok
+- **Tasarımla erişilebilir**: WCAG 2.1 AA hedefi, tam klavye, 320 px'den itibaren duyarlı
+
+## Net sınırlar
+
+- BudgetCheck rakamları izler ve kanıtlar; banka beslemesi değildir ve çift taraflı muhasebe değildir (SKR/HGB yok).
+- Bildirilen veritabanları: MySQL ve PostgreSQL.
+
+## Gereksinimler
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL veya PostgreSQL
+	]]></description>
+	<description lang="zh-hans"><![CDATA[
+# BudgetCheck: 有边界的钱，在您自己的服务器上
+
+两种钱，严格分开：**家庭**工作区以月度节奏运行，带预算、储蓄目标和年度总览；**项目**工作区在有界窗口内跟踪支出，可选超限警告。每个工作区有自己的账簿、分类、成员和税务设置。每个合计都在服务器上以整数最小单位计算，绝不用浮点。
+
+月末不是表格里的一张截图：**月度封存**冻结一个带可验证计算哈希的不可变快照。要有理由、有意识地重开。
+
+## 人们为什么安装它
+
+- **永不混淆的两个域**：家庭 vs. 有界项目，分开的账簿和成员
+- **真预算**：按分类的预算、储蓄目标、年度总览
+- **守得住的封存**：不可变月度快照、计算哈希、受控重开
+- **需要时懂税**：净额或总额录入，确定性的增值税换算
+- **服务器计算的金额**：端到端整数最小单位；无浮点漂移
+- **设计上可达**：目标 WCAG 2.1 AA、完整键盘、320 px 起响应式
+
+## 明确边界
+
+- BudgetCheck 跟踪并证明数字；它不是银行对接，也不是复式记账（无 SKR/HGB）。
+- 声明的数据库：MySQL 和 PostgreSQL。
+
+## 环境要求
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL 或 PostgreSQL
+	]]></description>
+	<description lang="zh-hant"><![CDATA[
+# BudgetCheck: 有邊界的錢，在您自己的伺服器上
+
+兩種錢，嚴格分開：**家庭**工作區以月度節奏運行，帶預算、儲蓄目標和年度總覽；**專案**工作區在有界窗口內追蹤支出，可選超限警告。每個工作區有自己的帳簿、分類、成員和稅務設定。每個合計都在伺服器上以整數最小單位計算，絕不用浮點。
+
+月末不是表格裡的一張截圖：**月度封存**凍結一個帶可驗證計算雜湊的不可變快照。要有理由、有意識地重開。
+
+## 人們為什麼安裝它
+
+- **永不混淆的兩個域**：家庭 vs. 有界專案，分開的帳簿和成員
+- **真預算**：按分類的預算、儲蓄目標、年度總覽
+- **守得住的封存**：不可變月度快照、計算雜湊、受控重開
+- **需要時懂稅**：淨額或總額錄入，確定性的增值稅換算
+- **伺服器計算的金額**：端到端整數最小單位；無浮點漂移
+- **設計上可達**：目標 WCAG 2.1 AA、完整鍵盤、320 px 起響應式
+
+## 明確邊界
+
+- BudgetCheck 追蹤並證明數字；它不是銀行對接，也不是複式記帳（無 SKR/HGB）。
+- 聲明的資料庫：MySQL 和 PostgreSQL。
+
+## 環境需求
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL 或 PostgreSQL
 	]]></description>
 
 	<version>1.8.0</version>
