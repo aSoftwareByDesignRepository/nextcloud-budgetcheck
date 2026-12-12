@@ -19,7 +19,7 @@
 	<summary lang="pt">Mantenham o dinheiro da família e dos projetos rigorosamente separado no vosso Nextcloud com orçamentos, metas de poupança e um fecho mensal auditável.</summary>
 	<summary lang="ru">Ведите домашние и проектные деньги строго раздельно в вашем Nextcloud с бюджетами, целями накоплений и проверяемым закрытием месяца.</summary>
 	<summary lang="tr">Nextcloud'unuzda hane ve proje parasını bütçeler, birikim hedefleri ve denetlenebilir aylık kapanışla birbirinden kesin biçimde ayrı tutun.</summary>
-	<summary lang="zh-hans">分域的家庭与项目财务：可审计的月度封存、预算与储蓄目标</summary>
+	<summary lang="zh-hans">严格分开管理您 Nextcloud 中的家庭与项目资金，并通过预算、储蓄目标和可审计的月度封存保持账目清晰</summary>
 	<summary lang="zh-hant">分域的家庭與專案財務：可稽核的月度封存、預算與儲蓄目標</summary>
 	<description><![CDATA[
 # Keep household and project money separate with an auditable monthly close
@@ -373,25 +373,25 @@ Ayı **aylık kapanış** ile kapatın; kapanış, doğrulanabilir hesaplama has
 - MySQL veya PostgreSQL
 ]]></description>
 	<description lang="zh-hans"><![CDATA[
-# BudgetCheck: 有边界的钱，在您自己的服务器上
+# 通过可审计的月度封存，严格分开管理家庭与项目资金
 
-两种钱，严格分开：**家庭**工作区以月度节奏运行，带预算、储蓄目标和年度总览；**项目**工作区在有界窗口内跟踪支出，可选超限警告。每个工作区有自己的账簿、分类、成员和税务设置。每个合计都在服务器上以整数最小单位计算，绝不用浮点。
+按月度节奏运行**家庭**工作区，设置预算、储蓄目标和年度总览；按有界时间窗口运行**项目**工作区，并可获得可选的上限警告。为每个工作区分别设置账簿、分类、成员和税务设置，并在服务器上使用整数最小单位计算每一笔合计，从不使用浮点数。
 
-月末不是表格里的一张截图：**月度封存**冻结一个带可验证计算哈希的不可变快照。要有理由、有意识地重开。
+使用**月度封存**结束月份：封存带可验证计算哈希的不可变快照，并仅填写理由后审慎重新打开。
 
 ## 人们为什么安装它
 
-- **永不混淆的两个域**：家庭 vs. 有界项目，分开的账簿和成员
-- **真预算**：按分类的预算、储蓄目标、年度总览
-- **守得住的封存**：不可变月度快照、计算哈希、受控重开
-- **需要时懂税**：净额或总额录入，确定性的增值税换算
-- **服务器计算的金额**：端到端整数最小单位；无浮点漂移
-- **设计上可达**：目标 WCAG 2.1 AA、完整键盘、320 px 起响应式
+- **保持两个永不混同的资金范围**：严格分开家庭工作区与有界项目工作区，并分别使用账簿和成员
+- **通过真实预算开展计划**：按分类设置预算和储蓄目标，并查看年度总览
+- **保护您的月末封存**：冻结带计算哈希的不可变月度快照，并以受控方式重新打开
+- **在需要时按税务规则录入金额**：记录净额或总额，并使用确定性的增值税换算进行处理
+- **在服务器上计算金额**：端到端使用整数最小单位，避免浮点漂移
+- **使用无障碍设计**：达到 WCAG 2.1 AA 目标，支持完整键盘操作，并采用从 320 px 起的响应式布局
 
 ## 明确边界
 
-- BudgetCheck 跟踪并证明数字；它不是银行对接，也不是复式记账（无 SKR/HGB）。
-- 声明的数据库：MySQL 和 PostgreSQL。
+- BudgetCheck 跟踪数字并提供证明；它不是银行数据馈送，也不是复式记账系统（不含 SKR/HGB）。
+- 声明支持的数据库：MySQL 和 PostgreSQL。
 
 ## 环境要求
 
