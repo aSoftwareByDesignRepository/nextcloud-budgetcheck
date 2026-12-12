@@ -9,7 +9,7 @@
 	<summary>Keep household and project money strictly separate in your Nextcloud with budgets, savings targets and an auditable monthly close</summary>
 	<summary lang="de">Führen Sie Haushalts- und Projektfinanzen mit nachvollziehbarem Monatsabschluss, Budgets und Sparzielen in Ihrer Nextcloud</summary>
 	<summary lang="fr">Gardez l’argent du foyer et des projets strictement séparé dans votre Nextcloud avec des budgets, des objectifs d’épargne et une clôture mensuelle vérifiable</summary>
-	<summary lang="da">Husholdnings- og projektøkonomi med verificerbar månedlig afslutning, budgetter og sparemål</summary>
+	<summary lang="da">Hold husholdningspenge og projektpenge strikt adskilt i Jeres Nextcloud med budgetter, sparemål og en verificerbar månedsafslutning.</summary>
 	<summary lang="es">Separe el dinero del hogar y de los proyectos en su Nextcloud con presupuestos, metas de ahorro y un cierre mensual verificable.</summary>
 	<summary lang="nl">Houd huishoudgeld en projectgeld strikt gescheiden in uw Nextcloud, met budgetten, spaardoelen en een controleerbare maandafsluiting</summary>
 	<summary lang="it">Tenga rigorosamente separate le finanze domestiche e di progetto nella Sua Nextcloud con budget, obiettivi di risparmio e una chiusura mensile verificabile.</summary>
@@ -102,17 +102,25 @@ Clôturez le mois avec la **clôture mensuelle**, qui fige un instantané immuab
 - MySQL ou PostgreSQL
 	]]></description>
 	<description lang="da"><![CDATA[
-# BudgetCheck
+# Hold husholdnings- og projektpenge adskilt med en verificerbar månedsafslutning
 
-Økonomistyring i Nextcloud. Hvert **arbejdsområde** er enten en **husholdning** (tilbagevendende månedlig rytme med budgetter, sparemål og årsoversigt) eller et **afgrænset projekt** (projektvindue, periodeoversigt, valgfri advarsel ved loft).
+Kør **husholdnings**-arbejdsområder i en månedlig rytme med budgetter, sparemål og en årsoversigt, og kør **projekt**-arbejdsområder mod et afgrænset vindue med en valgfri advarsel ved loftoverskridelse. Giv hvert arbejdsområde sin egen hovedbog, kategorier, medlemmer og skatteindstillinger, og beregn alle summer på serveren i hele mindsteenheder — aldrig med flydende tal.
 
-Hvert arbejdsområde har eget hovedbog, kategorier, medlemmer og skatteindstillinger. **Serveren er den eneste beregningsinstans**; beløb gemmes i **mindste valutaenheder**, aldrig som flydende tal. **Månedlig afslutning** skaber et uforanderligt øjebliksbillede med verificerbar beregnings-hash; kontrolleret genåbning gør redigering mulig igen. Valgfri **skattetilstand** understøtter netto- eller bruttoindtastning med deterministisk momsomregning.
+Afslut måneden med **månedsafslutning**, som fryser et uforanderligt snapshot med en verificerbar beregnings-hash, og genåbn den kontrolleret med en begrundelse.
 
-Brugerfladen er **adskilt pr. arbejdsområde** (husholdning og projekt blandes ikke), sigter mod **WCAG 2.1 AA**, fuld tastaturnavigation og responsive layouts fra **320 px** bredde.
+## Derfor installerer brugere appen
 
-## Feedback er velkommen
+- **Hold to områder adskilt, så de aldrig blandes**: husholdning mod afgrænset projekt med separate hovedbøger og medlemmer
+- **Planlæg med reelle budgetter**: fastsæt budgetter pr. kategori og sparemål, og gennemse årsoversigten
+- **Forsvar Jeres månedsafslutning**: frys et uforanderligt månedssnapshot med en beregnings-hash, og genåbn det kontrolleret
+- **Indtast beløb momsbevidst, når I har brug for det**: registrér netto- eller bruttoindtastning med deterministisk momsomregning
+- **Beregn beløb på serveren**: brug hele mindsteenheder hele vejen, uden afdrift fra flydende tal
+- **Brug et tilgængeligt design**: opfyld målet WCAG 2.1 AA med fuld tastaturnavigation og et responsivt layout fra 320 px
 
-Vi forbedrer denne app med brug i praksis. Fejlrapporter, friktioner og idéer hjælper. Åbn et GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-budgetcheck/issues) eller skriv til info@software-by-design.de. Jeres feedback former direkte det, vi bygger næste gang.
+## Klare grænser
+
+- BudgetCheck følger og dokumenterer tal; appen er ikke en bankforbindelse og ikke dobbelt bogføring (ingen SKR/HGB).
+- Deklarerede databaser: MySQL og PostgreSQL.
 
 ## Krav
 
