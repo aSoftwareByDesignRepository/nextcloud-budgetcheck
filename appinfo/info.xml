@@ -14,7 +14,7 @@
 	<summary lang="nl">Houd huishoudgeld en projectgeld strikt gescheiden in uw Nextcloud, met budgetten, spaardoelen en een controleerbare maandafsluiting</summary>
 	<summary lang="it">Tenga rigorosamente separate le finanze domestiche e di progetto nella Sua Nextcloud con budget, obiettivi di risparmio e una chiusura mensile verificabile.</summary>
 	<summary lang="pl">Proszę ściśle oddzielać środki gospodarstwa domowego i projektowe w Państwa Nextcloud dzięki budżetom, celom oszczędnościowym oraz weryfikowalnemu zamknięciu miesiąca.</summary>
-	<summary lang="sv">Hushålls- och projektekonomi med verifierbar månadsavslutning, budgetar och sparmål</summary>
+	<summary lang="sv">Håll hushålls- och projektpengar strikt åtskilda i er Nextcloud med budgetar, sparmål och ett månadsavslut som kan granskas.</summary>
 	<summary lang="nb">Husholdnings- og prosjektøkonomi med verifiserbar månedlig avslutning, budsjetter og sparemål</summary>
 	<summary lang="pt">Mantenham o dinheiro da família e dos projetos rigorosamente separado no vosso Nextcloud com orçamentos, metas de poupança e um fecho mensal auditável.</summary>
 	<summary lang="ru">Домашние и проектные финансы с разделением: аудируемое закрытие месяца, бюджеты и цели накоплений</summary>
@@ -229,17 +229,25 @@ Proszę zamykać miesiąc za pomocą **zamknięcia miesiąca**, które utrwala n
 - MySQL lub PostgreSQL
 	]]></description>
 	<description lang="sv"><![CDATA[
-# BudgetCheck
+# Håll hushålls- och projektpengar åtskilda med ett månadsavslut som kan granskas
 
-Riktad ekonomi för Nextcloud. Varje **workspace** är antingen ett **hushåll** (återkommande månadsrytm med budgetar, sparmål och årlig översikt) eller ett **avgränsat projekt** (projektfönster, periodöversikt, valfri varning vid tak).
+Kör **hushålls**-arbetsytor i en månadsrytm med budgetar, sparmål och en årlig översikt, och kör **projekt**-arbetsytor mot ett avgränsat fönster med valfri takvarning. Ge varje arbetsyta dess egen huvudbok, kategorier, medlemmar och skatteinställningar, och beräkna varje totalsumma på servern i mindre enheter som heltal, aldrig som flyttal.
 
-Varje workspace har sin egen huvudbok, kategorier, medlemmar och skatteinställningar. **Servern är sanningskällan** för alla beräkningar; belopp sparas i **mindre enheter**, aldrig som flyttal. **Månadsslut** skapar en oföränderlig snapshot med en verifierbar beräknings-hash; kontrollerad återöppning återställer redigeringen. Valfritt **skatteanpassat** läge stödjer införing av netto eller brutto med deterministisk momsomvandling.
+Stäng månaden med **månadsavslut**, som fryser en oföränderlig ögonblicksbild med en verifierbar beräkningshash, och återöppna den medvetet med en anledning.
 
-Gränssnittet är **avgränsat per workspace** (totalsummor för hushåll och projekt blandas aldrig), siktar på **WCAG 2.1 AA**, full användning med tangentbord och responsiva layouter från **320px** bredd.
+## Därför installerar personer den
 
-## Feedback välkomnas
+- **Håll två områden som aldrig blandas**: hushåll mot avgränsat projekt, med separata huvudböcker och medlemmar
+- **Planera med verkliga budgetar**: sätt budgetar och sparmål per kategori och granska den årliga översikten
+- **Försvara ert månadsavslut**: frys en oföränderlig månatlig ögonblicksbild med en beräkningshash och återöppna den på ett kontrollerat sätt
+- **Registrera belopp med skattehänsyn vid behov**: registrera netto eller brutto med deterministisk momsomvandling
+- **Beräkna belopp på servern**: använd mindre enheter som heltal hela vägen, utan flyttalsdrift
+- **Använd en tillgänglig design**: uppfyll målet WCAG 2.1 AA, med fullt tangentbordsstöd och en responsiv layout från 320 px
 
-Vi förbättrar den här appen med verklig användning. Felrapporter, friktioner och idéer hjälper. Öppna en GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-budgetcheck/issues) eller skriv till info@software-by-design.de. Er feedback formar direkt det vi bygger härnäst.
+## Tydliga gränser
+
+- BudgetCheck följer och bevisar siffror; den är inget bankflöde och ingen dubbel bokföring (ingen SKR/HGB).
+- Deklarerade databaser: MySQL och PostgreSQL.
 
 ## Krav
 
