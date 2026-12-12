@@ -18,7 +18,7 @@
 	<summary lang="nb">Hold husholdnings- og prosjektøkonomi strengt atskilt i deres Nextcloud med budsjetter, sparemål og en etterprøvbar månedlig avslutning</summary>
 	<summary lang="pt">Mantenham o dinheiro da família e dos projetos rigorosamente separado no vosso Nextcloud com orçamentos, metas de poupança e um fecho mensal auditável.</summary>
 	<summary lang="ru">Домашние и проектные финансы с разделением: аудируемое закрытие месяца, бюджеты и цели накоплений</summary>
-	<summary lang="tr">Kapsamlı hane ve proje finansı: denetlenebilir ay kapanışı, bütçeler ve birikim hedefleri</summary>
+	<summary lang="tr">Nextcloud'unuzda hane ve proje parasını bütçeler, birikim hedefleri ve denetlenebilir aylık kapanışla birbirinden kesin biçimde ayrı tutun.</summary>
 	<summary lang="zh-hans">分域的家庭与项目财务：可审计的月度封存、预算与储蓄目标</summary>
 	<summary lang="zh-hant">分域的家庭與專案財務：可稽核的月度封存、預算與儲蓄目標</summary>
 	<description><![CDATA[
@@ -345,24 +345,24 @@ Fechem o mês com o **fecho mensal**, que congela um snapshot imutável com um h
 - MySQL или PostgreSQL
 	]]></description>
 	<description lang="tr"><![CDATA[
-# BudgetCheck: kenarları olan para, kendi sunucunuzda
+# Hane ve proje paranızı denetlenebilir aylık kapanışla birbirinden ayrı tutun
 
-İki tür para, kesinlikle ayrı tutulur: **hane** çalışma alanları bütçeler, birikim hedefleri ve yıllık genel bakışla aylık bir ritim işler; **proje** çalışma alanları sınırlı bir pencere içinde harcamayı isteğe bağlı tavan uyarısıyla izler. Her çalışma alanının kendi defteri, kategorileri, üyeleri ve vergi ayarları vardır. Her toplam sunucuda, tam sayı alt birimlerle hesaplanır, asla kayan nokta ile değil.
+Bütçeler, birikim hedefleri ve yıllık genel bakışla aylık ritimde **hane** çalışma alanları çalıştırın ve isteğe bağlı üst sınır uyarısıyla sınırlı bir dönem içinde **proje** çalışma alanlarını yürütün. Her çalışma alanına kendi defterini, kategorilerini, üyelerini ve vergi ayarlarını verin ve her toplamı sunucuda kayan nokta yerine tam sayı küçük birimlerle hesaplayın.
 
-Ay sonu bir tablodaki ekran görüntüsü değildir: **ay kapanışı** doğrulanabilir bir hesaplama hash'i ile değiştirilemez bir anlık görüntü dondurur. Bilinçli olarak, bir gerekçeyle yeniden açın.
+Ayı **aylık kapanış** ile kapatın; kapanış, doğrulanabilir hesaplama hash'iyle değiştirilemez anlık görüntü dondurur ve gerekçeyle bilinçli biçimde yeniden açarsınız.
 
 ## İnsanlar neden kuruyor
 
-- **Asla karışmayan iki kapsam**: hane vs. sınırlı proje, ayrı defterler ve üyeler
-- **Gerçek bütçeler**: kategori başına bütçeler, birikim hedefleri, yıllık genel bakış
-- **Savunabildiğiniz bir kapanış**: değiştirilemez aylık anlık görüntü, hesaplama hash'i, kontrollü yeniden açılış
-- **Gerektiğinde vergi farkında**: deterministik KDV dönüşümüyle net veya brüt giriş
-- **Sunucuda hesaplanan tutarlar**: uçtan uca tam sayı alt birimler; float kayması yok
-- **Tasarımla erişilebilir**: WCAG 2.1 AA hedefi, tam klavye, 320 px'den itibaren duyarlı
+- **Asla karışmayan iki kapsamı sürdürün**: hane ile sınırlı proje; ayrı defterler ve üyeler
+- **Gerçek bütçelerle planlayın**: kategori başına bütçeler ve birikim hedefleri belirleyin, yıllık genel bakışı gözden geçirin
+- **Ay sonu kapanışınızı koruyun**: hesaplama hash'iyle değiştirilemez aylık anlık görüntüyü dondurun ve kontrollü biçimde yeniden açın
+- **Gerekirse tutarları vergi bilinciyle girin**: deterministik KDV dönüşümüyle net veya brüt kayıt
+- **Tutarları sunucuda hesaplayın**: baştan sona tam sayı küçük birimler kullanın, kayan nokta kayması olmadan
+- **Erişilebilir bir tasarım kullanın**: WCAG 2.1 AA hedefini karşılayın; 320 px'den başlayan duyarlı düzen ve tam klavye desteğiyle
 
 ## Net sınırlar
 
-- BudgetCheck rakamları izler ve kanıtlar; banka beslemesi değildir ve çift taraflı muhasebe değildir (SKR/HGB yok).
+- BudgetCheck rakamları izler ve kanıtlar; banka beslemesi değildir ve çift girişli muhasebe değildir (SKR/HGB yoktur).
 - Bildirilen veritabanları: MySQL ve PostgreSQL.
 
 ## Gereksinimler
@@ -370,7 +370,7 @@ Ay sonu bir tablodaki ekran görüntüsü değildir: **ay kapanışı** doğrula
 - Nextcloud 32–35
 - PHP 8.2–8.5
 - MySQL veya PostgreSQL
-	]]></description>
+]]></description>
 	<description lang="zh-hans"><![CDATA[
 # BudgetCheck: 有边界的钱，在您自己的服务器上
 
