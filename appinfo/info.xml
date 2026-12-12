@@ -13,7 +13,7 @@
 	<summary lang="es">Separe el dinero del hogar y de los proyectos en su Nextcloud con presupuestos, metas de ahorro y un cierre mensual verificable.</summary>
 	<summary lang="nl">Houd huishoudgeld en projectgeld strikt gescheiden in uw Nextcloud, met budgetten, spaardoelen en een controleerbare maandafsluiting</summary>
 	<summary lang="it">Tenga rigorosamente separate le finanze domestiche e di progetto nella Sua Nextcloud con budget, obiettivi di risparmio e una chiusura mensile verificabile.</summary>
-	<summary lang="pl">Finanse domowe i projektowe z weryfikowalnym zamknięciem miesiąca, budżetami i celami oszczędnościowymi</summary>
+	<summary lang="pl">Proszę ściśle oddzielać środki gospodarstwa domowego i projektowe w Państwa Nextcloud dzięki budżetom, celom oszczędnościowym oraz weryfikowalnemu zamknięciu miesiąca.</summary>
 	<summary lang="sv">Hushålls- och projektekonomi med verifierbar månadsavslutning, budgetar och sparmål</summary>
 	<summary lang="nb">Husholdnings- og prosjektøkonomi med verifiserbar månedlig avslutning, budsjetter og sparemål</summary>
 	<summary lang="pt">Finanças domésticas e de projeto com âmbito próprio: fecho mensal auditável, orçamentos e metas de poupança</summary>
@@ -202,17 +202,25 @@ Chiuda il mese con la **chiusura mensile**, che congela uno snapshot immutabile 
 - MySQL o PostgreSQL
 	]]></description>
 	<description lang="pl"><![CDATA[
-# BudgetCheck
+# Oddzielanie środków gospodarstwa domowego i projektowych z weryfikowalnym zamknięciem miesiąca
 
-Finanse w dopasowanym zakresie dla Nextcloud. Każdy **workspace** to albo **gospodarstwo domowe** (cykliczny, comiesięczny rytm z budżetami, celami oszczędności i rocznym podsumowaniem), albo **ograniczony projekt** (okno projektu, podsumowanie okresu, opcjonalne ostrzeżenie o limicie).
+Proszę prowadzić obszary robocze **gospodarstwa domowego** w rytmie miesięcznym, z budżetami, celami oszczędnościowymi i rocznym przeglądem, oraz obszary robocze **projektów** w ograniczonym przedziale z opcjonalnym ostrzeżeniem o limicie. Każdy obszar roboczy proszę wyposażyć we własną księgę, kategorie, członków i ustawienia podatkowe, a wszystkie sumy proszę obliczać na serwerze w całkowitych jednostkach drobnych, nigdy w liczbach zmiennoprzecinkowych.
 
-Każdy workspace ma własną księgę, kategorie, członków i ustawienia podatkowe. **To serwer jest źródłem prawdy** dla wszystkich obliczeń; kwoty są przechowywane w **jednostkach drobnych**, nigdy jako liczby zmiennoprzecinkowe. **Zamknięcie miesiąca** tworzy niezmienną migawkę z możliwością weryfikacji hasha obliczeń; kontrolowane ponowne otwarcie przywraca możliwość edycji. Opcjonalny tryb **uwzględniający podatki** obsługuje zapis netto lub brutto z deterministyczną konwersją VAT.
+Proszę zamykać miesiąc za pomocą **zamknięcia miesiąca**, które utrwala niezmienną migawkę z weryfikowalnym hashem obliczeń, i proszę ponownie je otwierać w kontrolowany sposób, podając uzasadnienie.
 
-Interfejs jest **ograniczony do workspace** (sumy dla gospodarstwa domowego i projektu nigdy się nie mieszają), celuje w **WCAG 2.1 AA**, pełne korzystanie z klawiatury i responsywne układy od szerokości **320px**.
+## Dlaczego użytkownicy instalują tę aplikację
 
-## Feedback mile widziany
+- **Oddzielanie dwóch zakresów, które nigdy się nie mieszają**: gospodarstwo domowe a ograniczony projekt, z oddzielnymi księgami i członkami
+- **Planowanie z rzeczywistymi budżetami**: ustalanie budżetów dla poszczególnych kategorii i celów oszczędnościowych oraz przeglądanie rocznego zestawienia
+- **Zamknięcie miesiąca, które da się obronić**: utrwalanie niezmiennej miesięcznej migawki z hashem obliczeń i kontrolowane ponowne jej otwieranie
+- **Wprowadzanie kwot z uwzględnieniem podatków w razie potrzeby**: rejestrowanie kwot netto lub brutto z deterministyczną konwersją VAT
+- **Obliczanie kwot na serwerze**: całkowite jednostki drobne od początku do końca, bez błędu zmiennoprzecinkowego
+- **Dostępny projekt interfejsu**: spełnianie celu WCAG 2.1 AA, z pełną obsługą klawiatury i responsywnym układem od szerokości 320 px
 
-Ulepszamy tę aplikację dzięki realnemu użyciu. Zgłoszenia błędów, tarcia i pomysły pomagają. Otwórz GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-budgetcheck/issues) lub napisz na info@software-by-design.de. Wasza opinia bezpośrednio kształtuje to, co budujemy dalej.
+## Jasne ograniczenia
+
+- BudgetCheck śledzi i dowodzi liczby; nie jest to kanał bankowy ani księgowość podwójnego zapisu (brak SKR/HGB).
+- Zadeklarowane bazy danych: MySQL i PostgreSQL.
 
 ## Wymagania
 
