@@ -10,7 +10,7 @@
 	<summary lang="de">Führen Sie Haushalts- und Projektfinanzen mit nachvollziehbarem Monatsabschluss, Budgets und Sparzielen in Ihrer Nextcloud</summary>
 	<summary lang="fr">Gardez l’argent du foyer et des projets strictement séparé dans votre Nextcloud avec des budgets, des objectifs d’épargne et une clôture mensuelle vérifiable</summary>
 	<summary lang="da">Husholdnings- og projektøkonomi med verificerbar månedlig afslutning, budgetter og sparemål</summary>
-	<summary lang="es">Finanzas domésticas y de proyecto con cierre mensual verificable, presupuestos y metas de ahorro</summary>
+	<summary lang="es">Separe el dinero del hogar y de los proyectos en su Nextcloud con presupuestos, metas de ahorro y un cierre mensual verificable.</summary>
 	<summary lang="nl">Huishoud- en projectfinanciën met controleerbare maandafsluiting, budgetten en spaardoelen</summary>
 	<summary lang="it">Finanze domestiche e di progetto con chiusura mensile verificabile, budget e obiettivi di risparmio</summary>
 	<summary lang="pl">Finanse domowe i projektowe z weryfikowalnym zamknięciem miesiąca, budżetami i celami oszczędnościowymi</summary>
@@ -121,17 +121,25 @@ Vi forbedrer denne app med brug i praksis. Fejlrapporter, friktioner og idéer h
 - MySQL eller PostgreSQL
 	]]></description>
 	<description lang="es"><![CDATA[
-# BudgetCheck
+# Separe el dinero del hogar y de los proyectos con un cierre mensual verificable
 
-Finanzas acotadas para Nextcloud. Cada **espacio de trabajo** es un **hogar** (ritmo mensual recurrente con presupuestos, metas de ahorro y vista anual) o un **proyecto acotado** (ventana de proyecto, vista por periodo, aviso de tope opcional).
+Gestione espacios de trabajo **del hogar** con ritmo mensual, presupuestos, metas de ahorro y vista anual, y espacios de trabajo **de proyecto** dentro de una ventana acotada con aviso de tope opcional. Dé a cada espacio su propio libro, categorías, miembros y ajustes fiscales, y calcule todos los totales en el servidor en unidades menores enteras, nunca en coma flotante.
 
-Cada espacio tiene su propio libro mayor, categorías, miembros y ajustes fiscales. El **servidor es la fuente de verdad** de todos los cálculos; los importes se guardan en **unidades menores**, nunca en coma flotante. El **cierre mensual** produce una instantánea inmutable con hash de cálculo verificable; la reapertura controlada restaura la edición. El modo **fiscal opcional** admite entrada neta o bruta con conversión de IVA determinista.
+Cierre el mes con el **cierre mensual**, que congela una instantánea inmutable con un hash de cálculo verificable, y reábralo deliberadamente con un motivo.
 
-La interfaz está **acotada por espacio** (los totales de hogar y proyecto no se mezclan), apunta a **WCAG 2.1 AA**, uso completo por teclado y diseños responsivos desde **320 px** de ancho.
+## Por qué los usuarios lo instalan
 
-## Comentarios bienvenidos
+- **Separe dos ámbitos que nunca se mezclan**: hogar frente a proyecto acotado, con libros y miembros separados
+- **Planifique con presupuestos reales**: fije presupuestos por categoría y metas de ahorro, y revise la vista anual
+- **Defienda su cierre de fin de mes**: congele una instantánea mensual inmutable con un hash de cálculo y reábrala de forma controlada
+- **Registre importes con tratamiento fiscal cuando lo necesite**: introduzca importes netos o brutos con conversión de IVA determinista
+- **Calcule los importes en el servidor**: utilice unidades menores enteras de principio a fin, sin deriva por coma flotante
+- **Utilice un diseño accesible**: alcance el objetivo WCAG 2.1 AA, con uso completo por teclado y diseño adaptable desde 320 px
 
-Mejoramos esta app con el uso real. Informes de errores, fricciones e ideas ayudan. Abra un GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-budgetcheck/issues) o escriba a info@software-by-design.de. Su feedback da forma directa a lo que construimos después.
+## Límites claros
+
+- BudgetCheck registra y fundamenta cifras; no es una conexión bancaria ni contabilidad por partida doble (sin SKR/HGB).
+- Bases de datos declaradas: MySQL y PostgreSQL.
 
 ## Requisitos
 
