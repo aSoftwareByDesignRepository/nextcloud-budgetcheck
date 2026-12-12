@@ -8,7 +8,7 @@
 	<name>BudgetCheck</name>
 	<summary>Keep household and project money strictly separate in your Nextcloud with budgets, savings targets and an auditable monthly close</summary>
 	<summary lang="de">Führen Sie Haushalts- und Projektfinanzen mit nachvollziehbarem Monatsabschluss, Budgets und Sparzielen in Ihrer Nextcloud</summary>
-	<summary lang="fr">Finances domestiques et de projet avec clôture mensuelle vérifiable, budgets et objectifs d'épargne</summary>
+	<summary lang="fr">Gardez l’argent du foyer et des projets strictement séparé dans votre Nextcloud avec des budgets, des objectifs d’épargne et une clôture mensuelle vérifiable</summary>
 	<summary lang="da">Husholdnings- og projektøkonomi med verificerbar månedlig afslutning, budgetter og sparemål</summary>
 	<summary lang="es">Finanzas domésticas y de proyecto con cierre mensual verificable, presupuestos y metas de ahorro</summary>
 	<summary lang="nl">Huishoud- en projectfinanciën met controleerbare maandafsluiting, budgetten en spaardoelen</summary>
@@ -75,24 +75,32 @@ Der **Monatsabschluss** friert eine unveränderliche Momentaufnahme mit prüfbar
 - MySQL oder PostgreSQL
 	]]></description>
 	<description lang="fr"><![CDATA[
-# BudgetCheck
+# Gardez l’argent du foyer et des projets séparé avec une clôture mensuelle vérifiable.
 
-Finances ciblées pour Nextcloud. Chaque **espace de travail** est soit un **foyer** (rythme mensuel récurrent avec budgets, objectifs d'épargne et vue annuelle), soit un **projet borné** (fenêtre projet, vue par période, alerte de plafond optionnelle).
+Exploitez les espaces **foyer** selon un rythme mensuel avec budgets, objectifs d’épargne et vue annuelle, et les espaces **projet** sur une fenêtre limitée avec un avertissement optionnel de plafond. Donnez à chaque espace son propre grand livre, ses catégories, ses membres et ses paramètres fiscaux, et calculez chaque total sur le serveur en unités mineures entières, jamais en virgule flottante.
 
-Chaque espace possède son propre registre, catégories, membres et paramètres fiscaux. Le **serveur est la source de vérité** pour tous les calculs ; les montants sont stockés en **unités mineures**, jamais en virgule flottante. La **clôture mensuelle** produit un instantané immuable avec hash de calcul vérifiable ; une réouverture contrôlée restaure l'édition. Le mode **fiscal optionnel** prend en charge la saisie nette ou brute avec conversion TVA déterministe.
+Clôturez le mois avec la **clôture mensuelle**, qui fige un instantané immuable avec un hachage de calcul vérifiable, et rouvrez-le de manière délibérée avec un motif.
 
-L'interface est **scopée par espace** (totaux foyer et projet ne se mélangent pas), vise **WCAG 2.1 AA**, navigation clavier complète et mises en page responsives dès **320 px** de largeur.
+## Pourquoi les utilisateurs l’installent
+
+- **Gardez deux périmètres qui ne se mélangent jamais** : foyer et projet limité, avec des grands livres et des membres distincts
+- **Planifiez avec de vrais budgets** : définissez des budgets par catégorie et des objectifs d’épargne, et consultez la vue annuelle
+- **Défendez votre clôture de fin de mois** : figez un instantané mensuel immuable avec un hachage de calcul, et rouvrez-le de manière contrôlée
+- **Saisissez les montants en tenant compte de la taxe lorsque c’est nécessaire** : saisie nette ou brute avec conversion TVA déterministe
+- **Calculez les montants sur le serveur** : unités mineures entières de bout en bout, sans dérive de nombres flottants
+- **Utilisez un design accessible** : visez WCAG 2.1 AA, avec une navigation clavier complète et une mise en page responsive dès 320 px
+
+## Limites claires
+
+- BudgetCheck suit et prouve les chiffres ; ce n’est ni un flux bancaire ni une comptabilité en partie double (pas de SKR/HGB).
+- Bases de données déclarées : MySQL et PostgreSQL.
 
 ## Prérequis
 
 - Nextcloud 32–35
 - PHP 8.2–8.5
 - MySQL ou PostgreSQL
-
-## Retours bienvenus
-
-Nous améliorons cette app grâce à votre usage réel. Bugs, frottements et idées aident. Ouvrez une GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-budgetcheck/issues) ou écrivez à info@software-by-design.de. Vos retours façonnent directement la suite.
-]]></description>
+	]]></description>
 	<description lang="da"><![CDATA[
 # BudgetCheck
 
