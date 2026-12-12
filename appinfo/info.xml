@@ -16,7 +16,7 @@
 	<summary lang="pl">Proszę ściśle oddzielać środki gospodarstwa domowego i projektowe w Państwa Nextcloud dzięki budżetom, celom oszczędnościowym oraz weryfikowalnemu zamknięciu miesiąca.</summary>
 	<summary lang="sv">Hushålls- och projektekonomi med verifierbar månadsavslutning, budgetar och sparmål</summary>
 	<summary lang="nb">Husholdnings- og prosjektøkonomi med verifiserbar månedlig avslutning, budsjetter og sparemål</summary>
-	<summary lang="pt">Finanças domésticas e de projeto com âmbito próprio: fecho mensal auditável, orçamentos e metas de poupança</summary>
+	<summary lang="pt">Mantenham o dinheiro da família e dos projetos rigorosamente separado no vosso Nextcloud com orçamentos, metas de poupança e um fecho mensal auditável.</summary>
 	<summary lang="ru">Домашние и проектные финансы с разделением: аудируемое закрытие месяца, бюджеты и цели накоплений</summary>
 	<summary lang="tr">Kapsamlı hane ve proje finansı: denetlenebilir ay kapanışı, bütçeler ve birikim hedefleri</summary>
 	<summary lang="zh-hans">分域的家庭与项目财务：可审计的月度封存、预算与储蓄目标</summary>
@@ -267,24 +267,24 @@ Vi forbedrer denne appen med bruk i praksis. Feilrapporter, friksjon og idéer h
 - MySQL eller PostgreSQL
 	]]></description>
 	<description lang="pt"><![CDATA[
-# BudgetCheck: dinheiro com bordas, no seu próprio servidor
+# Mantenham o dinheiro da família e dos projetos separado com um fecho mensal auditável
 
-Dois tipos de dinheiro, mantidos rigorosamente separados: os espaços **domésticos** correm um ritmo mensal com orçamentos, metas de poupança e uma visão anual; os espaços de **projeto** acompanham gastos dentro de uma janela limitada com aviso de teto opcional. Cada espaço tem o seu próprio livro-razão, categorias, membros e configurações fiscais. Todos os totais são calculados no servidor, em unidades mínimas inteiras, nunca em vírgula flutuante.
+Giram espaços de trabalho **familiares** num ritmo mensal com orçamentos, metas de poupança e uma visão anual, e giram espaços de trabalho de **projeto** dentro de uma janela limitada com um aviso opcional de teto. Deem a cada espaço de trabalho o vosso próprio livro-razão, categorias, membros e definições fiscais, e calculem todos os totais no servidor em unidades mínimas inteiras, nunca em vírgula flutuante.
 
-O fim do mês não é uma captura de ecrã numa folha de cálculo: o **fecho mensal** congela um snapshot imutável com um hash de cálculo verificável. Reabra deliberadamente, com um motivo.
+Fechem o mês com o **fecho mensal**, que congela um snapshot imutável com um hash de cálculo verificável, e reabram-o deliberadamente com um motivo.
 
-## Porque as pessoas a instalam
+## Porque é que as pessoas o instalam
 
-- **Dois âmbitos que nunca se misturam**: doméstico vs. projeto limitado, livros e membros separados
-- **Orçamentos a sério**: orçamentos por categoria, metas de poupança, visão anual
-- **Um fecho que consegue defender**: snapshot mensal imutável, hash de cálculo, reabertura controlada
-- **Ciente de impostos quando precisa**: entrada líquida ou bruta com conversão de IVA determinista
-- **Valores calculados no servidor**: unidades mínimas inteiras de ponta a ponta; sem deriva de floats
-- **Acessível por desígnio**: alvo WCAG 2.1 AA, teclado completo, responsivo a partir de 320 px
+- **Mantenham dois âmbitos que nunca se misturam**: familiar versus projeto limitado, com livros-razão e membros separados
+- **Planeiem com orçamentos reais**: definam orçamentos por categoria e metas de poupança, e revejam a visão anual
+- **Defendam o vosso fecho de fim de mês**: congelem um snapshot mensal imutável com um hash de cálculo e reabram-o de forma controlada
+- **Registem valores com atenção fiscal quando necessário**: registem entradas líquidas ou brutas com conversão determinista do IVA
+- **Calculem valores no servidor**: utilizem unidades mínimas inteiras de ponta a ponta, sem deriva de vírgula flutuante
+- **Utilizem um design acessível**: cumpram o objetivo WCAG 2.1 AA, com suporte completo de teclado e um layout responsivo a partir de 320 px
 
 ## Limites claros
 
-- O BudgetCheck acompanha e prova números; não é um feed bancário nem contabilidade de partidas dobradas (sem SKR/HGB).
+- O BudgetCheck acompanha e comprova números; não é um feed bancário nem contabilidade de partidas dobradas (sem SKR/HGB).
 - Bases de dados declaradas: MySQL e PostgreSQL.
 
 ## Requisitos
