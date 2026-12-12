@@ -12,7 +12,7 @@
 	<summary lang="da">Husholdnings- og projektøkonomi med verificerbar månedlig afslutning, budgetter og sparemål</summary>
 	<summary lang="es">Separe el dinero del hogar y de los proyectos en su Nextcloud con presupuestos, metas de ahorro y un cierre mensual verificable.</summary>
 	<summary lang="nl">Houd huishoudgeld en projectgeld strikt gescheiden in uw Nextcloud, met budgetten, spaardoelen en een controleerbare maandafsluiting</summary>
-	<summary lang="it">Finanze domestiche e di progetto con chiusura mensile verificabile, budget e obiettivi di risparmio</summary>
+	<summary lang="it">Tenga rigorosamente separate le finanze domestiche e di progetto nella Sua Nextcloud con budget, obiettivi di risparmio e una chiusura mensile verificabile.</summary>
 	<summary lang="pl">Finanse domowe i projektowe z weryfikowalnym zamknięciem miesiąca, budżetami i celami oszczędnościowymi</summary>
 	<summary lang="sv">Hushålls- och projektekonomi med verifierbar månadsavslutning, budgetar och sparmål</summary>
 	<summary lang="nb">Husholdnings- og prosjektøkonomi med verifiserbar månedlig avslutning, budsjetter og sparemål</summary>
@@ -175,17 +175,25 @@ Sluit de maand af met de **maandafsluiting**, die een onveranderlijke momentopna
 - MySQL of PostgreSQL
 	]]></description>
 	<description lang="it"><![CDATA[
-# BudgetCheck
+# Tenga separate le finanze domestiche e di progetto con una chiusura mensile verificabile
 
-Finanza mirata per Nextcloud. Ogni **workspace** è uno dei due: un **nucleo domestico** (ritmo mensile ricorrente con budget, obiettivi di risparmio e panoramica annuale) oppure un **progetto delimitato** (finestra di progetto, panoramica per periodo, avviso di limite opzionale).
+Gestisca gli spazi di lavoro **domestici** con ritmo mensile, budget, obiettivi di risparmio e panoramica annuale, e gestisca gli spazi di lavoro **di progetto** entro una finestra delimitata, con avviso opzionale al raggiungimento del limite. Assegni a ogni spazio di lavoro il proprio registro, le proprie categorie, i propri membri e le proprie impostazioni fiscali, e calcoli ogni totale sul server in unità minori intere, mai in virgola mobile.
 
-Ogni workspace ha il proprio libro contabile, categorie, membri e impostazioni fiscali. Il **server è la fonte di verità** per tutti i calcoli; gli importi vengono salvati in **unità minori**, mai come numeri a virgola mobile. La **chiusura mensile** produce uno snapshot immutabile con una hash di calcolo verificabile; la riapertura controllata ripristina l’editing. La modalità opzionale **fiscal-aware** supporta l’inserimento al netto o al lordo con conversione IVA deterministica.
+Chiuda il mese con la **chiusura mensile**, che congela uno snapshot immutabile con un hash di calcolo verificabile, e la riapra consapevolmente indicandone la motivazione.
 
-L’interfaccia è **scopata per workspace** (i totali di nucleo domestico e progetto non si mescolano), mira a **WCAG 2.1 AA**, uso completo da tastiera e layout responsive da **320px** di larghezza.
+## Perché le persone lo installano
 
-## Feedback benvenuto
+- **Tenga separati due ambiti che non si mescolano mai**: nucleo domestico e progetto delimitato, con registri e membri separati
+- **Pianifichi con budget reali**: imposti budget per categoria e obiettivi di risparmio, e consulti la panoramica annuale
+- **Difenda la chiusura di fine mese**: congeli uno snapshot mensile immutabile con un hash di calcolo e lo riapra in modo controllato
+- **Inserisca gli importi in modo fiscalmente consapevole quando serve**: registri l’inserimento al netto o al lordo con conversione IVA deterministica
+- **Calcoli gli importi sul server**: utilizzi unità minori intere dall’inizio alla fine, senza derive da virgola mobile
+- **Utilizzi un design accessibile**: raggiunga l’obiettivo WCAG 2.1 AA, con pieno supporto da tastiera e layout responsive da 320 px
 
-Miglioriamo questa app con l’uso reale. Segnalazioni di bug, punti deboli e idee aiutano. Aprite una GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-budgetcheck/issues) o scrivete a info@software-by-design.de. Il vostro feedback guida direttamente ciò che costruiamo dopo.
+## Limiti chiari
+
+- BudgetCheck traccia e prova i numeri; non è un feed bancario e non è contabilità in partita doppia (nessun SKR/HGB).
+- Database dichiarati: MySQL e PostgreSQL.
 
 ## Requisiti
 
