@@ -20,7 +20,7 @@
 	<summary lang="ru">Ведите домашние и проектные деньги строго раздельно в вашем Nextcloud с бюджетами, целями накоплений и проверяемым закрытием месяца.</summary>
 	<summary lang="tr">Nextcloud'unuzda hane ve proje parasını bütçeler, birikim hedefleri ve denetlenebilir aylık kapanışla birbirinden kesin biçimde ayrı tutun.</summary>
 	<summary lang="zh-hans">严格分开管理您 Nextcloud 中的家庭与项目资金，并通过预算、储蓄目标和可审计的月度封存保持账目清晰</summary>
-	<summary lang="zh-hant">分域的家庭與專案財務：可稽核的月度封存、預算與儲蓄目標</summary>
+	<summary lang="zh-hant">在您的 Nextcloud 中以預算、儲蓄目標與可稽核的月結，將家庭與專案資金嚴格分開</summary>
 	<description><![CDATA[
 # Keep household and project money separate with an auditable monthly close
 
@@ -400,25 +400,25 @@ Ayı **aylık kapanış** ile kapatın; kapanış, doğrulanabilir hesaplama has
 - MySQL 或 PostgreSQL
 	]]></description>
 	<description lang="zh-hant"><![CDATA[
-# BudgetCheck: 有邊界的錢，在您自己的伺服器上
+# 以可稽核的月結，將家庭與專案資金分開保存
 
-兩種錢，嚴格分開：**家庭**工作區以月度節奏運行，帶預算、儲蓄目標和年度總覽；**專案**工作區在有界窗口內追蹤支出，可選超限警告。每個工作區有自己的帳簿、分類、成員和稅務設定。每個合計都在伺服器上以整數最小單位計算，絕不用浮點。
+在每月節奏下執行**家庭**工作區，具預算、儲蓄目標與年度總覽；在有界期間內執行**專案**工作區，可選上限警告。為每個工作區提供各自的帳簿、類別、成員與稅務設定，所有總額皆在伺服器上以整數最小單位計算，絕不使用浮點數。
 
-月末不是表格裡的一張截圖：**月度封存**凍結一個帶可驗證計算雜湊的不可變快照。要有理由、有意識地重開。
+以**月結**結束月份：凍結帶可驗證計算雜湊的不可變快照，並在深思熟慮後附理由重開。
 
 ## 人們為什麼安裝它
 
-- **永不混淆的兩個域**：家庭 vs. 有界專案，分開的帳簿和成員
-- **真預算**：按分類的預算、儲蓄目標、年度總覽
-- **守得住的封存**：不可變月度快照、計算雜湊、受控重開
-- **需要時懂稅**：淨額或總額錄入，確定性的增值稅換算
-- **伺服器計算的金額**：端到端整數最小單位；無浮點漂移
-- **設計上可達**：目標 WCAG 2.1 AA、完整鍵盤、320 px 起響應式
+- **區分永不混淆的兩個範圍**：家庭與有界專案，各有獨立帳簿與成員
+- **以真實預算規劃**：設定各類別預算與儲蓄目標，並檢視年度總覽
+- **守得住您的月結**：凍結帶計算雜湊的不可變月度快照，並以受控方式重開
+- **需要時以懂稅方式輸入金額**：記錄淨額或總額輸入，具確定性增值稅換算
+- **在伺服器上計算金額**：全程使用整數最小單位，無浮點漂移
+- **使用無障礙設計**：符合 WCAG 2.1 AA 目標，完整支援鍵盤，自 320 px 起響應式版面
 
 ## 明確邊界
 
-- BudgetCheck 追蹤並證明數字；它不是銀行對接，也不是複式記帳（無 SKR/HGB）。
-- 聲明的資料庫：MySQL 和 PostgreSQL。
+- BudgetCheck 追蹤並證明數字；它不是銀行摘要來源，也不是複式記帳（無 SKR/HGB）。
+- 已宣告的資料庫：MySQL 與 PostgreSQL。
 
 ## 環境需求
 
