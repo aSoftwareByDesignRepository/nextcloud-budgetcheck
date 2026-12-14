@@ -189,8 +189,8 @@
 }
 
 #content #app-content .bc-form-row .bc-transfer-dropzone:focus-visible {
-	outline: var(--bc-focus, 3px solid var(--color-primary-element));
-	outline-offset: var(--bc-focus-offset, 2px);
+	outline: 3px solid var(--color-primary-element, #0082c9);
+	outline-offset: 2px;
 }
 
 .bc-transfer-dropzone__icon {
