@@ -7,173 +7,174 @@
 	<id>budgetcheck</id>
 	<name>BudgetCheck</name>
 	<summary>Keep household and project money strictly separate in your Nextcloud with budgets, savings targets and an auditable monthly close</summary>
-	<summary lang="de">Führen Sie Haushalts- und Projektfinanzen mit nachvollziehbarem Monatsabschluss, Budgets und Sparzielen in Ihrer Nextcloud</summary>
-	<summary lang="fr">Gardez l’argent du foyer et des projets strictement séparé dans votre Nextcloud avec des budgets, des objectifs d’épargne et une clôture mensuelle vérifiable</summary>
-	<summary lang="da">Hold husholdningspenge og projektpenge strikt adskilt i Jeres Nextcloud med budgetter, sparemål og en verificerbar månedsafslutning.</summary>
+	<summary lang="de">Führen Sie Haushalts- und Projektfinanzen mit Monatsabschluss, Budgets und Sparzielen getrennt in Ihrer Nextcloud</summary>
+	<summary lang="fr">Gardez foyer et projets strictement séparés dans Nextcloud, avec budgets, objectifs d’épargne et clôture mensuelle vérifiable.</summary>
+	<summary lang="da">Før husholdnings og projektøkonomi adskilt i din Nextcloud med månedslukning, budgetter og opsparingsmål</summary>
 	<summary lang="es">Separe el dinero del hogar y de los proyectos en su Nextcloud con presupuestos, metas de ahorro y un cierre mensual verificable.</summary>
-	<summary lang="nl">Houd huishoudgeld en projectgeld strikt gescheiden in uw Nextcloud, met budgetten, spaardoelen en een controleerbare maandafsluiting</summary>
-	<summary lang="it">Tenga rigorosamente separate le finanze domestiche e di progetto nella Sua Nextcloud con budget, obiettivi di risparmio e una chiusura mensile verificabile.</summary>
-	<summary lang="pl">Proszę ściśle oddzielać środki gospodarstwa domowego i projektowe w Państwa Nextcloud dzięki budżetom, celom oszczędnościowym oraz weryfikowalnemu zamknięciu miesiąca.</summary>
-	<summary lang="sv">Håll hushålls- och projektpengar strikt åtskilda i er Nextcloud med budgetar, sparmål och ett månadsavslut som kan granskas.</summary>
-	<summary lang="nb">Hold husholdnings- og prosjektøkonomi strengt atskilt i deres Nextcloud med budsjetter, sparemål og en etterprøvbar månedlig avslutning</summary>
-	<summary lang="pt">Mantenham o dinheiro da família e dos projetos rigorosamente separado no vosso Nextcloud com orçamentos, metas de poupança e um fecho mensal auditável.</summary>
-	<summary lang="ru">Ведите домашние и проектные деньги строго раздельно в вашем Nextcloud с бюджетами, целями накоплений и проверяемым закрытием месяца.</summary>
-	<summary lang="tr">Nextcloud'unuzda hane ve proje parasını bütçeler, birikim hedefleri ve denetlenebilir aylık kapanışla birbirinden kesin biçimde ayrı tutun.</summary>
-	<summary lang="zh-hans">严格分开管理您 Nextcloud 中的家庭与项目资金，并通过预算、储蓄目标和可审计的月度封存保持账目清晰</summary>
-	<summary lang="zh-hant">在您的 Nextcloud 中以預算、儲蓄目標與可稽核的月結，將家庭與專案資金嚴格分開</summary>
+	<summary lang="nl">Huishoud- en projectgeld strikt gescheiden in Nextcloud: budgetten, spaardoelen en een verifieerbare maandafsluiting.</summary>
+	<summary lang="it">Finanze domestiche e di progetto rigorosamente separate in Nextcloud, con budget, obiettivi di risparmio e chiusura mensile verificabile.</summary>
+	<summary lang="pl">Środki gospodarstwa domowego i projektowe ściśle oddzielone w Nextcloud: budżety, cele oszczędnościowe i weryfikowalne zamknięcie miesiąca.</summary>
+	<summary lang="sv">Håll hushålls- och projektpengar strikt åtskilda i din Nextcloud, med budgetar, sparmål och ett granskningsbart månadsavslut.</summary>
+	<summary lang="nb">Hold husholdningsøkonomi og prosjektøkonomi strengt adskilt i din Nextcloud, med budsjetter, sparemål og etterprøvbar månedlig avslutning.</summary>
+	<summary lang="pt">Mantenha o dinheiro da família e dos projetos bem separado no seu Nextcloud, com orçamentos, metas de poupança e um fecho mensal auditável.</summary>
+	<summary lang="ru">Домашние и проектные финансы с проверяемым закрытием месяца, бюджетами и целями накоплений в вашем Nextcloud</summary>
+	<summary lang="tr">Nextcloud'unuzda hane ve proje bütçelerini birikim hedefleri ve denetlenebilir aylık kapanışla kesin biçimde ayrı tutun</summary>
+	<summary lang="zh-hans">在 Nextcloud 中严格分开家庭和项目资金，用预算、储蓄目标和可审计的月度结账把账目管清楚</summary>
+	<summary lang="zh-hant">在您的 Nextcloud 以預算、儲蓄目標與可驗證月結，清楚分開家庭與專案資金。</summary>
 	<description><![CDATA[
 # Keep household and project money separate with an auditable monthly close
 
-Run **household** workspaces on a monthly rhythm with budgets, savings targets and a yearly overview, and run **project** workspaces against a bounded window with an optional cap warning. Give each workspace its own ledger, categories, members and tax settings, and compute every total on the server in integer minor units, never floating point.
+Run **household** workspaces on a monthly rhythm with budgets, savings targets and a yearly overview. Run **project** workspaces against a bounded window with an optional cap warning. Give each workspace its own ledger, categories, members and tax settings. Every total is computed on the server in integer minor units, never in floating point.
 
-Close the month with **monthly close**, which freezes an immutable snapshot with a verifiable calculation hash, and reopen it deliberately with a reason.
+Close the month with **monthly close**. The close freezes an immutable snapshot with a verifiable calculation hash. Reopen a closed month deliberately, with a reason.
 
 ## Why people install it
 
-- **Keep two scopes that never mix**: household vs. bounded project, with separate ledgers and members
+- **Keep two scopes separate**: household budgets and bounded project budgets use separate ledgers and members. Amounts never mix between scopes.
 - **Plan with real budgets**: set per-category budgets and savings targets, and review the yearly overview
-- **Defend your month-end close**: freeze an immutable monthly snapshot with a calculation hash, and reopen it in a controlled way
-- **Enter amounts tax-aware when needed**: record net or gross entry with deterministic VAT conversion
-- **Compute amounts on the server**: use integer minor units end to end, with no float drift
-- **Use an accessible design**: meet the WCAG 2.1 AA target, with full keyboard support and a responsive layout from 320 px
+- **Close the month with proof**: freeze an immutable monthly snapshot with a calculation hash, and reopen it in a controlled way
+- **Enter amounts with tax handling when needed**: record net or gross entry with deterministic VAT conversion
+- **Compute amounts on the server**: integer minor units are used end to end, with no float drift
+- **Use an accessible design**: the WCAG 2.1 AA target is met, with full keyboard support and a responsive layout from 320 px
 
 ## Clear limits
 
-- BudgetCheck tracks and proves numbers; it is not a bank feed and not double-entry bookkeeping (no SKR/HGB).
+- BudgetCheck tracks and proves numbers. It is not a bank feed. It is not double-entry bookkeeping (no SKR/HGB).
 - Declared databases: MySQL and PostgreSQL.
 
 ## Requirements
 
 - Nextcloud 32–35
 - PHP 8.2–8.5
-- MySQL or PostgreSQL]]></description>
+- MySQL or PostgreSQL
+]]></description>
 	<description lang="de"><![CDATA[
-# Führen Sie Haushalts- und Projektfinanzen getrennt auf Ihrem eigenen Server.
+# Haushalts- und Projektfinanzen getrennt auf Ihrem eigenen Server führen
 
-Zwei Bereiche, strikt getrennt: **Haushaltsbereiche** laufen im Monatsrhythmus mit Budgets, Sparzielen und Jahresübersicht; **Projektbereiche** verfolgen Ausgaben in einem begrenzten Zeitfenster mit optionaler Obergrenzen-Warnung. Jeder Bereich hat eigenes Kassenbuch, eigene Kategorien, Mitglieder und Steuereinstellungen. Jede Summe berechnet der Server in ganzen Cent-Beträgen, nie mit Gleitkommazahlen.
+Zwei Bereiche bleiben strikt getrennt. **Haushaltsbereiche** laufen im Monatsrhythmus mit Budgets, Sparzielen und Jahresübersicht. **Projektbereiche** verfolgen Ausgaben in einem begrenzten Zeitfenster mit optionaler Warnung vor der Obergrenze. Jeder Bereich hat ein eigenes Kassenbuch, eigene Kategorien, Mitglieder und Steuereinstellungen. Jede Summe berechnet der Server in ganzen Cent-Beträgen, nie mit Gleitkommazahlen.
 
-Der **Monatsabschluss** friert eine unveränderliche Momentaufnahme mit prüfbarem Rechenschlüssel ein – nachvollziehbar statt als Screenshot in einer Tabelle. Sie öffnen einen abgeschlossenen Monat nur bewusst und mit Begründung wieder.
+Der **Monatsabschluss** friert eine unveränderliche Momentaufnahme mit prüfbarem Rechenschlüssel ein. Sie können einen abgeschlossenen Monat nur bewusst und mit Begründung wieder öffnen.
 
-## Warum Menschen es installieren
+## Warum Menschen diese App installieren
 
-- **Trennen Sie zwei Bereiche sauber**: Haushalt und begrenztes Projekt mit getrennten Kassenbüchern und Mitgliedern
-- **Echte Budgets**: Budgets je Kategorie, Sparziele, Jahresübersicht
-- **Ein Abschluss, hinter dem Sie stehen**: unveränderlicher Monats-Snapshot, Rechen-Hash, kontrollierte Wiedereröffnung
-- **Rechnen Sie mit Steuern, wenn nötig**: Netto- oder Bruttoeingabe mit deterministischer USt-Umrechnung
-- **Lassen Sie Beträge serverseitig rechnen**: ganze Cent-Beträge durchgehend, ohne Rundungsdrift
-- **Barrierefrei by design**: WCAG 2.1 AA Ziel, volle Tastatur, responsive ab 320 px
+- **Zwei Bereiche sauber trennen.** Haushalt und begrenztes Projekt mit getrennten Kassenbüchern und Mitgliedern.
+- **Echte Budgets.** Budgets je Kategorie, Sparziele und Jahresübersicht.
+- **Ein Abschluss, hinter dem Sie stehen.** Unveränderlicher Monats-Snapshot, Rechen-Hash und kontrollierte Wiedereröffnung.
+- **Mit Steuern rechnen, wenn nötig.** Netto- oder Bruttoeingabe mit deterministischer Umsatzsteuer-Umrechnung.
+- **Beträge serverseitig rechnen lassen.** Durchgehend ganze Cent-Beträge ohne Rundungsdrift.
+- **Barrierefrei gebaut.** Ziel WCAG 2.1 AA, volle Tastaturbedienung und responsiv ab 320 px.
 
 ## Klare Grenzen
 
-- BudgetCheck erfasst und belegt Zahlen; es ist kein Bankabruf und keine doppelte Buchführung (kein SKR/HGB).
-- Deklarierte Datenbanken: MySQL und PostgreSQL.
+- BudgetCheck erfasst und belegt Zahlen. Die App holt keine Bankdaten ab und ist keine doppelte Buchführung (kein SKR/HGB).
+- Als Datenbank sind MySQL und PostgreSQL deklariert.
 
 ## Voraussetzungen
 
 - Nextcloud 32–35
 - PHP 8.2–8.5
 - MySQL oder PostgreSQL
-	]]></description>
+]]></description>
 	<description lang="fr"><![CDATA[
-# Gardez l’argent du foyer et des projets séparé avec une clôture mensuelle vérifiable.
+# Foyer et projets séparés, avec une clôture mensuelle vérifiable
 
-Exploitez les espaces **foyer** selon un rythme mensuel avec budgets, objectifs d’épargne et vue annuelle, et les espaces **projet** sur une fenêtre limitée avec un avertissement optionnel de plafond. Donnez à chaque espace son propre grand livre, ses catégories, ses membres et ses paramètres fiscaux, et calculez chaque total sur le serveur en unités mineures entières, jamais en virgule flottante.
+Faites tourner les espaces **foyer** au rythme mensuel, avec budgets, objectifs d’épargne et vue annuelle. Faites tourner les espaces **projet** sur une fenêtre limitée, avec avertissement facultatif de plafond. Chaque espace a son propre grand livre, ses catégories, ses membres et ses paramètres fiscaux. Chaque total est calculé sur le serveur en plus petite unité monétaire entière, jamais en nombre flottant.
 
-Clôturez le mois avec la **clôture mensuelle**, qui fige un instantané immuable avec un hachage de calcul vérifiable, et rouvrez-le de manière délibérée avec un motif.
+Clôturez le mois avec la **clôture mensuelle** : un instantané immuable est figé, avec un hachage de calcul vérifiable. La réouverture se fait de façon délibérée, avec un motif.
 
-## Pourquoi les utilisateurs l’installent
+## Pourquoi on l’installe
 
-- **Gardez deux périmètres qui ne se mélangent jamais** : foyer et projet limité, avec des grands livres et des membres distincts
-- **Planifiez avec de vrais budgets** : définissez des budgets par catégorie et des objectifs d’épargne, et consultez la vue annuelle
-- **Défendez votre clôture de fin de mois** : figez un instantané mensuel immuable avec un hachage de calcul, et rouvrez-le de manière contrôlée
-- **Saisissez les montants en tenant compte de la taxe lorsque c’est nécessaire** : saisie nette ou brute avec conversion TVA déterministe
-- **Calculez les montants sur le serveur** : unités mineures entières de bout en bout, sans dérive de nombres flottants
-- **Utilisez un design accessible** : visez WCAG 2.1 AA, avec une navigation clavier complète et une mise en page responsive dès 320 px
+- **Deux périmètres qui ne se mélangent jamais** : foyer et projet limité, avec des grands livres et des membres distincts.
+- **Planifier avec de vrais budgets** : budgets par catégorie, objectifs d’épargne et vue annuelle.
+- **Défendre la clôture de fin de mois** : instantané mensuel immuable avec hachage de calcul, et réouverture contrôlée.
+- **Saisir les montants avec la taxe quand il le faut** : saisie nette ou brute, avec conversion de TVA déterministe.
+- **Calculer les montants sur le serveur** : plus petite unité monétaire entière de bout en bout, sans dérive flottante.
+- **Accessibilité** : objectif WCAG 2.1 AA, navigation complète au clavier et mise en page adaptée dès 320 px.
 
 ## Limites claires
 
-- BudgetCheck suit et prouve les chiffres ; ce n’est ni un flux bancaire ni une comptabilité en partie double (pas de SKR/HGB).
+- BudgetCheck suit et prouve les chiffres. Ce n’est ni un flux bancaire, ni une comptabilité en partie double (pas de SKR/HGB).
 - Bases de données déclarées : MySQL et PostgreSQL.
 
 ## Prérequis
 
-- Nextcloud 32–35
-- PHP 8.2–8.5
+- Nextcloud 32 à 35
+- PHP 8.2 à 8.5
 - MySQL ou PostgreSQL
 	]]></description>
 	<description lang="da"><![CDATA[
-# Hold husholdnings- og projektpenge adskilt med en verificerbar månedsafslutning
+# Før husholdnings og projektøkonomi adskilt på din egen server
 
-Kør **husholdnings**-arbejdsområder i en månedlig rytme med budgetter, sparemål og en årsoversigt, og kør **projekt**-arbejdsområder mod et afgrænset vindue med en valgfri advarsel ved loftoverskridelse. Giv hvert arbejdsområde sin egen hovedbog, kategorier, medlemmer og skatteindstillinger, og beregn alle summer på serveren i hele mindsteenheder — aldrig med flydende tal.
+To områder forbliver strikt adskilte. **Husholdningsområder** kører i månedlig rytme med budgetter, opsparingsmål og årsoversigt. **Projektområder** følger udgifter i et afgrænset tidsvindue med valgfri advarsel ved loftet. Hvert område har sit eget regnskab, egne kategorier, medlemmer og skatteindstillinger. Hver total beregner serveren i hele cent beløb, aldrig med decimaltal.
 
-Afslut måneden med **månedsafslutning**, som fryser et uforanderligt snapshot med en verificerbar beregnings-hash, og genåbn den kontrolleret med en begrundelse.
+**Månedslukningen** fryser et uforanderligt snapshot med en verificerbar regnenøgle. Du kan kun genåbne en lukket måned bevidst og med begrundelse.
 
-## Derfor installerer brugere appen
+## Hvorfor folk installerer denne app
 
-- **Hold to områder adskilt, så de aldrig blandes**: husholdning mod afgrænset projekt med separate hovedbøger og medlemmer
-- **Planlæg med reelle budgetter**: fastsæt budgetter pr. kategori og sparemål, og gennemse årsoversigten
-- **Forsvar Jeres månedsafslutning**: frys et uforanderligt månedssnapshot med en beregnings-hash, og genåbn det kontrolleret
-- **Indtast beløb momsbevidst, når I har brug for det**: registrér netto- eller bruttoindtastning med deterministisk momsomregning
-- **Beregn beløb på serveren**: brug hele mindsteenheder hele vejen, uden afdrift fra flydende tal
-- **Brug et tilgængeligt design**: opfyld målet WCAG 2.1 AA med fuld tastaturnavigation og et responsivt layout fra 320 px
+- **Hold to områder rent adskilte.** Husholdning og afgrænset projekt med adskilte regnskaber og medlemmer.
+- **Rigtige budgetter.** Budgetter pr. kategori, opsparingsmål og årsoversigt.
+- **En lukning, du kan stå inde for.** Uforanderligt månedssnapshot, regnehash og kontrolleret genåbning.
+- **Regn med skatter, når det er nødvendigt.** Indtastning netto eller brutto med deterministisk omregning af momsen.
+- **Lad serveren regne beløb.** Gennemgående hele cent beløb uden afrundingsdrift.
+- **Bygget tilgængeligt.** Målet WCAG 2.1 AA, fuld tastaturbetjening og responsiv fra 320 px.
 
 ## Klare grænser
 
-- BudgetCheck følger og dokumenterer tal; appen er ikke en bankforbindelse og ikke dobbelt bogføring (ingen SKR/HGB).
-- Deklarerede databaser: MySQL og PostgreSQL.
+- BudgetCheck registrerer og dokumenterer tal. Appen henter ingen bankdata og er ikke dobbelt bogføring (ingen SKR og ingen HGB).
+- Som databaser er MySQL og PostgreSQL deklareret.
 
-## Krav
+## Forudsætninger
 
-- Nextcloud 32–35
-- PHP 8.2–8.5
+- Nextcloud 32 til 35
+- PHP 8.2 til 8.5
 - MySQL eller PostgreSQL
-	]]></description>
+]]></description>
 	<description lang="es"><![CDATA[
 # Separe el dinero del hogar y de los proyectos con un cierre mensual verificable
 
-Gestione espacios de trabajo **del hogar** con ritmo mensual, presupuestos, metas de ahorro y vista anual, y espacios de trabajo **de proyecto** dentro de una ventana acotada con aviso de tope opcional. Dé a cada espacio su propio libro, categorías, miembros y ajustes fiscales, y calcule todos los totales en el servidor en unidades menores enteras, nunca en coma flotante.
+Gestione espacios **del hogar** con un ritmo mensual de presupuestos, metas de ahorro y resumen anual, y espacios **de proyecto** contra una ventana acotada con aviso opcional de tope. Dé a cada espacio su propio libro, categorías, miembros y ajustes fiscales, y calcule cada total en el servidor en unidades menores enteras, nunca con coma flotante.
 
 Cierre el mes con el **cierre mensual**, que congela una instantánea inmutable con un hash de cálculo verificable, y reábralo deliberadamente con un motivo.
 
-## Por qué los usuarios lo instalan
+## Por qué la instala la gente
 
 - **Separe dos ámbitos que nunca se mezclan**: hogar frente a proyecto acotado, con libros y miembros separados
-- **Planifique con presupuestos reales**: fije presupuestos por categoría y metas de ahorro, y revise la vista anual
-- **Defienda su cierre de fin de mes**: congele una instantánea mensual inmutable con un hash de cálculo y reábrala de forma controlada
-- **Registre importes con tratamiento fiscal cuando lo necesite**: introduzca importes netos o brutos con conversión de IVA determinista
-- **Calcule los importes en el servidor**: utilice unidades menores enteras de principio a fin, sin deriva por coma flotante
-- **Utilice un diseño accesible**: alcance el objetivo WCAG 2.1 AA, con uso completo por teclado y diseño adaptable desde 320 px
+- **Planifique con presupuestos reales**: fije presupuestos por categoría y metas de ahorro, y revise el resumen anual
+- **Defienda su cierre de mes**: congele una instantánea mensual inmutable con hash de cálculo y reábrala de forma controlada
+- **Registre cantidades con impuestos cuando haga falta**: entrada neta o bruta con conversión de IVA determinista
+- **Calcule cantidades en el servidor**: use unidades menores enteras de principio a fin, sin deriva por coma flotante
+- **Use un diseño accesible**: cumpla el objetivo WCAG 2.1 AA, con soporte completo de teclado y diseño adaptable desde 320 px
 
 ## Límites claros
 
-- BudgetCheck registra y fundamenta cifras; no es una conexión bancaria ni contabilidad por partida doble (sin SKR/HGB).
+- BudgetCheck sigue y prueba números; no es una conexión bancaria ni contabilidad por partida doble (sin SKR ni HGB).
 - Bases de datos declaradas: MySQL y PostgreSQL.
 
 ## Requisitos
 
-- Nextcloud 32–35
-- PHP 8.2–8.5
+- Nextcloud 32 a 35
+- PHP 8.2 a 8.5
 - MySQL o PostgreSQL
 	]]></description>
 	<description lang="nl"><![CDATA[
-# Houd huishoudgeld en projectgeld gescheiden, met een controleerbare maandafsluiting
+# Huishoud- en projectgeld scheiden met een verifieerbare maandafsluiting
 
-Beheer **huishouden**-werkruimten in een maandelijks ritme met budgetten, spaardoelen en een jaaroverzicht, en beheer **project**-werkruimten binnen een afgebakend tijdvenster met een optionele waarschuwing bij een plafond. Geef elke werkruimte een eigen grootboek, categorieën, leden en belastinginstellingen en bereken elk totaal op de server in gehele kleine eenheden, nooit met zwevendekommagetallen.
+Werkruimten voor het **huishouden** volgen een maandritme met budgetten, spaardoelen en een jaaroverzicht. Werkruimten voor **projecten** werken in een afgebakend bereik, met een optionele waarschuwing bij het plafond. Elke werkruimte heeft een eigen grootboek, categorieën, leden en belastinginstellingen, en alle bedragen rekent de server in hele kleine eenheden, nooit in drijvende-kommaberekeningen.
 
-Sluit de maand af met de **maandafsluiting**, die een onveranderlijke momentopname vastlegt met een verifieerbare berekeningshash, en heropen de maand bewust opnieuw met een reden.
+Een maand sluit je af met de **maandafsluiting**. Die legt een onveranderlijke momentopname vast met een verifieerbare hash van de berekeningen. Heropenen gebeurt bewust, met onderbouwing.
 
-## Waarom mensen de app installeren
+## Waarom gebruikers deze app installeren
 
-- **Houd twee scopes strikt gescheiden die nooit mengen**: huishouden versus afgebakend project, met aparte grootboeken en leden
-- **Plan met echte budgetten**: stel per categorie budgetten en spaardoelen in en bekijk het jaaroverzicht
-- **Verdedig uw maandafsluiting**: leg een onveranderlijke maandsnapshot vast met een berekeningshash en heropen deze gecontroleerd
-- **Voer bedragen fiscaal bewust in wanneer u dat nodig hebt**: leg invoer netto of bruto vast met deterministische btw-omzetting
-- **Bereken bedragen op de server**: gebruik doorlopend gehele kleine eenheden, zonder afwijking door drijvende komma
-- **Werk met een toegankelijk ontwerp**: streef naar het doel WCAG 2.1 AA, met volledige ondersteuning voor toetsenbordgebruik en een responsieve lay-out vanaf 320 px
+- **Twee domeinen scheiden die nooit mengen**: huishouden tegenover een afgebakend project, met aparte grootboeken en leden
+- **Plannen met echte budgetten**: budgetten per categorie en spaardoelen plus een jaaroverzicht op één plek
+- **Een maandafsluiting die te verdedigen is**: onveranderlijke maandmomentopname met een hash van de berekeningen en gecontroleerd heropenen
+- **Bedragen met belasting invoeren als dat nodig is**: nettobedragen of brutobedragen met deterministische btw-conversie
+- **Bedragen op de server berekenen**: hele kleine eenheden van begin tot eind, zonder fouten door drijvende komma
+- **Toegankelijk ontwerp**: doel WCAG 2.1 AA, volledige bediening met het toetsenbord en responsieve indeling vanaf 320 px breed
 
 ## Duidelijke grenzen
 
-- BudgetCheck volgt en bewijst cijfers; het is geen bankfeed en geen dubbele boekhouding (geen SKR/HGB).
+- BudgetCheck volgt en bewijst cijfers. Het is geen bankkanaal en geen dubbele boekhouding (geen SKR en geen HGB).
 - Gedeclareerde databases: MySQL en PostgreSQL.
 
 ## Vereisten
@@ -181,53 +182,53 @@ Sluit de maand af met de **maandafsluiting**, die een onveranderlijke momentopna
 - Nextcloud 32–35
 - PHP 8.2–8.5
 - MySQL of PostgreSQL
-	]]></description>
+]]></description>
 	<description lang="it"><![CDATA[
-# Tenga separate le finanze domestiche e di progetto con una chiusura mensile verificabile
+# Separazione delle finanze domestiche e di progetto con chiusura mensile verificabile
 
-Gestisca gli spazi di lavoro **domestici** con ritmo mensile, budget, obiettivi di risparmio e panoramica annuale, e gestisca gli spazi di lavoro **di progetto** entro una finestra delimitata, con avviso opzionale al raggiungimento del limite. Assegni a ogni spazio di lavoro il proprio registro, le proprie categorie, i propri membri e le proprie impostazioni fiscali, e calcoli ogni totale sul server in unità minori intere, mai in virgola mobile.
+Gli spazi di lavoro **domestici** seguono un ritmo mensile con budget, obiettivi di risparmio e panoramica annuale. Gli spazi di lavoro **di progetto** operano entro una finestra delimitata, con avviso opzionale al raggiungimento del limite. Ogni spazio di lavoro ha il proprio registro, le proprie categorie, i propri membri e le proprie impostazioni fiscali, e tutti i totali vengono calcolati dal server in unità minori intere, mai con numeri in virgola mobile.
 
-Chiuda il mese con la **chiusura mensile**, che congela uno snapshot immutabile con un hash di calcolo verificabile, e la riapra consapevolmente indicandone la motivazione.
+Il mese si chiude con la **chiusura mensile**. Essa fissa un'istantanea immutabile con un hash di calcolo verificabile. La riapertura avviene in modo consapevole, con motivazione.
 
-## Perché le persone lo installano
+## Perché gli utenti la installano
 
-- **Tenga separati due ambiti che non si mescolano mai**: nucleo domestico e progetto delimitato, con registri e membri separati
-- **Pianifichi con budget reali**: imposti budget per categoria e obiettivi di risparmio, e consulti la panoramica annuale
-- **Difenda la chiusura di fine mese**: congeli uno snapshot mensile immutabile con un hash di calcolo e lo riapra in modo controllato
-- **Inserisca gli importi in modo fiscalmente consapevole quando serve**: registri l’inserimento al netto o al lordo con conversione IVA deterministica
-- **Calcoli gli importi sul server**: utilizzi unità minori intere dall’inizio alla fine, senza derive da virgola mobile
-- **Utilizzi un design accessibile**: raggiunga l’obiettivo WCAG 2.1 AA, con pieno supporto da tastiera e layout responsive da 320 px
+- **Separazione di due ambiti che non si mescolano mai**: nucleo domestico e progetto delimitato, con registri e membri separati
+- **Pianificazione con budget reali**: budget per singole categorie e obiettivi di risparmio, oltre alla panoramica annuale in un unico punto
+- **Chiusura mensile difendibile**: istantanea mensile immutabile con hash di calcolo e riapertura controllata
+- **Inserimento degli importi consapevole dal punto di vista fiscale quando serve**: importi al netto o al lordo con conversione IVA deterministica
+- **Calcolo degli importi sul server**: unità minori intere dall'inizio alla fine, senza errori da virgola mobile
+- **Design accessibile**: obiettivo WCAG 2.1 AA, supporto completo da tastiera e layout responsive da 320 px
 
 ## Limiti chiari
 
-- BudgetCheck traccia e prova i numeri; non è un feed bancario e non è contabilità in partita doppia (nessun SKR/HGB).
+- BudgetCheck traccia e prova i numeri. Non è un canale bancario né contabilità in partita doppia (nessun SKR/HGB).
 - Database dichiarati: MySQL e PostgreSQL.
 
 ## Requisiti
 
-- Nextcloud 32–35
-- PHP 8.2–8.5
+- Nextcloud 32-35
+- PHP 8.2-8.5
 - MySQL o PostgreSQL
 	]]></description>
 	<description lang="pl"><![CDATA[
 # Oddzielanie środków gospodarstwa domowego i projektowych z weryfikowalnym zamknięciem miesiąca
 
-Proszę prowadzić obszary robocze **gospodarstwa domowego** w rytmie miesięcznym, z budżetami, celami oszczędnościowymi i rocznym przeglądem, oraz obszary robocze **projektów** w ograniczonym przedziale z opcjonalnym ostrzeżeniem o limicie. Każdy obszar roboczy proszę wyposażyć we własną księgę, kategorie, członków i ustawienia podatkowe, a wszystkie sumy proszę obliczać na serwerze w całkowitych jednostkach drobnych, nigdy w liczbach zmiennoprzecinkowych.
+Obszary robocze **gospodarstwa domowego** prowadzą rytm miesięczny z budżetami, celami oszczędnościowymi i rocznym przeglądem. Obszary robocze **projektów** pracują w ograniczonym przedziale, z opcjonalnym ostrzeżeniem o limicie. Każdy obszar roboczy ma własną księgę, kategorie, członków i ustawienia podatkowe, a wszystkie sumy liczy serwer w całkowitych jednostkach drobnych, nigdy w liczbach zmiennoprzecinkowych.
 
-Proszę zamykać miesiąc za pomocą **zamknięcia miesiąca**, które utrwala niezmienną migawkę z weryfikowalnym hashem obliczeń, i proszę ponownie je otwierać w kontrolowany sposób, podając uzasadnienie.
+Miesiąc zamyka się przez **zamknięcie miesiąca**. Utrwala ono niezmienną migawkę z weryfikowalnym hashem obliczeń. Ponowne otwarcie odbywa się świadomie, z uzasadnieniem.
 
 ## Dlaczego użytkownicy instalują tę aplikację
 
 - **Oddzielanie dwóch zakresów, które nigdy się nie mieszają**: gospodarstwo domowe a ograniczony projekt, z oddzielnymi księgami i członkami
-- **Planowanie z rzeczywistymi budżetami**: ustalanie budżetów dla poszczególnych kategorii i celów oszczędnościowych oraz przeglądanie rocznego zestawienia
-- **Zamknięcie miesiąca, które da się obronić**: utrwalanie niezmiennej miesięcznej migawki z hashem obliczeń i kontrolowane ponowne jej otwieranie
-- **Wprowadzanie kwot z uwzględnieniem podatków w razie potrzeby**: rejestrowanie kwot netto lub brutto z deterministyczną konwersją VAT
+- **Planowanie z rzeczywistymi budżetami**: budżety dla poszczególnych kategorii i cele oszczędnościowe oraz roczne zestawienie w jednym miejscu
+- **Zamknięcie miesiąca, które da się obronić**: niezmienna miesięczna migawka z hashem obliczeń i kontrolowane ponowne otwieranie
+- **Wprowadzanie kwot z uwzględnieniem podatków w razie potrzeby**: kwoty netto lub brutto z deterministyczną konwersją VAT
 - **Obliczanie kwot na serwerze**: całkowite jednostki drobne od początku do końca, bez błędu zmiennoprzecinkowego
-- **Dostępny projekt interfejsu**: spełnianie celu WCAG 2.1 AA, z pełną obsługą klawiatury i responsywnym układem od szerokości 320 px
+- **Dostępny projekt interfejsu**: cel WCAG 2.1 AA, pełna obsługa klawiatury i responsywny układ od szerokości 320 px
 
 ## Jasne ograniczenia
 
-- BudgetCheck śledzi i dowodzi liczby; nie jest to kanał bankowy ani księgowość podwójnego zapisu (brak SKR/HGB).
+- BudgetCheck śledzi i dowodzi liczby. Nie jest to kanał bankowy ani księgowość podwójnego zapisu (brak SKR i HGB).
 - Zadeklarowane bazy danych: MySQL i PostgreSQL.
 
 ## Wymagania
@@ -237,24 +238,24 @@ Proszę zamykać miesiąc za pomocą **zamknięcia miesiąca**, które utrwala n
 - MySQL lub PostgreSQL
 	]]></description>
 	<description lang="sv"><![CDATA[
-# Håll hushålls- och projektpengar åtskilda med ett månadsavslut som kan granskas
+# Håll hushålls- och projektpengar åtskilda, med ett granskningsbart månadsavslut
 
-Kör **hushålls**-arbetsytor i en månadsrytm med budgetar, sparmål och en årlig översikt, och kör **projekt**-arbetsytor mot ett avgränsat fönster med valfri takvarning. Ge varje arbetsyta dess egen huvudbok, kategorier, medlemmar och skatteinställningar, och beräkna varje totalsumma på servern i mindre enheter som heltal, aldrig som flyttal.
+Kör **hushålls**arbetsytor i en månadsrytm med budgetar, sparmål och en årlig översikt. Kör **projekt**arbetsytor mot ett avgränsat fönster med valfri takvarning. Ge varje arbetsyta en egen huvudbok, kategorier, medlemmar och skatteinställningar. Varje totalsumma beräknas på servern i mindre enheter som heltal, aldrig som flyttal.
 
-Stäng månaden med **månadsavslut**, som fryser en oföränderlig ögonblicksbild med en verifierbar beräkningshash, och återöppna den medvetet med en anledning.
+Stäng månaden med **månadsavslutet**, som fryser en oföränderlig ögonblicksbild med en verifierbar beräkningshash, och återöppna den medvetet med en motivering.
 
-## Därför installerar personer den
+## Därför installerar du den
 
-- **Håll två områden som aldrig blandas**: hushåll mot avgränsat projekt, med separata huvudböcker och medlemmar
-- **Planera med verkliga budgetar**: sätt budgetar och sparmål per kategori och granska den årliga översikten
-- **Försvara ert månadsavslut**: frys en oföränderlig månatlig ögonblicksbild med en beräkningshash och återöppna den på ett kontrollerat sätt
-- **Registrera belopp med skattehänsyn vid behov**: registrera netto eller brutto med deterministisk momsomvandling
-- **Beräkna belopp på servern**: använd mindre enheter som heltal hela vägen, utan flyttalsdrift
-- **Använd en tillgänglig design**: uppfyll målet WCAG 2.1 AA, med fullt tangentbordsstöd och en responsiv layout från 320 px
+- **Håll två områden som aldrig blandas.** Hushåll mot avgränsat projekt, med separata huvudböcker och medlemmar.
+- **Planera med verkliga budgetar.** Sätt budgetar och sparmål per kategori och granska den årliga översikten.
+- **Försvara månadsavslutet.** Frys en oföränderlig månadsbild med en beräkningshash och återöppna den kontrollerat.
+- **Registrera belopp med skattehänsyn vid behov.** Registrera netto eller brutto med deterministisk momsomvandling.
+- **Beräkna belopp på servern.** Mindre enheter som heltal hela vägen, utan flyttalsdrift.
+- **Använd en tillgänglig design.** Målet WCAG 2.1 AA, med fullt tangentbordsstöd och responsiv layout från 320 px.
 
 ## Tydliga gränser
 
-- BudgetCheck följer och bevisar siffror; den är inget bankflöde och ingen dubbel bokföring (ingen SKR/HGB).
+- BudgetCheck följer och bevisar siffror. Den är inget bankflöde och ingen dubbel bokföring (inget SKR/HGB).
 - Deklarerade databaser: MySQL och PostgreSQL.
 
 ## Krav
@@ -262,53 +263,53 @@ Stäng månaden med **månadsavslut**, som fryser en oföränderlig ögonblicksb
 - Nextcloud 32–35
 - PHP 8.2–8.5
 - MySQL eller PostgreSQL
-	]]></description>
+]]></description>
 	<description lang="nb"><![CDATA[
-# Hold husholdnings- og prosjektøkonomi atskilt med en etterprøvbar månedlig avslutning
+# Hold husholdningsøkonomi og prosjektøkonomi adskilt, med etterprøvbar månedlig avslutning
 
-Kjør **husholdnings**-arbeidsområder i månedlig rytme med budsjetter, sparemål og en årlig oversikt, og kjør **prosjekt**-arbeidsområder mot et avgrenset vindu med valgfri takadvarsel. Gi hvert arbeidsområde egen hovedbok, kategorier, medlemmer og skatteinnstillinger, og beregn alle summer på serveren i heltalls mindre enheter, aldri i flyttall.
+Kjør **husholdnings** arbeidsområder i månedlig rytme, med budsjetter, sparemål og årlig oversikt. Kjør **prosjekt** arbeidsområder mot et avgrenset vindu, med valgfri takadvarsel. Gi hvert arbeidsområde egen hovedbok, kategorier, medlemmer og skatteinnstillinger, og la serveren beregne alle summer i heltalls minste enheter, aldri i flyttall.
 
-Avslutt måneden med **månedlig avslutning**, som fryser et uforanderlig øyeblikksbilde med en verifiserbar beregningshash, og gjenåpne den bevisst med en begrunnelse.
+Avslutt måneden med **månedlig avslutning**. Den fryser et uforanderlig øyeblikksbilde med en kontrollerbar beregningshash. Gjenåpning skjer bevisst, med begrunnelse.
 
 ## Derfor installerer folk den
 
-- **Hold to omfang som aldri blandes**: husholdning kontra avgrenset prosjekt, med separate hovedbøker og medlemmer
-- **Planlegg med virkelige budsjetter**: sett budsjetter per kategori og sparemål, og se den årlige oversikten
-- **Dokumenter månedsavslutningen deres**: frys et uforanderlig månedlig øyeblikksbilde med en beregningshash, og gjenåpne det på kontrollert vis
-- **Registrer beløp skattebevisst når dere trenger det**: før oppføringer netto eller brutto med deterministisk mva-omregning
-- **Beregn beløp på serveren**: bruk heltalls mindre enheter gjennomgående, uten flyttallsdrift
-- **Bruk et tilgjengelig design**: oppfyll WCAG 2.1 AA-målet, med full tastaturstøtte og responsivt oppsett fra 320 px
+- **Hold to omfang adskilt, de blandes aldri**: husholdning mot avgrenset prosjekt, med separate hovedbøker og medlemmer.
+- **Planlegg med virkelige budsjetter**: budsjetter per kategori og sparemål, med årlig oversikt på ett sted.
+- **Dokumenter månedsavslutningen din**: frys et uforanderlig månedsøyeblikksbilde med beregningshash, og gjenåpne kontrollert.
+- **Registrer beløp med skattevalg ved behov**: før poster netto eller brutto, med deterministisk mva-omregning.
+- **Beregn beløp på serveren**: heltalls minste enheter hele veien, uten flyttallsdrift.
+- **Bruk et tilgjengelig design**: WCAG 2.1 AA mål, full tastaturstøtte og responsivt oppsett fra 320 px.
 
 ## Klare grenser
 
-- BudgetCheck sporer og dokumenterer tall; den er ingen bankfeed og ikke dobbelt bokholderi (ingen SKR/HGB).
+- BudgetCheck sporer og dokumenterer tall. Det er ingen bankfeed og ikke dobbelt bokholderi (ingen SKR og HGB).
 - Deklarerte databaser: MySQL og PostgreSQL.
 
 ## Krav
 
-- Nextcloud 32–35
-- PHP 8.2–8.5
+- Nextcloud 32 til 35
+- PHP 8.2 til 8.5
 - MySQL eller PostgreSQL
-	]]></description>
+]]></description>
 	<description lang="pt"><![CDATA[
-# Mantenham o dinheiro da família e dos projetos separado com um fecho mensal auditável
+# O dinheiro da família e dos projetos, separado, com um fecho mensal auditável
 
-Giram espaços de trabalho **familiares** num ritmo mensal com orçamentos, metas de poupança e uma visão anual, e giram espaços de trabalho de **projeto** dentro de uma janela limitada com um aviso opcional de teto. Deem a cada espaço de trabalho o vosso próprio livro-razão, categorias, membros e definições fiscais, e calculem todos os totais no servidor em unidades mínimas inteiras, nunca em vírgula flutuante.
+Faça a gestão de espaços de trabalho **familiares** num ritmo mensal, com orçamentos, metas de poupança e uma visão anual. Faça a gestão de espaços de trabalho de **projeto** dentro de uma janela limitada, com um aviso opcional de limite. Dê a cada espaço de trabalho o seu próprio livro-razão, categorias, membros e definições fiscais. Calcule todos os totais no servidor em unidades mínimas inteiras, nunca em valores de vírgula flutuante.
 
-Fechem o mês com o **fecho mensal**, que congela um snapshot imutável com um hash de cálculo verificável, e reabram-o deliberadamente com um motivo.
+Feche o mês com o **fecho mensal**. Ele congela um snapshot imutável com um hash de cálculo verificável. Reabra-o de forma deliberada, com um motivo.
 
-## Porque é que as pessoas o instalam
+## Porque as pessoas a instalam
 
-- **Mantenham dois âmbitos que nunca se misturam**: familiar versus projeto limitado, com livros-razão e membros separados
-- **Planeiem com orçamentos reais**: definam orçamentos por categoria e metas de poupança, e revejam a visão anual
-- **Defendam o vosso fecho de fim de mês**: congelem um snapshot mensal imutável com um hash de cálculo e reabram-o de forma controlada
-- **Registem valores com atenção fiscal quando necessário**: registem entradas líquidas ou brutas com conversão determinista do IVA
-- **Calculem valores no servidor**: utilizem unidades mínimas inteiras de ponta a ponta, sem deriva de vírgula flutuante
-- **Utilizem um design acessível**: cumpram o objetivo WCAG 2.1 AA, com suporte completo de teclado e um layout responsivo a partir de 320 px
+- **Dois âmbitos que nunca se misturam**: familiar e projeto limitado, com livros-razão e membros separados
+- **Orçamentos reais**: defina orçamentos por categoria e metas de poupança e reveja a visão anual
+- **Fecho do mês protegido**: snapshot mensal imutável com hash de cálculo e reabertura controlada
+- **Valores com atenção fiscal quando necessário**: registe entradas líquidas ou brutas com conversão determinista do IVA
+- **Valores calculados no servidor**: unidades mínimas inteiras de ponta a ponta, sem deriva de vírgula flutuante
+- **Design acessível**: objetivo WCAG 2.1 AA, com suporte completo de teclado e uma apresentação responsiva a partir de 320 px
 
 ## Limites claros
 
-- O BudgetCheck acompanha e comprova números; não é um feed bancário nem contabilidade de partidas dobradas (sem SKR/HGB).
+- O BudgetCheck acompanha e comprova números. Não é um feed bancário nem contabilidade de partidas dobradas (sem SKR/HGB).
 - Bases de dados declaradas: MySQL e PostgreSQL.
 
 ## Requisitos
@@ -318,25 +319,24 @@ Fechem o mês com o **fecho mensal**, que congela um snapshot imutável com um h
 - MySQL ou PostgreSQL
 	]]></description>
 	<description lang="ru"><![CDATA[
+# Ведите домашние и проектные финансы раздельно на собственном сервере.
 
-# Ведите домашние и проектные деньги раздельно с проверяемым закрытием месяца
+Две области, строго раздельно. **Домашние области** идут в месячном ритме с бюджетами, целями накоплений и годовым обзором. **Проектные области** следят за расходами в ограниченном окне времени с необязательным предупреждением о предельной сумме. У каждой области своя касса, свои категории, участники и настройки налогов. Каждую сумму сервер считает целыми центами, никогда не дробными числами с плавающей точкой.
 
-Ведите **домашние** пространства в месячном ритме с бюджетами, целями накоплений и годовым обзором, а **проектные** пространства — в ограниченном окне с необязательным предупреждением о превышении предела. Дайте каждому пространству собственный журнал, категории, участников и налоговые настройки и рассчитывайте каждый итог на сервере в целых минимальных денежных единицах, никогда — в числах с плавающей точкой.
+**Закрытие месяца** фиксирует неизменный снимок с проверяемым ключом расчёта. Его можно проследить, а не хранить скриншотом таблицы. Закрытый месяц вы открываете только осознанно и с обоснованием.
 
-Закрывайте месяц с помощью **закрытия месяца**: оно фиксирует неизменяемый снимок с проверяемым хэшем расчёта, а переоткрыть его можно осознанно и с указанием причины.
+## Почему люди его ставят
 
-## Почему его устанавливают
+- **Разделяйте две области чисто**: дом и ограниченный проект с отдельными кассами и участниками
+- **Настоящие бюджеты**: бюджеты по категориям, цели накоплений, годовой обзор
+- **Закрытие, за которое вы отвечаете**: неизменный месячный снимок, хеш расчёта, контролируемое повторное открытие
+- **Считайте с налогами, когда нужно**: ввод нетто или брутто с детерминированным пересчётом НДС
+- **Пусть суммы считает сервер**: целые центы везде, без дрейфа округления
+- **Доступность по конструкции**: цель WCAG 2.1 AA, полная клавиатура, адаптивность от 320 px
 
-- **Не смешивайте два разных вида денег**: домашние финансы и ограниченный по сроку проект, с отдельными журналами и участниками
-- **Планируйте с настоящими бюджетами**: задавайте бюджеты по категориям и цели накоплений и просматривайте годовой обзор
-- **Защищайте закрытие месяца**: фиксируйте неизменяемый месячный снимок с хэшем расчёта и переоткрывайте его контролируемым образом
-- **При необходимости учитывайте налоги при вводе сумм**: указывайте сумму нетто или брутто с детерминированным пересчётом НДС
-- **Рассчитывайте суммы на сервере**: используйте целые минимальные денежные единицы на всём пути без дрейфа из-за чисел с плавающей точкой
-- **Используйте доступный дизайн**: стремитесь к WCAG 2.1 AA, работайте с полной поддержкой клавиатуры и адаптивной вёрсткой от 320 px
+## Ясные границы
 
-## Чёткие границы
-
-- BudgetCheck отслеживает и доказывает цифры; это не банковская лента и не бухгалтерский учёт по двойной записи (нет SKR/HGB).
+- BudgetCheck фиксирует и подтверждает цифры. Это не банковская выгрузка и не двойной учёт (без SKR и HGB).
 - Заявленные базы данных: MySQL и PostgreSQL.
 
 ## Требования
@@ -344,26 +344,26 @@ Fechem o mês com o **fecho mensal**, que congela um snapshot imutável com um h
 - Nextcloud 32–35
 - PHP 8.2–8.5
 - MySQL или PostgreSQL
-	]]></description>
+]]></description>
 	<description lang="tr"><![CDATA[
-# Hane ve proje paranızı denetlenebilir aylık kapanışla birbirinden ayrı tutun
+# Hane ve proje bütçelerinizi denetlenebilir aylık kapanışla ayrı tutun
 
-Bütçeler, birikim hedefleri ve yıllık genel bakışla aylık ritimde **hane** çalışma alanları çalıştırın ve isteğe bağlı üst sınır uyarısıyla sınırlı bir dönem içinde **proje** çalışma alanlarını yürütün. Her çalışma alanına kendi defterini, kategorilerini, üyelerini ve vergi ayarlarını verin ve her toplamı sunucuda kayan nokta yerine tam sayı küçük birimlerle hesaplayın.
+**Hane** çalışma alanları bütçeler, birikim hedefleri ve yıllık genel bakışla aylık düzende çalışır. **Proje** çalışma alanları isteğe bağlı üst sınır uyarısıyla sınırlı dönemde çalışır. Her çalışma alanının kendi defteri, kategorileri, üyeleri ve vergi ayarları vardır. Tüm toplamlar sunucuda kayan nokta sayılar yerine tam küçük birimlerle hesaplanır.
 
-Ayı **aylık kapanış** ile kapatın; kapanış, doğrulanabilir hesaplama hash'iyle değiştirilemez anlık görüntü dondurur ve gerekçeyle bilinçli biçimde yeniden açarsınız.
+Ay, **aylık kapanış** ile kapatılır. Kapanış, doğrulanabilir hesaplama özeti içeren değiştirilemez anlık görüntüyü sabitler. Yeniden açma bilinçli biçimde ve gerekçeyle yapılır.
 
-## İnsanlar neden kuruyor
+## Kullanıcılar neden kuruyor
 
-- **Asla karışmayan iki kapsamı sürdürün**: hane ile sınırlı proje; ayrı defterler ve üyeler
-- **Gerçek bütçelerle planlayın**: kategori başına bütçeler ve birikim hedefleri belirleyin, yıllık genel bakışı gözden geçirin
-- **Ay sonu kapanışınızı koruyun**: hesaplama hash'iyle değiştirilemez aylık anlık görüntüyü dondurun ve kontrollü biçimde yeniden açın
-- **Gerekirse tutarları vergi bilinciyle girin**: deterministik KDV dönüşümüyle net veya brüt kayıt
-- **Tutarları sunucuda hesaplayın**: baştan sona tam sayı küçük birimler kullanın, kayan nokta kayması olmadan
-- **Erişilebilir bir tasarım kullanın**: WCAG 2.1 AA hedefini karşılayın; 320 px'den başlayan duyarlı düzen ve tam klavye desteğiyle
+- **Asla karışmayan iki kapsam**: hane ile sınırlı proje. Ayrı defterler ve ayrı üyeler
+- **Gerçek bütçelerle planlama**: kategori başına bütçeler ve birikim hedefleri, yıllık genel bakış tek yerde
+- **Savunulabilir ay kapanışı**: hesaplama özeti içeren değiştirilemez aylık anlık görüntü ve denetimli yeniden açma
+- **Gerektiğinde vergi dikkate alınarak tutar girme**: net veya brüt tutarlar, belirli KDV dönüşümüyle
+- **Tutarların sunucuda hesaplanması**: baştan sona tam küçük birimler, kayan nokta hatası olmadan
+- **Erişilebilir tasarım**: WCAG 2.1 AA hedefi, tam klavye desteği ve 320 px genişlikten itibaren duyarlı yerleşim
 
-## Net sınırlar
+## Açık sınırlar
 
-- BudgetCheck rakamları izler ve kanıtlar; banka beslemesi değildir ve çift girişli muhasebe değildir (SKR/HGB yoktur).
+- BudgetCheck sayıları izler ve kanıtlar. Banka akışı değildir ve çift girişli muhasebe değildir (SKR ve HGB yoktur).
 - Bildirilen veritabanları: MySQL ve PostgreSQL.
 
 ## Gereksinimler
@@ -375,22 +375,22 @@ Ayı **aylık kapanış** ile kapatın; kapanış, doğrulanabilir hesaplama has
 	<description lang="zh-hans"><![CDATA[
 # 通过可审计的月度封存，严格分开管理家庭与项目资金
 
-按月度节奏运行**家庭**工作区，设置预算、储蓄目标和年度总览；按有界时间窗口运行**项目**工作区，并可获得可选的上限警告。为每个工作区分别设置账簿、分类、成员和税务设置，并在服务器上使用整数最小单位计算每一笔合计，从不使用浮点数。
+**家庭**工作区按月运行，设置预算、储蓄目标和年度总览；**项目**工作区只统计限定期间内的收支，并可在接近上限时提醒您。每个工作区有自己的账本、分类、成员和税务设置。所有金额都在服务器上以最小货币单位的整数计算，不使用浮点数。
 
-使用**月度封存**结束月份：封存带可验证计算哈希的不可变快照，并仅填写理由后审慎重新打开。
+使用**月度结账**结束月份：生成不可更改的快照，并附带可验证的计算哈希。如需重新打开，须填写理由。
 
 ## 人们为什么安装它
 
-- **保持两个永不混同的资金范围**：严格分开家庭工作区与有界项目工作区，并分别使用账簿和成员
+- **家庭和项目永不混算**：家庭工作区与限定期间的项目工作区严格分开，各有自己的账本和成员
 - **通过真实预算开展计划**：按分类设置预算和储蓄目标，并查看年度总览
-- **保护您的月末封存**：冻结带计算哈希的不可变月度快照，并以受控方式重新打开
-- **在需要时按税务规则录入金额**：记录净额或总额，并使用确定性的增值税换算进行处理
-- **在服务器上计算金额**：端到端使用整数最小单位，避免浮点漂移
+- **守住月末结账**：冻结不可更改的月度快照（带计算哈希），重新打开时按受控流程操作并填写理由
+- **需要时按净额或含税额录入**：系统按确定规则换算增值税
+- **金额在服务器上计算**：全程使用最小货币单位的整数，避免浮点误差
 - **使用无障碍设计**：达到 WCAG 2.1 AA 目标，支持完整键盘操作，并采用从 320 px 起的响应式布局
 
 ## 明确边界
 
-- BudgetCheck 跟踪数字并提供证明；它不是银行数据馈送，也不是复式记账系统（不含 SKR/HGB）。
+- BudgetCheck 记录数字并提供证明，但不提供银行流水同步，也不是复式记账系统（不含 SKR/HGB）。
 - 声明支持的数据库：MySQL 和 PostgreSQL。
 
 ## 环境要求
@@ -400,32 +400,32 @@ Ayı **aylık kapanış** ile kapatın; kapanış, doğrulanabilir hesaplama has
 - MySQL 或 PostgreSQL
 	]]></description>
 	<description lang="zh-hant"><![CDATA[
-# 以可稽核的月結，將家庭與專案資金分開保存
+# 以可驗證月結分開家庭與專案資金
 
-在每月節奏下執行**家庭**工作區，具預算、儲蓄目標與年度總覽；在有界期間內執行**專案**工作區，可選上限警告。為每個工作區提供各自的帳簿、類別、成員與稅務設定，所有總額皆在伺服器上以整數最小單位計算，絕不使用浮點數。
+**家庭**工作區按月運作，提供預算、儲蓄目標與年度總覽。**專案**工作區在設定的期間內運作，可選擇開啟上限警告。每個工作區都有自己的帳簿、類別、成員與稅務設定。所有總額都在伺服器上以整數最小單位計算，不使用浮點數。
 
-以**月結**結束月份：凍結帶可驗證計算雜湊的不可變快照，並在深思熟慮後附理由重開。
+月份透過**月結**關閉。系統會凍結不可變更的快照，並附上可驗證的計算雜湊。重新開啟必須經過刻意操作，並填寫理由。
 
-## 人們為什麼安裝它
+## 使用者為什麼安裝它
 
-- **區分永不混淆的兩個範圍**：家庭與有界專案，各有獨立帳簿與成員
-- **以真實預算規劃**：設定各類別預算與儲蓄目標，並檢視年度總覽
-- **守得住您的月結**：凍結帶計算雜湊的不可變月度快照，並以受控方式重開
-- **需要時以懂稅方式輸入金額**：記錄淨額或總額輸入，具確定性增值稅換算
-- **在伺服器上計算金額**：全程使用整數最小單位，無浮點漂移
-- **使用無障礙設計**：符合 WCAG 2.1 AA 目標，完整支援鍵盤，自 320 px 起響應式版面
+- **分開兩個永不混用的範圍**：家庭預算與有期間限制的專案預算，各有獨立帳簿與成員
+- **以實際預算規劃**：依類別設定預算與儲蓄目標，並在同一處查看年度總覽
+- **經得起檢驗的月結**：以計算雜湊凍結每月不可變更快照，重新開啟採受控流程
+- **需要時依稅務方式輸入金額**：可記錄淨額或總額輸入，系統以確定方式換算加值稅
+- **金額在伺服器計算**：從頭到尾使用整數最小單位，不會有浮點誤差
+- **無障礙的操作介面**：以 WCAG 2.1 AA 為目標，完整支援鍵盤，版面自 320 px 起響應式調整
 
-## 明確邊界
+## 明確限制
 
-- BudgetCheck 追蹤並證明數字；它不是銀行摘要來源，也不是複式記帳（無 SKR/HGB）。
-- 已宣告的資料庫：MySQL 與 PostgreSQL。
+- BudgetCheck 負責追蹤與證明數字。它不是銀行資料來源，也不是複式記帳系統（沒有 SKR 與 HGB）。
+- 宣告支援的資料庫：MySQL 與 PostgreSQL。
 
 ## 環境需求
 
 - Nextcloud 32–35
 - PHP 8.2–8.5
 - MySQL 或 PostgreSQL
-	]]></description>
+]]></description>
 
 	<version>1.8.0</version>
 	<licence>AGPL-3.0-or-later</licence>

@@ -504,6 +504,7 @@
 					'aria-valuemin': '0',
 					'aria-valuemax': '100',
 					'aria-valuenow': String(capped),
+					'aria-valuetext': capped + '%',
 				},
 			}, [
 				C.createElement('span', { class: 'bc-fire__fill', attrs: { 'aria-hidden': 'true' } }),

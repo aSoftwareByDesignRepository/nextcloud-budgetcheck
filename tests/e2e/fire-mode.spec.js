@@ -251,7 +251,7 @@ test.describe('BudgetCheck FIRE mode (opt-in)', () => {
 			// Workspace details no longer hosts the FIRE form — only a pointer.
 			await page.goto(`/apps/budgetcheck/settings/workspace?workspaceId=${workspaceId}`, { waitUntil: 'domcontentloaded' });
 			await expect(page.locator('input[name="fireModeEnabled"]')).toHaveCount(0);
-			await expect(page.locator(`a[href*="/settings/fire"]`)).toBeVisible({ timeout: 30_000 });
+			await expect(page.locator('a.bc-inline-link[href*="/settings/fire"]')).toBeVisible({ timeout: 30_000 });
 
 			// Own FIRE settings page: toggle on, exclusion + own number prefilled.
 			await page.goto(`/apps/budgetcheck/settings/fire?workspaceId=${workspaceId}`, { waitUntil: 'domcontentloaded' });

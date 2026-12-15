@@ -17,7 +17,7 @@
     { "id": "import", "path": "/import?workspaceId={WS}", "states": ["current"], "dark": true },
     { "id": "workspaces", "path": "/workspaces", "states": ["current"], "dark": true },
     { "id": "settings-workspace", "path": "/settings/workspace?workspaceId={WS}", "states": ["current"], "dark": true },
-    { "id": "settings-workspace-fire", "path": "/settings/workspace?workspaceId={FIRE_WS}", "states": ["current"], "dark": true },
+    { "id": "settings-fire", "path": "/settings/fire?workspaceId={FIRE_WS}", "states": ["current"], "dark": true },
     { "id": "get-the-app", "path": "/get-the-app", "states": ["current"], "dark": true }
   ]
 }

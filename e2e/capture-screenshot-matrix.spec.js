@@ -8,7 +8,7 @@
  * light, plus the desktop-dark cell per surface (theme applied through
  * the Nextcloud theming OCS API and verified on <body data-themes>, so a
  * "dark" cell can never silently be a light render). The `fire` and
- * `settings-workspace-fire` surfaces need a FIRE-enabled workspace: one
+ * `settings-fire` surfaces need a FIRE-enabled workspace: one
  * throwaway fixture workspace is created through the real API, captured,
  * and deleted again (same recipe as tests/e2e/fire-mode.spec.js).
  *
@@ -181,6 +181,8 @@ test.describe('BudgetCheck screenshot matrix', () => {
 			await page.goto(`${BASE}/index.php/apps/budgetcheck/dashboard?workspaceId=${fire.id}`, { waitUntil: 'domcontentloaded' });
 			await expect(page.locator('[data-bc-insight="fire"]')).toBeVisible({ timeout: 30_000 });
 			await expect(page.locator('.bc-fire__number')).toBeVisible({ timeout: 30_000 });
+			// The years verdict line is title evidence for the fire cells.
+			await expect(page.locator('[data-bc-insight-fire] .bc-fire__years')).toBeVisible({ timeout: 30_000 });
 
 			for (const surface of MANIFEST.surfaces) {
 				const routePath = fillPath(surface.path, fire.id);
@@ -197,6 +199,11 @@ test.describe('BudgetCheck screenshot matrix', () => {
 							// A "populated" dashboard that fell back to the picker
 							// has no insights grid — fail instead of capturing it.
 							await shot(page, routePath, file, 'light', '[data-bc-insights-grid]');
+						} else if (surface.id === 'settings-fire') {
+							// Own FIRE settings page (1.8.0): fail unless the
+							// own-number field really rendered — a stale route
+							// here once captured the workspace page unnoticed.
+							await shot(page, routePath, file, 'light', 'input[name="fireFireNumberAmount"]');
 						} else {
 							await shot(page, routePath, file, 'light');
 						}

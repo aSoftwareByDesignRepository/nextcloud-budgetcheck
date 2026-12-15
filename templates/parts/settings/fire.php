@@ -81,7 +81,7 @@ $canManage = !empty($_['canManageWorkspace']);
 		<p class="bc-field__hint bc-field__hint--block"><?php p($l->t('Saving a new invested amount while FIRE is on records a dated snapshot for your progress history.')); ?></p>
 		<?php if ($canManage): ?>
 			<div class="bc-form-actions">
-				<button type="submit" class="button primary"><?php p($l->t('Save FIRE settings')); ?></button>
+				<button type="submit" class="bc-btn bc-btn--primary"><?php p($l->t('Save FIRE settings')); ?></button>
 			</div>
 		<?php endif; ?>
 	</form>

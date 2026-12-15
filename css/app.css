@@ -5270,7 +5270,7 @@ textarea {
 }
 /* Years-to-FIRE / reached verdict: second-strongest line on the card. */
 .bc-fire__years {
-	font-size: var(--bc-fs-xl, 1.35rem);
+	font-size: var(--bc-fs-xl, 1.5rem);
 	font-weight: 700;
 	line-height: 1.3;
 	font-variant-numeric: tabular-nums;

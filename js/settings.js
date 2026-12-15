@@ -1030,11 +1030,15 @@
 					).map((input) => Number(input.value)).filter((id) => Number.isInteger(id) && id > 0);
 				}
 			}
+			// Busy state (design-system async-save recipe): no double submits.
+			const submitButton = form.querySelector('button[type="submit"]');
+			if (submitButton) submitButton.disabled = true;
 			try {
 				await Api.put('/apps/budgetcheck/api/workspaces/' + Ws.workspace.id, payload);
 				Msg.announce(t('budgetcheck', 'FIRE settings saved.'), 'success');
 				window.setTimeout(() => window.location.reload(), 600);
 			} catch (err) {
+				if (submitButton) submitButton.disabled = false;
 				Msg.handleApiError(err);
 			}
 		});
