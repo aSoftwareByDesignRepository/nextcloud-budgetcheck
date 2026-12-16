@@ -1902,5 +1902,5 @@
 		"An estimate for motivation, not financial advice. Assumptions live in the FIRE settings.": "Uma estimativa de motivação, não de aconselhamento financeiro. As suposições residem nas configurações FIRE.",
 		"Add what you have already invested in the FIRE settings to see your progress.": "Adicione o que você já investiu nas configurações do FIRE para ver seu progresso."
 	},
-	"pluralForm": "nplurals=2; plural=(n != 1);"
+	"pluralForm": "nplurals=2; plural=(n > 1);"
 }
