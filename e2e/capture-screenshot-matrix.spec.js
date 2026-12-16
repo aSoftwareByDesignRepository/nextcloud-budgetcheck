@@ -222,10 +222,11 @@ test.describe('BudgetCheck screenshot matrix', () => {
 				await shot(page, fillPath(surface.path, fire.id), file, 'dark');
 			}
 		} finally {
-			await applyTheme(page, 'light').catch(() => {});
-			await api(page, 'DELETE', `/apps/budgetcheck/api/workspaces/${fire.id}`, {
+			await applyTheme(page, 'light');
+			const cleanup = await api(page, 'DELETE', `/apps/budgetcheck/api/workspaces/${fire.id}`, {
 				confirmName: fire.name,
-			}).catch(() => {});
+			}).catch((err) => ({ status: 0, ok: false, json: null, text: String(err) }));
+			expect(cleanup.ok, `screenshot-matrix FIRE fixture cleanup failed: HTTP ${cleanup.status} ${cleanup.text}`).toBeTruthy();
 		}
 	});
 });

@@ -330,11 +330,13 @@ test.describe('BudgetCheck FIRE mode (opt-in)', () => {
 
 			expect(pageErrors.filter((m) => /reading ['"]workspace['"]|fire/i.test(m)), pageErrors.join('\n')).toEqual([]);
 		} finally {
-			// deleteWorkspace requires an exact confirmName — without it the
-			// fixture workspace leaked on the shared instance (400 swallowed).
-			await api(page, 'DELETE', `/apps/budgetcheck/api/workspaces/${workspaceId}`, {
+			// deleteWorkspace requires an exact confirmName. Cleanup failure must
+			// fail loudly: a leaked FIRE workspace mutates later dashboard/settings
+			// assertions on the shared instance.
+			const cleanup = await api(page, 'DELETE', `/apps/budgetcheck/api/workspaces/${workspaceId}`, {
 				confirmName: workspaceName,
-			}).catch(() => {});
+			}).catch((err) => ({ status: 0, ok: false, json: null, text: String(err) }));
+			expect(cleanup.ok, `FIRE fixture workspace cleanup failed: HTTP ${cleanup.status} ${cleanup.text}`).toBeTruthy();
 		}
 	});
 });

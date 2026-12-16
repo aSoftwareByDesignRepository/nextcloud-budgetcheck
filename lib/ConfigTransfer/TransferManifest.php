@@ -163,6 +163,14 @@ final class TransferManifest extends AbstractTransferManifest
 				'natural_key' => ['workspace_id', 'year_month'],
 				'fk' => ['workspace_id' => 'bc_workspaces'], 'depends_on' => ['bc_workspaces'],
 				'uid_ref' => ['generated_by']],
+			// FIRE invested-amount history rows are user-entered financial
+			// events. They cannot be recomputed on the target because later
+			// assumption changes rewrite the current calculated target, so the
+			// history is business data. The full event payload forms the merge
+			// natural key (the table has no uid columns).
+			'bc_fire_snapshots' => ['class' => 'business', 'strategy' => 'upsert-natural-key',
+				'natural_key' => ['workspace_id', 'created_at', 'invested_minor', 'fire_number_minor'],
+				'fk' => ['workspace_id' => 'bc_workspaces'], 'depends_on' => ['bc_workspaces']],
 
 			// ══ internal / log — NEVER transferred ══
 			// Attachment rows reference files under
