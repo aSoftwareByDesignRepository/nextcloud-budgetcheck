@@ -137,7 +137,7 @@
 		"Add to workspace": "Dodaj do obszaru roboczego",
 		"Add transaction": "Dodaj księgowanie",
 		"Add what is due today. Managers create and edit the rules; you press the button when money should land on Transactions.": "Dodaj to, co jest wymagalne dziś. Menedżerowie tworzą i edytują reguły; przyciskiem dodajesz wpis, gdy kwota ma trafić do Księgowań.",
-		"Add what you have already invested in workspace settings to see your progress.": "Dodaj to, co już zainwestowałeś w ustawienia obszaru roboczego, aby zobaczyć swoje postępy.",
+		"Add what you have already invested in workspace settings to see your progress.": "Dodaj już zainwestowaną kwotę w ustawieniach obszaru roboczego, aby zobaczyć swoje postępy.",
 		"Add your first booking": "Dodaj pierwszy księgowanie",
 		"Added": "Dodano",
 		"Added %n entry across {rules} rules.": "Dodano %n wpis w {rules} regułach.",
@@ -1926,7 +1926,7 @@
 		"Not enough spending recorded yet. Log expenses for a few months — or set your own FIRE number in the FIRE settings.": "Nie zarejestrowano jeszcze wystarczających wydatków. Rejestruj wydatki przez kilka miesięcy — lub ustaw własny numer FIRE w ustawieniach FIRE.",
 		"You have reached your FIRE number. Congratulations — your goal is within your invested amount.": "Osiągnąłeś swój numer FIRE. Gratulacje — Twój cel mieści się w zainwestowanej kwocie.",
 		"An estimate for motivation, not financial advice. Assumptions live in the FIRE settings.": "Szacunkowa motywacja, a nie porada finansowa. Założenia znajdują się w ustawieniach FIRE.",
-		"Add what you have already invested in the FIRE settings to see your progress.": "Dodaj kwotę, którą już zainwestowałeś w ustawienia FIRE, aby zobaczyć swoje postępy."
+		"Add what you have already invested in the FIRE settings to see your progress.": "Dodaj już zainwestowaną kwotę w ustawieniach FIRE, aby zobaczyć swoje postępy."
 	},
 	"pluralForm": "nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);"
 }
