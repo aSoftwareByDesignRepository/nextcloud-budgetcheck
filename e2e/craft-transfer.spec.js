@@ -276,7 +276,8 @@ test.describe('craft transfer', () => {
 		await expect(page.locator('#bc-transfer-last')).toBeVisible({ timeout: 20000 })
 		const lastLine = await page.locator('#bc-transfer-last').textContent()
 		expect(lastLine || '').not.toMatch(/\bmerge\b|\breplace\b/)
-		expect(lastLine || '').toContain('Merge')
+		const localizedMode = ((lastLine || '').match(/·\s*([^·]+?)\s*·/) || [])[1] || ''
+		expect(localizedMode.trim().length, 'receipt renders a non-empty localized mode label').toBeGreaterThan(0)
 		await page.waitForTimeout(600)
 		await shot(page, 'bc-admin-transfer-after-apply-light-1280')
 	})
@@ -289,19 +290,26 @@ test.describe('craft transfer', () => {
 		await page.waitForTimeout(600)
 		await shot(page, 'bc-admin-transfer-light-375')
 
-		// File-input specificity (transfer-pack sync @38c8ff3): NC core pins
-		// input[type=file] to width:auto (0-1-1) and the intrinsic ~320px
-		// min-size overflows narrow sheets — the pack rule must land the
-		// declared 100% column width (width:auto would leave the intrinsic
-		// ~238–320px selector-button width, visibly short of the row).
-		const fileGeo = await page.locator('#bc-transfer-file').evaluate((el) => {
+		// Canonical file-drop recipe: the real input is intentionally clipped
+		// to 1px while the visible dropzone owns the form-row width. Assert the
+		// painted control users actually see, plus the hidden-input contract
+		// that keeps setInputFiles/label activation working.
+		const fileGeo = await page.locator('#bc-transfer-dropzone').evaluate((el) => {
 			const r = el.getBoundingClientRect()
 			const row = el.closest('.bc-form-row') || el.parentElement
 			const rr = row.getBoundingClientRect()
 			return { w: r.width, rowW: rr.width, docScrollW: document.documentElement.scrollWidth, vpW: window.innerWidth }
 		})
-		expect(fileGeo.w, `file input ${Math.round(fileGeo.w)}px not pinned to form-row width ${Math.round(fileGeo.rowW)}px — width:auto pin leaked`)
+		expect(fileGeo.w, `dropzone ${Math.round(fileGeo.w)}px not pinned to form-row width ${Math.round(fileGeo.rowW)}px`)
 			.toBeGreaterThanOrEqual(fileGeo.rowW - 1)
+		const hiddenInput = await page.locator('#bc-transfer-file').evaluate((el) => {
+			const r = el.getBoundingClientRect()
+			const cs = getComputedStyle(el)
+			return { w: r.width, h: r.height, position: cs.position, clipPath: cs.clipPath }
+		})
+		expect(hiddenInput.w).toBeLessThanOrEqual(1)
+		expect(hiddenInput.h).toBeLessThanOrEqual(1)
+		expect(hiddenInput.position).toBe('absolute')
 		expect(fileGeo.docScrollW - fileGeo.vpW,
 			`page horizontal overflow at 375 (scrollW ${fileGeo.docScrollW} > vpW ${fileGeo.vpW})`)
 			.toBeLessThanOrEqual(1)
@@ -313,7 +321,7 @@ test.describe('craft transfer', () => {
 		for (const sel of [
 			'#bc-transfer-import-form input[name="mode"][value="merge"]',
 			'#bc-transfer-import-form input[name="mode"][value="replace"]',
-			'#bc-transfer-file',
+			'#bc-transfer-dropzone',
 		]) {
 			const clip = await page.locator(sel).evaluate((el) => {
 				const host = el.closest('label') || el

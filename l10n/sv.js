@@ -1823,6 +1823,8 @@ OC.L10N.register(
 	"Not enough spending recorded yet. Log expenses for a few months — or set your own FIRE number in the FIRE settings." : "Inte tillräckligt med utgifter registrerade än. Registrera utgifter i några månader — eller ange ditt eget FIRE-tal i FIRE-inställningarna.",
 	"You have reached your FIRE number. Congratulations — your goal is within your invested amount." : "Du har nått ditt FIRE-tal. Grattis — ditt mål ligger inom ditt investerade belopp.",
 	"An estimate for motivation, not financial advice. Assumptions live in the FIRE settings." : "En uppskattning för motivation, ingen ekonomisk rådgivning. Antagandena finns i FIRE-inställningarna.",
-	"Add what you have already invested in the FIRE settings to see your progress." : "Lägg till vad du redan har investerat i FIRE-inställningarna för att se dina framsteg."
+	"Add what you have already invested in the FIRE settings to see your progress." : "Lägg till vad du redan har investerat i FIRE-inställningarna för att se dina framsteg.",
+	"No supported fields to update. Send privacyMode or fireInvestedMinor." : "Inga fält som stöds att uppdatera. Skicka privacyMode eller fireInvestedMinor.",
+	"Invalid FIRE settings." : "Ogiltiga FIRE-inställningar."
 	}
 );

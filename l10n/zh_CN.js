@@ -1823,6 +1823,8 @@ OC.L10N.register(
 	"Not enough spending recorded yet. Log expenses for a few months — or set your own FIRE number in the FIRE settings." : "尚未记录足够的支出。记录几个月的费用 - 或者在 FIRE 设置中设置您自己的 FIRE 号码。",
 	"You have reached your FIRE number. Congratulations — your goal is within your invested amount." : "您已达到 FIRE 号码。恭喜您 - 您的目标已在您的投资金额之内。",
 	"An estimate for motivation, not financial advice. Assumptions live in the FIRE settings." : "对动机的估计，而不是财务建议。假设存在于 FIRE 设置中。",
-	"Add what you have already invested in the FIRE settings to see your progress." : "添加您已在 FIRE 设置中投入的资金以查看您的进度。"
+	"Add what you have already invested in the FIRE settings to see your progress." : "添加您已在 FIRE 设置中投入的资金以查看您的进度。",
+	"No supported fields to update. Send privacyMode or fireInvestedMinor." : "没有可更新的受支持字段。请发送 privacyMode 或 fireInvestedMinor。",
+	"Invalid FIRE settings." : "FIRE 设置无效。"
 	}
 );

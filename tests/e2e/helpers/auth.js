@@ -46,7 +46,9 @@ async function login(page, { username, password }) {
 
 function credsFromEnv(role) {
   const u = process.env[`NC_${role}_USER`]
+    || (role === 'E2E' ? process.env.E2E_USER : '')
   const p = process.env[`NC_${role}_PASS`] || process.env[`NC_${role}_PASSWORD`]
+    || (role === 'E2E' ? (process.env.E2E_PASS || process.env.E2E_PASSWORD) : '')
   if (!u || !p) throw new Error(`Missing env vars NC_${role}_USER / NC_${role}_PASS`)
   return { username: u, password: p }
 }

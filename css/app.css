@@ -3179,10 +3179,14 @@ dialog .bc-btn--ghost:active,
 	padding-top: var(--bc-space-1);
 	border-top: 1px solid var(--bc-border);
 }
+.bc-app button.bc-workspace-card__favorite:not(.button-vue) {
+	margin: 0;
+}
 .bc-workspace-card__favorite {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
+	margin: 0;
 	min-width: 44px;
 	min-height: 44px;
 	border-radius: var(--bc-radius-sm);

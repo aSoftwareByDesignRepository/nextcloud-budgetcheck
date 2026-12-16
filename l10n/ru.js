@@ -1823,6 +1823,8 @@ OC.L10N.register(
 	"Not enough spending recorded yet. Log expenses for a few months — or set your own FIRE number in the FIRE settings." : "Пока зафиксировано недостаточно расходов. Регистрируйте расходы за несколько месяцев или установите свой собственный номер FIRE в настройках FIRE.",
 	"You have reached your FIRE number. Congratulations — your goal is within your invested amount." : "Вы набрали свой номер FIRE. Поздравляем — ваша цель находится в пределах вложенной суммы.",
 	"An estimate for motivation, not financial advice. Assumptions live in the FIRE settings." : "Оценка для мотивации, а не финансовый совет. Предположения живут в настройках FIRE.",
-	"Add what you have already invested in the FIRE settings to see your progress." : "Добавьте то, что вы уже вложили в настройки FIRE, чтобы увидеть свой прогресс."
+	"Add what you have already invested in the FIRE settings to see your progress." : "Добавьте то, что вы уже вложили в настройки FIRE, чтобы увидеть свой прогресс.",
+	"No supported fields to update. Send privacyMode or fireInvestedMinor." : "Нет поддерживаемых полей для обновления. Отправьте privacyMode или fireInvestedMinor.",
+	"Invalid FIRE settings." : "Недопустимые настройки FIRE."
 	}
 );

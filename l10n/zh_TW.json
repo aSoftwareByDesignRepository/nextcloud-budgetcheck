@@ -1874,7 +1874,9 @@
 		"Not enough spending recorded yet. Log expenses for a few months — or set your own FIRE number in the FIRE settings.": "尚未記錄足夠的支出。記錄幾個月的費用 - 或在 FIRE 設定中設定您自己的 FIRE 號碼。",
 		"You have reached your FIRE number. Congratulations — your goal is within your invested amount.": "您已達到 FIRE 號碼。恭喜您 - 您的目標已在您的投資金額之內。",
 		"An estimate for motivation, not financial advice. Assumptions live in the FIRE settings.": "動機的估計，而不是財務建議。假設存在於 FIRE 設定中。",
-		"Add what you have already invested in the FIRE settings to see your progress.": "新增您已在 FIRE 設定中投入的資金以查看您的進度。"
+		"Add what you have already invested in the FIRE settings to see your progress.": "新增您已在 FIRE 設定中投入的資金以查看您的進度。",
+		"No supported fields to update. Send privacyMode or fireInvestedMinor.": "沒有可更新的支援欄位。請傳送 privacyMode 或 fireInvestedMinor。",
+		"Invalid FIRE settings.": "FIRE 設定無效。"
 	},
 	"pluralForm": "nplurals=1; plural=0;"
 }

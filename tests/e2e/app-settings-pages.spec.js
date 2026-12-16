@@ -13,6 +13,8 @@ const appSettingsSections = [
   'access',
   'admins',
   'defaults',
+  'agent',
+  'transfer',
   'support',
 ];
 

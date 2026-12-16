@@ -1823,6 +1823,8 @@ OC.L10N.register(
 	"Not enough spending recorded yet. Log expenses for a few months — or set your own FIRE number in the FIRE settings." : "Not enough spending recorded yet. Log expenses for a few months — or set your own FIRE number in the FIRE settings.",
 	"You have reached your FIRE number. Congratulations — your goal is within your invested amount." : "You have reached your FIRE number. Congratulations — your goal is within your invested amount.",
 	"An estimate for motivation, not financial advice. Assumptions live in the FIRE settings." : "An estimate for motivation, not financial advice. Assumptions live in the FIRE settings.",
-	"Add what you have already invested in the FIRE settings to see your progress." : "Add what you have already invested in the FIRE settings to see your progress."
+	"Add what you have already invested in the FIRE settings to see your progress." : "Add what you have already invested in the FIRE settings to see your progress.",
+	"No supported fields to update. Send privacyMode or fireInvestedMinor." : "No supported fields to update. Send privacyMode or fireInvestedMinor.",
+	"Invalid FIRE settings." : "Invalid FIRE settings."
 	}
 );

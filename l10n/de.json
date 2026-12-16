@@ -1822,7 +1822,9 @@
 		"Not enough spending recorded yet. Log expenses for a few months — or set your own FIRE number in the FIRE settings.": "Noch nicht genug Ausgaben erfasst. Erfassen Sie einige Monate Ausgaben — oder legen Sie Ihre eigene FIRE-Zahl in den FIRE-Einstellungen fest.",
 		"You have reached your FIRE number. Congratulations — your goal is within your invested amount.": "Sie haben Ihre FIRE-Zahl erreicht. Herzlichen Glückwunsch — Ihr Ziel liegt innerhalb Ihres investierten Betrags.",
 		"An estimate for motivation, not financial advice. Assumptions live in the FIRE settings.": "Eine Schätzung zur Motivation, keine Finanzberatung. Die Annahmen finden Sie in den FIRE-Einstellungen.",
-		"Add what you have already invested in the FIRE settings to see your progress.": "Tragen Sie in den FIRE-Einstellungen ein, was Sie bereits investiert haben, um Ihren Fortschritt zu sehen."
+		"Add what you have already invested in the FIRE settings to see your progress.": "Tragen Sie in den FIRE-Einstellungen ein, was Sie bereits investiert haben, um Ihren Fortschritt zu sehen.",
+		"No supported fields to update. Send privacyMode or fireInvestedMinor.": "Keine unterstützten Felder zum Aktualisieren. Senden Sie privacyMode oder fireInvestedMinor.",
+		"Invalid FIRE settings.": "Ungültige FIRE-Einstellungen."
 	},
 	"pluralForm": "nplurals=2; plural=(n != 1);"
 }

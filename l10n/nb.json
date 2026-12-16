@@ -1900,7 +1900,9 @@
 		"Not enough spending recorded yet. Log expenses for a few months — or set your own FIRE number in the FIRE settings.": "Det er ennå ikke registrert nok utgifter. Registrer utgifter i noen måneder — eller angi ditt eget FIRE-tall i FIRE-innstillingene.",
 		"You have reached your FIRE number. Congratulations — your goal is within your invested amount.": "Du har nådd FIRE-tallet ditt. Gratulerer — målet ditt er innenfor det investerte beløpet.",
 		"An estimate for motivation, not financial advice. Assumptions live in the FIRE settings.": "Et estimat for motivasjon, ikke økonomisk rådgivning. Forutsetningene finner du i FIRE-innstillingene.",
-		"Add what you have already invested in the FIRE settings to see your progress.": "Legg til det du allerede har investert i FIRE-innstillingene for å se fremdriften din."
+		"Add what you have already invested in the FIRE settings to see your progress.": "Legg til det du allerede har investert i FIRE-innstillingene for å se fremdriften din.",
+		"No supported fields to update. Send privacyMode or fireInvestedMinor.": "Ingen støttede felt å oppdatere. Send privacyMode eller fireInvestedMinor.",
+		"Invalid FIRE settings.": "Ugyldige FIRE-innstillinger."
 	},
 	"pluralForm": "nplurals=2; plural=(n != 1);"
 }

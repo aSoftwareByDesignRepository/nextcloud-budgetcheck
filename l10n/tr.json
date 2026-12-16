@@ -1874,7 +1874,9 @@
 		"Not enough spending recorded yet. Log expenses for a few months — or set your own FIRE number in the FIRE settings.": "Henüz yeterli harcama kaydedilmedi. Birkaç aylık masrafları kaydedin veya FIRE ayarlarında kendi FIRE numaranızı belirleyin.",
 		"You have reached your FIRE number. Congratulations — your goal is within your invested amount.": "FIRE numaranıza ulaştınız. Tebrikler — hedefiniz yatırdığınız tutar dahilinde.",
 		"An estimate for motivation, not financial advice. Assumptions live in the FIRE settings.": "Finansal tavsiye değil, motivasyon tahmini. Varsayımlar FIRE ayarlarında mevcuttur.",
-		"Add what you have already invested in the FIRE settings to see your progress.": "İlerlemenizi görmek için FIRE ayarlarına halihazırda yatırmış olduklarınızı ekleyin."
+		"Add what you have already invested in the FIRE settings to see your progress.": "İlerlemenizi görmek için FIRE ayarlarına halihazırda yatırmış olduklarınızı ekleyin.",
+		"No supported fields to update. Send privacyMode or fireInvestedMinor.": "Güncellenecek desteklenen alan yok. privacyMode veya fireInvestedMinor gönderin.",
+		"Invalid FIRE settings.": "Geçersiz FIRE ayarları."
 	},
 	"pluralForm": "nplurals=1; plural=0;"
 }

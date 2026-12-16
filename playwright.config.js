@@ -29,6 +29,12 @@ const STATEFUL_SPECS = [
 	// The manifest capture deliberately flips light → desktop-dark → light via
 	// the same shared theming endpoint while it writes craft evidence.
 	/capture-screenshot-matrix\.spec\.js/,
+	// The atlas craft sweep performs the same persisted light/dark/high-contrast
+	// theme mutations; it must not race theme-sensitive siblings either.
+	/capture-atlas-craft\.spec\.js/,
+	// The nav-footer capture temporarily switches the shared fixture user to
+	// de_DE; parallel specs asserting English copy otherwise observe German.
+	/capture-nav-footer-craft\.spec\.js/,
 ]
 
 module.exports = defineConfig({

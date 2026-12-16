@@ -15,6 +15,7 @@
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('@playwright/test');
+const { spawnSync } = require('child_process');
 
 module.exports = async function globalSetup() {
 	const { acquireSharedInstanceLock } = await import('./shared-instance-lock.mjs')
@@ -22,6 +23,16 @@ module.exports = async function globalSetup() {
 	const { resetE2eUserState } = await import('../../_shared/e2e/reset-e2e-user-state.mjs')
 	resetE2eUserState()
 	const agentUser = process.env.E2E_USER;
+	if (agentUser) {
+		// Workspace hard-delete is deliberately capped at 5/hour in product.
+		// The suite exercises that destructive path through throwaway fixtures;
+		// reset only this test user's bucket at suite start so a rerun inside
+		// the same hour is deterministic instead of failing cleanup with 429.
+		spawnSync('docker', ['compose', 'exec', '-u', 'www-data', '-T', 'nextcloud', 'php', 'occ',
+			'user:setting', agentUser, 'budgetcheck', 'rate_limit:workspace_delete', '--delete'], {
+			cwd: path.resolve(__dirname, '../../..'), stdio: 'ignore', timeout: 60_000,
+		});
+	}
 	const agentPass = process.env.E2E_PASSWORD || process.env.E2E_PASS;
 	if (!agentUser || !agentPass) {
 		return;
