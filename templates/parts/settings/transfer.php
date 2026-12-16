@@ -13,6 +13,7 @@
 $isSystemAdmin = !empty($_['isSystemAdmin']);
 $lastReceipt = is_array($_['transferLastReceipt'] ?? null) ? $_['transferLastReceipt'] : null;
 ?>
+<div class="bc-page-stack">
 <section class="bc-card bc-section" aria-labelledby="bc-xfer-export-h" id="bc-transfer-export-card">
 	<header class="bc-section__header">
 		<div>
@@ -120,6 +121,7 @@ $lastReceipt = is_array($_['transferLastReceipt'] ?? null) ? $_['transferLastRec
 		<div id="bc-transfer-import-status" class="bc-form-row__hint" role="status" aria-live="polite"></div>
 	</form>
 </section>
+</div>
 
 <dialog id="bc-transfer-report" class="bc-dialog bc-transfer-report" aria-labelledby="bc-transfer-report-h">
 	<div class="bc-dialog__body">
