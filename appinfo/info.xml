@@ -427,7 +427,7 @@ Ay, **aylık kapanış** ile kapatılır. Kapanış, doğrulanabilir hesaplama �
 - MySQL 或 PostgreSQL
 ]]></description>
 
-	<version>1.8.0</version>
+	<version>1.8.1</version>
 	<licence>AGPL-3.0-or-later</licence>
 	<author mail="info@software-by-design.de" homepage="https://nextcloud.software-by-design.de">Software by Design GbR</author>
 	<namespace>BudgetCheck</namespace>

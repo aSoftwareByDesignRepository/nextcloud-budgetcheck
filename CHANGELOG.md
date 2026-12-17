@@ -5,6 +5,48 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.8.1 - 2026-12-17
+
+### Fixed
+
+- Fix Polish FIRE investment guidance grammar
+- Fix pt_BR plural metadata
+- bc-btn primary variant on FIRE save + store metadata
+- resync self-contained dropzone focus ring
+- complete and fix Chinese (zh_CN/zh_TW) translations
+
+### Added
+
+- fill store descriptions + summaries to 15 locales
+
+### Changed
+
+- sync pending worktree changes
+- resync config-transfer
+- commit pending worktree changes
+- Stabilize E2E state isolation and settings coverage
+- Repair post-seal FIRE transfer and l10n drift
+- resync app-feedback, config-transfer and support-us consumer copies
+- resync config-transfer hidden-input pin
+- resync config-transfer disclosure affordance
+- resync shared engine (apply locks released post-commit, REPLACE wipe in locked window)
+- rewrite ZH-Hant app-store texts (summary/description)
+- rewrite ZH app-store texts (summary/description)
+- rewrite RU app-store texts (summary/description)
+- rewrite TR app-store texts (summary/description)
+- rewrite NB app-store texts (summary/description)
+- rewrite DA app-store texts (summary/description)
+- rewrite SV app-store texts (summary/description)
+- rewrite PT app-store texts (summary/description)
+- rewrite PL app-store texts (summary/description)
+- rewrite IT app-store texts (summary/description)
+- rewrite NL app-store texts (summary/description)
+- rewrite ES app-store texts (summary/description)
+- rewrite FR app-store texts (summary/description)
+- rewrite DE+EN app-store texts (summary/description)
+- match 4dp display-ratio rounding in FIRE spec
+- log in via API request jar with trusted Origin (NC35)
+
 ## Unreleased
 
 ## 1.8.0 - 2026-12-11
