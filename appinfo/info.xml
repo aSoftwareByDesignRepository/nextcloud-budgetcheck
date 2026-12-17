@@ -6,17 +6,17 @@
 <info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
 	<id>budgetcheck</id>
 	<name>BudgetCheck</name>
-	<summary>Keep household and project money strictly separate in your Nextcloud with budgets, savings targets and an auditable monthly close</summary>
+	<summary>Keep household and project money separate in Nextcloud with budgets, savings targets and an auditable monthly close</summary>
 	<summary lang="de">Führen Sie Haushalts- und Projektfinanzen mit Monatsabschluss, Budgets und Sparzielen getrennt in Ihrer Nextcloud</summary>
 	<summary lang="fr">Gardez foyer et projets strictement séparés dans Nextcloud, avec budgets, objectifs d’épargne et clôture mensuelle vérifiable.</summary>
 	<summary lang="da">Før husholdnings og projektøkonomi adskilt i din Nextcloud med månedslukning, budgetter og opsparingsmål</summary>
 	<summary lang="es">Separe el dinero del hogar y de los proyectos en su Nextcloud con presupuestos, metas de ahorro y un cierre mensual verificable.</summary>
 	<summary lang="nl">Huishoud- en projectgeld strikt gescheiden in Nextcloud: budgetten, spaardoelen en een verifieerbare maandafsluiting.</summary>
-	<summary lang="it">Finanze domestiche e di progetto rigorosamente separate in Nextcloud, con budget, obiettivi di risparmio e chiusura mensile verificabile.</summary>
-	<summary lang="pl">Środki gospodarstwa domowego i projektowe ściśle oddzielone w Nextcloud: budżety, cele oszczędnościowe i weryfikowalne zamknięcie miesiąca.</summary>
+	<summary lang="it">Finanze domestiche e di progetto separate in Nextcloud, con budget, obiettivi di risparmio e chiusura mensile verificabile.</summary>
+	<summary lang="pl">Środki domowe i projektowe oddzielone w Nextcloud: budżety, cele oszczędnościowe i weryfikowalne zamknięcie miesiąca.</summary>
 	<summary lang="sv">Håll hushålls- och projektpengar strikt åtskilda i din Nextcloud, med budgetar, sparmål och ett granskningsbart månadsavslut.</summary>
-	<summary lang="nb">Hold husholdningsøkonomi og prosjektøkonomi strengt adskilt i din Nextcloud, med budsjetter, sparemål og etterprøvbar månedlig avslutning.</summary>
-	<summary lang="pt">Mantenha o dinheiro da família e dos projetos bem separado no seu Nextcloud, com orçamentos, metas de poupança e um fecho mensal auditável.</summary>
+	<summary lang="nb">Hold husholdnings- og prosjektøkonomi adskilt i Nextcloud, med budsjetter, sparemål og etterprøvbar månedsavslutning.</summary>
+	<summary lang="pt">Mantenha o dinheiro da família e dos projetos separado no Nextcloud, com orçamentos, metas e fecho mensal auditável.</summary>
 	<summary lang="ru">Домашние и проектные финансы с проверяемым закрытием месяца, бюджетами и целями накоплений в вашем Nextcloud</summary>
 	<summary lang="tr">Nextcloud'unuzda hane ve proje bütçelerini birikim hedefleri ve denetlenebilir aylık kapanışla kesin biçimde ayrı tutun</summary>
 	<summary lang="zh-hans">在 Nextcloud 中严格分开家庭和项目资金，用预算、储蓄目标和可审计的月度结账把账目管清楚</summary>
