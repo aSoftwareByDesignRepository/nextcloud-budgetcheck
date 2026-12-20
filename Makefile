@@ -11,22 +11,22 @@ SIGN_KEY := $(if $(strip $(APP_CERT_KEY_PATH)),$(APP_CERT_KEY_PATH),$(HOME)/.nex
 SIGN_CRT := $(if $(strip $(APP_CERT_CRT_PATH)),$(APP_CERT_CRT_PATH),$(HOME)/.nextcloud/certificates/$(app_name).crt)
 ready2publish_sign = ../../ready2publish/scripts/sign-nextcloud-appstore-archive.sh
 
-.PHONY: release verify-release verify-signature-manifest sign-release release-signed sign-tarball clean
+.PHONY: release verify-release-assets verify-release verify-signature-manifest sign-release release-signed sign-tarball clean
 
 release:
 	@echo "Building $(app_name) v$(version)..."
 	@mkdir -p $(release_dir)
 	@staging=$$(mktemp -d) && \
 		mkdir -p "$$staging/$(app_name)" && \
-		rsync -a --exclude='.git' --exclude='$(build_dir)' --exclude='.github' --exclude='.auth' \
-			--exclude='node_modules' --exclude='tests' --exclude='.phpunit.result.cache' \
-			--exclude='test-results' --exclude='scripts' --exclude='release' --exclude='release/*.tar.gz' --exclude='release/*.asc' \
+		rsync -a --exclude='.git' --exclude='/$(build_dir)' --exclude='.github' --exclude='/.auth' \
+			--exclude='node_modules' --exclude='/tests' --exclude='/.phpunit.result.cache' \
+			--exclude='/test-results' --exclude='/scripts' --exclude='/release' --exclude='release/*.tar.gz' --exclude='release/*.asc' \
 			--exclude='appinfo/signature.json' \
-			--exclude='e2e' --exclude='playwright-report' --exclude='playwright.config.js' --exclude='*.test.js' \
-			--exclude='docs' --exclude='ATLAS-PRODUCTION-READINESS.md' \
-			--exclude='package.json' --exclude='package-lock.json' --exclude='composer.json' --exclude='composer.lock' \
-			--exclude='Makefile' --exclude='phpunit.xml' --exclude='nc-flow-grant.mjs' \
-			--exclude='*.canvas.tsx' --exclude='vendor' \
+			--exclude='/e2e' --exclude='/playwright-report' --exclude='/playwright.config.js' --exclude='*.test.js' \
+			--exclude='/docs' --exclude='/ATLAS-PRODUCTION-READINESS.md' \
+			--exclude='/package.json' --exclude='/package-lock.json' --exclude='/composer.json' --exclude='/composer.lock' \
+			--exclude='/Makefile' --exclude='/phpunit.xml' --exclude='/nc-flow-grant.mjs' \
+			--exclude='*.canvas.tsx' --exclude='/vendor' \
 			./ "$$staging/$(app_name)/" && \
 		tar --mode='u+rwX,go+rX,go-w' --owner=0 --group=0 --numeric-owner -czf $(archive_path) -C "$$staging" $(app_name) && \
 		rm -rf "$$staging"
@@ -34,11 +34,13 @@ release:
 	@echo "Created $(archive_path)"
 	@bash ../../../scripts/add-app-tree-manifest.sh . $(archive_path)
 
+verify-release: verify-release-assets
+
 verify-release:
 	@test -f $(archive_path) || (echo "Error: Run 'make release' first"; exit 1)
-	@if tar -tzf $(archive_path) | grep -Eq '/(\.git/|\.github/|\.auth/|node_modules(/|\.broken-)|build/|tests/|test-results/|scripts/|vendor/|docs/|e2e/|playwright-report/|release/)'; then \
+	@if tar -tzf $(archive_path) | grep -Eq '^$(app_name)/(\.git/|\.github/|\.auth/|node_modules(/|\.broken-)|build/|tests/|test-results/|scripts/|vendor/|docs/|e2e/|playwright-report/|release/)'; then \
 		echo "Error: release archive contains forbidden development paths"; \
-		tar -tzf $(archive_path) | grep -E '/(\.git/|\.github/|\.auth/|node_modules(/|\.broken-)|build/|tests/|test-results/|scripts/|vendor/|docs/|e2e/|playwright-report/|release/)' || true; \
+		tar -tzf $(archive_path) | grep -E '^$(app_name)/(\.git/|\.github/|\.auth/|node_modules(/|\.broken-)|build/|tests/|test-results/|scripts/|vendor/|docs/|e2e/|playwright-report/|release/)' || true; \
 		exit 1; \
 	fi
 	@if tar -tzf $(archive_path) | grep -Eq '^$(app_name)/(package(-lock)?\.json|composer\.(json|lock)|Makefile|phpunit[^/]*\.xml|playwright\.config\.[^/]*|vitest\.config\.[^/]*|nc-flow-grant\.mjs)$$|\.test\.js$$'; then \
@@ -59,9 +61,9 @@ verify-signature-manifest:
 			echo "Error: signature.json missing from signed archive"; \
 			exit 1; \
 		fi && \
-		if grep -Eq '"([^"]*/)?(\.git|node_modules|build|tests|test-results|scripts)\\/' "$$sig"; then \
+		if grep -Eq '"(\.git|node_modules|build|tests|test-results|scripts)\\/' "$$sig"; then \
 			echo "Error: signature.json references forbidden development paths"; \
-			grep -E '"([^"]*/)?(\.git|node_modules|build|tests|test-results|scripts)\\/' "$$sig" || true; \
+			grep -E '"(\.git|node_modules|build|tests|test-results|scripts)\\/' "$$sig" || true; \
 			exit 1; \
 		fi
 	@echo "Signature manifest sanity check passed."
@@ -90,3 +92,22 @@ sign-release: verify-release
 
 release-signed: release sign-release verify-signature-manifest
 	@echo "Release build + Nextcloud signature complete."
+
+verify-release-assets:
+	@test -f $(archive_path) || (echo "Error: Run 'make release' first"; exit 1)
+	@listing=$$(mktemp) && \
+		trap 'rm -f "$$listing"' EXIT && \
+		tar -tzf $(archive_path) | sed 's#^$(app_name)/##' | sort > "$$listing" && \
+		missing=$$(for d in */; do \
+			d=$${d%/}; \
+			case "$$d" in \
+				$(build_dir)|.auth|.git|.github|.phpunit.result.cache|ATLAS-PRODUCTION-READINESS.md|Makefile|composer.json|composer.lock|docs|e2e|nc-flow-grant.mjs|node_modules|package-lock.json|package.json|phpunit.xml|playwright-report|playwright.config.js|release|scripts|test-results|tests|vendor|node_modules*) continue ;; \
+			esac; \
+			find "$$d" -type f -not -path '*/node_modules/*' -not -path '*/.git/*' -not -name '*.test.js' -not -name '*.canvas.tsx'; \
+		done | sort | while IFS= read -r f; do grep -qxF "$$f" "$$listing" || echo "$$f"; done) && \
+		if [ -n "$$missing" ]; then \
+			echo "Error: release archive is missing runtime files:"; \
+			echo "$$missing"; \
+			exit 1; \
+		fi && \
+		echo "Every runtime file is present in the archive."
