@@ -202,6 +202,11 @@ class CategoryService
 			// is structural: existing transactions reference a typed category, and
 			// flipping the type would silently change every historical row's sign.
 
+			if (array_key_exists('is_special', $updates) || array_key_exists('is_savings_transfer', $updates) || array_key_exists('tax_handling_mode', $updates)) {
+				if ($this->workspaceHasClosedMonths($category['workspaceId'])) {
+					throw new \InvalidArgumentException('Month is closed. Reopen closed months before changing category accounting flags.');
+				}
+			}
 			if ($updates === []) {
 				$this->db->commit();
 				return $category;
@@ -228,6 +233,14 @@ class CategoryService
 			throw $e;
 		}
 		return $this->loadById($categoryId);
+	}
+
+	/**
+	 * Seam for tests and for the locked re-check; the query lives in the guard.
+	 */
+	protected function workspaceHasClosedMonths(int $workspaceId): bool
+	{
+		return ClosedMonthGuard::workspaceHasClosedMonths($this->db, $workspaceId);
 	}
 
 	public function deactivate(int $categoryId, string $userId): array

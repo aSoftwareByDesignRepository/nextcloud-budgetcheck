@@ -1561,102 +1561,30 @@
 		"Zoom in — scroll wheel up also works.": "Zoom ind — musehjulet op fungerer også.",
 		"Zoom out": "Zoom ud",
 		"Zoom out — scroll wheel down also works.": "Zoom ud — musehjulet ned fungerer også.",
-		"_%n attachment_::_{count} attachments_": [
-			"%n vedhæftning",
-			"%n vedhæftninger"
-		],
-		"_%n booking (including planned and deleted drafts)_::_{count} bookings (including planned and deleted drafts)_": [
-			"%n postering (inkl. planlagte og slettede kladder)",
-			"%n posteringer (inkl. planlagte og slettede kladder)"
-		],
-		"_%n booking falls into this date range. Pick a calendar month to focus one month._::_{count} bookings fall into this date range. Pick a calendar month to focus one month._": [
-			"%n postering falder i denne periode. Vælg en kalendermåned for at fokusere én måned.",
-			"%n posteringer falder i denne periode. Vælg en kalendermåned for at fokusere én måned."
-		],
-		"_%n closed month_::_{count} closed months_": [
-			"%n lukket måned",
-			"%n lukkede måneder"
-		],
-		"_%n occurrence skipped — the month is closed._::_{count} occurrences skipped — the month is closed._": [
-			"%n forekomst sprunget over — måneden er lukket.",
-			"%n forekomster sprunget over — måneden er lukket."
-		],
-		"_%n private workspace (names hidden from administrators who are not members)_::_%n private workspaces (names hidden from administrators who are not members)_": [
-			"%n privat arbejdsområde (navne skjult for administratorer, der ikke er medlemmer)",
-			"%n private arbejdsområder (navne skjult for administratorer, der ikke er medlemmer)"
-		],
-		"_%n rule needed attention._::_{count} rules needed attention._": [
-			"%n regel krævede opmærksomhed.",
-			"%n regler krævede opmærksomhed."
-		],
-		"_%n uncategorized expense remains without a category. It counts toward the total but not toward any budget._::_%n uncategorized expenses remain without a category. They count toward the total but not toward any budget._": [
-			"%n ukategoriseret udgift mangler en kategori. Den tæller med i totalen, men ikke i noget budget.",
-			"%n ukategoriserede udgifter mangler en kategori. De tæller med i totalen, men ikke i noget budget."
-		],
-		"_%n uncategorized expense remains without a category._::_%n uncategorized expenses remain without a category._": [
-			"%n ukategoriseret udgift mangler en kategori.",
-			"%n ukategoriserede udgifter mangler en kategori."
-		],
-		"_%n workspace visible_::_%n workspaces visible_": [
-			"%n arbejdsområde synligt",
-			"%n arbejdsområder synlige"
-		],
-		"_(1 env-bound value emptied)_::_(%n env-bound values emptied)_": [
-			"(1 instansbunden værdi tømt)",
-			"(%n instansbundne værdier tømt)"
-		],
-		"_(1 filtered)_::_(%n filtered)_": [
-			"(1 filtreret)",
-			"(%n filtreret)"
-		],
-		"_(1 secret redacted)_::_(%n secrets redacted)_": [
-			"(1 hemmelighed sløret)",
-			"(%n hemmeligheder sløret)"
-		],
-		"_(1 unresolved ref)_::_(%n unresolved refs)_": [
-			"(1 uopløst reference)",
-			"(%n uopløste referencer)"
-		],
-		"_1 reference unresolved — see the groups below._::_%n references unresolved — see the groups below._": [
-			"1 reference uopløst — se grupperne nedenfor.",
-			"%n referencer uopløst — se grupperne nedenfor."
-		],
-		"_1 row needs a value on this instance_::_%n rows need a value on this instance_": [
-			"1 række kræver en værdi på denne instans",
-			"%n rækker kræver en værdi på denne instans"
-		],
-		"_1 row skipped._::_%n rows skipped._": [
-			"1 række sprunget over.",
-			"%n rækker sprunget over."
-		],
-		"_Added %n entry across {rules} rules._::_Added {count} entries across {rules} rules._": [
-			"%n post tilføjet på tværs af {rules} regler.",
-			"%n poster tilføjet på tværs af {rules} regler."
-		],
-		"_Imported %n transaction successfully._::_Imported {count} transactions successfully._": [
-			"%n transaktion importeret.",
-			"%n transaktioner importeret."
-		],
-		"_Imported %n transaction. Skipped {skipped} duplicates._::_Imported {created} transactions. Skipped {skipped} duplicates._": [
-			"%n transaktion importeret. {skipped} dubletter sprunget over.",
-			"%n transaktioner importeret. {skipped} dubletter sprunget over."
-		],
-		"_Validation failed: %n invalid row. First error: {error}_::_Validation failed: {count} invalid rows. First error: {error}_": [
-			"Validering mislykkedes: %n ugyldig række. Første fejl: {error}",
-			"Validering mislykkedes: %n ugyldige rækker. Første fejl: {error}"
-		],
-		"_Validation passed. %n row is ready to import._::_Validation passed. {count} rows are ready to import._": [
-			"Validering bestået. %n række er klar til import.",
-			"Validering bestået. %n rækker er klar til import."
-		],
-		"_Validation passed. %n row ready; {skipped} duplicates will be skipped._::_Validation passed. {count} rows ready; {skipped} duplicates will be skipped._": [
-			"Validering bestået. %n række klar; {skipped} dubletter springes over.",
-			"Validering bestået. %n rækker klar; {skipped} dubletter springes over."
-		],
-		"_Warning: 1 row will be permanently deleted, then the file data is loaded._::_Warning: %n rows will be permanently deleted, then the file data is loaded._": [
-			"Advarsel: 1 række slettes permanent, derefter indlæses fildataene.",
-			"Advarsel: %n rækker slettes permanent, derefter indlæses fildataene."
-		],
+		"_%n attachment_::_{count} attachments_": ["%n vedhæftning","%n vedhæftninger"],
+		"_%n booking (including planned and deleted drafts)_::_{count} bookings (including planned and deleted drafts)_": ["%n postering (inkl. planlagte og slettede kladder)","%n posteringer (inkl. planlagte og slettede kladder)"],
+		"_%n booking falls into this date range. Pick a calendar month to focus one month._::_{count} bookings fall into this date range. Pick a calendar month to focus one month._": ["%n postering falder i denne periode. Vælg en kalendermåned for at fokusere én måned.","%n posteringer falder i denne periode. Vælg en kalendermåned for at fokusere én måned."],
+		"_%n closed month_::_{count} closed months_": ["%n lukket måned","%n lukkede måneder"],
+		"_%n occurrence skipped — the month is closed._::_{count} occurrences skipped — the month is closed._": ["%n forekomst sprunget over — måneden er lukket.","%n forekomster sprunget over — måneden er lukket."],
+		"_%n private workspace (names hidden from administrators who are not members)_::_%n private workspaces (names hidden from administrators who are not members)_": ["%n privat arbejdsområde (navne skjult for administratorer, der ikke er medlemmer)","%n private arbejdsområder (navne skjult for administratorer, der ikke er medlemmer)"],
+		"_%n rule needed attention._::_{count} rules needed attention._": ["%n regel krævede opmærksomhed.","%n regler krævede opmærksomhed."],
+		"_%n uncategorized expense remains without a category. It counts toward the total but not toward any budget._::_%n uncategorized expenses remain without a category. They count toward the total but not toward any budget._": ["%n ukategoriseret udgift mangler en kategori. Den tæller med i totalen, men ikke i noget budget.","%n ukategoriserede udgifter mangler en kategori. De tæller med i totalen, men ikke i noget budget."],
+		"_%n uncategorized expense remains without a category._::_%n uncategorized expenses remain without a category._": ["%n ukategoriseret udgift mangler en kategori.","%n ukategoriserede udgifter mangler en kategori."],
+		"_%n workspace visible_::_%n workspaces visible_": ["%n arbejdsområde synligt","%n arbejdsområder synlige"],
+		"_(1 env-bound value emptied)_::_(%n env-bound values emptied)_": ["(1 instansbunden værdi tømt)","(%n instansbundne værdier tømt)"],
+		"_(1 filtered)_::_(%n filtered)_": ["(1 filtreret)","(%n filtreret)"],
+		"_(1 secret redacted)_::_(%n secrets redacted)_": ["(1 hemmelighed sløret)","(%n hemmeligheder sløret)"],
+		"_(1 unresolved ref)_::_(%n unresolved refs)_": ["(1 uopløst reference)","(%n uopløste referencer)"],
+		"_1 reference unresolved — see the groups below._::_%n references unresolved — see the groups below._": ["1 reference uopløst — se grupperne nedenfor.","%n referencer uopløst — se grupperne nedenfor."],
+		"_1 row needs a value on this instance_::_%n rows need a value on this instance_": ["1 række kræver en værdi på denne instans","%n rækker kræver en værdi på denne instans"],
+		"_1 row skipped._::_%n rows skipped._": ["1 række sprunget over.","%n rækker sprunget over."],
+		"_Added %n entry across {rules} rules._::_Added {count} entries across {rules} rules._": ["%n post tilføjet på tværs af {rules} regler.","%n poster tilføjet på tværs af {rules} regler."],
+		"_Imported %n transaction successfully._::_Imported {count} transactions successfully._": ["%n transaktion importeret.","%n transaktioner importeret."],
+		"_Imported %n transaction. Skipped {skipped} duplicates._::_Imported {created} transactions. Skipped {skipped} duplicates._": ["%n transaktion importeret. {skipped} dubletter sprunget over.","%n transaktioner importeret. {skipped} dubletter sprunget over."],
+		"_Validation failed: %n invalid row. First error: {error}_::_Validation failed: {count} invalid rows. First error: {error}_": ["Validering mislykkedes: %n ugyldig række. Første fejl: {error}","Validering mislykkedes: %n ugyldige rækker. Første fejl: {error}"],
+		"_Validation passed. %n row is ready to import._::_Validation passed. {count} rows are ready to import._": ["Validering bestået. %n række er klar til import.","Validering bestået. %n rækker er klar til import."],
+		"_Validation passed. %n row ready; {skipped} duplicates will be skipped._::_Validation passed. {count} rows ready; {skipped} duplicates will be skipped._": ["Validering bestået. %n række klar; {skipped} dubletter springes over.","Validering bestået. %n rækker klar; {skipped} dubletter springes over."],
+		"_Warning: 1 row will be permanently deleted, then the file data is loaded._::_Warning: %n rows will be permanently deleted, then the file data is loaded._": ["Advarsel: 1 række slettes permanent, derefter indlæses fildataene.","Advarsel: %n rækker slettes permanent, derefter indlæses fildataene."],
 		"add and update; nothing is deleted": "tilføj og opdatér; intet slettes",
 		"also recognised — for example “Expenses” and “Income”, “Ausgaben” and “Einnahmen”, or “Debit” and “Credit”, with a value in only one of them per row. A minus sign on the expense column is fine.": "genkendes også — f.eks. »Expenses« og »Income«, »Ausgaben« og »Einnahmen« eller »Debit« og »Credit«, hvor kun én af dem har en værdi pr. række. Et minustegn i udgiftskolonnen er i orden.",
 		"amount, value, betrag (comma, semicolon, or tab-separated files are supported)": "amount, value, betrag (komma-, semikolon- eller tabulatorseparerede filer understøttes)",
@@ -1724,14 +1652,8 @@
 		"%n settings": "%n indstillinger",
 		"1 row": "1 række",
 		"%n rows": "%n rækker",
-		"_1 row_::_%n rows_": [
-			"1 række",
-			"%n rækker"
-		],
-		"_1 setting_::_%n settings_": [
-			"1 indstilling",
-			"%n indstillinger"
-		],
+		"_1 row_::_%n rows_": ["1 række","%n rækker"],
+		"_1 setting_::_%n settings_": ["1 indstilling","%n indstillinger"],
 		"This will update %1$s and %2$s — nothing is deleted.": "Dette opdaterer %1$s og %2$s — intet slettes.",
 		"Import applied. %1$s and %2$s written.": "Import anvendt. %1$s og %2$s skrevet.",
 		"AI access (MCP)": "AI-adgang (MCP)",
@@ -1902,7 +1824,105 @@
 		"An estimate for motivation, not financial advice. Assumptions live in the FIRE settings.": "Et estimat til motivation, ikke økonomisk rådgivning. Forudsætningerne findes i FIRE-indstillingerne.",
 		"Add what you have already invested in the FIRE settings to see your progress.": "Tilføj det, du allerede har investeret, i FIRE-indstillingerne for at se dine fremskridt.",
 		"No supported fields to update. Send privacyMode or fireInvestedMinor.": "Ingen understøttede felter at opdatere. Send privacyMode eller fireInvestedMinor.",
-		"Invalid FIRE settings.": "Ugyldige FIRE-indstillinger."
+		"Invalid FIRE settings.": "Ugyldige FIRE-indstillinger.",
+		"Explain": "Forklar",
+		"Your own target": "Dit eget mål",
+		"From your spending": "Ud fra dine udgifter",
+		"You reached your goal. Your invested money covers it.": "Målet er nået: dine investerede penge dækker det.",
+		"More numbers and history": "Flere tal og historik",
+		"FIRE in plain words": "FIRE forklaret i enkle ord",
+		"FIRE means “Financial Independence, Retire Early”: your money grows big enough to pay for your life on its own. Here is what every number on your card means.": "FIRE står for »Financial Independence, Retire Early«: dine penge vokser sig store nok til at betale for dit liv af sig selv. Her kan du se, hvad hvert tal på dit kort betyder.",
+		"Spending per year": "Udgifter pr. år",
+		"Withdrawal rate": "Udtræksrate",
+		"The withdrawal rate is the share you take out each year. At 4%%, you assume that 4%% of your money per year is enough to live on.": "Udtræksraten er den del, du tager ud hvert år. Ved 4 %% antager du, at 4 %% af dine penge om året er nok til at leve for.",
+		"You set this number yourself in the FIRE settings.": "Tallet har du selv sat i FIRE-indstillingerne.",
+		"What the numbers mean": "Hvad tallene betyder",
+		"The money pile you need. When it is full, it can pay for your life.": "Den pengebunke, du har brug for. Når den er fuld, kan den betale for dit liv.",
+		"Invested money": "Investerede penge",
+		"What you already have towards it. You enter it yourself in the settings.": "Det, du allerede har sparet op. Du indtaster det selv i indstillingerne.",
+		"Progress": "Fremgang",
+		"How full your pile is compared to your goal.": "Hvor fuld din bunke er i forhold til dit mål.",
+		"What your life costs in a year.": "Hvad dit liv koster på et år.",
+		"Saving per month": "Opsparing pr. måned",
+		"What is left over each month, on average.": "Det, der er tilbage hver måned i gennemsnit.",
+		"Out of every 100 € you earn, this much stays with you.": "Ud af hver 100 €, du tjener, beholder du så meget.",
+		"Lean FIRE": "Lean FIRE (nøjsom)",
+		"Fat FIRE": "Fat FIRE (rigelig)",
+		"Your goal at 70%%: enough for a frugal life.": "Dit mål ved 70 %%: nok til et nøjsomt liv.",
+		"Your goal at 130%%: with room for extras.": "Dit mål ved 130 %%: med plads til ekstra.",
+		"What you need today so your money grows to your goal on its own.": "Det, du har brug for i dag, for at dine penge kan vokse til dit mål af sig selv.",
+		"When could you stop?": "Hvornår kan du stoppe?",
+		"At your current pace you reach your goal in about {years} years. This assumes you save {savings} per month and your money grows {return} %% per year.": "Med dit nuværende tempo når du dit mål om cirka {years} år. Det forudsætter, at du sparer {savings} op om måneden, og at dine penge vokser {return} %% om året.",
+		"You are already there: your invested money is at least as big as your goal.": "Du er der allerede: dine investerede penge er mindst lige så store som dit mål.",
+		"At your current pace you spend what you earn, so your pile does not grow. Saving a little each month turns this into a finish line.": "Med dit nuværende tempo bruger du det, du tjener, så din bunke vokser ikke. Hvis du sparer lidt op hver måned, får du en målstreg.",
+		"Where the numbers come from": "Hvor tallene kommer fra",
+		"Spending: every booked expense in this workspace in the last 12 months. Planned entries, future entries and one-off bookings are left out.": "Udgifter: alle bogførte udgifter i dette arbejdsområde de sidste 12 måneder. Planlagte, fremtidige og enkeltstående posteringer er ikke med.",
+		"Spending: your own annual spending setting from the FIRE settings.": "Udgifter: din egen indstilling for årlige udgifter fra FIRE-indstillingerne.",
+		"Counting period": "Periode",
+		"Invested money: typed in by you in the FIRE settings. The app has no link to your bank or broker.": "Investerede penge: indtastet af dig i FIRE-indstillingerne. Appen har ingen forbindelse til din bank eller mægler.",
+		"Assumptions: {rate} withdrawal and {return} growth are common rules of thumb, not the truth. You can change both.": "Antagelser: {rate} udtræk og {return} vækst er almindelige tommelfingerregler, ikke sandheden. Du kan ændre begge.",
+		"Good to know": "Godt at vide",
+		"Got it": "Forstået",
+		"No payee": "Ingen modtager",
+		"Average per month": "Gennemsnit pr. måned",
+		"FIRE is not set up yet": "FIRE er ikke sat op endnu",
+		"Turn FIRE on in the workspace settings to see your freedom plan.": "Slå FIRE til i arbejdsområdets indstillinger for at se din frihedsplan.",
+		"Open FIRE settings": "Åbn FIRE-indstillinger",
+		"Your freedom plan": "Din frihedsplan",
+		"What you need, when you get there, and what it is based on.": "Hvad du har brug for, hvornår du er der, og hvad det bygger på.",
+		"Edit plan": "Rediger plan",
+		"Where your number comes from": "Hvor dit tal kommer fra",
+		"Retirement spending": "Udgifter i pensionen",
+		"Without the secure income": "Uden den faste indtægt",
+		"Your plan adds up to less than zero - check the lines.": "Din plan giver mindre end nul – tjek linjerne.",
+		"How this is calculated": "Sådan beregnes det",
+		"Before your secure income starts, your money has to cover the gap. That is why the years until it starts matter.": "Før din faste indtægt begynder, skal dine penge dække hullet. Derfor betyder årene indtil da noget.",
+		"Inflation only changes the years-to-go estimate. Your FIRE number stays in today's money, because the withdrawal rate already includes inflation.": "Inflationen ændrer kun skønnet over år til målet. Dit FIRE-tal bliver i nutidens penge, fordi udtræksraten allerede indeholder inflation.",
+		"Edit your plan": "Rediger din plan",
+		"Costs that change in retirement (per year)": "Omkostninger, der ændrer sig i pensionen (pr. år)",
+		"Add what will be different from today: health insurance you pay yourself (+), a commute you no longer have (−), a paid-off home (−).": "Tilføj det, der bliver anderledes end i dag: sundhedsforsikring, du selv betaler (+), arbejdsvej du ikke har mere (−), betalt bolig (−).",
+		"Amount per year": "Beløb pr. år",
+		"Remove line": "Fjern linje",
+		"Add line": "Tilføj linje",
+		"Secure income per month": "Fast indtægt pr. måned",
+		"Starts in years": "Starter om antal år",
+		"Inflation assumption (%%)": "Inflationsantagelse (%%)",
+		"Save plan": "Gem plan",
+		"Plan saved.": "Planen er gemt.",
+		"Each plan line needs a name of 1 to 80 characters.": "Hver planlinje skal have et navn på 1 til 80 tegn.",
+		"Each plan line needs a whole amount.": "Hver planlinje skal have et helt beløb.",
+		"Secure income must be a whole amount of zero or more.": "Fast indtægt skal være et helt beløb på nul eller mere.",
+		"Secure income start must be between 0 and 60 years.": "Starttidspunktet for fast indtægt skal ligge mellem 0 og 60 år.",
+		"Inflation must be between 0%% and 10%%.": "Inflationen skal ligge mellem 0 %% og 10 %%.",
+		"Too many plan lines - use at most 20.": "For mange planlinjer – brug højst 20.",
+		"Retirement plan lines must be a list.": "Planlinjer skal være en liste.",
+		"Each plan line needs a name and an amount.": "Hver planlinje skal have et navn og et beløb.",
+		"Your FIRE number": "Dit FIRE-tal",
+		"Inflation assumption": "Inflationsantagelse",
+		"Your freedom plan: what you need, when you get there, and what it is based on.": "Din frihedsplan: hvad du har brug for, hvornår du er der, og hvad det bygger på.",
+		"Could not load your FIRE numbers right now.": "Dine FIRE-tal kunne ikke indlæses lige nu.",
+		"Your settings are safe. Open the FIRE settings to check them, or try again later.": "Dine indstillinger er sikre. Åbn FIRE-indstillingerne for at tjekke dem, eller prøv igen senere.",
+		"Open your FIRE plan": "Åbn din FIRE-plan",
+		"See your number, your progress and the plan behind them.": "Se dit tal, dine fremskridt og planen bag dem.",
+		"Lean FIRE (70%)": "Lean FIRE (70 %)",
+		"Fat FIRE (130%)": "Fat FIRE (130 %)",
+		"Tracker history and change stats": "Tracker history and change stats",
+		"Track your savings history. The app records dated snapshots of your FIRE progress.": "Track your savings history. The app records dated snapshots of your FIRE progress.",
+		"Growth labelled after booked savings transfers": "Growth labelled after booked savings transfers",
+		"Health insurance": "Health insurance",
+		"Commute": "Commute",
+		"Housing": "Housing",
+		"Children": "Children",
+		"Quick add": "Quick add",
+		"Secure income counts as": "Secure income counts as",
+		"With the secure income": "With the secure income",
+		"The start year is ignored until you add secure income.": "The start year is ignored until you add secure income.",
+		"Retirement plan": "Retirement plan",
+		"Secure income starts in {years} years. Until then {bridge} covers the gap.": "Secure income starts in {years} years. Until then {bridge} covers the gap.",
+		"Pension, rent or other income you expect. This is your assumption, not a guarantee. Leave empty if you have none.": "Pension, rent or other income you expect. This is your assumption, not a guarantee. Leave empty if you have none.",
+		"Real return after inflation": "Real return after inflation",
+		"Inflation is at or above your return, so the years-to-go estimate assumes no growth.": "Inflation is at or above your return, so the years-to-go estimate assumes no growth.",
+		"This is a motivation meter, not financial advice. It does not know about taxes or bad years on the market.": "This is a motivation meter, not financial advice. It does not know about taxes or bad years on the market."
 	},
 	"pluralForm": "nplurals=2; plural=(n != 1);"
 }

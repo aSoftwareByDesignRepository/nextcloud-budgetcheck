@@ -402,7 +402,7 @@ class CategorizationRuleService
 			}
 			$qb = $this->db->getQueryBuilder();
 			$qb->update('bc_category_rules')
-				->set('hit_count', $qb->createFunction('`hit_count` + ' . (int)$count))
+				->set('hit_count', $qb->createFunction('hit_count + ' . (int)$count))
 				->where($qb->expr()->eq('id', $qb->createNamedParameter((int)$ruleId, IQueryBuilder::PARAM_INT)));
 			$qb->executeStatement();
 		}

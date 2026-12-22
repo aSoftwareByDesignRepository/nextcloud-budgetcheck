@@ -73,6 +73,15 @@ $canManage = !empty($_['canManageWorkspace']);
 		<ul class="bc-warnings" data-bc-warnings-list></ul>
 	</section>
 
+	<section class="bc-card bc-section" aria-labelledby="bc-month-specials-title" data-bc-month-specials hidden>
+		<header class="bc-section__header">
+			<div>
+				<h2 id="bc-month-specials-title"><?php p($l->t('Special items')); ?></h2>
+			</div>
+		</header>
+		<ul class="bc-tx-list" role="list" data-bc-month-specials-list></ul>
+	</section>
+
 	<section class="bc-card bc-section" aria-labelledby="bc-month-budget-title" data-bc-budget-section>
 		<header class="bc-section__header">
 			<div>

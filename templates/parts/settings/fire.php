@@ -17,6 +17,12 @@ $canManage = !empty($_['canManageWorkspace']);
 	<h2 id="bc-fire-title" class="bc-sr-only"><?php p($l->t('Financial independence (FIRE)')); ?></h2>
 	<form class="bc-form-grid" data-bc-fire-form>
 		<p class="bc-field__hint bc-field__hint--block"><?php p($l->t('A rough freedom meter for the dashboard: your FI number is annual spending divided by the withdrawal rate. An estimate for motivation, not financial advice. Off by default.')); ?></p>
+		<?php if (!empty($workspace['fireModeEnabled']) && !empty($urls['fire'])): ?>
+			<p class="bc-field__hint bc-field__hint--block">
+				<a class="bc-inline-link" href="<?php p((string)$urls['fire']); ?>"><?php p($l->t('Open your FIRE plan')); ?></a>
+				<?php p($l->t('See your number, your progress and the plan behind them.')); ?>
+			</p>
+		<?php endif; ?>
 		<label class="bc-field bc-field--boolean bc-field--full-width">
 			<span class="bc-boolean-control">
 				<input type="checkbox" name="fireModeEnabled" value="1" <?php p($canManage ? '' : 'disabled'); ?>>
@@ -72,7 +78,7 @@ $canManage = !empty($_['canManageWorkspace']);
 			</fieldset>
 			<div class="bc-field bc-field--full-width">
 				<span class="bc-field__label" id="bc-fire-excluded-label"><?php p($l->t('Categories to leave out of FIRE')); ?></span>
-				<div data-bc-fire-excluded data-field="fireExcludedCategoryIds" role="group" aria-labelledby="bc-fire-excluded-label">
+				<div data-bc-fire-excluded data-field="fireExcludedCategoryIds" role="group" tabindex="-1" aria-labelledby="bc-fire-excluded-label">
 					<p class="bc-field__hint"><?php p($l->t('Loading categories…')); ?></p>
 				</div>
 				<span class="bc-field__hint" id="bc-fire-excluded-hint"><?php p($l->t('Costs of earning — like a side-business tax — are not living costs. Tick them here and they stop inflating your FI number.')); ?></span>

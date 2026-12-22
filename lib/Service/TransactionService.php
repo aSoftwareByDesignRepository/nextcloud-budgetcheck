@@ -579,6 +579,14 @@ class TransactionService
 			if ($this->monthIsClosed($workspaceId, $ym)) {
 				throw new \InvalidArgumentException($closedMessage);
 			}
+			// Cross-workspace references must never be accepted silently (§8.4):
+			// a foreign rule/budget id is indistinguishable from a missing one.
+			if ($recurringRuleId !== null && !$this->rowBelongsToWorkspace('bc_recurring_rules', $recurringRuleId, $workspaceId)) {
+				throw new AccessDeniedException();
+			}
+			if ($budgetId !== null && !$this->rowBelongsToWorkspace('bc_budgets', $budgetId, $workspaceId)) {
+				throw new AccessDeniedException();
+			}
 			// The payee was resolved before the lock — a racing merge may have
 			// deleted it since; re-verify so the insert never references a row
 			// that no longer exists (catalog_ref_delete_toctou).
@@ -1325,6 +1333,23 @@ class TransactionService
 			->from('bc_monthly_snapshots')
 			->where($qb->expr()->eq('workspace_id', $qb->createNamedParameter($workspaceId, \PDO::PARAM_INT)))
 			->andWhere($qb->expr()->eq('year_month', $qb->createNamedParameter($yearMonth)));
+		$result = $qb->executeQuery();
+		$row = $result->fetch();
+		$result->closeCursor();
+		return (int)($row['count'] ?? 0) > 0;
+	}
+
+	/**
+	 * True when the row exists inside this workspace. Table names are internal
+	 * constants only, never request data.
+	 */
+	private function rowBelongsToWorkspace(string $table, int $id, int $workspaceId): bool
+	{
+		$qb = $this->db->getQueryBuilder();
+		$qb->select($qb->func()->count('*', 'count'))
+			->from($table)
+			->where($qb->expr()->eq('id', $qb->createNamedParameter($id, \PDO::PARAM_INT)))
+			->andWhere($qb->expr()->eq('workspace_id', $qb->createNamedParameter($workspaceId, \PDO::PARAM_INT)));
 		$result = $qb->executeQuery();
 		$row = $result->fetch();
 		$result->closeCursor();

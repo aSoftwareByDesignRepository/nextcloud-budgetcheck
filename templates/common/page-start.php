@@ -56,6 +56,7 @@ $pageIcons = [
 	'monthly' => 'calendar-days',
 	'period' => 'calendar-range',
 	'yearly' => 'calendar-clock',
+	'fire' => 'target',
 	'workspace-overview' => 'users',
 	'settings' => 'settings',
 	'get-the-app' => 'smartphone',
@@ -67,6 +68,7 @@ $workspaceJson = htmlspecialchars(json_encode($workspace, JSON_THROW_ON_ERROR | 
 $workspacesJson = htmlspecialchars(json_encode($workspaces, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE), ENT_QUOTES, 'UTF-8');
 $urlsJson = htmlspecialchars(json_encode($urls, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE), ENT_QUOTES, 'UTF-8');
 ?>
+<a class="bc-skip-link" href="#bc-main-content"><?php p($l->t('Skip to main content')); ?></a>
 <?php include __DIR__ . '/navigation.php'; ?>
 <div id="app-content" class="bc-app bc-app--<?php p($pageId); ?>"
 	lang="<?php p($bcHtmlLang); ?>"
@@ -83,7 +85,6 @@ $urlsJson = htmlspecialchars(json_encode($urls, JSON_THROW_ON_ERROR | JSON_UNESC
 	data-bc-can-contribute="<?php p($canContribute ? '1' : '0'); ?>"
 	data-bc-can-admin="<?php p($canAdminApp ? '1' : '0'); ?>"
 	data-bc-can-create="<?php p($canCreateWorkspace ? '1' : '0'); ?>">
-	<a class="bc-skip-link" href="#bc-main-content"><?php p($l->t('Skip to main content')); ?></a>
 	<div id="bc-live-region" class="bc-sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 	<div id="bc-alert-region" class="bc-sr-only" role="alert" aria-live="assertive" aria-atomic="true"></div>
 	<div id="app-content-wrapper" class="bc-shell">

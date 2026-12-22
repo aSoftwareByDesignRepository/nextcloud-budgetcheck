@@ -239,6 +239,8 @@ class SummaryService
 			$end = $effEndRaw !== null ? new \DateTimeImmutable($effEndRaw) : $this->timeFactory->getDateTime('now')->setTime(0, 0)->modify('+10 years');
 		}
 		$uncatIds = $this->categories->internalUncategorizedCategoryIds($workspaceId);
+		$workspaceCategories = $this->workspaceCategoryMeta($workspaceId);
+		$savingsCategoryIds = $this->savingsTransferCategoryIds($workspaceCategories);
 		$rows = $this->loadTransactionsForRange($workspaceId, $start, $end);
 		$figures = $this->aggregateMonth($workspace, $rows, $uncatIds);
 
@@ -253,6 +255,66 @@ class SummaryService
 			$allTimeFigures['totalExpenseMinor'],
 			$workspace['projectTotalCapMinor']
 		);
+
+		// Project workspaces get the same budget / uncategorized / large-special
+		// warnings as households for a calendar month inside the project window
+		// (T3.3). Without an explicit month, the active calendar month is used
+		// when it overlaps the window; otherwise only cap warnings apply.
+		$warnYm = $ym;
+		if ($warnYm === null) {
+			$active = (string)($workspace['activeCalendarYearMonth'] ?? '');
+			$startYm = $effStartRaw !== null ? substr((string)$effStartRaw, 0, 7) : '';
+			$endYm = $effEndRaw !== null ? substr((string)$effEndRaw, 0, 7) : '';
+			if ($active !== '' && ($startYm === '' || $active >= $startYm) && ($endYm === '' || $active <= $endYm)) {
+				$warnYm = $active;
+			}
+		}
+		if ($warnYm !== null) {
+			[$wStart, $wEnd] = $this->monthBounds($warnYm);
+			$warnRows = $ym !== null ? $rows : $this->loadTransactionsForRange($workspaceId, $wStart, $wEnd);
+			$plannedMap = $this->budgets->plannedMapForMonth($workspaceId, $warnYm);
+			$consumption = $this->categoryConsumption($workspace, $warnRows, $plannedMap, $uncatIds, $savingsCategoryIds);
+			$excludeSpecials = $this->excludeSpecialsFromPlanningTotals($workspace);
+			$uncatCount = 0;
+			$uncatMinor = 0;
+			foreach ($warnRows as $row) {
+				if ((string)$row['direction'] !== TransactionService::DIRECTION_EXPENSE) {
+					continue;
+				}
+				if ($excludeSpecials && (bool)$row['is_special']) {
+					continue;
+				}
+				if (!in_array((int)$row['category_id'], $uncatIds, true)) {
+					continue;
+				}
+				$uncatCount++;
+				$uncatMinor += (int)$row['amount_minor'];
+			}
+			$warnFigures = $ym !== null ? $figures : $this->aggregateMonth($workspace, $warnRows, $uncatIds);
+			$monthlyForWarnings = [
+				'totalIncomeMinor' => $warnFigures['totalIncomeMinor'],
+				'totalExpenseMinor' => $warnFigures['totalExpenseMinor'],
+				'savingsTargetMinor' => 0,
+				'availableAfterSavingsMinor' => $warnFigures['netResultMinor'],
+				'uncategorizedExpenseCount' => $uncatCount,
+				'uncategorizedExpenseMinor' => $uncatMinor,
+				'largestSpecialMinor' => $warnFigures['largestSpecialMinor'],
+				'largestSpecialTitle' => $warnFigures['largestSpecialTitle'],
+				'overspendThresholdMinor' => $workspace['overspendThresholdMinor'],
+				'yearMonth' => $warnYm,
+			];
+			$everyday = array_values(array_filter(
+				$consumption,
+				static fn (array $row): bool => !($row['isSavingsTransfer'] ?? false),
+			));
+			foreach ($this->warnings->household($monthlyForWarnings, $everyday) as $warning) {
+				// Available-after-savings is household-only semantics.
+				if (($warning['code'] ?? '') === 'available_after_savings_negative') {
+					continue;
+				}
+				$warnings[] = $warning;
+			}
+		}
 
 		return [
 			'workspace' => $workspace,
@@ -297,6 +359,7 @@ class SummaryService
 				'direction' => $row['direction'],
 			], $figures['specials']),
 			'warnings' => $warnings,
+			'warningsMonth' => $warnYm,
 		];
 	}
 
@@ -1431,6 +1494,14 @@ class SummaryService
 			'savingsTarget' => $this->money->envelope($savingsTargetMinor, $currencyCode),
 			'savingsTransferred' => $this->money->envelope($savingsTransferredMinor, $currencyCode),
 			'savingsAboveTarget' => $this->money->envelope($savingsAboveTargetMinor, $currencyCode),
+			// Actual money set aside this month, same semantics as the yearly
+			// cards (savings transfers when tracked, else the income surplus).
+			'savingsAchieved' => $this->money->envelope(
+				$tracksSavingsTransfers
+					? $savingsTransferredMinor
+					: max(0, $figures['totalIncomeMinor'] - $figures['totalExpenseMinor']),
+				$currencyCode,
+			),
 			'tracksSavingsTransfers' => $tracksSavingsTransfers,
 			'availableAfterSavings' => $this->money->envelope($availableAfterSavingsMinor, $currencyCode),
 			'specialIncome' => $this->money->envelope($figures['specialIncomeMinor'], $currencyCode),

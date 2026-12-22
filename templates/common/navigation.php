@@ -78,6 +78,12 @@ $activeId = $workspace !== null ? (int)$workspace['id'] : 0;
 							$url = (string)($urls['dashboard'] ?? '#') . '?workspaceId=' . $id;
 							$type = (string)($w['type'] ?? 'household');
 							$isPrivate = (($w['privacyMode'] ?? 'standard') === 'private');
+							$roleLabel = match ((string)($w['role'] ?? '')) {
+								'manager' => $l->t('Manager'),
+								'contributor' => $l->t('Contributor'),
+								'viewer' => $l->t('Viewer'),
+								default => (string)($w['role'] ?? ''),
+							};
 							?>
 							<li>
 								<a class="bc-switcher__link <?php p($active ? 'is-active' : ''); ?>"
@@ -96,8 +102,8 @@ $activeId = $workspace !== null ? (int)$workspace['id'] : 0;
 											<?php if ($isPrivate): ?>
 												· <?php p($l->t('Private')); ?>
 											<?php endif; ?>
-											<?php if (!empty($w['role'])): ?>
-												· <?php p((string)$w['role']); ?>
+											<?php if ($roleLabel !== ''): ?>
+												· <?php p($roleLabel); ?>
 											<?php endif; ?>
 										</span>
 									</span>

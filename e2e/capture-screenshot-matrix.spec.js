@@ -199,6 +199,9 @@ test.describe('BudgetCheck screenshot matrix', () => {
 							// A "populated" dashboard that fell back to the picker
 							// has no insights grid — fail instead of capturing it.
 							await shot(page, routePath, file, 'light', '[data-bc-insights-grid]');
+						} else if (surface.id === 'fire-plan') {
+							// The FIRE area must really render its plan page.
+							await shot(page, routePath, file, 'light', '#bc-fire-page-title');
 						} else if (surface.id === 'settings-fire') {
 							// Own FIRE settings page (1.8.0): fail unless the
 							// own-number field really rendered — a stale route

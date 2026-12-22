@@ -642,7 +642,7 @@ final class MobileApiControllerBehaviorTest extends TestCase
 
 		$response = $controller->periodSummary(2);
 		self::assertSame(422, $response->getStatus());
-		self::assertSame('WORKSPACE_TYPE_MISMATCH', $response->getData()['error']['code']);
+		self::assertSame('NOT_APPLICABLE_FOR_WORKSPACE_TYPE', $response->getData()['error']['code']);
 	}
 
 	public function testCookieOnlyCreateReturnsJsonForbiddenNotUncaught(): void
@@ -1246,7 +1246,7 @@ final class MobileApiControllerBehaviorTest extends TestCase
 
 		$response = $controller->monthlySummary(3);
 		self::assertSame(422, $response->getStatus());
-		self::assertSame('WORKSPACE_TYPE_MISMATCH', $response->getData()['error']['code']);
+		self::assertSame('NOT_APPLICABLE_FOR_WORKSPACE_TYPE', $response->getData()['error']['code']);
 	}
 
 	public function testHomeYearScopeUsesHouseholdSpan(): void

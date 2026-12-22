@@ -55,7 +55,7 @@ class PayeeService
 		$this->access->ensureMembership($workspaceId, $userId);
 		$qb = $this->db->getQueryBuilder();
 		$qb->select('p.*')
-			->selectAlias($qb->createFunction('(SELECT COUNT(*) FROM `*PREFIX*bc_transactions` t WHERE t.`payee_id` = p.`id` AND t.`deleted_at` IS NULL)'), 'booking_count')
+			->selectAlias($qb->createFunction('(SELECT COUNT(*) FROM *PREFIX*bc_transactions t WHERE t.payee_id = p.id AND t.deleted_at IS NULL)'), 'booking_count')
 			->from('bc_payees', 'p')
 			->where($qb->expr()->eq('p.workspace_id', $qb->createNamedParameter($workspaceId, IQueryBuilder::PARAM_INT)))
 			->orderBy('p.name_norm', 'ASC')

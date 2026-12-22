@@ -1561,78 +1561,30 @@
 		"Zoom in — scroll wheel up also works.": "Yakınlaştır — kaydırma tekerleği yukarı da çalışır.",
 		"Zoom out": "Uzaklaştır",
 		"Zoom out — scroll wheel down also works.": "Uzaklaştır — kaydırma tekerleği aşağı da çalışır.",
-		"_%n attachment_::_{count} attachments_": [
-			"%n ek"
-		],
-		"_%n booking (including planned and deleted drafts)_::_{count} bookings (including planned and deleted drafts)_": [
-			"%n kayıt (planlanmış ve silinmiş taslaklar dahil)"
-		],
-		"_%n booking falls into this date range. Pick a calendar month to focus one month._::_{count} bookings fall into this date range. Pick a calendar month to focus one month._": [
-			"%n kayıt bu tarih aralığına denk geliyor. Tek bir aya odaklanmak için bir takvim ayı seçin."
-		],
-		"_%n closed month_::_{count} closed months_": [
-			"%n kapanmış ay"
-		],
-		"_%n occurrence skipped — the month is closed._::_{count} occurrences skipped — the month is closed._": [
-			"%n tekrar atlandı — ay kapalı."
-		],
-		"_%n private workspace (names hidden from administrators who are not members)_::_%n private workspaces (names hidden from administrators who are not members)_": [
-			"%n özel çalışma alanı (adları üye olmayan yöneticilerden gizlenir)"
-		],
-		"_%n rule needed attention._::_{count} rules needed attention._": [
-			"%n kural dikkat gerektirdi."
-		],
-		"_%n uncategorized expense remains without a category. It counts toward the total but not toward any budget._::_%n uncategorized expenses remain without a category. They count toward the total but not toward any budget._": [
-			"%n gider kategorisiz kalıyor. Toplama dahil edilir ancak hiçbir bütçeye sayılmaz."
-		],
-		"_%n uncategorized expense remains without a category._::_%n uncategorized expenses remain without a category._": [
-			"%n gider kategorisiz kalıyor."
-		],
-		"_%n workspace visible_::_%n workspaces visible_": [
-			"%n çalışma alanı görünür"
-		],
-		"_(1 env-bound value emptied)_::_(%n env-bound values emptied)_": [
-			"(%n örneğe bağlı değer boşaltıldı)"
-		],
-		"_(1 filtered)_::_(%n filtered)_": [
-			"(%n filtrelendi)"
-		],
-		"_(1 secret redacted)_::_(%n secrets redacted)_": [
-			"(%n sır gizlendi)"
-		],
-		"_(1 unresolved ref)_::_(%n unresolved refs)_": [
-			"(%n çözümlenemeyen başvuru)"
-		],
-		"_1 reference unresolved — see the groups below._::_%n references unresolved — see the groups below._": [
-			"%n başvuru çözümlenemedi — aşağıdaki gruplara bakın."
-		],
-		"_1 row needs a value on this instance_::_%n rows need a value on this instance_": [
-			"%n satırın bu örnekte bir değere ihtiyacı var"
-		],
-		"_1 row skipped._::_%n rows skipped._": [
-			"%n satır atlandı."
-		],
-		"_Added %n entry across {rules} rules._::_Added {count} entries across {rules} rules._": [
-			"{rules} kuralda %n kayıt eklendi."
-		],
-		"_Imported %n transaction successfully._::_Imported {count} transactions successfully._": [
-			"%n işlem başarıyla içe aktarıldı."
-		],
-		"_Imported %n transaction. Skipped {skipped} duplicates._::_Imported {created} transactions. Skipped {skipped} duplicates._": [
-			"%n işlem içe aktarıldı. {skipped} yinelenen atlandı."
-		],
-		"_Validation failed: %n invalid row. First error: {error}_::_Validation failed: {count} invalid rows. First error: {error}_": [
-			"Doğrulama başarısız: %n geçersiz satır. İlk hata: {error}"
-		],
-		"_Validation passed. %n row is ready to import._::_Validation passed. {count} rows are ready to import._": [
-			"Doğrulama başarılı. %n satır içe aktarmaya hazır."
-		],
-		"_Validation passed. %n row ready; {skipped} duplicates will be skipped._::_Validation passed. {count} rows ready; {skipped} duplicates will be skipped._": [
-			"Doğrulama başarılı. %n satır hazır; {skipped} yinelenen atlanacak."
-		],
-		"_Warning: 1 row will be permanently deleted, then the file data is loaded._::_Warning: %n rows will be permanently deleted, then the file data is loaded._": [
-			"Uyarı: %n satır kalıcı olarak silinecek, ardından dosya verileri yüklenecek."
-		],
+		"_%n attachment_::_{count} attachments_": ["%n ek"],
+		"_%n booking (including planned and deleted drafts)_::_{count} bookings (including planned and deleted drafts)_": ["%n kayıt (planlanmış ve silinmiş taslaklar dahil)"],
+		"_%n booking falls into this date range. Pick a calendar month to focus one month._::_{count} bookings fall into this date range. Pick a calendar month to focus one month._": ["%n kayıt bu tarih aralığına denk geliyor. Tek bir aya odaklanmak için bir takvim ayı seçin."],
+		"_%n closed month_::_{count} closed months_": ["%n kapanmış ay"],
+		"_%n occurrence skipped — the month is closed._::_{count} occurrences skipped — the month is closed._": ["%n tekrar atlandı — ay kapalı."],
+		"_%n private workspace (names hidden from administrators who are not members)_::_%n private workspaces (names hidden from administrators who are not members)_": ["%n özel çalışma alanı (adları üye olmayan yöneticilerden gizlenir)"],
+		"_%n rule needed attention._::_{count} rules needed attention._": ["%n kural dikkat gerektirdi."],
+		"_%n uncategorized expense remains without a category. It counts toward the total but not toward any budget._::_%n uncategorized expenses remain without a category. They count toward the total but not toward any budget._": ["%n gider kategorisiz kalıyor. Toplama dahil edilir ancak hiçbir bütçeye sayılmaz."],
+		"_%n uncategorized expense remains without a category._::_%n uncategorized expenses remain without a category._": ["%n gider kategorisiz kalıyor."],
+		"_%n workspace visible_::_%n workspaces visible_": ["%n çalışma alanı görünür"],
+		"_(1 env-bound value emptied)_::_(%n env-bound values emptied)_": ["(%n örneğe bağlı değer boşaltıldı)"],
+		"_(1 filtered)_::_(%n filtered)_": ["(%n filtrelendi)"],
+		"_(1 secret redacted)_::_(%n secrets redacted)_": ["(%n sır gizlendi)"],
+		"_(1 unresolved ref)_::_(%n unresolved refs)_": ["(%n çözümlenemeyen başvuru)"],
+		"_1 reference unresolved — see the groups below._::_%n references unresolved — see the groups below._": ["%n başvuru çözümlenemedi — aşağıdaki gruplara bakın."],
+		"_1 row needs a value on this instance_::_%n rows need a value on this instance_": ["%n satırın bu örnekte bir değere ihtiyacı var"],
+		"_1 row skipped._::_%n rows skipped._": ["%n satır atlandı."],
+		"_Added %n entry across {rules} rules._::_Added {count} entries across {rules} rules._": ["{rules} kuralda %n kayıt eklendi."],
+		"_Imported %n transaction successfully._::_Imported {count} transactions successfully._": ["%n işlem başarıyla içe aktarıldı."],
+		"_Imported %n transaction. Skipped {skipped} duplicates._::_Imported {created} transactions. Skipped {skipped} duplicates._": ["%n işlem içe aktarıldı. {skipped} yinelenen atlandı."],
+		"_Validation failed: %n invalid row. First error: {error}_::_Validation failed: {count} invalid rows. First error: {error}_": ["Doğrulama başarısız: %n geçersiz satır. İlk hata: {error}"],
+		"_Validation passed. %n row is ready to import._::_Validation passed. {count} rows are ready to import._": ["Doğrulama başarılı. %n satır içe aktarmaya hazır."],
+		"_Validation passed. %n row ready; {skipped} duplicates will be skipped._::_Validation passed. {count} rows ready; {skipped} duplicates will be skipped._": ["Doğrulama başarılı. %n satır hazır; {skipped} yinelenen atlanacak."],
+		"_Warning: 1 row will be permanently deleted, then the file data is loaded._::_Warning: %n rows will be permanently deleted, then the file data is loaded._": ["Uyarı: %n satır kalıcı olarak silinecek, ardından dosya verileri yüklenecek."],
 		"add and update; nothing is deleted": "ekle ve güncelle; hiçbir şey silinmez",
 		"also recognised — for example “Expenses” and “Income”, “Ausgaben” and “Einnahmen”, or “Debit” and “Credit”, with a value in only one of them per row. A minus sign on the expense column is fine.": "ayrıca tanınır — örneğin “Expenses” ve “Income”, “Ausgaben” ve “Einnahmen” veya “Debit” ve “Credit”, satır başına yalnızca birinde değer olmak üzere. Gider sütunundaki eksi işareti sorun değildir.",
 		"amount, value, betrag (comma, semicolon, or tab-separated files are supported)": "amount, value, betrag (virgül, noktalı virgül veya sekmeyle ayrılmış dosyalar desteklenir)",
@@ -1700,12 +1652,8 @@
 		"%n settings": "%n ayar",
 		"1 row": "1 satır",
 		"%n rows": "%n satır",
-		"_1 row_::_%n rows_": [
-			"%n satır"
-		],
-		"_1 setting_::_%n settings_": [
-			"%n ayar"
-		],
+		"_1 row_::_%n rows_": ["%n satır"],
+		"_1 setting_::_%n settings_": ["%n ayar"],
 		"This will update %1$s and %2$s — nothing is deleted.": "Bu işlem %1$s ve %2$s güncelleyecek — hiçbir şey silinmeyecek.",
 		"Import applied. %1$s and %2$s written.": "İçe aktarma uygulandı. %1$s ve %2$s yazıldı.",
 		"AI access (MCP)": "Yapay zeka erişimi (MCP)",
@@ -1876,7 +1824,105 @@
 		"An estimate for motivation, not financial advice. Assumptions live in the FIRE settings.": "Finansal tavsiye değil, motivasyon tahmini. Varsayımlar FIRE ayarlarında mevcuttur.",
 		"Add what you have already invested in the FIRE settings to see your progress.": "İlerlemenizi görmek için FIRE ayarlarına halihazırda yatırmış olduklarınızı ekleyin.",
 		"No supported fields to update. Send privacyMode or fireInvestedMinor.": "Güncellenecek desteklenen alan yok. privacyMode veya fireInvestedMinor gönderin.",
-		"Invalid FIRE settings.": "Geçersiz FIRE ayarları."
+		"Invalid FIRE settings.": "Geçersiz FIRE ayarları.",
+		"Explain": "Açıkla",
+		"Your own target": "Kendi hedefiniz",
+		"From your spending": "Harcamalarınıza göre",
+		"You reached your goal. Your invested money covers it.": "Hedefe ulaştınız: yatırdığınız para bunu karşılıyor.",
+		"More numbers and history": "Daha fazla sayı ve geçmiş",
+		"FIRE in plain words": "FIRE sade bir dille",
+		"FIRE means “Financial Independence, Retire Early”: your money grows big enough to pay for your life on its own. Here is what every number on your card means.": "FIRE, «Financial Independence, Retire Early» (finansal bağımsızlık, erken emeklilik) demektir: paranız hayatınızı tek başına ödeyecek kadar büyür. İşte kartınızdaki her sayının anlamı.",
+		"Spending per year": "Yıllık harcama",
+		"Withdrawal rate": "Para çekme oranı",
+		"The withdrawal rate is the share you take out each year. At 4%%, you assume that 4%% of your money per year is enough to live on.": "Para çekme oranı, her yıl çektiğiniz paydır. %%4 oranında, paranızın yılda %%4’ünün yaşamaya yettiğini varsayarsınız.",
+		"You set this number yourself in the FIRE settings.": "Bu sayıyı FIRE ayarlarında kendiniz belirlediniz.",
+		"What the numbers mean": "Sayılar ne anlama geliyor",
+		"The money pile you need. When it is full, it can pay for your life.": "İhtiyacınız olan para yığını. Dolduğunda hayatınızı ödeyebilir.",
+		"Invested money": "Yatırılan para",
+		"What you already have towards it. You enter it yourself in the settings.": "Şimdiye kadar biriktirdiğiniz tutar. Bunu ayarlarda kendiniz girersiniz.",
+		"Progress": "İlerleme",
+		"How full your pile is compared to your goal.": "Yığınınızın hedefinize göre ne kadar dolu olduğu.",
+		"What your life costs in a year.": "Hayatınızın bir yılda ne kadar tuttuğu.",
+		"Saving per month": "Aylık tasarruf",
+		"What is left over each month, on average.": "Her ay ortalama olarak geriye kalan tutar.",
+		"Out of every 100 € you earn, this much stays with you.": "Kazandığınız her 100 €’dan sizde kalan kısım.",
+		"Lean FIRE": "Lean FIRE (tutumlu)",
+		"Fat FIRE": "Fat FIRE (rahat)",
+		"Your goal at 70%%: enough for a frugal life.": "Hedefinizin %%70’i: tutumlu bir yaşam için yeterli.",
+		"Your goal at 130%%: with room for extras.": "Hedefinizin %%130’u: ekstralara yer bırakan hali.",
+		"What you need today so your money grows to your goal on its own.": "Paranızın kendiliğinden hedefinize ulaşması için bugün ihtiyacınız olan tutar.",
+		"When could you stop?": "Ne zaman durabilirsiniz?",
+		"At your current pace you reach your goal in about {years} years. This assumes you save {savings} per month and your money grows {return} %% per year.": "Mevcut hızınızla hedefinize yaklaşık {years} yıl içinde ulaşırsınız. Bu, ayda {savings} biriktirdiğinizi ve paranızın yılda %%{return} büyüdüğünü varsayar.",
+		"You are already there: your invested money is at least as big as your goal.": "Zaten oradasınız: yatırdığınız para en az hedefiniz kadar.",
+		"At your current pace you spend what you earn, so your pile does not grow. Saving a little each month turns this into a finish line.": "Mevcut hızınızla kazandığınızı harcıyorsunuz, bu yüzden yığınınız büyümüyor. Her ay biraz biriktirirseniz bir bitiş çizgisi oluşur.",
+		"Where the numbers come from": "Sayılar nereden geliyor",
+		"Spending: every booked expense in this workspace in the last 12 months. Planned entries, future entries and one-off bookings are left out.": "Harcamalar: bu çalışma alanındaki son 12 aylık tüm kayıtlı giderler. Planlanan, gelecekteki ve tek seferlik kayıtlar dahil edilmez.",
+		"Spending: your own annual spending setting from the FIRE settings.": "Harcamalar: FIRE ayarlarındaki kendi yıllık harcama değeriniz.",
+		"Counting period": "Dönem",
+		"Invested money: typed in by you in the FIRE settings. The app has no link to your bank or broker.": "Yatırılan para: FIRE ayarlarında sizin girdiğiniz tutar. Uygulamanın bankanızla veya aracı kurumunuzla bağlantısı yoktur.",
+		"Assumptions: {rate} withdrawal and {return} growth are common rules of thumb, not the truth. You can change both.": "Varsayımlar: {rate} çekim ve {return} büyüme yaygın pratik kurallardır, gerçeğin kendisi değil. İkisini de değiştirebilirsiniz.",
+		"Good to know": "Bilinmesi iyi olanlar",
+		"Got it": "Anladım",
+		"No payee": "Alıcı yok",
+		"Average per month": "Aylık ortalama",
+		"FIRE is not set up yet": "FIRE henüz kurulmadı",
+		"Turn FIRE on in the workspace settings to see your freedom plan.": "Serbestlik planınızı görmek için FIRE’ı çalışma alanı ayarlarında açın.",
+		"Open FIRE settings": "FIRE ayarlarını aç",
+		"Your freedom plan": "Serbestlik planınız",
+		"What you need, when you get there, and what it is based on.": "Neye ihtiyacınız var, oraya ne zaman varırsınız ve neye dayanır.",
+		"Edit plan": "Planı düzenle",
+		"Where your number comes from": "Sayınız nereden geliyor",
+		"Retirement spending": "Emeklilik harcamaları",
+		"Without the secure income": "Sabit gelir olmadan",
+		"Your plan adds up to less than zero - check the lines.": "Planınız sıfırın altında topluyor – satırları kontrol edin.",
+		"How this is calculated": "Nasıl hesaplanır",
+		"Before your secure income starts, your money has to cover the gap. That is why the years until it starts matter.": "Sabit geliriniz başlamadan önce paranız açığı kapatmalı. Bu yüzden o zamana kadarki yıllar önemlidir.",
+		"Inflation only changes the years-to-go estimate. Your FIRE number stays in today's money, because the withdrawal rate already includes inflation.": "Enflasyon yalnızca kalan yıl tahminini değiştirir. FIRE sayınız bugünün parasında kalır, çünkü para çekme oranı enflasyonu zaten içerir.",
+		"Edit your plan": "Planınızı düzenle",
+		"Costs that change in retirement (per year)": "Emeklilikte değişen maliyetler (yıllık)",
+		"Add what will be different from today: health insurance you pay yourself (+), a commute you no longer have (−), a paid-off home (−).": "Bugünden farklı olacakları ekleyin: kendi ödediğiniz sağlık sigortası (+), artık olmayan işe gidiş (−), ödenmiş konut (−).",
+		"Amount per year": "Yıllık tutar",
+		"Remove line": "Satırı kaldır",
+		"Add line": "Satır ekle",
+		"Secure income per month": "Aylık sabit gelir",
+		"Starts in years": "Kaç yıl sonra başlar",
+		"Inflation assumption (%%)": "Enflasyon varsayımı (%%)",
+		"Save plan": "Planı kaydet",
+		"Plan saved.": "Plan kaydedildi.",
+		"Each plan line needs a name of 1 to 80 characters.": "Her plan satırı 1 ila 80 karakterlik bir ad gerektirir.",
+		"Each plan line needs a whole amount.": "Her plan satırı tam bir tutar gerektirir.",
+		"Secure income must be a whole amount of zero or more.": "Sabit gelir sıfır veya daha büyük tam bir tutar olmalıdır.",
+		"Secure income start must be between 0 and 60 years.": "Sabit gelirin başlangıcı 0 ile 60 yıl arasında olmalıdır.",
+		"Inflation must be between 0%% and 10%%.": "Enflasyon %%0 ile %%10 arasında olmalıdır.",
+		"Too many plan lines - use at most 20.": "Çok fazla plan satırı – en fazla 20 kullanın.",
+		"Retirement plan lines must be a list.": "Plan satırları bir liste olmalıdır.",
+		"Each plan line needs a name and an amount.": "Her plan satırı bir ad ve bir tutar gerektirir.",
+		"Your FIRE number": "FIRE numaranız",
+		"Inflation assumption": "Enflasyon varsayımı",
+		"Your freedom plan: what you need, when you get there, and what it is based on.": "Serbestlik planınız: neye ihtiyacınız var, oraya ne zaman varırsınız ve neye dayanır.",
+		"Could not load your FIRE numbers right now.": "FIRE sayılarınız şu anda yüklenemedi.",
+		"Your settings are safe. Open the FIRE settings to check them, or try again later.": "Ayarlarınız güvende. Kontrol etmek için FIRE ayarlarını açın veya daha sonra tekrar deneyin.",
+		"Open your FIRE plan": "FIRE planınızı aç",
+		"See your number, your progress and the plan behind them.": "Sayınızı, ilerlemenizi ve arkasındaki planı görün.",
+		"Lean FIRE (70%)": "Lean FIRE (%70)",
+		"Fat FIRE (130%)": "Fat FIRE (%130)",
+		"Tracker history and change stats": "Tracker history and change stats",
+		"Track your savings history. The app records dated snapshots of your FIRE progress.": "Track your savings history. The app records dated snapshots of your FIRE progress.",
+		"Growth labelled after booked savings transfers": "Growth labelled after booked savings transfers",
+		"Health insurance": "Health insurance",
+		"Commute": "Commute",
+		"Housing": "Housing",
+		"Children": "Children",
+		"Quick add": "Quick add",
+		"Secure income counts as": "Secure income counts as",
+		"With the secure income": "With the secure income",
+		"The start year is ignored until you add secure income.": "The start year is ignored until you add secure income.",
+		"Retirement plan": "Retirement plan",
+		"Secure income starts in {years} years. Until then {bridge} covers the gap.": "Secure income starts in {years} years. Until then {bridge} covers the gap.",
+		"Pension, rent or other income you expect. This is your assumption, not a guarantee. Leave empty if you have none.": "Pension, rent or other income you expect. This is your assumption, not a guarantee. Leave empty if you have none.",
+		"Real return after inflation": "Real return after inflation",
+		"Inflation is at or above your return, so the years-to-go estimate assumes no growth.": "Inflation is at or above your return, so the years-to-go estimate assumes no growth.",
+		"This is a motivation meter, not financial advice. It does not know about taxes or bad years on the market.": "This is a motivation meter, not financial advice. It does not know about taxes or bad years on the market."
 	},
 	"pluralForm": "nplurals=1; plural=0;"
 }

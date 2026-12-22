@@ -139,7 +139,9 @@ class MobileApiController extends Controller
 		return $this->safe(function (string $userId): array {
 			$includeInactive = $this->boolParam('includeInactive');
 			$workspaces = $this->workspaces->listForUser($userId, $includeInactive);
-			$favorites = $this->access->favoriteWorkspaceIds($userId);
+			$visibleIds = array_map(static fn (array $w): int => (int)$w['id'], $workspaces);
+			// PRIVATE-WORKSPACES AC-14: never hand out ids the caller cannot open.
+			$favorites = array_values(array_map('intval', array_intersect($this->access->favoriteWorkspaceIds($userId), $visibleIds)));
 			$favSet = array_fill_keys($favorites, true);
 			$out = [];
 			foreach ($workspaces as $ws) {
@@ -148,7 +150,7 @@ class MobileApiController extends Controller
 			}
 			return [
 				'workspaces' => $out,
-				'lastUsedWorkspaceId' => $this->access->lastUsedWorkspace($userId),
+				'lastUsedWorkspaceId' => in_array($this->access->lastUsedWorkspace($userId), $visibleIds, true) ? $this->access->lastUsedWorkspace($userId) : null,
 				'favoriteWorkspaceIds' => $favorites,
 				'canCreateWorkspace' => $this->access->canCreateAnyWorkspace($userId),
 				'canCreateStandardWorkspace' => $this->access->canCreateWorkspace($userId, AccessControlService::PRIVACY_STANDARD),
@@ -1181,7 +1183,7 @@ class MobileApiController extends Controller
 				'ok' => false,
 				'message' => $this->l10n->t('This operation does not apply to this workspace type.'),
 				'error' => [
-					'code' => 'WORKSPACE_TYPE_MISMATCH',
+					'code' => 'NOT_APPLICABLE_FOR_WORKSPACE_TYPE',
 					'workspaceType' => $e->getActualType(),
 					'expectedType' => $e->getExpectedType(),
 					'operation' => $e->getOperation(),

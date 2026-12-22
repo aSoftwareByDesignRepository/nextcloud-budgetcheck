@@ -1561,102 +1561,30 @@
 		"Zoom in — scroll wheel up also works.": "Inzoomen — scrollwiel omhoog werkt ook.",
 		"Zoom out": "Uitzoomen",
 		"Zoom out — scroll wheel down also works.": "Uitzoomen — scrollwiel omlaag werkt ook.",
-		"_%n attachment_::_{count} attachments_": [
-			"%n bijlage",
-			"%n bijlagen"
-		],
-		"_%n booking (including planned and deleted drafts)_::_{count} bookings (including planned and deleted drafts)_": [
-			"%n boeking (incl. geplande en verwijderde concepten)",
-			"%n boekingen (incl. geplande en verwijderde concepten)"
-		],
-		"_%n booking falls into this date range. Pick a calendar month to focus one month._::_{count} bookings fall into this date range. Pick a calendar month to focus one month._": [
-			"%n boeking valt in deze periode. Kies een kalendermaand om één maand te focussen.",
-			"%n boekingen vallen in deze periode. Kies een kalendermaand om één maand te focussen."
-		],
-		"_%n closed month_::_{count} closed months_": [
-			"%n afgesloten maand",
-			"%n afgesloten maanden"
-		],
-		"_%n occurrence skipped — the month is closed._::_{count} occurrences skipped — the month is closed._": [
-			"%n gebeurtenis overgeslagen — de maand is afgesloten.",
-			"%n gebeurtenissen overgeslagen — de maand is afgesloten."
-		],
-		"_%n private workspace (names hidden from administrators who are not members)_::_%n private workspaces (names hidden from administrators who are not members)_": [
-			"%n privéwerkruimte (namen verborgen voor beheerders die geen lid zijn)",
-			"%n privéwerkruimten (namen verborgen voor beheerders die geen lid zijn)"
-		],
-		"_%n rule needed attention._::_{count} rules needed attention._": [
-			"%n regel had aandacht nodig.",
-			"%n regels hadden aandacht nodig."
-		],
-		"_%n uncategorized expense remains without a category. It counts toward the total but not toward any budget._::_%n uncategorized expenses remain without a category. They count toward the total but not toward any budget._": [
-			"%n niet-gecategoriseerde uitgave blijft zonder categorie. Deze telt mee voor het totaal, maar niet voor een budget.",
-			"%n niet-gecategoriseerde uitgaven blijven zonder categorie. Deze tellen mee voor het totaal, maar niet voor een budget."
-		],
-		"_%n uncategorized expense remains without a category._::_%n uncategorized expenses remain without a category._": [
-			"%n niet-gecategoriseerde uitgave blijft zonder categorie.",
-			"%n niet-gecategoriseerde uitgaven blijven zonder categorie."
-		],
-		"_%n workspace visible_::_%n workspaces visible_": [
-			"%n werkruimte zichtbaar",
-			"%n werkruimtes zichtbaar"
-		],
-		"_(1 env-bound value emptied)_::_(%n env-bound values emptied)_": [
-			"(1 installatiegebonden waarde geleegd)",
-			"(%n installatiegebonden waarden geleegd)"
-		],
-		"_(1 filtered)_::_(%n filtered)_": [
-			"(1 gefilterd)",
-			"(%n gefilterd)"
-		],
-		"_(1 secret redacted)_::_(%n secrets redacted)_": [
-			"(1 geheim gemaskeerd)",
-			"(%n geheimen gemaskeerd)"
-		],
-		"_(1 unresolved ref)_::_(%n unresolved refs)_": [
-			"(1 onopgeloste verwijzing)",
-			"(%n onopgeloste verwijzingen)"
-		],
-		"_1 reference unresolved — see the groups below._::_%n references unresolved — see the groups below._": [
-			"1 verwijzing onopgelost — zie de groepen hieronder.",
-			"%n verwijzingen onopgelost — zie de groepen hieronder."
-		],
-		"_1 row needs a value on this instance_::_%n rows need a value on this instance_": [
-			"1 rij heeft een waarde nodig op deze installatie",
-			"%n rijen hebben een waarde nodig op deze installatie"
-		],
-		"_1 row skipped._::_%n rows skipped._": [
-			"1 rij overgeslagen.",
-			"%n rijen overgeslagen."
-		],
-		"_Added %n entry across {rules} rules._::_Added {count} entries across {rules} rules._": [
-			"%n boeking toegevoegd over {rules} regels.",
-			"%n boekingen toegevoegd over {rules} regels."
-		],
-		"_Imported %n transaction successfully._::_Imported {count} transactions successfully._": [
-			"%n transactie succesvol geïmporteerd.",
-			"%n transacties succesvol geïmporteerd."
-		],
-		"_Imported %n transaction. Skipped {skipped} duplicates._::_Imported {created} transactions. Skipped {skipped} duplicates._": [
-			"%n transactie geïmporteerd. {skipped} duplicaten overgeslagen.",
-			"%n transacties geïmporteerd. {skipped} duplicaten overgeslagen."
-		],
-		"_Validation failed: %n invalid row. First error: {error}_::_Validation failed: {count} invalid rows. First error: {error}_": [
-			"Validatie mislukt: %n ongeldige rij. Eerste fout: {error}",
-			"Validatie mislukt: %n ongeldige rijen. Eerste fout: {error}"
-		],
-		"_Validation passed. %n row is ready to import._::_Validation passed. {count} rows are ready to import._": [
-			"Validatie geslaagd. %n rij is klaar voor import.",
-			"Validatie geslaagd. %n rijen zijn klaar voor import."
-		],
-		"_Validation passed. %n row ready; {skipped} duplicates will be skipped._::_Validation passed. {count} rows ready; {skipped} duplicates will be skipped._": [
-			"Validatie geslaagd. %n rij klaar; {skipped} duplicaten worden overgeslagen.",
-			"Validatie geslaagd. %n rijen klaar; {skipped} duplicaten worden overgeslagen."
-		],
-		"_Warning: 1 row will be permanently deleted, then the file data is loaded._::_Warning: %n rows will be permanently deleted, then the file data is loaded._": [
-			"Waarschuwing: 1 rij wordt definitief verwijderd, daarna worden de bestandsgegevens geladen.",
-			"Waarschuwing: %n rijen worden definitief verwijderd, daarna worden de bestandsgegevens geladen."
-		],
+		"_%n attachment_::_{count} attachments_": ["%n bijlage","%n bijlagen"],
+		"_%n booking (including planned and deleted drafts)_::_{count} bookings (including planned and deleted drafts)_": ["%n boeking (incl. geplande en verwijderde concepten)","%n boekingen (incl. geplande en verwijderde concepten)"],
+		"_%n booking falls into this date range. Pick a calendar month to focus one month._::_{count} bookings fall into this date range. Pick a calendar month to focus one month._": ["%n boeking valt in deze periode. Kies een kalendermaand om één maand te focussen.","%n boekingen vallen in deze periode. Kies een kalendermaand om één maand te focussen."],
+		"_%n closed month_::_{count} closed months_": ["%n afgesloten maand","%n afgesloten maanden"],
+		"_%n occurrence skipped — the month is closed._::_{count} occurrences skipped — the month is closed._": ["%n gebeurtenis overgeslagen — de maand is afgesloten.","%n gebeurtenissen overgeslagen — de maand is afgesloten."],
+		"_%n private workspace (names hidden from administrators who are not members)_::_%n private workspaces (names hidden from administrators who are not members)_": ["%n privéwerkruimte (namen verborgen voor beheerders die geen lid zijn)","%n privéwerkruimten (namen verborgen voor beheerders die geen lid zijn)"],
+		"_%n rule needed attention._::_{count} rules needed attention._": ["%n regel had aandacht nodig.","%n regels hadden aandacht nodig."],
+		"_%n uncategorized expense remains without a category. It counts toward the total but not toward any budget._::_%n uncategorized expenses remain without a category. They count toward the total but not toward any budget._": ["%n niet-gecategoriseerde uitgave blijft zonder categorie. Deze telt mee voor het totaal, maar niet voor een budget.","%n niet-gecategoriseerde uitgaven blijven zonder categorie. Deze tellen mee voor het totaal, maar niet voor een budget."],
+		"_%n uncategorized expense remains without a category._::_%n uncategorized expenses remain without a category._": ["%n niet-gecategoriseerde uitgave blijft zonder categorie.","%n niet-gecategoriseerde uitgaven blijven zonder categorie."],
+		"_%n workspace visible_::_%n workspaces visible_": ["%n werkruimte zichtbaar","%n werkruimtes zichtbaar"],
+		"_(1 env-bound value emptied)_::_(%n env-bound values emptied)_": ["(1 installatiegebonden waarde geleegd)","(%n installatiegebonden waarden geleegd)"],
+		"_(1 filtered)_::_(%n filtered)_": ["(1 gefilterd)","(%n gefilterd)"],
+		"_(1 secret redacted)_::_(%n secrets redacted)_": ["(1 geheim gemaskeerd)","(%n geheimen gemaskeerd)"],
+		"_(1 unresolved ref)_::_(%n unresolved refs)_": ["(1 onopgeloste verwijzing)","(%n onopgeloste verwijzingen)"],
+		"_1 reference unresolved — see the groups below._::_%n references unresolved — see the groups below._": ["1 verwijzing onopgelost — zie de groepen hieronder.","%n verwijzingen onopgelost — zie de groepen hieronder."],
+		"_1 row needs a value on this instance_::_%n rows need a value on this instance_": ["1 rij heeft een waarde nodig op deze installatie","%n rijen hebben een waarde nodig op deze installatie"],
+		"_1 row skipped._::_%n rows skipped._": ["1 rij overgeslagen.","%n rijen overgeslagen."],
+		"_Added %n entry across {rules} rules._::_Added {count} entries across {rules} rules._": ["%n boeking toegevoegd over {rules} regels.","%n boekingen toegevoegd over {rules} regels."],
+		"_Imported %n transaction successfully._::_Imported {count} transactions successfully._": ["%n transactie succesvol geïmporteerd.","%n transacties succesvol geïmporteerd."],
+		"_Imported %n transaction. Skipped {skipped} duplicates._::_Imported {created} transactions. Skipped {skipped} duplicates._": ["%n transactie geïmporteerd. {skipped} duplicaten overgeslagen.","%n transacties geïmporteerd. {skipped} duplicaten overgeslagen."],
+		"_Validation failed: %n invalid row. First error: {error}_::_Validation failed: {count} invalid rows. First error: {error}_": ["Validatie mislukt: %n ongeldige rij. Eerste fout: {error}","Validatie mislukt: %n ongeldige rijen. Eerste fout: {error}"],
+		"_Validation passed. %n row is ready to import._::_Validation passed. {count} rows are ready to import._": ["Validatie geslaagd. %n rij is klaar voor import.","Validatie geslaagd. %n rijen zijn klaar voor import."],
+		"_Validation passed. %n row ready; {skipped} duplicates will be skipped._::_Validation passed. {count} rows ready; {skipped} duplicates will be skipped._": ["Validatie geslaagd. %n rij klaar; {skipped} duplicaten worden overgeslagen.","Validatie geslaagd. %n rijen klaar; {skipped} duplicaten worden overgeslagen."],
+		"_Warning: 1 row will be permanently deleted, then the file data is loaded._::_Warning: %n rows will be permanently deleted, then the file data is loaded._": ["Waarschuwing: 1 rij wordt definitief verwijderd, daarna worden de bestandsgegevens geladen.","Waarschuwing: %n rijen worden definitief verwijderd, daarna worden de bestandsgegevens geladen."],
 		"add and update; nothing is deleted": "toevoegen en bijwerken; niets wordt verwijderd",
 		"also recognised — for example “Expenses” and “Income”, “Ausgaben” and “Einnahmen”, or “Debit” and “Credit”, with a value in only one of them per row. A minus sign on the expense column is fine.": "worden ook herkend — bijvoorbeeld «Expenses» en «Income», «Ausgaben» en «Einnahmen» of «Debit» en «Credit», waarbij per rij slechts één ervan een waarde bevat. Een minteken in de uitgavenkolom is toegestaan.",
 		"amount, value, betrag (comma, semicolon, or tab-separated files are supported)": "amount, value, betrag (komma-, puntkomma- of tabgescheiden bestanden worden ondersteund)",
@@ -1724,14 +1652,8 @@
 		"%n settings": "%n instellingen",
 		"1 row": "1 rij",
 		"%n rows": "%n rijen",
-		"_1 row_::_%n rows_": [
-			"1 rij",
-			"%n rijen"
-		],
-		"_1 setting_::_%n settings_": [
-			"1 instelling",
-			"%n instellingen"
-		],
+		"_1 row_::_%n rows_": ["1 rij","%n rijen"],
+		"_1 setting_::_%n settings_": ["1 instelling","%n instellingen"],
 		"This will update %1$s and %2$s — nothing is deleted.": "Dit werkt %1$s en %2$s bij — er wordt niets verwijderd.",
 		"Import applied. %1$s and %2$s written.": "Import toegepast. %1$s en %2$s geschreven.",
 		"AI access (MCP)": "AI-toegang (MCP)",
@@ -1902,7 +1824,105 @@
 		"An estimate for motivation, not financial advice. Assumptions live in the FIRE settings.": "Een schatting voor motivatie, geen financieel advies. Aannames zijn aanwezig in de FIRE-instellingen.",
 		"Add what you have already invested in the FIRE settings to see your progress.": "Voeg wat je al hebt geïnvesteerd toe in de FIRE-instellingen om je voortgang te zien.",
 		"No supported fields to update. Send privacyMode or fireInvestedMinor.": "Geen ondersteunde velden om bij te werken. Stuur privacyMode of fireInvestedMinor.",
-		"Invalid FIRE settings.": "Ongeldige FIRE-instellingen."
+		"Invalid FIRE settings.": "Ongeldige FIRE-instellingen.",
+		"Explain": "Uitleggen",
+		"Your own target": "Uw eigen doel",
+		"From your spending": "Op basis van uw uitgaven",
+		"You reached your goal. Your invested money covers it.": "Doel bereikt: uw geïnvesteerde geld dekt het.",
+		"More numbers and history": "Meer cijfers en geschiedenis",
+		"FIRE in plain words": "FIRE in eenvoudige woorden",
+		"FIRE means “Financial Independence, Retire Early”: your money grows big enough to pay for your life on its own. Here is what every number on your card means.": "FIRE staat voor „Financial Independence, Retire Early”: uw geld groeit groot genoeg om uw leven zelf te betalen. Hier ziet u wat elk cijfer op uw kaart betekent.",
+		"Spending per year": "Uitgaven per jaar",
+		"Withdrawal rate": "Opnamepercentage",
+		"The withdrawal rate is the share you take out each year. At 4%%, you assume that 4%% of your money per year is enough to live on.": "Het opnamepercentage is het deel dat u elk jaar opneemt. Bij 4 %% gaat u ervan uit dat 4 %% van uw geld per jaar genoeg is om van te leven.",
+		"You set this number yourself in the FIRE settings.": "Dit cijfer hebt u zelf in de FIRE-instellingen ingesteld.",
+		"What the numbers mean": "Wat de cijfers betekenen",
+		"The money pile you need. When it is full, it can pay for your life.": "De geldberg die u nodig hebt. Als die vol is, kan hij uw leven betalen.",
+		"Invested money": "Geïnvesteerd geld",
+		"What you already have towards it. You enter it yourself in the settings.": "Wat u al hebt opgebouwd. U vult het zelf in bij de instellingen.",
+		"Progress": "Voortgang",
+		"How full your pile is compared to your goal.": "Hoe vol uw berg is vergeleken met uw doel.",
+		"What your life costs in a year.": "Wat uw leven per jaar kost.",
+		"Saving per month": "Sparen per maand",
+		"What is left over each month, on average.": "Wat er gemiddeld elke maand overblijft.",
+		"Out of every 100 € you earn, this much stays with you.": "Van elke 100 € die u verdient, blijft dit over.",
+		"Lean FIRE": "Lean FIRE (zuinig)",
+		"Fat FIRE": "Fat FIRE (ruim)",
+		"Your goal at 70%%: enough for a frugal life.": "Uw doel bij 70 %%: genoeg voor een zuinig leven.",
+		"Your goal at 130%%: with room for extras.": "Uw doel bij 130 %%: met ruimte voor extra’s.",
+		"What you need today so your money grows to your goal on its own.": "Wat u vandaag nodig hebt om uw geld vanzelf naar uw doel te laten groeien.",
+		"When could you stop?": "Wanneer kunt u stoppen?",
+		"At your current pace you reach your goal in about {years} years. This assumes you save {savings} per month and your money grows {return} %% per year.": "In uw huidige tempo bereikt u uw doel over ongeveer {years} jaar. Dat gaat ervan uit dat u {savings} per maand spaart en dat uw geld {return} %% per jaar groeit.",
+		"You are already there: your invested money is at least as big as your goal.": "U bent er al: uw geïnvesteerde geld is minstens zo groot als uw doel.",
+		"At your current pace you spend what you earn, so your pile does not grow. Saving a little each month turns this into a finish line.": "In uw huidige tempo geeft u uit wat u verdient, dus uw berg groeit niet. Als u elke maand iets spaart, wordt dat een finishlijn.",
+		"Where the numbers come from": "Waar de cijfers vandaan komen",
+		"Spending: every booked expense in this workspace in the last 12 months. Planned entries, future entries and one-off bookings are left out.": "Uitgaven: alle geboekte uitgaven in deze werkruimte van de laatste 12 maanden. Geplande, toekomstige en eenmalige boekingen blijven buiten beschouwing.",
+		"Spending: your own annual spending setting from the FIRE settings.": "Uitgaven: uw eigen instelling voor jaarlijkse uitgaven uit de FIRE-instellingen.",
+		"Counting period": "Periode",
+		"Invested money: typed in by you in the FIRE settings. The app has no link to your bank or broker.": "Geïnvesteerd geld: door u ingevuld in de FIRE-instellingen. De app heeft geen verbinding met uw bank of broker.",
+		"Assumptions: {rate} withdrawal and {return} growth are common rules of thumb, not the truth. You can change both.": "Aannames: {rate} opname en {return} groei zijn gangbare vuistregels, niet de waarheid. U kunt beide aanpassen.",
+		"Good to know": "Goed om te weten",
+		"Got it": "Begrepen",
+		"No payee": "Geen begunstigde",
+		"Average per month": "Gemiddeld per maand",
+		"FIRE is not set up yet": "FIRE is nog niet ingesteld",
+		"Turn FIRE on in the workspace settings to see your freedom plan.": "Zet FIRE aan in de werkruimte-instellingen om uw vrijheidsplan te zien.",
+		"Open FIRE settings": "FIRE-instellingen openen",
+		"Your freedom plan": "Uw vrijheidsplan",
+		"What you need, when you get there, and what it is based on.": "Wat u nodig hebt, wanneer u er bent, en waarop het berust.",
+		"Edit plan": "Plan bewerken",
+		"Where your number comes from": "Waar uw getal vandaan komt",
+		"Retirement spending": "Uitgaven na pensionering",
+		"Without the secure income": "Zonder het vaste inkomen",
+		"Your plan adds up to less than zero - check the lines.": "Uw plan telt op tot minder dan nul – controleer de regels.",
+		"How this is calculated": "Zo wordt het berekend",
+		"Before your secure income starts, your money has to cover the gap. That is why the years until it starts matter.": "Voordat uw vaste inkomen begint, moet uw geld het gat dichten. Daarom tellen de jaren tot dan.",
+		"Inflation only changes the years-to-go estimate. Your FIRE number stays in today's money, because the withdrawal rate already includes inflation.": "Inflatie verandert alleen de schatting van de jaren tot uw doel. Uw FIRE-getal blijft in geld van nu, omdat het opnamepercentage inflatie al bevat.",
+		"Edit your plan": "Uw plan bewerken",
+		"Costs that change in retirement (per year)": "Kosten die veranderen na pensionering (per jaar)",
+		"Add what will be different from today: health insurance you pay yourself (+), a commute you no longer have (−), a paid-off home (−).": "Voeg toe wat anders wordt dan nu: zelf betaalde zorgverzekering (+), reistijd die wegvalt (−), afbetaald huis (−).",
+		"Amount per year": "Bedrag per jaar",
+		"Remove line": "Regel verwijderen",
+		"Add line": "Regel toevoegen",
+		"Secure income per month": "Vast inkomen per maand",
+		"Starts in years": "Begint over N jaar",
+		"Inflation assumption (%%)": "Inflatieaanname (%%)",
+		"Save plan": "Plan opslaan",
+		"Plan saved.": "Plan opgeslagen.",
+		"Each plan line needs a name of 1 to 80 characters.": "Elke regel heeft een naam van 1 tot 80 tekens nodig.",
+		"Each plan line needs a whole amount.": "Elke regel heeft een heel bedrag nodig.",
+		"Secure income must be a whole amount of zero or more.": "Vast inkomen moet een heel bedrag van nul of meer zijn.",
+		"Secure income start must be between 0 and 60 years.": "De start van het vaste inkomen moet tussen 0 en 60 jaar liggen.",
+		"Inflation must be between 0%% and 10%%.": "Inflatie moet tussen 0 %% en 10 %% liggen.",
+		"Too many plan lines - use at most 20.": "Te veel regels – gebruik er hooguit 20.",
+		"Retirement plan lines must be a list.": "Planregels moeten een lijst zijn.",
+		"Each plan line needs a name and an amount.": "Elke regel heeft een naam en een bedrag nodig.",
+		"Your FIRE number": "Uw FIRE-nummer",
+		"Inflation assumption": "Inflatieaanname",
+		"Your freedom plan: what you need, when you get there, and what it is based on.": "Uw vrijheidsplan: wat u nodig hebt, wanneer u er bent, en waarop het berust.",
+		"Could not load your FIRE numbers right now.": "Uw FIRE-getallen konden nu niet worden geladen.",
+		"Your settings are safe. Open the FIRE settings to check them, or try again later.": "Uw instellingen zijn veilig. Open de FIRE-instellingen om ze te controleren, of probeer het later opnieuw.",
+		"Open your FIRE plan": "Uw FIRE-plan openen",
+		"See your number, your progress and the plan behind them.": "Zie uw getal, uw voortgang en het plan erachter.",
+		"Lean FIRE (70%)": "Lean FIRE (70 %)",
+		"Fat FIRE (130%)": "Fat FIRE (130 %)",
+		"Tracker history and change stats": "Tracker history and change stats",
+		"Track your savings history. The app records dated snapshots of your FIRE progress.": "Track your savings history. The app records dated snapshots of your FIRE progress.",
+		"Growth labelled after booked savings transfers": "Growth labelled after booked savings transfers",
+		"Health insurance": "Health insurance",
+		"Commute": "Commute",
+		"Housing": "Housing",
+		"Children": "Children",
+		"Quick add": "Quick add",
+		"Secure income counts as": "Secure income counts as",
+		"With the secure income": "With the secure income",
+		"The start year is ignored until you add secure income.": "The start year is ignored until you add secure income.",
+		"Retirement plan": "Retirement plan",
+		"Secure income starts in {years} years. Until then {bridge} covers the gap.": "Secure income starts in {years} years. Until then {bridge} covers the gap.",
+		"Pension, rent or other income you expect. This is your assumption, not a guarantee. Leave empty if you have none.": "Pension, rent or other income you expect. This is your assumption, not a guarantee. Leave empty if you have none.",
+		"Real return after inflation": "Real return after inflation",
+		"Inflation is at or above your return, so the years-to-go estimate assumes no growth.": "Inflation is at or above your return, so the years-to-go estimate assumes no growth.",
+		"This is a motivation meter, not financial advice. It does not know about taxes or bad years on the market.": "This is a motivation meter, not financial advice. It does not know about taxes or bad years on the market."
 	},
 	"pluralForm": "nplurals=2; plural=(n != 1);"
 }

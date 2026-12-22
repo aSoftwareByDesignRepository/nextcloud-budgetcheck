@@ -1480,6 +1480,21 @@
 dialog .bc-btn,
 [role="dialog"] .bc-btn,
 [role="alertdialog"] .bc-btn {
+	/* §2.16: every button-like control centres its label and meets 44x44. */
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 44px;
+	min-width: 44px;
+	text-align: center;
+}
+
+.bc-app .bc-btn,
+.bc-dialog .bc-btn,
+.bc-modal .bc-btn,
+dialog .bc-btn,
+[role="dialog"] .bc-btn,
+[role="alertdialog"] .bc-btn {
 	background: transparent !important;
 	border-color: var(--bc-form-border, var(--color-border-maxcontrast, #767676)) !important;
 	color: var(--color-main-text) !important;
@@ -5234,59 +5249,248 @@ textarea {
 	.bc-compare-barcell { display: none; }
 }
 
-/* Insights (analytics-insights): forecast / top payees / category trend */
+/* Insights (analytics-insights): forecast / top payees / category trend.
+   All cards share one anatomy: title, an optional hero figure, quiet
+   label/value rows, and the FIRE card's own tint. */
 .bc-insights-grid {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
 	gap: var(--bc-space-4, 16px);
+	align-items: stretch;
 }
 .bc-insight {
-	border: 1px solid var(--color-border);
-	border-radius: var(--bc-radius-sm, 8px);
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	border: 1px solid var(--bc-border);
+	border-radius: var(--bc-radius-md);
 	padding: var(--bc-space-4, 16px);
+	background: var(--bc-bg-card);
 }
 .bc-insight__title {
 	margin: 0 0 var(--bc-space-3, 12px);
-	font-size: 1rem;
+	font-size: var(--bc-fs-md);
+	font-weight: 700;
+	line-height: 1.25;
+}
+.bc-insight__body {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	gap: var(--bc-space-2, 8px);
+	min-width: 0;
+}
+.bc-insight__hero-label {
+	margin: 0;
+	font-size: var(--bc-fs-xs);
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: var(--bc-muted);
+}
+.bc-insight__hero {
+	margin: 0 0 var(--bc-space-1, 4px);
+	font-size: var(--bc-fs-2xl);
+	font-weight: 800;
+	line-height: 1.1;
+	font-variant-numeric: tabular-nums;
+	overflow-wrap: anywhere;
 }
 .bc-insight__row {
 	display: flex;
+	align-items: baseline;
 	justify-content: space-between;
 	gap: var(--bc-space-3, 12px);
-	margin: 0 0 var(--bc-space-2, 8px);
-}
-.bc-insight__k { color: var(--color-text-maxcontrast); }
-.bc-insight__v { font-variant-numeric: tabular-nums; text-align: right; }
-.bc-insight__list {
 	margin: 0;
-	padding-left: var(--bc-space-5, 24px);
 }
-.bc-insight__list .bc-insight__row { list-style: decimal; }
+.bc-insight__k { min-width: 0; color: var(--bc-muted); overflow-wrap: anywhere; }
+.bc-insight__v {
+	font-variant-numeric: tabular-nums;
+	text-align: right;
+	white-space: nowrap;
+}
+.bc-insight__body .bc-field__hint { margin: 0; }
+.bc-insight__list {
+	display: flex;
+	flex-direction: column;
+	gap: var(--bc-space-3, 12px);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.bc-insight__filters {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: var(--bc-space-2, 8px);
+	margin-bottom: var(--bc-space-1, 4px);
+}
+.bc-insight__filters .bc-field--inline {
+	flex-direction: column;
+	align-items: stretch;
+	gap: var(--bc-space-1, 4px);
+}
+.bc-insight__filters .bc-input { width: 100%; }
 
-/* FIRE card (fire-mode-2026-12-10): hero number + progress track. The bar is
-   decorative-carrier-free — the % text row above it carries the meaning. */
-.bc-fire__number {
-	font-size: var(--bc-fs-2xl);
-	font-weight: 700;
-	line-height: 1.2;
-	font-variant-numeric: tabular-nums;
-	margin: 0 0 var(--bc-space-1, 4px);
-}
-/* Years-to-FIRE / reached verdict: second-strongest line on the card. */
-.bc-fire__years {
-	font-size: var(--bc-fs-xl, 1.5rem);
-	font-weight: 700;
-	line-height: 1.3;
-	font-variant-numeric: tabular-nums;
-	margin: var(--bc-space-2, 8px) 0;
-}
-.bc-fire__track {
+/* Shared mini meter (forecast budget use). The FIRE card keeps its own
+   contract-pinned track; this one has no FIRE semantics. */
+.bc-meter {
 	display: block;
-	height: var(--bc-space-3);
+	height: 8px;
 	border-radius: var(--bc-radius-pill);
 	background: color-mix(in srgb, var(--color-primary-element) 15%, var(--color-main-background));
 	overflow: hidden;
-	margin: 0 0 var(--bc-space-3, 12px);
+}
+.bc-meter__fill {
+	display: block;
+	height: 100%;
+	width: 0;
+	background: var(--color-primary-element);
+}
+@media (forced-colors: active) {
+	.bc-meter { border: 1px solid CanvasText; }
+	.bc-meter__fill { background: Highlight; }
+}
+
+/* Top payees: rank, name, amount, and a share meter under each row. */
+.bc-payee {
+	display: flex;
+	flex-direction: column;
+	gap: var(--bc-space-1, 4px);
+	min-width: 0;
+}
+.bc-payee__head {
+	display: flex;
+	align-items: baseline;
+	gap: var(--bc-space-2, 8px);
+	min-width: 0;
+}
+.bc-payee__rank {
+	flex: 0 0 auto;
+	align-self: center;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 1.5rem;
+	height: 1.5rem;
+	border-radius: var(--bc-radius-pill);
+	background: var(--bc-bg-stripe);
+	font-size: var(--bc-fs-xs);
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+.bc-payee__name {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-weight: 600;
+}
+.bc-payee__amount {
+	flex: 0 0 auto;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+.bc-payee__pct {
+	flex: 0 0 auto;
+	font-size: var(--bc-fs-xs);
+	color: var(--bc-muted);
+	font-variant-numeric: tabular-nums;
+}
+.bc-payee__foot {
+	display: flex;
+	align-items: center;
+	gap: var(--bc-space-2, 8px);
+	padding-inline-start: calc(1.5rem + var(--bc-space-2, 8px));
+}
+.bc-payee__share {
+	flex: 1 1 auto;
+	display: block;
+	height: 6px;
+	border-radius: var(--bc-radius-pill);
+	background: var(--bc-bg-stripe);
+	overflow: hidden;
+}
+.bc-payee__share-fill {
+	display: block;
+	height: 100%;
+	border-radius: inherit;
+	background: var(--color-primary-element);
+}
+@media (forced-colors: active) {
+	.bc-payee__share-fill { background: Highlight; }
+}
+
+/* FIRE card (fire-mode-2026-12-10 + explainer 2026-12-20): one hero number,
+   one progress meter, one verdict, two facts. Every derivation sits behind
+   the card disclosure or the explainer dialog, never in the glance. */
+.bc-insight--fire {
+	border-color: color-mix(in srgb, var(--color-primary-element) 30%, var(--color-border));
+	background: linear-gradient(
+		180deg,
+		color-mix(in srgb, var(--color-primary-element) 7%, var(--color-main-background)) 0,
+		var(--color-main-background) 140px
+	);
+}
+@media (min-width: 768px) {
+	/* The freedom number is the dashboard's differentiator: give it the
+	   full row so the grid never leaves a hole next to it. */
+	.bc-insight--fire { grid-column: 1 / -1; }
+}
+.bc-insight__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--bc-space-2, 8px);
+	margin-bottom: var(--bc-space-3, 12px);
+}
+.bc-insight__head .bc-insight__title { margin: 0; }
+.bc-fire__info {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--bc-space-1, 4px);
+	width: auto;
+	min-width: 44px;
+	min-height: 44px;
+	padding: 0 var(--bc-space-3, 12px);
+	text-align: center;
+	border: 1px solid color-mix(in srgb, var(--color-primary-element) 45%, transparent);
+	border-radius: var(--bc-radius-pill);
+	background: transparent;
+	color: var(--bc-accent-ink, var(--color-primary-element));
+	font-size: var(--bc-fs-sm);
+	font-weight: 600;
+	cursor: pointer;
+}
+.bc-fire__info:hover { background: color-mix(in srgb, var(--color-primary-element) 12%, transparent); }
+.bc-fire__info:focus-visible { outline: var(--bc-focus); outline-offset: var(--bc-focus-offset); }
+.bc-fire__info-icon { width: var(--bc-icon-md); height: var(--bc-icon-md); }
+.bc-insight--fire .bc-insight__body {
+	display: flex;
+	flex-direction: column;
+	gap: var(--bc-space-2, 8px);
+}
+.bc-insight--fire .bc-field__hint,
+.bc-insight--fire .bc-insight__row { margin: 0; }
+.bc-fire__number {
+	font-size: var(--bc-fs-2xl);
+	font-weight: 800;
+	line-height: 1.15;
+	font-variant-numeric: tabular-nums;
+	overflow-wrap: anywhere;
+	margin: 0;
+}
+.bc-fire__source {
+	margin: 0;
+	font-size: var(--bc-fs-xs);
+	color: var(--bc-muted);
+}
+.bc-fire__track {
+	display: block;
+	height: 10px;
+	border-radius: var(--bc-radius-pill);
+	background: color-mix(in srgb, var(--color-primary-element) 15%, var(--color-main-background));
+	overflow: hidden;
 }
 .bc-fire__fill {
 	display: block;
@@ -5294,17 +5498,412 @@ textarea {
 	width: 0;
 	background: var(--color-primary-element);
 }
+@media (prefers-reduced-motion: no-preference) {
+	.bc-fire__fill { transition: width 200ms ease-out; }
+}
+.bc-fire__meta {
+	display: flex;
+	justify-content: space-between;
+	gap: var(--bc-space-2, 8px);
+	margin: 0;
+	font-size: var(--bc-fs-xs);
+	font-variant-numeric: tabular-nums;
+}
+.bc-fire__meta span {
+	color: var(--bc-muted);
+	text-align: end;
+	overflow-wrap: anywhere;
+}
+/* Years-to-FIRE / reached verdict: the card's motivating line. */
+.bc-fire__years {
+	margin: 0;
+	padding: var(--bc-space-2, 8px) var(--bc-space-3, 12px);
+	border-radius: var(--bc-radius-md);
+	background: color-mix(in srgb, var(--color-primary-element) 10%, var(--color-main-background));
+	font-size: var(--bc-fs-lg);
+	font-weight: 700;
+	line-height: 1.3;
+	font-variant-numeric: tabular-nums;
+}
+.bc-fire__facts {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+	gap: var(--bc-space-2, 8px);
+}
+.bc-fire__fact {
+	min-width: 0;
+	padding: var(--bc-space-2, 8px) var(--bc-space-3, 12px);
+	border: 1px solid var(--bc-border);
+	border-radius: var(--bc-radius-md);
+}
+.bc-fire__fact-label {
+	display: block;
+	font-size: var(--bc-fs-xs);
+	color: var(--bc-muted);
+}
+.bc-fire__fact-value {
+	display: block;
+	font-size: var(--bc-fs-lg);
+	font-variant-numeric: tabular-nums;
+	overflow-wrap: anywhere;
+}
+.bc-fire__more {
+	border-top: 1px solid var(--bc-border);
+	padding-top: var(--bc-space-1, 4px);
+}
+.bc-fire__more summary {
+	display: flex;
+	align-items: center;
+	gap: var(--bc-space-2, 8px);
+	min-height: 44px;
+	font-weight: 600;
+	cursor: pointer;
+	list-style: none;
+}
+.bc-fire__more summary::-webkit-details-marker { display: none; }
+.bc-fire__more summary::before {
+	content: "";
+	flex: 0 0 auto;
+	width: 0.45rem;
+	height: 0.45rem;
+	border-right: 2px solid currentColor;
+	border-bottom: 2px solid currentColor;
+	transform: rotate(-45deg);
+	transform-origin: center;
+}
+.bc-fire__more[open] summary::before { transform: rotate(45deg); }
+.bc-fire__more summary:focus-visible {
+	outline: var(--bc-focus);
+	outline-offset: var(--bc-focus-offset);
+	border-radius: var(--bc-radius-sm);
+}
+.bc-fire__more .bc-insight__row { margin-top: var(--bc-space-2, 8px); }
+.bc-fire__more .bc-field__hint { margin-top: var(--bc-space-2, 8px); }
+@media (prefers-reduced-motion: no-preference) {
+	.bc-fire__more summary::before { transition: transform 0.15s ease; }
+}
 @media (forced-colors: active) {
 	.bc-fire__fill { background: Highlight; }
 	.bc-fire__track { border: 1px solid CanvasText; }
 }
 
-/* Category trend: DOM bars, numbers are the semantic carrier (NN-03). */
+/* FIRE explainer dialog: native <dialog>, top-layer chrome owned here (the
+   dashboard loads only app.css). Bare selectors on purpose — a dialog in the
+   top layer is never reached by #app-content-scoped rules (design-system §3.9). */
+dialog.bc-dialog { margin: auto; }
+dialog.bc-fire-explainer {
+	border: 1px solid var(--color-border);
+	border-radius: var(--bc-radius-lg);
+	padding: 0;
+	margin: auto;
+	width: min(44rem, calc(100vw - 2rem));
+	max-width: none;
+	max-height: calc(100dvh - 4rem);
+	box-sizing: border-box;
+	background: var(--color-main-background);
+	color: var(--color-main-text);
+	display: flex;
+	flex-direction: column;
+	overflow: auto;
+}
+/* NC core's HTML5 shim makes a closed dialog display:block at author origin. */
+dialog.bc-fire-explainer:not([open]) { display: none !important; }
+.bc-fire-explainer::backdrop { background: color-mix(in srgb, var(--color-main-text) 45%, transparent); }
+.bc-fire-explainer .bc-fire-explainer__body {
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow: auto;
+	padding: var(--bc-space-5);
+	display: flex;
+	flex-direction: column;
+	gap: var(--bc-space-2, 8px);
+}
+/* Scrollable region is keyboard reachable (tabindex=0, WCAG 2.1.1): show it. */
+.bc-fire-explainer .bc-fire-explainer__body:focus-visible {
+	outline: var(--bc-focus);
+	outline-offset: calc(var(--bc-focus-offset) * -1);
+	border-radius: var(--bc-radius-sm);
+}
+.bc-fire-explainer .bc-fire-explainer__footer {
+	flex: 0 0 auto;
+	padding: var(--bc-space-4) var(--bc-space-5);
+	border-top: 1px solid var(--color-border);
+}
+.bc-fire-explainer .bc-fire-explainer__actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: var(--bc-space-3, 12px);
+}
+/* The dashboard loads app.css only: the shared .bc-btn geometry normally
+   comes from the check-shell pack, so the dialog carries its own frame.
+   Fill variants stay owned by the armor rules above. */
+.bc-fire-explainer .bc-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--bc-space-2, 8px);
+	width: auto;
+	min-height: 44px;
+	padding: var(--bc-space-2, 8px) var(--bc-space-4, 16px);
+	border: 1px solid var(--bc-form-border, var(--color-border-maxcontrast));
+	border-radius: var(--bc-radius-md);
+	font-size: var(--bc-fs-md);
+	font-weight: 600;
+	line-height: 1.2;
+	text-decoration: none;
+}
+.bc-fire-explainer h3 { margin: 0; }
+.bc-fire-explainer__lead { margin: 0; }
+.bc-fire-explainer__nodata { margin: 0; }
+.bc-fire-explainer__formula {
+	margin: 0;
+	padding: var(--bc-space-3, 12px);
+	border-radius: var(--bc-radius-md);
+	background: var(--bc-tint-info);
+}
+.bc-fire-explainer__formula .bc-field__hint { color: var(--bc-muted-on-tint); }
+.bc-fire-explainer__formula-line {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: var(--bc-space-2, 8px) var(--bc-space-3, 12px);
+	margin: 0 0 var(--bc-space-2, 8px);
+}
+.bc-fire-explainer__formula-part {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	min-width: 0;
+}
+.bc-fire-explainer__formula-label {
+	font-size: var(--bc-fs-xs);
+	/* maxcontrast on the info tint misses 4.5:1 in light themes. */
+	color: var(--bc-muted-on-tint);
+}
+.bc-fire-explainer__formula-part strong {
+	font-variant-numeric: tabular-nums;
+	overflow-wrap: anywhere;
+	text-align: center;
+}
+.bc-fire-explainer__formula-op {
+	font-size: var(--bc-fs-xl);
+	font-weight: 700;
+	color: var(--bc-muted);
+}
+.bc-fire-explainer__heading {
+	margin: var(--bc-space-4) 0 0;
+	font-size: var(--bc-fs-lg);
+}
+.bc-fire-explainer__list {
+	margin: 0;
+	padding: 0;
+}
+.bc-fire-explainer__row {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	column-gap: var(--bc-space-3, 12px);
+	padding: var(--bc-space-2, 8px) 0;
+	border-bottom: 1px solid var(--bc-border);
+}
+.bc-fire-explainer__row dt {
+	grid-column: 1;
+	grid-row: 1;
+	font-weight: 600;
+	/* NC core styles bare dt as a 130px end-aligned label column; a
+	   definition list needs the plain block back. */
+	width: auto;
+	padding: 0;
+	text-align: start;
+}
+.bc-fire-explainer__meaning {
+	grid-column: 1;
+	grid-row: 2;
+	margin: 0;
+	color: var(--bc-muted);
+	font-size: var(--bc-fs-xs);
+}
+.bc-fire-explainer__value {
+	grid-column: 2;
+	grid-row: 1 / span 2;
+	align-self: center;
+	margin: 0;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+.bc-fire-explainer__sources {
+	display: flex;
+	flex-direction: column;
+	gap: var(--bc-space-2, 8px);
+	margin: 0;
+	padding-inline-start: var(--bc-space-5);
+}
+@media (max-width: 479.98px) {
+	dialog.bc-fire-explainer[open] {
+		width: 100%;
+		max-width: 100vw;
+		height: 100dvh;
+		max-height: 100dvh;
+		margin: 0;
+		border-radius: 0;
+	}
+	.bc-fire-explainer .bc-fire-explainer__body { padding: var(--bc-space-4); }
+	.bc-fire-explainer .bc-fire-explainer__footer { padding: var(--bc-space-3) var(--bc-space-4); }
+	.bc-fire-explainer .bc-fire-explainer__actions { flex-direction: column; }
+	.bc-fire-explainer .bc-fire-explainer__actions .bc-btn { width: 100%; min-height: 48px; }
+	/* Long amounts (JPY, 0-decimal currencies) may wrap on the narrowest
+	   viewports instead of pushing the term column out of the dialog. */
+	.bc-fire-explainer__value {
+		max-width: 55%;
+		white-space: normal;
+		overflow-wrap: anywhere;
+		text-align: end;
+	}
+}
+
+/* FIRE area page (fire-planning-model-2026-12-21): glance, breakdown,
+   walkthrough and the plan editor. The card chrome is the shared section. */
+.bc-fire-page {
+	display: flex;
+	flex-direction: column;
+	gap: var(--bc-space-5);
+}
+.bc-fire-page__glance {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--bc-space-4);
+}
+@media (min-width: 768px) {
+	.bc-fire-page__glance {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+		align-items: end;
+		gap: var(--bc-space-5);
+	}
+}
+.bc-fire-page__hero,
+.bc-fire-page__meter { min-width: 0; }
+.bc-fire-page__meter {
+	display: flex;
+	flex-direction: column;
+	gap: var(--bc-space-2);
+}
+.bc-fire-page__meter .bc-fire__years { margin: 0; }
+.bc-fire-page__heading {
+	margin: 0;
+	font-size: var(--bc-fs-lg);
+}
+.bc-fire-page__breakdown {
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	padding: 0;
+	border: 1px solid var(--bc-border);
+	border-radius: var(--bc-radius-md);
+	overflow: hidden;
+}
+.bc-fire-page__term {
+	display: flex;
+	justify-content: space-between;
+	gap: var(--bc-space-3, 12px);
+	padding: var(--bc-space-2, 8px) var(--bc-space-3, 12px);
+	border-bottom: 1px solid var(--bc-border);
+}
+.bc-fire-page__term:last-child { border-bottom: 0; }
+.bc-fire-page__term dt { min-width: 0; color: var(--bc-muted); overflow-wrap: anywhere; }
+.bc-fire-page__term dd {
+	margin: 0;
+	font-variant-numeric: tabular-nums;
+	text-align: end;
+	white-space: nowrap;
+}
+.bc-fire-page__term--line dt { padding-inline-start: var(--bc-space-3); }
+.bc-fire-page__term--total { background: var(--bc-bg-stripe); font-weight: 700; }
+.bc-fire-page__term--total dt { color: var(--color-main-text); }
+.bc-fire-page__how summary,
+.bc-fire-plan summary {
+	display: flex;
+	align-items: center;
+	gap: var(--bc-space-2, 8px);
+	min-height: 44px;
+	font-weight: 600;
+	cursor: pointer;
+	list-style: none;
+}
+.bc-fire-page__how summary::-webkit-details-marker,
+.bc-fire-plan summary::-webkit-details-marker { display: none; }
+.bc-fire-page__how summary::before,
+.bc-fire-plan summary::before {
+	content: "";
+	flex: 0 0 auto;
+	width: 0.45rem;
+	height: 0.45rem;
+	border-right: 2px solid currentColor;
+	border-bottom: 2px solid currentColor;
+	transform: rotate(-45deg);
+	transform-origin: center;
+}
+.bc-fire-page__how[open] summary::before,
+.bc-fire-plan[open] summary::before { transform: rotate(45deg); }
+.bc-fire-page__how summary:focus-visible,
+.bc-fire-plan summary:focus-visible {
+	outline: var(--bc-focus);
+	outline-offset: var(--bc-focus-offset);
+	border-radius: var(--bc-radius-sm);
+}
+.bc-fire-page__how-body {
+	display: flex;
+	flex-direction: column;
+	gap: var(--bc-space-2);
+	max-width: 65ch;
+}
+.bc-fire-page__how-body p { margin: 0; }
+.bc-fire-plan__form { margin-top: var(--bc-space-3); }
+.bc-fire-plan__lines {
+	display: flex;
+	flex-direction: column;
+	gap: var(--bc-space-3);
+	margin-bottom: var(--bc-space-3);
+}
+.bc-fire-line {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--bc-space-2);
+	align-items: end;
+	padding: var(--bc-space-3);
+	border: 1px solid var(--bc-border);
+	border-radius: var(--bc-radius-md);
+}
+@media (min-width: 768px) {
+	.bc-fire-line {
+		grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
+	}
+}
+.bc-fire-line__remove {
+	justify-self: end;
+	min-width: 44px;
+	min-height: 44px;
+}
+/* The fieldset is a stretch column: the add action keeps its own width. */
+.bc-fire-plan__add { align-self: flex-start; }
+.bc-fire-plan__presets {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--bc-space-2, 8px);
+	margin-top: var(--bc-space-2, 8px);
+}
+.bc-fire-page__bridge { margin: 0; }
+
+/* Category trend: DOM bars, numbers are the semantic carrier (NN-03).
+   The bar total (actual + specials) and every shown number use the same
+   sum; per-month exact values live in each listitem's accessible name. */
 .bc-trend-bars {
 	display: flex;
-	align-items: flex-end;
-	gap: var(--bc-space-2, 8px);
-	margin: var(--bc-space-3, 12px) 0 0;
+	align-items: stretch;
+	gap: var(--bc-space-1, 4px);
+	margin: var(--bc-space-2, 8px) 0 0;
 	padding: 0;
 	list-style: none;
 	min-height: 96px;
@@ -5314,33 +5913,51 @@ textarea {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	justify-content: flex-end;
 	gap: 2px;
 	min-width: 0;
-	height: 120px;
+	height: 112px;
+}
+.bc-trend-bars__barwrap {
+	display: flex;
+	flex: 1 1 auto;
+	align-items: flex-end;
+	justify-content: center;
+	gap: 1px;
+	width: 100%;
+	min-height: 0;
 }
 .bc-trend-bars__bar {
 	display: block;
-	width: 100%;
-	max-width: 28px;
+	flex: 1 1 0;
+	max-width: 18px;
 	border-radius: 3px 3px 0 0;
 	background: var(--color-primary-element);
 }
-.bc-trend-bars__bar--empty { background: var(--color-border); }
+.bc-trend-bars__bar--empty { background: var(--bc-border-strong); }
 .bc-trend-bars__bar--compare { background: var(--color-warning-text, #c98600); }
-.bc-insight-compare { margin-inline-start: var(--bc-space-2, 8px); max-width: 14em; }
-.bc-trend-bars__val {
-	font-size: 0.72rem;
-	font-variant-numeric: tabular-nums;
-	white-space: nowrap;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	max-width: 100%;
-}
 .bc-trend-bars__label {
-	font-size: 0.72rem;
-	color: var(--color-text-maxcontrast);
+	font-size: var(--bc-fs-xs);
+	line-height: 1;
+	color: var(--bc-muted);
+	text-align: center;
 }
+.bc-trend-summary {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--bc-space-2, 8px) var(--bc-space-3, 12px);
+	margin: var(--bc-space-2, 8px) 0 0;
+}
+.bc-trend-summary__item {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+.bc-trend-summary__label {
+	font-size: var(--bc-fs-xs);
+	color: var(--bc-muted);
+	overflow-wrap: anywhere;
+}
+.bc-trend-summary__value { font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: no-preference) {
 	.bc-trend-bars__bar { transition: height 200ms ease-out; }
 }

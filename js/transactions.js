@@ -48,8 +48,9 @@
 
 	// Whitelist of range preset keys. Anything else falls back to the default preset.
 	const RANGE_PRESETS = new Set(['all', 'thisMonth', 'lastMonth', 'last30', 'ytd', 'last12', 'custom']);
-	// First visit / reset uses the current calendar month (matches dashboard mental model).
-	const DEFAULT_RANGE_PRESET = 'thisMonth';
+	// First visit / reset uses the workspace-typed scope: household year ->
+	// end of current month; project window. It is a custom pair, not a preset.
+	const DEFAULT_RANGE_PRESET = 'custom';
 
 	const state = {
 		filters: emptyFilters(),
@@ -71,7 +72,7 @@
 	let openMenu = null;
 
 	function emptyFilters() {
-		const range = datesForPreset(DEFAULT_RANGE_PRESET);
+		const range = defaultRange();
 		return {
 			from: range.from,
 			to: range.to,
@@ -86,12 +87,12 @@
 	}
 
 	function isDefaultDateRange(fromIso, toIso) {
-		const def = datesForPreset(DEFAULT_RANGE_PRESET);
+		const def = defaultRange();
 		return fromIso === def.from && toIso === def.to;
 	}
 
 	function applyDefaultDateRange(filters) {
-		const range = datesForPreset(DEFAULT_RANGE_PRESET);
+		const range = defaultRange();
 		filters.from = range.from;
 		filters.to = range.to;
 		filters.rangePreset = DEFAULT_RANGE_PRESET;
@@ -102,14 +103,14 @@
 		const f = state.filters;
 		if (f.categoryId || f.groupKey || f.statusId || f.q || f.isSpecial || f.uncategorized) return false;
 		if (f.rangePreset === 'all' && !f.from && !f.to) return true;
-		return f.rangePreset === DEFAULT_RANGE_PRESET && isDefaultDateRange(f.from, f.to);
+		return isDefaultDateRange(f.from, f.to);
 	}
 
 	function shouldShowDateChip() {
 		const f = state.filters;
 		if (!f.from && !f.to) return false;
 		if (f.rangePreset === 'all') return false;
-		return !(f.rangePreset === DEFAULT_RANGE_PRESET && isDefaultDateRange(f.from, f.to));
+		return !isDefaultDateRange(f.from, f.to);
 	}
 
 	function activeDecimals() {
@@ -132,6 +133,41 @@
 
 	function lastDayOfMonth(year, monthOneBased) {
 		return new Date(year, monthOneBased, 0).getDate();
+	}
+
+	/** Today in the workspace timezone (falls back to the browser day). */
+	function workspaceTodayIso() {
+		const now = new Date();
+		const tz = (Ws && Ws.timezone) || '';
+		if (!tz) return isoFromDate(now);
+		try {
+			const parts = new Intl.DateTimeFormat('en-CA', {
+				timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit',
+			}).formatToParts(now);
+			const get = (k) => (parts.find((p) => p.type === k) || {}).value;
+			return get('year') + '-' + get('month') + '-' + get('day');
+		} catch {
+			return isoFromDate(now);
+		}
+	}
+
+	/**
+	 * Type-aware default scope (§6.2): household = current calendar year up to
+	 * the end of the current month in the workspace timezone; project = the
+	 * project window (end date, or today when open-ended).
+	 */
+	function defaultRange() {
+		const w = Ws && Ws.workspace;
+		if (w && w.type === 'project') {
+			return {
+				from: w.projectStartDate || '',
+				to: w.projectEndDate || workspaceTodayIso(),
+			};
+		}
+		const today = workspaceTodayIso();
+		const y = Number(today.slice(0, 4));
+		const m = Number(today.slice(5, 7));
+		return { from: y + '-01-01', to: y + '-' + pad2(m) + '-' + pad2(lastDayOfMonth(y, m)) };
 	}
 
 	// Compute a {from, to} pair for a known range preset using LOCAL calendar fields,
@@ -1243,7 +1279,9 @@
 		const narrowed = !isBaselineFilterState();
 		const defaultMonthEmpty = !narrowed
 			&& state.filters.rangePreset === DEFAULT_RANGE_PRESET
-			&& isDefaultDateRange(state.filters.from, state.filters.to);
+			&& isDefaultDateRange(state.filters.from, state.filters.to)
+			// Month-specific copy/actions only when the default scope is one month.
+			&& state.filters.from.slice(0, 7) === state.filters.to.slice(0, 7);
 		const allTimeEmpty = !narrowed
 			&& state.filters.rangePreset === 'all'
 			&& !state.filters.from

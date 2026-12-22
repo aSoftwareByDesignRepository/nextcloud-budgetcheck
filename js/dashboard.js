@@ -153,6 +153,7 @@
 		}
 		loadAndRender(isHousehold ? dashState.yearMonth : null);
 		wireIncludeSpecialsRefresh();
+		wireFireExplainer();
 	}
 
 	function wireIncludeSpecialsRefresh() {
@@ -392,10 +393,36 @@
 		any = renderTrendSelect(insightsState.categories) || any;
 		insightsState.loaded = true;
 		section.hidden = !any;
+		const grid = section.querySelector('[data-bc-insights-grid]');
+		if (grid) grid.setAttribute('aria-busy', 'false');
 	}
 
 	function insightBody(name) {
 		return document.querySelector('[data-bc-insight-' + name + ']');
+	}
+
+	/** Shared label/value row for the insight cards. */
+	function insightRow(label, value) {
+		return C.createElement('p', { class: 'bc-insight__row' }, [
+			C.createElement('span', { class: 'bc-insight__k', text: label }),
+			C.createElement('strong', { class: 'bc-insight__v', text: value }),
+		]);
+	}
+
+	/**
+	 * Sum a list of money envelopes (same workspace currency) into one
+	 * envelope Intl can format. Null when nothing carried a currency.
+	 */
+	function sumEnvelopes(envs) {
+		let base = null;
+		let minor = 0;
+		(envs || []).forEach((env) => {
+			if (!env || typeof env !== 'object') return;
+			if (!base) base = env;
+			minor += Number(env.minor) || 0;
+		});
+		if (!base) return null;
+		return { minor, currency: base.currency, decimals: base.decimals, decimal: base.decimal };
 	}
 
 	function renderForecast(fc) {
@@ -415,21 +442,39 @@
 			return true;
 		}
 		const fmt = (env) => (env && typeof env === 'object' ? Money.formatEnvelope(env, Ws.htmlLang) : '—');
-		const rows = [
-			[t('budgetcheck', 'So far'), fmt(fc.mtd && fc.mtd.expense)],
-			[t('budgetcheck', 'Projected month end'), fmt(fc.projected && fc.projected.expense)],
-			[t('budgetcheck', 'Budget used (projected)'), fc.budget && fc.budget.projectedConsumptionRatio !== null && fc.budget.projectedConsumptionRatio !== undefined
-				? Math.round(fc.budget.projectedConsumptionRatio * 100) + '%'
-				: t('budgetcheck', 'No budget planned')],
+		const nodes = [
+			C.createElement('p', { class: 'bc-insight__hero-label', text: t('budgetcheck', 'Projected month end') }),
+			C.createElement('p', { class: 'bc-insight__hero', text: fmt(fc.projected && fc.projected.expense) }),
+			insightRow(t('budgetcheck', 'So far'), fmt(fc.mtd && fc.mtd.expense)),
 		];
-		body.replaceChildren(...rows.map(([k, v]) => C.createElement('p', { class: 'bc-insight__row' }, [
-			C.createElement('span', { class: 'bc-insight__k', text: k }),
-			C.createElement('strong', { class: 'bc-insight__v', text: v }),
-		])));
-		body.appendChild(C.createElement('p', {
+		const ratio = fc.budget ? fc.budget.projectedConsumptionRatio : null;
+		if (ratio !== null && ratio !== undefined) {
+			const pct = Math.round(ratio * 100);
+			const capped = Math.min(100, pct);
+			const meter = C.createElement('div', {
+				class: 'bc-meter',
+				attrs: {
+					role: 'progressbar',
+					'aria-label': t('budgetcheck', 'Budget used (projected)'),
+					'aria-valuemin': '0',
+					'aria-valuemax': '100',
+					'aria-valuenow': String(capped),
+					'aria-valuetext': pct + '%',
+				},
+			}, [
+				C.createElement('span', { class: 'bc-meter__fill', attrs: { 'aria-hidden': 'true' } }),
+			]);
+			meter.firstElementChild.style.width = capped + '%';
+			nodes.push(insightRow(t('budgetcheck', 'Budget used (projected)'), pct + '%'));
+			nodes.push(meter);
+		} else {
+			nodes.push(insightRow(t('budgetcheck', 'Budget used (projected)'), t('budgetcheck', 'No budget planned')));
+		}
+		nodes.push(C.createElement('p', {
 			class: 'bc-field__hint',
 			text: t('budgetcheck', 'A projection, not a promise: month-to-date pace plus scheduled recurring bookings.'),
 		}));
+		body.replaceChildren(...nodes);
 		article.hidden = false;
 		return true;
 	}
@@ -447,15 +492,26 @@
 			article.hidden = false;
 			return true;
 		}
-		const list = C.createElement('ol', { class: 'bc-insight__list' });
-		payees.forEach((p) => {
-			list.appendChild(C.createElement('li', { class: 'bc-insight__row' }, [
-				C.createElement('span', { class: 'bc-insight__k', text: p.name }),
-				C.createElement('strong', {
-					class: 'bc-insight__v',
-					text: ((p.total && typeof p.total === 'object') ? Money.formatEnvelope(p.total, Ws.htmlLang) : '—')
-						+ (p.shareRatio !== undefined ? ' · ' + Math.round(p.shareRatio * 100) + '%' : ''),
-				}),
+		const list = C.createElement('ol', { class: 'bc-insight__list', role: 'list' });
+		payees.forEach((p, index) => {
+			// The API's NULL-payee bucket uses the stable sentinel
+			// "(No payee)" (companion contract) — translate at render.
+			const name = p.name === '(No payee)' ? t('budgetcheck', 'No payee') : p.name;
+			const share = (p.shareRatio === null || p.shareRatio === undefined)
+				? null
+				: Math.round(p.shareRatio * 100);
+			const shareFill = C.createElement('span', { class: 'bc-payee__share-fill' });
+			shareFill.style.width = Math.max(2, Math.min(100, share || 0)) + '%';
+			list.appendChild(C.createElement('li', { class: 'bc-payee' }, [
+				C.createElement('div', { class: 'bc-payee__head' }, [
+					C.createElement('span', { class: 'bc-payee__rank', attrs: { 'aria-hidden': 'true' }, text: String(index + 1) }),
+					C.createElement('span', { class: 'bc-payee__name', text: name }),
+					share !== null ? C.createElement('span', { class: 'bc-payee__pct', text: share + '%' }) : null,
+				]),
+				C.createElement('div', { class: 'bc-payee__foot' }, [
+					C.createElement('span', { class: 'bc-payee__share', attrs: { 'aria-hidden': 'true' } }, [shareFill]),
+					C.createElement('strong', { class: 'bc-payee__amount', text: (p.total && typeof p.total === 'object') ? Money.formatEnvelope(p.total, Ws.htmlLang) : '—' }),
+				]),
 			]));
 		});
 		body.replaceChildren(list);
@@ -465,6 +521,9 @@
 
 	// FIRE card (spec: fire-mode-2026-12-10): opt-in gimmick. Disabled mode
 	// hides the article entirely (NN-03); honest states never fake a number.
+	// Owner request 2026-12-20: the card stays a glance (hero, progress,
+	// verdict, two facts) and every derivation moves into one explainer
+	// dialog filled from this same payload.
 	function renderFire(fire) {
 		const body = insightBody('fire');
 		const article = document.querySelector('[data-bc-insight="fire"]');
@@ -474,11 +533,8 @@
 			return false;
 		}
 		article.hidden = false;
+		fillFireExplainer(fire);
 		const fmt = (env) => (env && typeof env === 'object' ? Money.formatEnvelope(env, Ws.htmlLang) : '—');
-		const row = (k, v) => C.createElement('p', { class: 'bc-insight__row' }, [
-			C.createElement('span', { class: 'bc-insight__k', text: k }),
-			C.createElement('strong', { class: 'bc-insight__v', text: v }),
-		]);
 		const hint = (text) => C.createElement('p', { class: 'bc-field__hint', text });
 		const nodes = [];
 
@@ -489,9 +545,12 @@
 		}
 
 		nodes.push(C.createElement('p', { class: 'bc-fire__number', text: fmt(fire.fireNumber) }));
-		nodes.push(hint(fire.fireNumberSource === 'yours'
-			? t('budgetcheck', 'Your own FIRE number — the target you set yourself.')
-			: t('budgetcheck', 'Your FIRE number: annual spending ÷ withdrawal rate. From then on, spending is covered by withdrawals.')));
+		nodes.push(C.createElement('p', {
+			class: 'bc-fire__source',
+			text: fire.fireNumberSource === 'yours'
+				? t('budgetcheck', 'Your own target')
+				: t('budgetcheck', 'From your spending'),
+		}));
 
 		if (fire.progressRatio !== null && fire.progressRatio !== undefined) {
 			const pct = Math.round(fire.progressRatio * 100);
@@ -504,23 +563,43 @@
 					'aria-valuemin': '0',
 					'aria-valuemax': '100',
 					'aria-valuenow': String(capped),
-					'aria-valuetext': capped + '%',
+					// The bar caps at 100, the announced value keeps the
+					// true percentage (108% must not read as "100%").
+					'aria-valuetext': pct + '%',
 				},
 			}, [
 				C.createElement('span', { class: 'bc-fire__fill', attrs: { 'aria-hidden': 'true' } }),
 			]);
 			const fill = track.firstElementChild;
 			if (fill) fill.style.width = capped + '%';
-			nodes.push(row(t('budgetcheck', 'Already invested'), pct + '%'));
 			nodes.push(track);
+			nodes.push(C.createElement('p', { class: 'bc-fire__meta' }, [
+				C.createElement('strong', { text: pct + '%' }),
+				C.createElement('span', { text: fmt(fire.invested) + ' / ' + fmt(fire.fireNumber) }),
+			]));
 		} else {
 			nodes.push(hint(t('budgetcheck', 'Add what you have already invested in the FIRE settings to see your progress.')));
+		}
+
+		// Glance = progress + remaining money + time (addendum 2026-12-21).
+		// Everything derivation-shaped lives on the FIRE area page.
+		const remaining = (fire.fireNumber && fire.invested
+			&& typeof fire.fireNumber.minor === 'number' && typeof fire.invested.minor === 'number')
+			? Object.assign({}, fire.fireNumber, {
+				minor: Math.max(0, fire.fireNumber.minor - fire.invested.minor),
+			})
+			: null;
+		if (remaining) {
+			nodes.push(C.createElement('p', { class: 'bc-insight__row bc-fire__remaining' }, [
+				C.createElement('span', { class: 'bc-insight__k', text: t('budgetcheck', 'Remaining') }),
+				C.createElement('strong', { class: 'bc-insight__v', text: fmt(remaining) }),
+			]));
 		}
 
 		if (fire.status === 'reached') {
 			nodes.push(C.createElement('p', {
 				class: 'bc-fire__years',
-				text: t('budgetcheck', 'You have reached your FIRE number. Congratulations — your goal is within your invested amount.'),
+				text: t('budgetcheck', 'You reached your goal. Your invested money covers it.'),
 			}));
 		} else if (fire.status === 'never') {
 			nodes.push(hint(t('budgetcheck', 'At your current pace you spend what you earn. Save a little each month and this turns into years.')));
@@ -534,96 +613,221 @@
 			}));
 		}
 
-		nodes.push(row(
-			fire.annualSpendingSource === 'override'
-				? t('budgetcheck', 'Annual spending (your setting)')
-				: t('budgetcheck', 'Annual spending (last 12 months)'),
-			fmt(fire.annualSpending),
-		));
-		if (fire.fireNumberSource === 'yours' && fire.calculatedFireNumber && fire.calculatedFireNumber.minor > 0) {
-			nodes.push(row(t('budgetcheck', 'Calculated from spending'), fmt(fire.calculatedFireNumber)));
-		}
-		nodes.push(row(t('budgetcheck', 'You save per month'), fmt(fire.monthlySavings)));
+		const facts = [
+			C.createElement('div', { class: 'bc-fire__fact' }, [
+				C.createElement('span', { class: 'bc-fire__fact-label', text: t('budgetcheck', 'Saving per month') }),
+				C.createElement('strong', { class: 'bc-fire__fact-value', text: fmt(fire.monthlySavings) }),
+			]),
+		];
 		if (fire.savingsRateRatio !== null && fire.savingsRateRatio !== undefined) {
-			nodes.push(row(t('budgetcheck', 'Savings rate'), Math.round(fire.savingsRateRatio * 100) + '%'));
+			facts.push(C.createElement('div', { class: 'bc-fire__fact' }, [
+				C.createElement('span', { class: 'bc-fire__fact-label', text: t('budgetcheck', 'Savings rate') }),
+				C.createElement('strong', { class: 'bc-fire__fact-value', text: Math.round(fire.savingsRateRatio * 100) + '%' }),
+			]));
 		}
-		if (fire.variants && fire.variants.lean) {
-			nodes.push(row(t('budgetcheck', 'Lean FIRE (70% of spending)'), fmt(fire.variants.lean.fireNumber)));
-		}
-		if (fire.variants && fire.variants.fat) {
-			nodes.push(row(t('budgetcheck', 'Fat FIRE (130% of spending)'), fmt(fire.variants.fat.fireNumber)));
-		}
-		if (fire.variants && fire.variants.coast && fire.variants.coast.fireNumber) {
-			const horizon = fire.variants.coast.horizonYears;
-			const coastLabel = horizon !== null && horizon !== undefined
-				? t('budgetcheck', 'Coast FIRE in {years} years').replace('{years}', String(horizon))
-				: t('budgetcheck', 'Coast FIRE');
-			nodes.push(row(coastLabel, fmt(fire.variants.coast.fireNumber)));
-			if (fire.variants.coast.progressRatio !== null && fire.variants.coast.progressRatio !== undefined) {
-				nodes.push(row(t('budgetcheck', 'Coast progress'), Math.round(fire.variants.coast.progressRatio * 100) + '%'));
-			}
-		}
-		// Tracker history (spec fire-tracker-mobile): recorded snapshots only.
-		// Change is split into booked savings transfers vs growth after them —
-		// deposits never pose as returns (NN-FT-04).
-		const history = Array.isArray(fire.history) ? fire.history : [];
-		if (history.length > 0) {
-			const fmtDate = (iso) => {
-				const d = new Date(String(iso) + 'T12:00:00');
-				return Number.isNaN(d.getTime())
-					? String(iso)
-					: new Intl.DateTimeFormat(Ws.htmlLang || 'en', { dateStyle: 'medium' }).format(d);
-			};
-			const signed = (env) => (env && typeof env === 'object' && Number(env.minor) < 0 ? fmt(env) : '+' + fmt(env));
-			nodes.push(hint(t('budgetcheck', 'Recorded progress')));
-			history.slice(-3).reverse().forEach((snap) => {
-				const progress = snap.progressRatio !== null && snap.progressRatio !== undefined
-					? ' · ' + Math.round(snap.progressRatio * 100) + '%'
-					: '';
-				nodes.push(row(fmtDate(snap.recordedAt), fmt(snap.invested) + progress));
-			});
-			const change = fire.changeSinceFirst;
-			if (change && history.length >= 2) {
-				nodes.push(hint(t('budgetcheck', '{amount} since {date}')
-					.replace('{amount}', signed(change.change))
-					.replace('{date}', fmtDate(change.from))));
-				nodes.push(hint(t('budgetcheck', '{amount} after booked savings transfers ({contributions} paid in)')
-					.replace('{amount}', signed(change.growth))
-					.replace('{contributions}', fmt(change.contributions))));
-			}
-		} else if (fire.investedSet) {
-			nodes.push(hint(t('budgetcheck', 'History starts with your next saved invested amount.')));
-		}
-		if (fire.excludedCategoryCount > 0) {
-			const excludedText = fire.excludedCategoryCount === 1
-				? t('budgetcheck', 'Excludes {amount} in one non-living-cost category.')
-				: t('budgetcheck', 'Excludes {amount} in {count} non-living-cost categories.');
-			nodes.push(hint(excludedText
-				.replace('{amount}', fmt(fire.excludedSpending))
-				.replace('{count}', String(fire.excludedCategoryCount))));
-		}
-		nodes.push(hint(t('budgetcheck', 'An estimate for motivation, not financial advice. Assumptions live in the FIRE settings.')));
-		if (Ws.canManage) {
-			// Deep-link straight to the FIRE settings page when the catalog
-			// emitted its URL (household); fall back to the generic settings
-			// landing only where it did not.
-			const fireSettingsUrl = Ws.urls?.settingsSections?.fire || '';
-			nodes.push(C.createElement('a', {
-				class: 'bc-inline-link',
-				href: fireSettingsUrl || '#',
-				attrs: fireSettingsUrl ? {} : { 'data-bc-link': 'settings' },
-				text: t('budgetcheck', 'Adjust FIRE settings'),
-			}));
-		}
+		nodes.push(C.createElement('div', { class: 'bc-fire__facts' }, facts));
+
+		// Everything derivation-shaped lives behind one disclosure: the card
+		// stays a glance, the explainer dialog carries the teaching.
+		// One action owns the next step: the FIRE area is the planning home
+		// (addendum 2026-12-21). The disclosure content lives there, never
+		// duplicated on the card.
+		const fireUrl = (Ws.urls && Ws.urls.fire) || '';
+		const fireSettingsUrl = Ws.urls?.settingsSections?.fire || '';
+		nodes.push(C.createElement('a', {
+			class: 'bc-btn bc-btn--secondary bc-fire__open',
+			href: fireUrl || fireSettingsUrl || '#',
+			attrs: fireUrl || fireSettingsUrl ? {} : { 'data-bc-link': 'settings' },
+			text: t('budgetcheck', 'Open your FIRE plan'),
+		}));
+
 		body.replaceChildren(...nodes);
 		return true;
+	}
+
+	// ------------------------------------------------------------------
+	//  FIRE explainer dialog (owner request 2026-12-20): one popup that
+	//  answers "what does this mean, where do the numbers come from".
+	//  Values are filled from the same fire-summary payload; sentences with
+	//  embedded values keep their translated template and replace named
+	//  placeholders, so every language keeps its own word order.
+	// ------------------------------------------------------------------
+
+	function fireExplainSet(root, name, text) {
+		root.querySelectorAll('[data-bc-fire-explain="' + name + '"]').forEach((node) => {
+			node.textContent = text;
+		});
+	}
+
+	function fireExplainToggle(root, selector, show) {
+		root.querySelectorAll(selector).forEach((node) => {
+			node.hidden = !show;
+		});
+	}
+
+	/** Replace {name} placeholders in a translated sentence, once. */
+	function fireExplainTemplate(node, vars) {
+		let tpl = node.getAttribute('data-bc-template');
+		if (tpl === null) {
+			tpl = node.textContent;
+			node.setAttribute('data-bc-template', tpl);
+		}
+		let out = tpl;
+		Object.keys(vars).forEach((key) => {
+			out = out.split('{' + key + '}').join(String(vars[key]));
+		});
+		node.textContent = out;
+	}
+
+	function fillFireExplainer(fire) {
+		const root = document.getElementById('bc-fire-explainer');
+		if (!root || !fire || !fire.enabled) return;
+		const fmt = (env) => (env && typeof env === 'object' ? Money.formatEnvelope(env, Ws.htmlLang) : '—');
+		const pct = (ratio) => (ratio === null || ratio === undefined ? '–' : Math.round(ratio * 100) + '%');
+		const percent = (bp) => (bp === null || bp === undefined
+			? '–'
+			: (Number(bp) / 100).toLocaleString(Ws.htmlLang || 'en', { maximumFractionDigits: 2 }) + '%');
+		const noData = fire.status === 'no_data';
+
+		fireExplainToggle(root, '[data-bc-fire-explain-block]', !noData);
+		fireExplainToggle(root, '[data-bc-fire-explain-nodata]', noData);
+		if (noData) return;
+
+		const years = (fire.yearsToFi !== null && fire.yearsToFi !== undefined)
+			? Number(fire.yearsToFi).toLocaleString(Ws.htmlLang || 'en', { maximumFractionDigits: 1 })
+			: '–';
+		fireExplainSet(root, 'hero', fmt(fire.fireNumber));
+		fireExplainSet(root, 'rate', percent(fire.withdrawalRateBp));
+		fireExplainSet(root, 'return', percent(fire.expectedReturnBp));
+		const plan = (fire.retirementPlan && typeof fire.retirementPlan === 'object') ? fire.retirementPlan : null;
+		const planLines = plan && Array.isArray(plan.lines) ? plan.lines : [];
+		const hasPlan = !!plan && (
+			planLines.length > 0
+			|| plan.secureIncomeMonthly !== null
+			|| (plan.inflationBp !== null && plan.inflationBp !== undefined && Number(plan.inflationBp) !== 200)
+		);
+		// The formula must use the spending the target was built from:
+		// retirement spending when a plan exists, the base otherwise.
+		fireExplainSet(root, 'spending', plan ? fmt(plan.retirementSpending) : fmt(fire.annualSpending));
+		fireExplainToggle(root, '[data-bc-fire-explain-plan]', hasPlan);
+		if (plan) {
+			fireExplainSet(root, 'plan-base', fmt(plan.baseAnnualSpending));
+			const lineHost = root.querySelector('[data-bc-fire-explain-lines]');
+			if (lineHost) {
+				lineHost.replaceChildren(...planLines.map((line) => C.createElement('p', { class: 'bc-insight__row' }, [
+					C.createElement('span', { class: 'bc-insight__k', text: String(line.label || '') }),
+					C.createElement('strong', { class: 'bc-insight__v', text: fmt(line.amount) }),
+				])));
+			}
+			fireExplainSet(root, 'retirement-spending', fmt(plan.retirementSpending));
+			fireExplainSet(root, 'secure-income', plan.secureIncomeMonthly ? fmt(plan.secureIncomeMonthly) : '–');
+			fireExplainSet(root, 'secure-starts', plan.secureIncomeStartsYears !== null && plan.secureIncomeStartsYears !== undefined ? String(plan.secureIncomeStartsYears) : '–');
+			fireExplainSet(root, 'secure-discounted', plan.secureIncomeDiscounted ? fmt(plan.secureIncomeDiscounted) : '–');
+			fireExplainSet(root, 'without-secure', fmt(plan.fireNumberWithoutSecureIncome));
+			fireExplainSet(root, 'with-secure', fmt(fire.calculatedFireNumber));
+			fireExplainSet(root, 'inflation', percent(plan.inflationBp));
+			fireExplainSet(root, 'real-return', percent(plan.realReturnBp));
+			fireExplainToggle(root, '[data-bc-fire-explain-real-negative]', Number(plan.realReturnBp) <= 0);
+			fireExplainToggle(root, '[data-bc-fire-explain-plan-row="secure"]', !!plan.secureIncomeMonthly);
+			const bridge = root.querySelector('[data-bc-fire-explain-bridge]');
+			if (bridge) {
+				const showBridge = !!plan.secureIncomeMonthly && Number(plan.bridgeYears) > 0;
+				bridge.hidden = !showBridge;
+				if (showBridge) {
+					fireExplainTemplate(bridge, { years: String(plan.bridgeYears), bridge: fmt(plan.bridgeCapital) });
+				}
+			}
+		}
+		fireExplainSet(root, 'invested', fmt(fire.invested));
+		fireExplainSet(root, 'progress', pct(fire.progressRatio));
+		fireExplainSet(root, 'savings', fmt(fire.monthlySavings));
+		fireExplainSet(root, 'savings-rate', pct(fire.savingsRateRatio));
+		fireExplainSet(root, 'calculated', fmt(fire.calculatedFireNumber));
+		fireExplainSet(root, 'lean', fmt(fire.variants && fire.variants.lean && fire.variants.lean.fireNumber));
+		fireExplainSet(root, 'fat', fmt(fire.variants && fire.variants.fat && fire.variants.fat.fireNumber));
+		fireExplainSet(root, 'coast', fmt(fire.variants && fire.variants.coast && fire.variants.coast.fireNumber));
+		const win = fire.window || {};
+		fireExplainSet(root, 'window-from', win.from ? Dates.formatDisplayDate(win.from, Ws.htmlLang) : '–');
+		fireExplainSet(root, 'window-to', win.to ? Dates.formatDisplayDate(win.to, Ws.htmlLang) : '–');
+
+		fireExplainToggle(root, '[data-bc-fire-explain-formula="calculated"]', fire.fireNumberSource !== 'yours');
+		fireExplainToggle(root, '[data-bc-fire-explain-formula="yours"]', fire.fireNumberSource === 'yours');
+		fireExplainToggle(root, '[data-bc-fire-explain-row="invested"]', !!fire.investedSet);
+		fireExplainToggle(root, '[data-bc-fire-explain-row="progress"]', fire.progressRatio !== null && fire.progressRatio !== undefined);
+		fireExplainToggle(root, '[data-bc-fire-explain-row="savings-rate"]', fire.savingsRateRatio !== null && fire.savingsRateRatio !== undefined);
+		fireExplainToggle(root, '[data-bc-fire-explain-row="coast"]', !!(fire.variants && fire.variants.coast && fire.variants.coast.fireNumber));
+		fireExplainToggle(root, '[data-bc-fire-explain-row="lean"]', !!(fire.variants && fire.variants.lean && fire.variants.lean.fireNumber));
+		fireExplainToggle(root, '[data-bc-fire-explain-row="fat"]', !!(fire.variants && fire.variants.fat && fire.variants.fat.fireNumber));
+		fireExplainToggle(root, '[data-bc-fire-explain-spending="window"]', fire.annualSpendingSource !== 'override');
+		fireExplainToggle(root, '[data-bc-fire-explain-spending="override"]', fire.annualSpendingSource === 'override');
+		fireExplainToggle(root, '[data-bc-fire-explain-period]', fire.annualSpendingSource !== 'override');
+		fireExplainToggle(root, '[data-bc-fire-explain-years="projected"]', fire.status === 'projected');
+		fireExplainToggle(root, '[data-bc-fire-explain-years="reached"]', fire.status === 'reached');
+		fireExplainToggle(root, '[data-bc-fire-explain-years="never"]', fire.status === 'never');
+
+		const projected = root.querySelector('[data-bc-fire-explain-years="projected"]');
+		if (projected) {
+			fireExplainTemplate(projected, { years, savings: fmt(fire.monthlySavings), return: percent(fire.expectedReturnBp) });
+		}
+		const assumptions = root.querySelector('[data-bc-fire-explain-assumptions]');
+		if (assumptions) {
+			fireExplainTemplate(assumptions, { rate: percent(fire.withdrawalRateBp), return: percent(fire.expectedReturnBp) });
+		}
+		const excludedCount = Number(fire.excludedCategoryCount) || 0;
+		const one = root.querySelector('[data-bc-fire-explain-excluded="one"]');
+		const many = root.querySelector('[data-bc-fire-explain-excluded="many"]');
+		if (one) {
+			one.hidden = excludedCount !== 1;
+			if (excludedCount === 1) fireExplainTemplate(one, { amount: fmt(fire.excludedSpending) });
+		}
+		if (many) {
+			many.hidden = excludedCount < 2;
+			if (excludedCount >= 2) fireExplainTemplate(many, { amount: fmt(fire.excludedSpending), count: String(excludedCount) });
+		}
+
+		const settingsLink = root.querySelector('[data-bc-fire-explain-settings]');
+		if (settingsLink) {
+			const url = (Ws.urls && Ws.urls.settingsSections && Ws.urls.settingsSections.fire) || '';
+			settingsLink.setAttribute('href', url || '#');
+			if (!url) settingsLink.setAttribute('data-bc-link', 'settings');
+		}
+	}
+
+	function wireFireExplainer() {
+		const dialog = document.getElementById('bc-fire-explainer');
+		const trigger = document.querySelector('[data-bc-fire-info]');
+		if (!dialog || !trigger || dialog.dataset.bcWired === '1') return;
+		dialog.dataset.bcWired = '1';
+		trigger.addEventListener('click', () => {
+			if (typeof dialog.showModal === 'function') dialog.showModal();
+			else dialog.setAttribute('open', '');
+		});
+		dialog.querySelectorAll('[data-bc-fire-explain-close]').forEach((btn) => {
+			btn.addEventListener('click', () => dialog.close());
+		});
+		// Backdrop click closes (forgiving).
+		dialog.addEventListener('click', (event) => {
+			if (event.target === dialog) dialog.close();
+		});
+		// NC notification handlers can preventDefault the global Escape
+		// keydown, which would leave a showModal() dialog unclosable from the
+		// keyboard. Close it ourselves (family pattern: transfer.js /
+		// agent-access.js armEscape).
+		dialog.addEventListener('keydown', (event) => {
+			if (event.key === 'Escape') {
+				event.preventDefault();
+				event.stopPropagation();
+				dialog.close();
+			}
+		});
 	}
 
 	function renderTrendSelect(categories) {
 		const body = insightBody('trend');
 		const article = document.querySelector('[data-bc-insight="trend"]');
 		const select = body && body.querySelector('[data-bc-insight-cat-select]');
-		if (!body || !article || !select) return false;
+		const cmp = body && body.querySelector('[data-bc-insight-compare-select]');
+		if (!body || !article || !select || !cmp) return false;
 		const expenses = (categories || []).filter((c) => c.isActive && c.type === 'expense');
 		if (expenses.length === 0) {
 			article.hidden = true;
@@ -631,21 +835,15 @@
 		}
 		if (select.options.length === 0) {
 			expenses.forEach((c) => select.appendChild(C.createElement('option', { value: String(c.id), text: c.name })));
-			// NH-04: optional A-vs-B overlay — a second "compare with" select
-			// keeps the chart readable (one extra colour, not N).
-			const cmp = C.createElement('select', {
-				class: 'bc-input bc-insight-compare',
-				attrs: { 'data-bc-insight-compare-select': '', 'aria-label': t('budgetcheck', 'Compare with') },
-			});
+			// NH-04: optional A-vs-B overlay. The empty option is the
+			// no-comparison state; one extra colour keeps the chart readable.
 			cmp.appendChild(C.createElement('option', { value: '', text: t('budgetcheck', 'No comparison') }));
 			expenses.forEach((c) => cmp.appendChild(C.createElement('option', { value: String(c.id), text: c.name })));
-			select.insertAdjacentElement('afterend', cmp);
 			const reload = () => loadTrend(Number(select.value), Number(cmp.value) || null);
 			select.addEventListener('change', reload);
 			cmp.addEventListener('change', reload);
 		}
-		const cmpSel = body.querySelector('[data-bc-insight-compare-select]');
-		loadTrend(Number(select.value) || expenses[0].id, Number(cmpSel && cmpSel.value) || null);
+		loadTrend(Number(select.value) || expenses[0].id, Number(cmp.value) || null);
 		article.hidden = false;
 		return true;
 	}
@@ -681,23 +879,43 @@
 	}
 
 	/**
-	 * CSS/DOM bars only (NN-03 of the analytics spec — no chart library). The
-	 * numbers are the semantic content; bars are aria-hidden decoration.
+	 * CSS/DOM bars only (NN-03 of the analytics spec — no chart library).
+	 * Bars are decoration; each month's exact amount is its listitem's
+	 * accessible name, and the totals below the chart are the visible text
+	 * carrier. The bar height and every shown number use the SAME total
+	 * (actual + specials) so the picture can never contradict the figures.
 	 */
 	function renderTrendChart(host, series, compareSeries) {
 		host.replaceChildren();
-		if (!series.length && !(compareSeries && compareSeries.length)) {
+		const hasCompare = !!(compareSeries && compareSeries.length);
+		if (!series.length && !hasCompare) {
 			host.appendChild(C.createElement('p', { class: 'bc-field__hint', text: t('budgetcheck', 'No bookings in this category yet.') }));
 			return;
 		}
 		const sumOf = (s) => ((s && s.actual && s.actual.minor) || 0) + ((s && s.specials && s.specials.minor) || 0);
-		const max = Math.max(
-			1,
-			...series.map(sumOf),
-			...(compareSeries || []).map(sumOf),
-		);
+		const max = Math.max(1, ...series.map(sumOf), ...(compareSeries || []).map(sumOf));
 		const byMonth = {};
 		(compareSeries || []).forEach((s) => { byMonth[s.yearMonth] = s; });
+		const lang = Ws.htmlLang || 'en';
+		const monthLong = new Intl.DateTimeFormat(lang, { month: 'long' });
+		const monthNarrow = new Intl.DateTimeFormat(lang, { month: 'narrow' });
+		const dateOf = (ym) => {
+			const d = new Date(String(ym) + '-01T12:00:00');
+			return Number.isNaN(d.getTime()) ? null : d;
+		};
+		// Same total the bar is drawn from, shaped as an envelope so Intl
+		// formats it with the workspace currency/decimals.
+		const totalEnvelope = (s) => {
+			const base = (s && s.actual && typeof s.actual === 'object') ? s.actual
+				: ((s && s.specials && typeof s.specials === 'object') ? s.specials : null);
+			if (!base) return null;
+			return { minor: sumOf(s), currency: base.currency, decimals: base.decimals, decimal: base.decimal };
+		};
+		const fmtTotal = (s) => {
+			const env = totalEnvelope(s);
+			return env ? Money.formatEnvelope(env, lang) : '0';
+		};
+
 		// div + role="list"/"listitem": same AT semantics as ul/li but stays
 		// marker-free by design — a bare <ul> trips the rendered-surface
 		// contract's list-marker rule.
@@ -705,39 +923,70 @@
 		series.forEach((s) => {
 			const total = sumOf(s);
 			const pct = Math.round((total / max) * 100);
-			const li = C.createElement('div', { class: 'bc-trend-bars__item', attrs: { role: 'listitem' } });
+			const other = hasCompare ? byMonth[s.yearMonth] : null;
+			const otherTotal = other ? sumOf(other) : 0;
+			const d = dateOf(s.yearMonth);
+			const monthName = d ? monthLong.format(d) : String(s.yearMonth);
+			let itemLabel = monthName + ' ' + String(s.yearMonth).slice(0, 4) + ': ' + fmtTotal(s);
+			if (hasCompare) {
+				itemLabel += ' / ' + (other ? fmtTotal(other) : '0');
+			}
+			const item = C.createElement('div', {
+				class: 'bc-trend-bars__item',
+				attrs: { role: 'listitem', 'aria-label': itemLabel },
+			});
+			const wrap = C.createElement('span', { class: 'bc-trend-bars__barwrap', attrs: { 'aria-hidden': 'true' } });
 			const bar = C.createElement('span', {
 				class: 'bc-trend-bars__bar' + (total === 0 ? ' bc-trend-bars__bar--empty' : ''),
-				attrs: { 'aria-hidden': 'true' },
 			});
 			bar.style.height = Math.max(total === 0 ? 2 : 6, pct) + '%';
-			li.appendChild(bar);
-			const other = compareSeries ? byMonth[s.yearMonth] : null;
-			if (compareSeries) {
-				const otherTotal = other ? sumOf(other) : 0;
+			wrap.appendChild(bar);
+			if (hasCompare) {
 				const barB = C.createElement('span', {
 					class: 'bc-trend-bars__bar bc-trend-bars__bar--compare' + (otherTotal === 0 ? ' bc-trend-bars__bar--empty' : ''),
-					attrs: { 'aria-hidden': 'true' },
 				});
 				barB.style.height = Math.max(otherTotal === 0 ? 2 : 6, Math.round((otherTotal / max) * 100)) + '%';
-				li.appendChild(barB);
+				wrap.appendChild(barB);
 			}
-			const val = C.createElement('span', {
-				class: 'bc-trend-bars__val',
-				text: compareSeries
-					? (((s.actual && typeof s.actual === 'object') ? Money.formatEnvelope(s.actual, Ws.htmlLang) : '—')
-						+ ' / ' + ((other && other.actual && typeof other.actual === 'object') ? Money.formatEnvelope(other.actual, Ws.htmlLang) : '—'))
-					: ((s.actual && typeof s.actual === 'object') ? Money.formatEnvelope(s.actual, Ws.htmlLang) : '—'),
-			});
-			const label = C.createElement('span', {
+			item.appendChild(wrap);
+			item.appendChild(C.createElement('span', {
 				class: 'bc-trend-bars__label',
-				text: String(s.yearMonth).slice(5),
-			});
-			li.appendChild(val);
-			li.appendChild(label);
-			ul.appendChild(li);
+				attrs: { 'aria-hidden': 'true' },
+				text: d ? monthNarrow.format(d) : String(s.yearMonth).slice(5),
+			}));
+			ul.appendChild(item);
 		});
 		host.appendChild(ul);
+
+		// Summary: the visible numbers that the bars only sketch.
+		const catSelect = document.querySelector('[data-bc-insight-cat-select]');
+		const cmpSelect = document.querySelector('[data-bc-insight-compare-select]');
+		const selectedName = (sel) => (
+			sel && sel.selectedOptions && sel.selectedOptions[0] ? sel.selectedOptions[0].textContent : ''
+		);
+		const totalA = sumEnvelopes(series.flatMap((s) => [s.actual, s.specials]));
+		const summaryItems = [];
+		if (totalA) {
+			summaryItems.push(['bc-trend-summary__item', selectedName(catSelect), Money.formatEnvelope(totalA, lang)]);
+		}
+		if (hasCompare) {
+			const totalB = sumEnvelopes((compareSeries || []).flatMap((s) => [s.actual, s.specials]));
+			if (totalB) {
+				summaryItems.push(['bc-trend-summary__item', selectedName(cmpSelect), Money.formatEnvelope(totalB, lang)]);
+			}
+		}
+		if (totalA && series.length > 0) {
+			const avg = Object.assign({}, totalA, { minor: Math.round(totalA.minor / series.length) });
+			summaryItems.push(['bc-trend-summary__item bc-trend-summary__item--avg', t('budgetcheck', 'Average per month'), Money.formatEnvelope(avg, lang)]);
+		}
+		if (summaryItems.length > 0) {
+			host.appendChild(C.createElement('p', { class: 'bc-trend-summary' }, summaryItems.map(([cls, label, value]) => (
+				C.createElement('span', { class: cls }, [
+					C.createElement('span', { class: 'bc-trend-summary__label', text: label }),
+					C.createElement('strong', { class: 'bc-trend-summary__value', text: value }),
+				])
+			))));
+		}
 	}
 
 	/*

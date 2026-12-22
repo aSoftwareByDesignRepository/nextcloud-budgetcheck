@@ -18,7 +18,10 @@
             "normaliseFireSettings",
             "fire_mode_enabled",
             "fire_withdrawal_rate_bp",
-            "fire_excluded_category_ids"
+            "fire_excluded_category_ids",
+            "fire_retirement_lines",
+            "fire_secure_monthly_minor",
+            "fire_inflation_bp"
           ]
         },
         {
@@ -69,7 +72,32 @@
             "/apps/budgetcheck/api/fire-summary",
             "renderFire",
             "fireNumberSource",
-            "yearsToFi"
+            "yearsToFi",
+            "retirementPlan",
+            "bridgeYears",
+            "secureIncomeDiscounted"
+          ]
+        },
+        {
+          "file": "templates/fire.php",
+          "needles": [
+            "data-bc-fire-plan",
+            "data-bc-fire-plan-form",
+            "name=\"fireSecureIncomeMonthly\"",
+            "name=\"fireSecureIncomeStartsYears\"",
+            "name=\"fireInflationPercent\"",
+            "data-bc-fire-preset",
+            "data-bc-line-error"
+          ]
+        },
+        {
+          "file": "js/fire.js",
+          "needles": [
+            "payload.fireRetirementLines",
+            "payload.fireSecureIncomeMonthlyMinor",
+            "payload.fireSecureIncomeStartsYears",
+            "payload.fireInflationBp",
+            "data-bc-fire-preset"
           ]
         }
       ],
@@ -86,12 +114,20 @@
           "file": "src/ui/FireCard.tsx",
           "needles": [
             "fire.card",
+            "fire.years"
+          ]
+        },
+        {
+          "file": "src/screens/FireScreen.tsx",
+          "needles": [
             "fire.invested",
             "fire.saveAmount",
             "fireNumberSource",
-            "fire.years",
             "fire.calculated",
-            "fire.ownNumberHint"
+            "fire.ownNumberHint",
+            "fire.retirementSpending",
+            "fire.bridgeSentence",
+            "fire.secureIncomeCountsAs"
           ]
         },
         {

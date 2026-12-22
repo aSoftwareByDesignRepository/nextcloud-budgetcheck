@@ -60,6 +60,16 @@ class WorkspaceService
 	public const FIRE_COAST_MIN_YEARS = 1;
 	public const FIRE_COAST_MAX_YEARS = 60;
 	public const FIRE_EXCLUDED_MAX = 50;
+	/** Inflation assumption (bp) used only for the years-to-go projection. */
+	public const FIRE_INFLATION_DEFAULT_BP = 200;
+	public const FIRE_INFLATION_MIN_BP = 0;
+	public const FIRE_INFLATION_MAX_BP = 1000;
+	/** Retirement-plan bounds (spec fire-planning-model-2026-12-21). */
+	public const FIRE_PLAN_MAX_LINES = 20;
+	public const FIRE_PLAN_LABEL_MAX = 80;
+	public const FIRE_PLAN_LINE_ABS_MAX_MINOR = 10_000_000_000_000;
+	public const FIRE_SECURE_INCOME_MAX_MINOR = 10_000_000_000_000;
+	public const FIRE_PENSION_START_MAX_YEARS = 60;
 
 	/** @var list<string> */
 	private const FIRE_FIELDS = [
@@ -71,6 +81,10 @@ class WorkspaceService
 		'fireNumberOverrideMinor',
 		'fireCoastHorizonYears',
 		'fireExcludedCategoryIds',
+		'fireRetirementLines',
+		'fireSecureIncomeMonthlyMinor',
+		'fireSecureIncomeStartsYears',
+		'fireInflationBp',
 	];
 
 	public function __construct(
@@ -222,7 +236,7 @@ class WorkspaceService
 					'fire_withdrawal_rate_bp' => $qb->createNamedParameter(self::FIRE_DEFAULT_WITHDRAWAL_BP, \PDO::PARAM_INT),
 					'fire_expected_return_bp' => $qb->createNamedParameter(self::FIRE_DEFAULT_RETURN_BP, \PDO::PARAM_INT),
 					'fire_invested_minor' => $qb->createNamedParameter(null, \PDO::PARAM_NULL),
-					'fire_annual_spending_override_minor' => $qb->createNamedParameter(null, \PDO::PARAM_NULL),
+					'fire_annual_override_minor' => $qb->createNamedParameter(null, \PDO::PARAM_NULL),
 					'fire_number_override_minor' => $qb->createNamedParameter(null, \PDO::PARAM_NULL),
 					'fire_coast_horizon_years' => $qb->createNamedParameter(null, \PDO::PARAM_NULL),
 					'fire_excluded_category_ids' => $qb->createNamedParameter(null, \PDO::PARAM_NULL),
@@ -541,6 +555,13 @@ class WorkspaceService
 		$this->db->beginTransaction();
 		try {
 			WorkspaceRowLock::acquire($this->db, $workspaceId);
+			if (array_key_exists('default_savings_target_mode', $updates)
+				|| array_key_exists(BudgetCheckTableCatalog::COL_DEF_SAV_TGT_PCT_BP, $updates)
+				|| array_key_exists('default_savings_target_minor', $updates)) {
+				if ($this->workspaceHasClosedMonths($workspaceId)) {
+					throw new \InvalidArgumentException('Month is closed. Reopen closed months before changing savings defaults.');
+				}
+			}
 			// Re-check privacy transition under lock when toggling confidentiality.
 			if (isset($updates['privacy_mode'])) {
 				$fresh = $this->loadById($workspaceId);
@@ -651,7 +672,8 @@ class WorkspaceService
 		if (!in_array($basis, self::TAX_BUDGET_BASES, true)) {
 			throw new \InvalidArgumentException('taxBudgetBasis must be one of: ' . implode(', ', self::TAX_BUDGET_BASES) . '.');
 		}
-		$rate = $payload['defaultVatRateBp'] ?? null;
+		$rateProvided = array_key_exists('defaultVatRateBp', $payload);
+		$rate = $rateProvided ? $payload['defaultVatRateBp'] : $workspace['defaultVatRateBp'];
 		if ($rate !== null && $rate !== '') {
 			if (!is_int($rate) && !ctype_digit((string)$rate)) {
 				throw new \InvalidArgumentException('defaultVatRateBp must be an integer (basis points).');
@@ -664,31 +686,48 @@ class WorkspaceService
 			$rate = null;
 		}
 
-		// When disabling tax mode, we must scrub stored tax fields from existing
-		// transactions so future calculations cannot accidentally pick them up.
-		if (!$enabled && $workspace['taxModeEnabled']) {
-			$tx = $this->db->getQueryBuilder();
-			$tx->update('bc_transactions')
-				->set('entry_amount_basis', $tx->createNamedParameter('simple'))
-				->set('net_amount_minor', $tx->createNamedParameter(null, \PDO::PARAM_NULL))
-				->set('vat_rate_bp', $tx->createNamedParameter(null, \PDO::PARAM_NULL))
-				->set('vat_amount_minor', $tx->createNamedParameter(null, \PDO::PARAM_NULL))
-				->set('gross_amount_minor', $tx->createNamedParameter(null, \PDO::PARAM_NULL))
-				->set('tax_calculation_locked', $tx->createNamedParameter(false, \PDO::PARAM_BOOL))
-				->set('updated_by', $tx->createNamedParameter($userId))
-				->set('updated_at', $tx->createNamedParameter($this->utcNow()))
-				->where($tx->expr()->eq('workspace_id', $tx->createNamedParameter($workspaceId, \PDO::PARAM_INT)));
-			$tx->executeStatement();
-		}
+		$this->db->beginTransaction();
+		try {
+			WorkspaceRowLock::acquire($this->db, $workspaceId);
+			// Tax mode is a snapshot-hash input: closed months must be reopened first.
+			if ($this->workspaceHasClosedMonths($workspaceId)) {
+				throw new \InvalidArgumentException('Month is closed. Reopen closed months before changing tax mode.');
+			}
 
-		$qb = $this->db->getQueryBuilder();
-		$qb->update('bc_workspaces')
-			->set('tax_mode_enabled', $qb->createNamedParameter($enabled, \PDO::PARAM_BOOL))
-			->set('tax_budget_basis', $qb->createNamedParameter($basis))
-			->set('default_vat_rate_bp', $qb->createNamedParameter($rate, $rate === null ? \PDO::PARAM_NULL : \PDO::PARAM_INT))
-			->set('updated_at', $qb->createNamedParameter($this->utcNow()))
-			->where($qb->expr()->eq('id', $qb->createNamedParameter($workspaceId, \PDO::PARAM_INT)));
-		$qb->executeStatement();
+			// When disabling tax mode, we must scrub stored tax fields from existing
+			// transactions so future calculations cannot accidentally pick them up.
+			// The scrub bumps `version` so a stale client cannot CAS past it.
+			if (!$enabled && $workspace['taxModeEnabled']) {
+				$tx = $this->db->getQueryBuilder();
+				$tx->update('bc_transactions')
+					->set('entry_amount_basis', $tx->createNamedParameter('simple'))
+					->set('net_amount_minor', $tx->createNamedParameter(null, \PDO::PARAM_NULL))
+					->set('vat_rate_bp', $tx->createNamedParameter(null, \PDO::PARAM_NULL))
+					->set('vat_amount_minor', $tx->createNamedParameter(null, \PDO::PARAM_NULL))
+					->set('gross_amount_minor', $tx->createNamedParameter(null, \PDO::PARAM_NULL))
+					->set('tax_calculation_locked', $tx->createNamedParameter(false, \PDO::PARAM_BOOL))
+					->set('updated_by', $tx->createNamedParameter($userId))
+					->set('updated_at', $tx->createNamedParameter($this->utcNow()))
+					->set('version', $tx->createFunction('version + 1'))
+					->where($tx->expr()->eq('workspace_id', $tx->createNamedParameter($workspaceId, \PDO::PARAM_INT)));
+				$tx->executeStatement();
+			}
+
+			$qb = $this->db->getQueryBuilder();
+			$qb->update('bc_workspaces')
+				->set('tax_mode_enabled', $qb->createNamedParameter($enabled, \PDO::PARAM_BOOL))
+				->set('tax_budget_basis', $qb->createNamedParameter($basis))
+				->set('default_vat_rate_bp', $qb->createNamedParameter($rate, $rate === null ? \PDO::PARAM_NULL : \PDO::PARAM_INT))
+				->set('updated_at', $qb->createNamedParameter($this->utcNow()))
+				->where($qb->expr()->eq('id', $qb->createNamedParameter($workspaceId, \PDO::PARAM_INT)));
+			$qb->executeStatement();
+			$this->db->commit();
+		} catch (\Throwable $e) {
+			if ($this->db->inTransaction()) {
+				$this->db->rollBack();
+			}
+			throw $e;
+		}
 
 		$this->audit->record($userId, 'workspace_tax_mode_updated', 'workspace', (string)$workspaceId, [
 			'enabled' => $enabled,
@@ -1188,8 +1227,8 @@ class WorkspaceService
 			'fireInvestedMinor' => isset($row['fire_invested_minor']) && $row['fire_invested_minor'] !== null
 				? (int)$row['fire_invested_minor']
 				: null,
-			'fireAnnualSpendingOverrideMinor' => isset($row['fire_annual_spending_override_minor']) && $row['fire_annual_spending_override_minor'] !== null
-				? (int)$row['fire_annual_spending_override_minor']
+			'fireAnnualSpendingOverrideMinor' => isset($row['fire_annual_override_minor']) && $row['fire_annual_override_minor'] !== null
+				? (int)$row['fire_annual_override_minor']
 				: null,
 			'fireNumberOverrideMinor' => isset($row['fire_number_override_minor']) && $row['fire_number_override_minor'] !== null
 				? (int)$row['fire_number_override_minor']
@@ -1198,6 +1237,16 @@ class WorkspaceService
 				? (int)$row['fire_coast_horizon_years']
 				: null,
 			'fireExcludedCategoryIds' => self::decodeFireExcludedCategoryIds($row['fire_excluded_category_ids'] ?? null),
+			'fireRetirementLines' => self::decodeFireRetirementLines($row['fire_retirement_lines'] ?? null),
+			'fireSecureIncomeMonthlyMinor' => isset($row['fire_secure_monthly_minor']) && $row['fire_secure_monthly_minor'] !== null
+				? (int)$row['fire_secure_monthly_minor']
+				: null,
+			'fireSecureIncomeStartsYears' => isset($row['fire_secure_starts_years']) && $row['fire_secure_starts_years'] !== null
+				? (int)$row['fire_secure_starts_years']
+				: null,
+			'fireInflationBp' => isset($row['fire_inflation_bp']) && $row['fire_inflation_bp'] !== null
+				? (int)$row['fire_inflation_bp']
+				: self::FIRE_INFLATION_DEFAULT_BP,
 		];
 	}
 
@@ -1464,38 +1513,30 @@ class WorkspaceService
 	}
 
 	/**
-	 * FI basis (minor) at snapshot time, from the post-save settings: spending
-	 * override if set, else trailing-12 expense via FireService semantics.
-	 * 0 when there is no basis yet (history row stays honest, progress null).
+	 * FI basis (minor) at snapshot time, from the post-save settings.
+	 *
+	 * Uses the SAME model as the live hero ({@see FireService::targetMinorForWorkspace()}):
+	 * retirement-plan lines, secure income and inflation included. The old
+	 * spending/withdrawal-only basis drifted from the card as soon as a
+	 * planning-model setting was saved. 0 when there is no basis yet (history
+	 * row stays honest, progress null).
 	 *
 	 * @param array<string,mixed> $workspace hydrated workspace (pre-save)
 	 * @param array<string,mixed> $updates   pending column updates
 	 */
 	private function fireNumberMinorAtSnapshot(int $workspaceId, array $workspace, array $updates): int
 	{
-		// Own FIRE number (post-save) wins outright — no trailing scan needed.
-		$ownNumber = array_key_exists('fire_number_override_minor', $updates)
-			? $updates['fire_number_override_minor']
-			: ($workspace['fireNumberOverrideMinor'] ?? null);
-		if ($ownNumber !== null && (int)$ownNumber > 0) {
-			return (int)$ownNumber;
+		$after = self::fireWorkspaceAfterUpdates($workspace, $updates);
+
+		// Own FIRE number (post-save) wins outright in the hero too.
+		if (isset($after['fireNumberOverrideMinor']) && $after['fireNumberOverrideMinor'] !== null
+			&& (int)$after['fireNumberOverrideMinor'] > 0) {
+			return (int)$after['fireNumberOverrideMinor'];
 		}
-		$withdrawalBp = (int)($updates['fire_withdrawal_rate_bp']
-			?? $workspace['fireWithdrawalRateBp']
-			?? self::FIRE_DEFAULT_WITHDRAWAL_BP);
-		$override = array_key_exists('fire_annual_spending_override_minor', $updates)
-			? $updates['fire_annual_spending_override_minor']
-			: ($workspace['fireAnnualSpendingOverrideMinor'] ?? null);
-		if ($override !== null) {
-			$annual = (int)$override;
-		} else {
-			$after = $workspace;
-			if (array_key_exists('tax_mode_enabled', $updates)) {
-				$after['taxModeEnabled'] = (bool)$updates['tax_mode_enabled'];
-			}
-			if (array_key_exists('tax_budget_basis', $updates)) {
-				$after['taxBudgetBasis'] = $updates['tax_budget_basis'];
-			}
+
+		$income = 0;
+		$expense = 0;
+		if (($after['fireAnnualSpendingOverrideMinor'] ?? null) === null) {
 			$now = $this->timeFactory->getDateTime();
 			$today = $now->format('Y-m-d');
 			$start = (new \DateTimeImmutable($now->format('Y-m-01')))
@@ -1510,18 +1551,56 @@ class WorkspaceService
 			$result = $qb->executeQuery();
 			$rows = $result->fetchAll();
 			$result->closeCursor();
-			$excludedIds = array_key_exists('fire_excluded_category_ids', $updates)
-				? self::decodeFireExcludedCategoryIds($updates['fire_excluded_category_ids'])
-				: (is_array($workspace['fireExcludedCategoryIds'] ?? null)
-					? array_values(array_map('intval', $workspace['fireExcludedCategoryIds']))
-					: []);
+			$excludedIds = is_array($after['fireExcludedCategoryIds'] ?? null)
+				? array_values(array_map('intval', $after['fireExcludedCategoryIds']))
+				: [];
 			$totals = FireService::aggregateTrailing($rows, $after, $excludedIds, $today);
-			$annual = $totals['expenseMinor'];
+			$income = $totals['incomeMinor'];
+			$expense = $totals['expenseMinor'];
 		}
-		if ($annual <= 0 || $withdrawalBp <= 0) {
-			return 0;
+
+		return FireService::targetMinorForWorkspace($after, $income, $expense);
+	}
+
+	/**
+	 * Post-save hydrated workspace for the snapshot basis: pending DB column
+	 * updates win over the pre-save hydrated row. One mapping for every FIRE
+	 * setting means a newly added column cannot silently be ignored by the
+	 * recorded history.
+	 *
+	 * @param array<string,mixed> $workspace hydrated workspace (pre-save)
+	 * @param array<string,mixed> $updates   pending column updates
+	 * @return array<string,mixed>
+	 */
+	public static function fireWorkspaceAfterUpdates(array $workspace, array $updates): array
+	{
+		$after = $workspace;
+		$columnToField = [
+			'fire_mode_enabled' => 'fireModeEnabled',
+			'fire_withdrawal_rate_bp' => 'fireWithdrawalRateBp',
+			'fire_expected_return_bp' => 'fireExpectedReturnBp',
+			'fire_invested_minor' => 'fireInvestedMinor',
+			'fire_annual_override_minor' => 'fireAnnualSpendingOverrideMinor',
+			'fire_number_override_minor' => 'fireNumberOverrideMinor',
+			'fire_coast_horizon_years' => 'fireCoastHorizonYears',
+			'fire_secure_monthly_minor' => 'fireSecureIncomeMonthlyMinor',
+			'fire_secure_starts_years' => 'fireSecureIncomeStartsYears',
+			'fire_inflation_bp' => 'fireInflationBp',
+			'tax_mode_enabled' => 'taxModeEnabled',
+			'tax_budget_basis' => 'taxBudgetBasis',
+		];
+		foreach ($columnToField as $column => $field) {
+			if (array_key_exists($column, $updates)) {
+				$after[$field] = $updates[$column];
+			}
 		}
-		return (int)round($annual * 10000 / $withdrawalBp);
+		if (array_key_exists('fire_excluded_category_ids', $updates)) {
+			$after['fireExcludedCategoryIds'] = self::decodeFireExcludedCategoryIds($updates['fire_excluded_category_ids']);
+		}
+		if (array_key_exists('fire_retirement_lines', $updates)) {
+			$after['fireRetirementLines'] = self::decodeFireRetirementLines($updates['fire_retirement_lines']);
+		}
+		return $after;
 	}
 
 	/**
@@ -1575,7 +1654,7 @@ class WorkspaceService
 
 		$moneySpecs = [
 			'fireInvestedMinor' => ['fire_invested_minor', false, 'Invested amount must be zero or more.'],
-			'fireAnnualSpendingOverrideMinor' => ['fire_annual_spending_override_minor', true, 'Annual spending must be more than zero — or leave it empty to use the last 12 months.'],
+			'fireAnnualSpendingOverrideMinor' => ['fire_annual_override_minor', true, 'Annual spending must be more than zero — or leave it empty to use the last 12 months.'],
 			'fireNumberOverrideMinor' => ['fire_number_override_minor', true, 'Your own FIRE number must be more than zero — or leave it empty to calculate it from your spending.'],
 		];
 		foreach ($moneySpecs as $field => [$column, $mustBePositive, $message]) {
@@ -1652,6 +1731,85 @@ class WorkspaceService
 			}
 		}
 
+		// Retirement plan (spec fire-planning-model-2026-12-21): named yearly
+		// deltas on top of the spending, a secure-income floor and the
+		// inflation assumption for the projection. Money never enters the
+		// audit payload (flag only, NN-FT-02 parity).
+		if (array_key_exists('fireRetirementLines', $payload)) {
+			[$lines, $linesError] = self::normaliseFireRetirementLines($payload['fireRetirementLines']);
+			if ($linesError !== null) {
+				$errors['fireRetirementLines'] = $linesError;
+			} else {
+				$current = is_array($workspace['fireRetirementLines'] ?? null) ? $workspace['fireRetirementLines'] : [];
+				if ($lines !== $current) {
+					$updates['fire_retirement_lines'] = $lines === []
+						? null
+						: json_encode($lines, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
+					$log['fireRetirementLines'] = count($lines);
+				}
+			}
+		}
+
+		if (array_key_exists('fireSecureIncomeMonthlyMinor', $payload)) {
+			$raw = $payload['fireSecureIncomeMonthlyMinor'];
+			$value = null;
+			if ($raw !== null && $raw !== '') {
+				$value = $this->strictNonNegativeInt($raw);
+				if ($value === null || $value > self::FIRE_SECURE_INCOME_MAX_MINOR) {
+					$errors['fireSecureIncomeMonthlyMinor'] = 'Secure income must be a whole amount of zero or more.';
+				}
+			}
+			if (!isset($errors['fireSecureIncomeMonthlyMinor'])) {
+				$current = isset($workspace['fireSecureIncomeMonthlyMinor']) && $workspace['fireSecureIncomeMonthlyMinor'] !== null
+					? (int)$workspace['fireSecureIncomeMonthlyMinor']
+					: null;
+				if ($value !== $current) {
+					$updates['fire_secure_monthly_minor'] = $value;
+					$log['fireSecureIncomeMonthlyMinor'] = true;
+				}
+			}
+		}
+
+		if (array_key_exists('fireSecureIncomeStartsYears', $payload)) {
+			$raw = $payload['fireSecureIncomeStartsYears'];
+			$value = null;
+			if ($raw !== null && $raw !== '') {
+				$value = $this->strictNonNegativeInt($raw);
+				if ($value === null || $value > self::FIRE_PENSION_START_MAX_YEARS) {
+					$errors['fireSecureIncomeStartsYears'] = 'Secure income start must be between 0 and 60 years.';
+				}
+			}
+			if (!isset($errors['fireSecureIncomeStartsYears'])) {
+				$current = isset($workspace['fireSecureIncomeStartsYears']) && $workspace['fireSecureIncomeStartsYears'] !== null
+					? (int)$workspace['fireSecureIncomeStartsYears']
+					: null;
+				if ($value !== $current) {
+					$updates['fire_secure_starts_years'] = $value;
+					$log['fireSecureIncomeStartsYears'] = $value;
+				}
+			}
+		}
+
+		if (array_key_exists('fireInflationBp', $payload)) {
+			$raw = $payload['fireInflationBp'];
+			$value = self::FIRE_INFLATION_DEFAULT_BP;
+			if ($raw !== null && $raw !== '') {
+				$value = $this->strictNonNegativeInt($raw);
+				if ($value === null || $value < self::FIRE_INFLATION_MIN_BP || $value > self::FIRE_INFLATION_MAX_BP) {
+					$errors['fireInflationBp'] = 'Inflation must be between 0%% and 10%%.';
+				}
+			}
+			if (!isset($errors['fireInflationBp'])) {
+				$current = isset($workspace['fireInflationBp']) && $workspace['fireInflationBp'] !== null
+					? (int)$workspace['fireInflationBp']
+					: self::FIRE_INFLATION_DEFAULT_BP;
+				if ($value !== $current) {
+					$updates['fire_inflation_bp'] = $value;
+					$log['fireInflationBp'] = $value;
+				}
+			}
+		}
+
 		if ($errors !== []) {
 			throw new ValidationException('Invalid FIRE settings.', $errors);
 		}
@@ -1708,6 +1866,76 @@ class WorkspaceService
 			}
 		}
 		return $ids;
+	}
+
+	/**
+	 * Structural validation of the retirement-plan lines (no DB): at most
+	 * FIRE_PLAN_MAX_LINES entries of exactly {label, amountMinor}; label
+	 * 1-80 printable characters, amount a strict int within the magnitude cap.
+	 * null/''/[] mean "no plan" and persist as NULL (NN-04 parity).
+	 *
+	 * @return array{0: list<array{label: string, amountMinor: int}>, 1: ?string}
+	 */
+	public static function normaliseFireRetirementLines(mixed $raw): array
+	{
+		if ($raw === null || $raw === '' || $raw === []) {
+			return [[], null];
+		}
+		if (!is_array($raw)) {
+			return [[], 'Retirement plan lines must be a list.'];
+		}
+		if (!array_is_list($raw)) {
+			return [[], 'Retirement plan lines must be a list.'];
+		}
+		if (count($raw) > self::FIRE_PLAN_MAX_LINES) {
+			return [[], 'Too many plan lines - use at most ' . self::FIRE_PLAN_MAX_LINES . '.'];
+		}
+		$lines = [];
+		foreach ($raw as $entry) {
+			if (!is_array($entry)) {
+				return [[], 'Each plan line needs a name and an amount.'];
+			}
+			foreach (array_keys($entry) as $key) {
+				if (!in_array($key, ['label', 'amountMinor'], true)) {
+					return [[], 'Each plan line needs a name and an amount.'];
+				}
+			}
+			$label = isset($entry['label']) && is_string($entry['label']) ? trim($entry['label']) : '';
+			if ($label === ''
+				|| mb_strlen($label) > self::FIRE_PLAN_LABEL_MAX
+				|| preg_match('/[\x00-\x1F\x7F]/u', $label)) {
+				return [[], 'Each plan line needs a name of 1 to ' . self::FIRE_PLAN_LABEL_MAX . ' characters.'];
+			}
+			$amount = $entry['amountMinor'] ?? null;
+			if (!is_int($amount) || abs($amount) > self::FIRE_PLAN_LINE_ABS_MAX_MINOR) {
+				return [[], 'Each plan line needs a whole amount.'];
+			}
+			$lines[] = ['label' => $label, 'amountMinor' => $amount];
+		}
+		return [$lines, null];
+	}
+
+	/** @return list<array{label: string, amountMinor: int}> */
+	private static function decodeFireRetirementLines(mixed $raw): array
+	{
+		if (!is_string($raw) || $raw === '') {
+			return [];
+		}
+		$decoded = json_decode($raw, true);
+		if (!is_array($decoded)) {
+			return [];
+		}
+		$lines = [];
+		foreach ($decoded as $entry) {
+			if (!is_array($entry)
+				|| !isset($entry['label'], $entry['amountMinor'])
+				|| !is_string($entry['label'])
+				|| !is_int($entry['amountMinor'])) {
+				continue;
+			}
+			$lines[] = ['label' => $entry['label'], 'amountMinor' => $entry['amountMinor']];
+		}
+		return $lines;
 	}
 
 	/** Strict non-negative int: rejects floats, float-strings ("2.9"), signs, exponents. */
@@ -1807,6 +2035,14 @@ class WorkspaceService
 			);
 		}
 		return (new \DateTimeImmutable($value, new \DateTimeZone('UTC')))->setTime(0, 0);
+	}
+
+	/**
+	 * Seam for tests and for the locked re-check; the query lives in the guard.
+	 */
+	protected function workspaceHasClosedMonths(int $workspaceId): bool
+	{
+		return ClosedMonthGuard::workspaceHasClosedMonths($this->db, $workspaceId);
 	}
 
 	private function utcNow(): string

@@ -200,9 +200,12 @@ test.describe('BudgetCheck FIRE mode (opt-in)', () => {
 			expect(await hero.textContent()).toMatch(/1[.,\s]000[.,\s]000/);
 			const bar = page.locator('[data-bc-insight-fire] [role="progressbar"]');
 			await expect(bar).toHaveAttribute('aria-valuenow', '26');
-			await expect(page.locator('[data-bc-insight-fire]')).toContainText(/70/);
-			await expect(page.locator('[data-bc-insight-fire]')).toContainText(/130/);
-			await expect(page.locator('[data-bc-insight-fire]')).toContainText(/after booked savings transfers/);
+			// Glance only (addendum 2026-12-21): remaining money + one action
+			// into the FIRE area; variants/history live on /fire and in the
+			// explainer, never on the card.
+			await expect(page.locator('[data-bc-insight-fire] .bc-fire__remaining')).toContainText(/740[.,\s]000/);
+			await expect(page.locator('[data-bc-insight-fire] a.bc-fire__open')).toHaveAttribute('href', /\/fire/);
+			await expect(page.locator('[data-bc-insight-fire]')).not.toContainText(/Lean FIRE|Fat FIRE/);
 
 			// axe over the dashboard main column (FIRE card included).
 			await page.locator('#bc-toasts .bc-toast').evaluateAll((nodes) => nodes.forEach((n) => n.remove())).catch(() => {});
@@ -212,6 +215,26 @@ test.describe('BudgetCheck FIRE mode (opt-in)', () => {
 				.exclude('#bc-toasts')
 				.analyze();
 			expect(dashAxe.violations, JSON.stringify(dashAxe.violations, null, 2)).toEqual([]);
+
+			// Explainer dialog (owner request 2026-12-20): one Explain action
+			// opens the native dialog with the live derivation filled from the
+			// same payload, is axe-clean, and returns focus on close.
+			const explainTrigger = page.locator('[data-bc-fire-info]');
+			const explainer = page.locator('#bc-fire-explainer');
+			await explainTrigger.click();
+			await expect(explainer).toBeVisible();
+			await expect(explainer).toContainText('FIRE in plain words');
+			await expect(explainer.locator('.bc-fire-explainer__value[data-bc-fire-explain="hero"]').first())
+				.toContainText(/1[.,\s]000[.,\s]000/);
+			await expect(explainer).toContainText(/Withdrawal rate/);
+			const explainerAxe = await new AxeBuilder({ page })
+				.include('#bc-fire-explainer')
+				.withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+				.analyze();
+			expect(explainerAxe.violations, JSON.stringify(explainerAxe.violations, null, 2)).toEqual([]);
+			await explainer.locator('[data-bc-fire-explain-close]').click();
+			await expect(explainer).toBeHidden();
+			await expect(explainTrigger).toBeFocused();
 
 			// Own FIRE number (fire-settings-block): €850k replaces the
 			// calculated €1M hero; variants/coast derive from the own target
@@ -237,14 +260,23 @@ test.describe('BudgetCheck FIRE mode (opt-in)', () => {
 			await page.goto(`/apps/budgetcheck/dashboard?workspaceId=${workspaceId}`, { waitUntil: 'domcontentloaded' });
 			await expect(page.locator('[data-bc-insight="fire"]')).toBeVisible({ timeout: 30_000 });
 			await expect(page.locator('.bc-fire__number')).toContainText(/850[.,\s]000/);
-			await expect(page.locator('[data-bc-insight-fire]')).toContainText(/Calculated from spending/);
 			// Years-to-FIRE stays visible with an own number (effective target),
 			// as the prominent verdict line (mobile fire.years parity).
 			await expect(page.locator('[data-bc-insight-fire] .bc-fire__years')).toContainText(/years to go/, { timeout: 15_000 });
 			await expect(page.locator('[data-bc-insight-fire] [role="progressbar"]')).toHaveAttribute('aria-valuenow', '31');
-			// The card deep-links straight to the own FIRE settings page.
-			await expect(page.locator('[data-bc-insight-fire] a', { hasText: 'Adjust FIRE settings' }))
-				.toHaveAttribute('href', /\/settings\/fire/);
+			// The card has one action: the FIRE plan area (addendum 2026-12-21).
+			await expect(page.locator('[data-bc-insight-fire] a.bc-fire__open'))
+				.toHaveAttribute('href', /\/fire/);
+			// Explainer in own-number mode: the own formula replaces the
+			// spending derivation, and the calculated number stays visible.
+			await page.locator('[data-bc-fire-info]').click();
+			await expect(page.locator('#bc-fire-explainer')).toBeVisible();
+			await expect(page.locator('[data-bc-fire-explain-formula="yours"]')).toBeVisible();
+			await expect(page.locator('[data-bc-fire-explain-formula="calculated"]')).toBeHidden();
+			await expect(page.locator('#bc-fire-explainer')).toContainText(/850[.,\s]000/);
+			await expect(page.locator('#bc-fire-explainer')).toContainText(/Calculated from spending/);
+			await page.keyboard.press('Escape');
+			await expect(page.locator('#bc-fire-explainer')).toBeHidden();
 			const ownDashAxe = await axeMain(page);
 			expect(ownDashAxe.violations, JSON.stringify(ownDashAxe.violations, null, 2)).toEqual([]);
 
@@ -275,6 +307,16 @@ test.describe('BudgetCheck FIRE mode (opt-in)', () => {
 				await assertThemeRendered(page, 'dark');
 				const darkDashAxe = await axeMain(page);
 				expect(darkDashAxe.violations, JSON.stringify(darkDashAxe.violations, null, 2)).toEqual([]);
+				// The explainer is top-layer: axe it separately under the dark theme.
+				await page.locator('[data-bc-fire-info]').click();
+				await expect(page.locator('#bc-fire-explainer')).toBeVisible();
+				const darkExplainerAxe = await new AxeBuilder({ page })
+					.include('#bc-fire-explainer')
+					.withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+					.analyze();
+				expect(darkExplainerAxe.violations, JSON.stringify(darkExplainerAxe.violations, null, 2)).toEqual([]);
+				await page.keyboard.press('Escape');
+				await expect(page.locator('#bc-fire-explainer')).toBeHidden();
 
 				await page.goto(`/apps/budgetcheck/settings/fire?workspaceId=${workspaceId}`, { waitUntil: 'domcontentloaded' });
 				await page.waitForSelector('[data-bc-fire-form]', { timeout: 30_000 });
@@ -333,6 +375,17 @@ test.describe('BudgetCheck FIRE mode (opt-in)', () => {
 			// deleteWorkspace requires an exact confirmName. Cleanup failure must
 			// fail loudly: a leaked FIRE workspace mutates later dashboard/settings
 			// assertions on the shared instance.
+			// The dashboard shell can carry no NC request token, so the
+			// CSRF-protected DELETE would 412. The settings page always has one:
+			// borrow it there first (documentation/budgetcheck/bugs/
+			// 20261222-fire-mode-e2e-cleanup-csrf.md).
+			const hasToken = await page.evaluate(() => !!(
+				(window.OC && window.OC.requestToken)
+				|| document.querySelector('head[data-requesttoken]')
+			));
+			if (!hasToken) {
+				await page.goto('/apps/budgetcheck/settings/workspace', { waitUntil: 'domcontentloaded' }).catch(() => {});
+			}
 			const cleanup = await api(page, 'DELETE', `/apps/budgetcheck/api/workspaces/${workspaceId}`, {
 				confirmName: workspaceName,
 			}).catch((err) => ({ status: 0, ok: false, json: null, text: String(err) }));

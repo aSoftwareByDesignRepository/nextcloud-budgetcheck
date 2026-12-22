@@ -5,6 +5,28 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- FIRE explainer dialog on the dashboard: every number in plain words, where it comes from, and how it is calculated — translated into all shipped languages.
+- FIRE card now shows a hero goal number, one progress meter with invested/target amounts, the years-to-go verdict, and monthly saving facts; variants, history and exclusions live behind one disclosure.
+- Dashboard insights redesigned: the forecast leads with its projected month-end figure and a budget meter, top payees get rank, share and amount rows, and the category trend gets labelled filters, a readable 12-month chart and visible totals.
+- FIRE area page (`/fire`, own navigation entry while FIRE is on): glance, retirement-plan breakdown, plain-language walkthrough and the plan editor.
+- Retirement plan inputs: named yearly cost changes (health insurance, commute, …), a secure-income floor with the year it starts, and an inflation assumption. The FI target now bridges the gap years and discounts the pension to today.
+- Companion FIRE screen with the same breakdown and walkthrough, plus the invested-total entry.
+
+### Changed
+
+- The FIRE progress bar announces the true percentage to screen readers even when the bar itself caps at 100%.
+- Years-to-go now uses a real return (nominal return minus the inflation assumption, default 2 %), so existing estimates get slightly longer and more honest.
+
+### Fixed
+
+- Category trend bars and their amounts now use the same total: a month whose spending sat entirely in special categories no longer shows a tall bar labelled 0,00 €.
+- The insights grid no longer stays `aria-busy` forever after loading.
+- The "(No payee)" bucket is translated instead of leaking English into other locales.
+
 ## 1.8.2 - 2026-12-20
 
 ### Fixed

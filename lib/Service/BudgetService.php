@@ -221,11 +221,17 @@ class BudgetService
 	public function bulkUpsertDefaults(int $workspaceId, string $userId, array $rows, array $workspace): array
 	{
 		$this->access->ensureMinimumRole($workspaceId, $userId, AccessControlService::ROLE_MANAGER);
+		if ($this->workspaceHasClosedMonths($workspaceId)) {
+			throw new \InvalidArgumentException('Month is closed. Reopen closed months before changing budget defaults.');
+		}
 		if (!$this->budgetDefaultsTableAvailable()) {
 			// Older installs can miss this table until migrations run; keep API stable.
 			return [];
 		}
 		$decimals = $this->money->decimalsFor($workspace['currencyCode']);
+		if ($this->workspaceHasClosedMonths($workspaceId)) {
+			throw new \InvalidArgumentException('Month is closed. Reopen closed months before changing budget defaults.');
+		}
 		$now = $this->utcNow();
 		$uncatId = $this->categories->internalUncategorizedCategoryId($workspaceId);
 		$normalised = [];
@@ -251,6 +257,9 @@ class BudgetService
 		try {
 			// Serialize concurrent default writers (unique index alone yields opaque DB errors).
 			WorkspaceRowLock::acquire($this->db, $workspaceId);
+			if ($this->workspaceHasClosedMonths($workspaceId)) {
+				throw new \InvalidArgumentException('Month is closed. Reopen closed months before changing budget defaults.');
+			}
 			foreach ($normalised as $categoryId => $plannedMinor) {
 				$existing = $this->loadExistingDefault($workspaceId, $categoryId);
 				if ($existing === null && $plannedMinor !== 0) {
@@ -342,6 +351,14 @@ class BudgetService
 			->andWhere($qb->expr()->neq('amount_minor', $qb->createNamedParameter($plannedMinor, \PDO::PARAM_INT)))
 			->andWhere($qb->expr()->isNull('deleted_at'));
 		return $qb->executeStatement();
+	}
+
+	/**
+	 * Seam for tests and for the locked re-check; the query lives in the guard.
+	 */
+	protected function workspaceHasClosedMonths(int $workspaceId): bool
+	{
+		return ClosedMonthGuard::workspaceHasClosedMonths($this->db, $workspaceId);
 	}
 
 	protected function monthIsClosed(int $workspaceId, string $yearMonth): bool

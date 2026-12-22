@@ -35,6 +35,10 @@ class WorkspaceServiceFireSettingsTest extends TestCase
 			'fireNumberOverrideMinor' => null,
 			'fireCoastHorizonYears' => null,
 			'fireExcludedCategoryIds' => [],
+			'fireRetirementLines' => [],
+			'fireSecureIncomeMonthlyMinor' => null,
+			'fireSecureIncomeStartsYears' => null,
+			'fireInflationBp' => 200,
 		], $overrides);
 	}
 
@@ -53,7 +57,7 @@ class WorkspaceServiceFireSettingsTest extends TestCase
 			['fireInvestedMinor' => '', 'fireAnnualSpendingOverrideMinor' => null],
 			$this->household(['fireInvestedMinor' => 500_000, 'fireAnnualSpendingOverrideMinor' => 600_000]),
 		);
-		self::assertSame(['fire_invested_minor' => null, 'fire_annual_spending_override_minor' => null], $updates);
+		self::assertSame(['fire_invested_minor' => null, 'fire_annual_override_minor' => null], $updates);
 	}
 
 	/** NN-FT-02: audit log gets a changed-flag for money fields, never amounts. */
@@ -63,7 +67,7 @@ class WorkspaceServiceFireSettingsTest extends TestCase
 			['fireInvestedMinor' => 25_000_000, 'fireAnnualSpendingOverrideMinor' => 4_000_000, 'fireNumberOverrideMinor' => 85_000_000],
 			$this->household(),
 		);
-		self::assertSame(['fire_invested_minor' => 25_000_000, 'fire_annual_spending_override_minor' => 4_000_000, 'fire_number_override_minor' => 85_000_000], $updates);
+		self::assertSame(['fire_invested_minor' => 25_000_000, 'fire_annual_override_minor' => 4_000_000, 'fire_number_override_minor' => 85_000_000], $updates);
 		self::assertSame(['fireInvestedMinor' => true, 'fireAnnualSpendingOverrideMinor' => true, 'fireNumberOverrideMinor' => true], $log);
 	}
 
@@ -205,6 +209,10 @@ class WorkspaceServiceFireSettingsTest extends TestCase
 			'fireNumberOverrideMinor',
 			'fireCoastHorizonYears',
 			'fireExcludedCategoryIds',
+			'fireRetirementLines',
+			'fireSecureIncomeMonthlyMinor',
+			'fireSecureIncomeStartsYears',
+			'fireInflationBp',
 		] as $expected) {
 			self::assertContains($expected, $fields);
 		}
@@ -216,6 +224,158 @@ class WorkspaceServiceFireSettingsTest extends TestCase
 		self::assertStringContainsString('TYPE_PROJECT', $source);
 		self::assertStringContainsString('self::FIRE_FIELDS', $source);
 		self::assertStringContainsString('Project workspaces do not use FIRE settings.', $source);
+	}
+
+	// ── planning model (spec fire-planning-model-2026-12-21) ─────────────
+	public function testRetirementLinesRoundTripAndClear(): void
+	{
+		[$updates, $log] = $this->invokeNormalise(
+			['fireRetirementLines' => [
+				['label' => '  Health insurance  ', 'amountMinor' => 2_400_000],
+				['label' => 'Commute', 'amountMinor' => -600_000],
+			]],
+			$this->household(),
+		);
+		self::assertSame(
+			'[{"label":"Health insurance","amountMinor":2400000},{"label":"Commute","amountMinor":-600000}]',
+			$updates['fire_retirement_lines'],
+		);
+		self::assertSame(2, $log['fireRetirementLines']);
+
+		[$cleared] = $this->invokeNormalise(
+			['fireRetirementLines' => []],
+			$this->household(['fireRetirementLines' => [['label' => 'X', 'amountMinor' => 1]]]),
+		);
+		self::assertSame(['fire_retirement_lines' => null], $cleared);
+	}
+
+	public function testRetirementLinesValidation(): void
+	{
+		$tooMany = array_fill(0, 21, ['label' => 'Line', 'amountMinor' => 1]);
+		$bad = [
+			'not-a-list' => 'nope',
+			'too many' => $tooMany,
+			'empty label' => [['label' => '   ', 'amountMinor' => 1]],
+			'long label' => [['label' => str_repeat('x', 81), 'amountMinor' => 1]],
+			'control char' => [['label' => "a\nb", 'amountMinor' => 1]],
+			'float amount' => [['label' => 'A', 'amountMinor' => 1.5]],
+			'string amount' => [['label' => 'A', 'amountMinor' => '100']],
+			'huge amount' => [['label' => 'A', 'amountMinor' => 10_000_000_000_001]],
+			'unknown key' => [['label' => 'A', 'amountMinor' => 1, 'id' => 2]],
+		];
+		foreach ($bad as $why => $value) {
+			try {
+				$this->invokeNormalise(['fireRetirementLines' => $value], $this->household());
+				self::fail('expected ValidationException: ' . $why);
+			} catch (ValidationException $e) {
+				self::assertArrayHasKey('fireRetirementLines', $e->getFields(), $why);
+			}
+		}
+	}
+
+	public function testSecureIncomeAndStartValidation(): void
+	{
+		[$updates, $log] = $this->invokeNormalise(
+			['fireSecureIncomeMonthlyMinor' => 100_000, 'fireSecureIncomeStartsYears' => 12],
+			$this->household(),
+		);
+		self::assertSame(['fire_secure_monthly_minor' => 100_000, 'fire_secure_starts_years' => 12], $updates);
+		// Money never enters the audit payload: flag only. Years is not money.
+		self::assertSame(['fireSecureIncomeMonthlyMinor' => true, 'fireSecureIncomeStartsYears' => 12], $log);
+
+		foreach ([-1, '1.5', 'abc', 10_000_000_000_001] as $badIncome) {
+			try {
+				$this->invokeNormalise(['fireSecureIncomeMonthlyMinor' => $badIncome], $this->household());
+				self::fail('expected ValidationException for income ' . var_export($badIncome, true));
+			} catch (ValidationException $e) {
+				self::assertArrayHasKey('fireSecureIncomeMonthlyMinor', $e->getFields());
+			}
+		}
+		foreach ([-1, 61, '2.5'] as $badYears) {
+			try {
+				$this->invokeNormalise(['fireSecureIncomeStartsYears' => $badYears], $this->household());
+				self::fail('expected ValidationException for years ' . var_export($badYears, true));
+			} catch (ValidationException $e) {
+				self::assertArrayHasKey('fireSecureIncomeStartsYears', $e->getFields());
+			}
+		}
+	}
+
+	/** FM-01/FM-02 boundaries: 20 vs 21, 80 vs 81, 10^13, 0/60 years, inert years, clears. */
+	public function testPlanningModelBoundaries(): void
+	{
+		$twenty = array_fill(0, WorkspaceService::FIRE_PLAN_MAX_LINES, ['label' => 'Line', 'amountMinor' => 1]);
+		[$updates] = $this->invokeNormalise(['fireRetirementLines' => $twenty], $this->household());
+		self::assertCount(WorkspaceService::FIRE_PLAN_MAX_LINES, json_decode($updates['fire_retirement_lines'], true));
+
+		$label80 = str_repeat('x', WorkspaceService::FIRE_PLAN_LABEL_MAX);
+		[$updates] = $this->invokeNormalise(
+			['fireRetirementLines' => [
+				['label' => $label80, 'amountMinor' => WorkspaceService::FIRE_PLAN_LINE_ABS_MAX_MINOR],
+				['label' => 'Negative', 'amountMinor' => -WorkspaceService::FIRE_PLAN_LINE_ABS_MAX_MINOR],
+			]],
+			$this->household(),
+		);
+		$decoded = json_decode($updates['fire_retirement_lines'], true);
+		self::assertSame($label80, $decoded[0]['label']);
+		self::assertSame(WorkspaceService::FIRE_PLAN_LINE_ABS_MAX_MINOR, $decoded[0]['amountMinor']);
+		self::assertSame(-WorkspaceService::FIRE_PLAN_LINE_ABS_MAX_MINOR, $decoded[1]['amountMinor']);
+
+		foreach ([
+			'map not list' => ['x' => ['label' => 'A', 'amountMinor' => 1]],
+			'missing amount' => [['label' => 'A']],
+			'missing label' => [['amountMinor' => 1]],
+			'null entry' => [null],
+		] as $why => $bad) {
+			try {
+				$this->invokeNormalise(['fireRetirementLines' => $bad], $this->household());
+				self::fail('expected ValidationException: ' . $why);
+			} catch (ValidationException $e) {
+				self::assertArrayHasKey('fireRetirementLines', $e->getFields(), $why);
+			}
+		}
+
+		// Income 0 and both year bounds are valid; years without income are
+		// stored (inert) and both fields clear back to NULL.
+		[$zero] = $this->invokeNormalise(['fireSecureIncomeMonthlyMinor' => 0], $this->household());
+		self::assertSame(['fire_secure_monthly_minor' => 0], $zero);
+		foreach ([0, WorkspaceService::FIRE_PENSION_START_MAX_YEARS] as $years) {
+			[$u] = $this->invokeNormalise(['fireSecureIncomeStartsYears' => $years], $this->household());
+			self::assertSame(['fire_secure_starts_years' => $years], $u);
+		}
+		[$inert] = $this->invokeNormalise(['fireSecureIncomeStartsYears' => 10], $this->household());
+		self::assertSame(['fire_secure_starts_years' => 10], $inert);
+		[$cleared] = $this->invokeNormalise(
+			['fireSecureIncomeMonthlyMinor' => '', 'fireSecureIncomeStartsYears' => ''],
+			$this->household(['fireSecureIncomeMonthlyMinor' => 100_000, 'fireSecureIncomeStartsYears' => 7]),
+		);
+		self::assertSame(['fire_secure_monthly_minor' => null, 'fire_secure_starts_years' => null], $cleared);
+	}
+
+	public function testInflationDefaultRangeAndReset(): void
+	{
+		[$updates, $log] = $this->invokeNormalise(['fireInflationBp' => 300], $this->household());
+		self::assertSame(['fire_inflation_bp' => 300], $updates);
+		self::assertSame(['fireInflationBp' => 300], $log);
+
+		[$reset] = $this->invokeNormalise(['fireInflationBp' => ''], $this->household(['fireInflationBp' => 300]));
+		self::assertSame(['fire_inflation_bp' => 200], $reset);
+
+		foreach ([-1, 1001, '2.5'] as $bad) {
+			try {
+				$this->invokeNormalise(['fireInflationBp' => $bad], $this->household());
+				self::fail('expected ValidationException for inflation ' . var_export($bad, true));
+			} catch (ValidationException $e) {
+				self::assertArrayHasKey('fireInflationBp', $e->getFields());
+			}
+		}
+	}
+
+	public function testInflationUnchangedWhenDefault(): void
+	{
+		[$updates, $log] = $this->invokeNormalise(['fireInflationBp' => 200], $this->household());
+		self::assertSame([], $updates);
+		self::assertSame([], $log);
 	}
 
 	/** AC-VAL-4: ids from another workspace (or unknown) reject per-field. */

@@ -55,6 +55,8 @@ const LIST_ALLOW = [
 	'.bc-warnings',
 	'.bc-badge-list',
 	'.bc-tx-actions',
+	'.bc-tx-list',
+	'.bc-insight__list',
 	'.bc-table-actions',
 	'.bc-recurring-actions',
 	'.bc-dash-actions-grid',

@@ -7,6 +7,7 @@ namespace OCA\BudgetCheck\Controller;
 use OCA\BudgetCheck\AppInfo\Application;
 use OCA\BudgetCheck\Service\AccessControlService;
 use OCA\BudgetCheck\Service\AppSettingsSectionCatalog;
+use OCA\BudgetCheck\Service\FireService;
 use OCA\BudgetCheck\Service\LocaleFormatService;
 use OCA\BudgetCheck\Service\WorkspaceService;
 use OCA\BudgetCheck\Service\WorkspaceSettingsSectionCatalog;
@@ -50,6 +51,7 @@ class PageController extends Controller
 		private MobileAppLinks $mobileAppLinks,
 		private \OCA\BudgetCheck\ConfigTransfer\TransferReceiptStore $transferReceipts,
 		private \OCA\BudgetCheck\Agent\AgentSettingsPayload $agentSettings,
+		private FireService $fire,
 	) {
 		parent::__construct($appName, $request);
 	}
@@ -175,6 +177,46 @@ class PageController extends Controller
 				: $this->l10n->t('Compare months, totals, and savings across the year.'),
 			$ctx,
 			'yearly'
+		);
+	}
+
+	/**
+	 * FIRE area: the household's freedom plan (glance, retirement-plan
+	 * breakdown and the plan editor). Household + FIRE-enabled only; every
+	 * other state redirects somewhere that answers "what next" instead of
+	 * dead-ending on an empty page.
+	 */
+	#[NoAdminRequired]
+	#[NoCSRFRequired]
+	public function fire(): TemplateResponse|RedirectResponse
+	{
+		$ctx = $this->resolveWorkspace();
+		$workspace = $ctx['workspace'];
+		if ($workspace === null) {
+			return new RedirectResponse($this->urlGenerator->linkToRoute('budgetcheck.page.dashboard'));
+		}
+		$wsQuery = ['workspaceId' => (int)$workspace['id']];
+		if (($workspace['type'] ?? '') !== WorkspaceService::TYPE_HOUSEHOLD) {
+			return new RedirectResponse($this->urlGenerator->linkToRoute('budgetcheck.page.dashboard', $wsQuery));
+		}
+		if (empty($workspace['fireModeEnabled'])) {
+			// FIRE is off: the settings page is where it is switched on.
+			return new RedirectResponse($this->urlGenerator->linkToRoute(
+				'budgetcheck.page.settingsSection',
+				array_merge($wsQuery, ['section' => 'fire']),
+			));
+		}
+		try {
+			$ctx['fire'] = $this->fire->summary((int)$workspace['id'], $this->access->currentUserId());
+		} catch (\Throwable) {
+			// Additive page data: a failed summary shows an honest recovery
+			// state instead of an empty or broken shell.
+			$ctx['fire'] = ['enabled' => false, 'loadFailed' => true];
+		}
+		return $this->page('fire', $this->l10n->t('FIRE'),
+			$this->l10n->t('Your freedom plan: what you need, when you get there, and what it is based on.'),
+			$ctx,
+			'fire'
 		);
 	}
 
@@ -556,6 +598,7 @@ class PageController extends Controller
 				'monthly'      => $this->urlGenerator->linkToRoute('budgetcheck.page.monthly'),
 				'period'       => $this->urlGenerator->linkToRoute('budgetcheck.page.period'),
 				'yearly'       => $this->urlGenerator->linkToRoute('budgetcheck.page.yearly'),
+				'fire'         => $this->urlGenerator->linkToRoute('budgetcheck.page.fire', $wsQuery),
 				'workspaceOverview' => $this->urlGenerator->linkToRoute('budgetcheck.page.workspaceOverview', $wsQuery),
 				'settings'     => $this->urlGenerator->linkToRoute('budgetcheck.page.settings', $wsQuery),
 				'settingsSections' => $settingsSectionUrls,
@@ -573,6 +616,7 @@ class PageController extends Controller
 			'invoicingCheckCreateUrl' => null,
 			'invoicingCheckReceivablesUrl' => null,
 			'agentAccess' => $ctx['agentAccess'] ?? null,
+			'fire' => $ctx['fire'] ?? null,
 		];
 		// WP-ECO-BC: soft deep link for project workspaces when the invoicing app is enabled.
 		if ($selected !== null && ($selected['type'] ?? '') === 'project') {
@@ -710,6 +754,7 @@ class PageController extends Controller
 			['id' => 'monthly',      'label' => $this->l10n->t('Monthly plan'),   'icon' => 'calendar-days',  'route' => 'budgetcheck.page.monthly',      'show' => $workspaceType === WorkspaceService::TYPE_HOUSEHOLD, 'hint' => $this->l10n->t('Close and review months')],
 			['id' => 'period',       'label' => $this->l10n->t('Period overview'),'icon' => 'calendar-range', 'route' => 'budgetcheck.page.period',       'show' => $workspaceType === WorkspaceService::TYPE_PROJECT, 'hint' => $this->l10n->t('Project totals and cap')],
 			['id' => 'yearly',       'label' => $this->l10n->t('Yearly overview'),'icon' => 'calendar-clock', 'route' => 'budgetcheck.page.yearly',       'show' => $workspaceType === WorkspaceService::TYPE_HOUSEHOLD, 'hint' => $this->l10n->t('Year-at-a-glance')],
+			['id' => 'fire',         'label' => $this->l10n->t('FIRE'),          'icon' => 'target',         'route' => 'budgetcheck.page.fire',         'show' => $workspaceType === WorkspaceService::TYPE_HOUSEHOLD && !empty($workspace['fireModeEnabled']), 'hint' => $this->l10n->t('Your freedom plan')],
 			['id' => 'settings',     'label' => $this->l10n->t('Workspace settings'), 'icon' => 'settings',       'route' => 'budgetcheck.page.settings',     'show' => $workspace !== null, 'hint' => $canManageWorkspace ? $this->l10n->t('Members, categories, tax, and workspace details.') : $this->l10n->t('Your planning view and read-only workspace details.')],
 			['id' => 'get-the-app',  'label' => $this->l10n->t('Get the App'), 'icon' => 'smartphone', 'route' => 'budgetcheck.page.getTheApp', 'show' => true, 'hint' => $this->l10n->t('Android app on Google Play')],
 			['id' => 'app-settings', 'label' => $canAdminApp ? $this->l10n->t('App settings') : $this->l10n->t('AI access'), 'icon' => 'shield-check', 'route' => 'budgetcheck.page.appSettings', 'show' => $canAdminApp || $canOpenAgentSettings, 'hint' => $canAdminApp ? $this->l10n->t('Directory access, app administrators, and defaults for new workspaces.') : $this->l10n->t('Connect an AI assistant with a scoped token. The token works only inside this app — never for your files, mail, or other apps.')],

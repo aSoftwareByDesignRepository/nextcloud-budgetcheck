@@ -2,6 +2,8 @@
 /** @var array $_ */
 /** @var \OCP\IL10N $l */
 
+use OCA\BudgetCheck\Service\IconCatalog;
+
 $workspace = $_['workspace'] ?? null;
 $canManage = !empty($_['canManageWorkspace']);
 $canContribute = !empty($_['canContribute']);
@@ -189,23 +191,36 @@ $urls = $_['urls'] ?? [];
 			<article class="bc-insight" data-bc-insight="trend">
 				<h3 class="bc-insight__title"><?php p($l->t('Category trend')); ?></h3>
 				<div class="bc-insight__body" data-bc-insight-trend>
-					<label class="bc-field bc-field--inline" for="bc-insight-cat">
-						<span class="bc-field__label"><?php p($l->t('Category')); ?></span>
-						<select id="bc-insight-cat" class="bc-input" data-bc-insight-cat-select></select>
-					</label>
+					<div class="bc-insight__filters">
+						<label class="bc-field bc-field--inline" for="bc-insight-cat">
+							<span class="bc-field__label"><?php p($l->t('Category')); ?></span>
+							<select id="bc-insight-cat" class="bc-input" data-bc-insight-cat-select></select>
+						</label>
+						<label class="bc-field bc-field--inline" for="bc-insight-compare">
+							<span class="bc-field__label"><?php p($l->t('Compare with')); ?></span>
+							<select id="bc-insight-compare" class="bc-input" data-bc-insight-compare-select></select>
+						</label>
+					</div>
 					<div data-bc-insight-trend-chart>
 						<p class="bc-loading"><?php p($l->t('Loading…')); ?></p>
 					</div>
 				</div>
 			</article>
-			<article class="bc-insight" data-bc-insight="fire" hidden>
-				<h3 class="bc-insight__title"><?php p($l->t('FIRE number')); ?></h3>
+			<article class="bc-insight bc-insight--fire" data-bc-insight="fire" hidden>
+				<div class="bc-insight__head">
+					<h3 class="bc-insight__title"><?php p($l->t('FIRE number')); ?></h3>
+					<button type="button" class="bc-fire__info" data-bc-fire-info aria-haspopup="dialog">
+						<?php print_unescaped(IconCatalog::render('info', 'bc-fire__info-icon')); ?>
+						<span><?php p($l->t('Explain')); ?></span>
+					</button>
+				</div>
 				<div class="bc-insight__body" data-bc-insight-fire>
 					<p class="bc-loading"><?php p($l->t('Loading…')); ?></p>
 				</div>
 			</article>
 		</div>
 	</section>
+	<?php include __DIR__ . '/parts/dashboard-fire-explainer.php'; ?>
 	<?php endif; ?>
 
 	<?php if ($workspace['type'] === 'household'): ?>

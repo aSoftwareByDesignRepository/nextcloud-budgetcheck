@@ -70,6 +70,9 @@ class SavingsTargetService
 			}
 		}
 
+		if ($this->monthIsClosed($workspaceId, $ym)) {
+			throw new \InvalidArgumentException('Month is closed. Reopen it before changing the savings target.');
+		}
 		$now = $this->utcNow();
 		$this->db->beginTransaction();
 		try {
@@ -78,6 +81,9 @@ class SavingsTargetService
 			// insert dies on the (workspace_id, year_month) unique index, and a
 			// concurrent workspace delete could orphan the new row (no FKs).
 			WorkspaceRowLock::acquire($this->db, $workspaceId);
+			if ($this->monthIsClosed($workspaceId, $ym)) {
+				throw new \InvalidArgumentException('Month is closed. Reopen it before changing the savings target.');
+			}
 			$existing = $this->loadRow($workspaceId, $ym);
 			if ($existing === null) {
 				$qb = $this->db->getQueryBuilder();
@@ -158,6 +164,14 @@ class SavingsTargetService
 			self::MODE_HYBRID => max($percentValue, $absoluteValue),
 			default => 0,
 		};
+	}
+
+	/**
+	 * Seam for tests and for the locked re-check; the query lives in the guard.
+	 */
+	protected function monthIsClosed(int $workspaceId, string $yearMonth): bool
+	{
+		return ClosedMonthGuard::monthIsClosed($this->db, $workspaceId, $yearMonth);
 	}
 
 	private function loadRow(int $workspaceId, string $yearMonth): ?array

@@ -129,6 +129,16 @@
 		return formatEnvelope({ minor, currency: code, decimals }, locale);
 	}
 
+	/**
+	 * Forgiving percent parser shared by every settings form:
+	 * "4", "4,5", "4.5" → basis points; null when invalid.
+	 */
+	function parsePercentBp(raw) {
+		const str = String(raw || '').trim().replace(',', '.');
+		if (!/^\d+(?:\.\d{1,2})?$/.test(str)) return null;
+		return Math.round(Number.parseFloat(str) * 100);
+	}
+
 	function convertTaxPreview(amountMinor, vatRateBp, basis) {
 		const amount = Number(amountMinor || 0);
 		const rate = Number(vatRateBp || 0);
@@ -146,5 +156,5 @@
 	if (!window.BudgetCheck || typeof window.BudgetCheck.define !== 'function') {
 		throw new Error('BudgetCheck bootstrap missing — Money cannot register');
 	}
-	window.BudgetCheck.define('Money', { formatEnvelope, formatEnvelopeValue, parseHuman, formatMinor, convertTaxPreview, envelopeDecimals });
+	window.BudgetCheck.define('Money', { formatEnvelope, formatEnvelopeValue, parseHuman, formatMinor, convertTaxPreview, envelopeDecimals, parsePercentBp });
 })();

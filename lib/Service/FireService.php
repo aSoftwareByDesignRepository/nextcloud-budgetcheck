@@ -43,14 +43,48 @@ class FireService
 	}
 
 	/**
+	 * Pure pension-bridge math (spec FM-03): with S = retirement spending,
+	 * P = annual secure income (today's money), N = years until it starts and
+	 * w = withdrawal rate, v = 1/(1+w)^N:
+	 *  - bridge       = S·(1−v)/w          capital needed before the pension starts
+	 *  - discounted   = P·v                the pension's value in today's money
+	 *  - closed form  = max(0, S−P·v)/w     target once the pension pays
+	 *  - target       = max(bridge, closed form)  (pension never pays during the bridge)
+	 *
+	 * Legacy-exact when P = 0 (target 0, callers keep their own S/w). Unit-pinned
+	 * against the identity bridge + discounted gap·v^N = closed form.
+	 *
+	 * @return array{bridgeMinor:int,targetMinor:int,discountedIncomeMinor:int}
+	 */
+	public static function pensionTarget(int $annualSpendingMinor, int $secureIncomeAnnualMinor, int $withdrawalRateBp, int $pensionYears): array
+	{
+		$spending = max(0, $annualSpendingMinor);
+		$income = max(0, $secureIncomeAnnualMinor);
+		$years = max(0, min(60, $pensionYears));
+		if ($spending <= 0 || $income <= 0 || $withdrawalRateBp <= 0) {
+			return ['bridgeMinor' => 0, 'targetMinor' => 0, 'discountedIncomeMinor' => 0];
+		}
+		$w = $withdrawalRateBp / 10000;
+		$v = 1 / ((1 + $w) ** $years);
+		$bridge = (int)round($spending * (1 - $v) / $w);
+		$discounted = (int)round($income * $v);
+		$closedForm = (int)round(max(0, $spending - $income * $v) / $w);
+		return [
+			'bridgeMinor' => $bridge,
+			'targetMinor' => max($closedForm, $bridge),
+			'discountedIncomeMinor' => $discounted,
+		];
+	}
+
+	/**
 	 * Pure FIRE calculator. All money in minor units; floats only in the
 	 * display-grade outputs (progressRatio, savingsRateRatio, yearsToFi).
 	 *
 	 * @return array{fireNumberMinor:int, calculatedFireNumberMinor:int,
 	 *   fireNumberOverrideMinor:?int, investedMinor:int, investedSet:bool,
 	 *   progressRatio:?float, monthlySavingsMinor:int, savingsRateRatio:?float,
-	 *   yearsToFi:?float, status:string, leanFireNumberMinor:int,
-	 *   fatFireNumberMinor:int, coastFireNumberMinor:?int,
+	 *   yearsToFi:?float, status:string, leanFireNumberMinor:?int,
+	 *   fatFireNumberMinor:?int, coastFireNumberMinor:?int,
 	 *   coastProgressRatio:?float, coastHorizonYears:?int}
 	 */
 	public static function compute(
@@ -62,6 +96,9 @@ class FireService
 		int $trailingExpenseMinor,
 		?int $coastHorizonYears = null,
 		?int $fireNumberOverrideMinor = null,
+		?int $secureIncomeMonthlyMinor = null,
+		int $secureIncomeStartsYears = 0,
+		int $inflationBp = 0,
 	): array {
 		$investedSet = $investedMinor !== null;
 		$principal = max(0, $investedMinor ?? 0);
@@ -69,9 +106,26 @@ class FireService
 		if ($annualSpendingMinor > 0 && $withdrawalRateBp > 0) {
 			$calculatedFireNumber = (int)round($annualSpendingMinor * 10000 / $withdrawalRateBp);
 		}
+		// Secure income (pension, rental…) is a floor: today's value of the
+		// income that starts N years after retiring is subtracted from the
+		// target. target = (S − P·v^N)/w with v = 1/(1+w) is exactly
+		// "bridge the gap years + fund the rest after the pension"
+		// (identity unit-pinned). Zero income keeps the legacy math exact.
+		$secureIncomeAnnual = max(0, (int)($secureIncomeMonthlyMinor ?? 0)) * 12;
+		$pensionYears = max(0, min(60, $secureIncomeStartsYears));
+		$w = $withdrawalRateBp / 10000;
+		$calculatedWithoutSecureIncome = $calculatedFireNumber;
+		$pension = self::pensionTarget($annualSpendingMinor, $secureIncomeAnnual, $withdrawalRateBp, $pensionYears);
+		$bridgeCapital = $pension['bridgeMinor'];
+		$secureIncomeDiscounted = $pension['discountedIncomeMinor'];
+		if ($secureIncomeAnnual > 0 && $w > 0) {
+			// The pension cannot pay during the bridge years before it starts:
+			// bridge capital is a floor, so P>S can never fake `reached`.
+			$calculatedFireNumber = $pension['targetMinor'];
+		}
 		// Own FIRE number (fire-settings-block spec): a positive user-entered
 		// target replaces the calculated hero number everywhere derived;
-		// unset/zero keeps the exact 1.7.0 calculation.
+		// unset/zero keeps the calculation.
 		$ownNumber = ($fireNumberOverrideMinor !== null && $fireNumberOverrideMinor > 0)
 			? $fireNumberOverrideMinor
 			: null;
@@ -86,16 +140,31 @@ class FireService
 			? round($principal / $fireNumber, 4)
 			: null;
 
+		// Real return for the projection: the target and the savings are in
+		// today's money, so a nominal return would credit inflation as growth.
+		$realReturnBp = $expectedReturnBp;
+		if ($inflationBp > 0) {
+			$real = ((1 + $expectedReturnBp / 10000) / (1 + $inflationBp / 10000)) - 1;
+			$realReturnBp = (int)round($real * 10000);
+		}
+
 		$status = 'projected';
 		$yearsToFi = null;
 		if ($fireNumber <= 0) {
-			$status = 'no_data';
+			// A pension that fully covers a real spending plan is achieved,
+			// not "no data"; no spending at all still means no data.
+			if ($annualSpendingMinor > 0 && $secureIncomeAnnual > 0) {
+				$status = 'reached';
+				$yearsToFi = 0.0;
+			} else {
+				$status = 'no_data';
+			}
 		} elseif ($principal >= $fireNumber) {
 			$status = 'reached';
 			$yearsToFi = 0.0;
 		} else {
 			$contributions = max(0, $trailingNet); // per year
-			$r = $expectedReturnBp / 10000;
+			$r = max(0, $realReturnBp) / 10000;
 			if ($r <= 0.0) {
 				if ($contributions > 0) {
 					$yearsToFi = round(($fireNumber - $principal) / $contributions, 2);
@@ -117,13 +186,20 @@ class FireService
 		// Variants (US-FIRE-5): same basis, named factors; Coast discounts the
 		// regular target by the horizon's growth so "stop saving in N years"
 		// becomes a reachable-today number. r=0 → coast equals regular.
-		// With an own number the variants derive from that effective target;
-		// without one the legacy spending formula is preserved exactly.
-		$variant = static fn (int $factorBp): int => $ownNumber !== null
-			? (int)round($fireNumber * $factorBp / 10000)
-			: (($annualSpendingMinor > 0 && $withdrawalRateBp > 0)
+		// With an own number or a secure-income floor the variants derive from
+		// the effective target; otherwise the legacy spending formula is
+		// preserved exactly. No target → no variants (nothing to derive from).
+		$variant = static function (int $factorBp) use ($fireNumber, $ownNumber, $secureIncomeAnnual, $annualSpendingMinor, $withdrawalRateBp): ?int {
+			if ($fireNumber <= 0) {
+				return null;
+			}
+			if ($ownNumber !== null || $secureIncomeAnnual > 0) {
+				return (int)round($fireNumber * $factorBp / 10000);
+			}
+			return ($annualSpendingMinor > 0 && $withdrawalRateBp > 0)
 				? (int)round($annualSpendingMinor * $factorBp / $withdrawalRateBp)
-				: 0);
+				: 0;
+		};
 		$horizon = ($coastHorizonYears !== null && $coastHorizonYears >= 1 && $coastHorizonYears <= 60)
 			? $coastHorizonYears
 			: null;
@@ -154,7 +230,107 @@ class FireService
 			'coastFireNumberMinor' => $coast,
 			'coastProgressRatio' => $coastProgress,
 			'coastHorizonYears' => $horizon,
+			'calculatedWithoutSecureIncomeMinor' => $calculatedWithoutSecureIncome,
+			'secureIncomeAnnualMinor' => $secureIncomeAnnual,
+			'secureIncomeDiscountedMinor' => $secureIncomeDiscounted,
+			'bridgeYears' => $secureIncomeAnnual > 0 ? $pensionYears : 0,
+			'bridgeCapitalMinor' => $bridgeCapital,
+			'realReturnBp' => $realReturnBp,
 		];
+	}
+
+	/**
+	 * Resolve the FIRE model inputs from a hydrated workspace plus the
+	 * trailing-window totals. Single source of truth for the live hero
+	 * (`summary()`) and the tracker snapshot basis
+	 * (`WorkspaceService::fireNumberMinorAtSnapshot()`), so recorded history
+	 * can never drift from what the card shows: retirement-plan lines raise
+	 * the spending basis, secure income lowers the target and inflation only
+	 * feeds the projection. Pure.
+	 *
+	 * @param array<string,mixed> $workspace post-save FIRE settings (hydrated camelCase)
+	 * @return array{annualSpendingMinor:int, annualSpendingOverrideMinor:?int,
+	 *   rawRetirementSpendingMinor:int, retirementSpendingMinor:int,
+	 *   retirementLines:list<array<string,mixed>>, withdrawalRateBp:int,
+	 *   expectedReturnBp:int, investedMinor:?int, coastHorizonYears:?int,
+	 *   fireNumberOverrideMinor:?int, secureIncomeMonthlyMinor:?int,
+	 *   secureIncomeStartsYears:int, inflationBp:int}
+	 */
+	public static function modelForWorkspace(array $workspace, int $trailingIncomeMinor, int $trailingExpenseMinor): array
+	{
+		$override = isset($workspace['fireAnnualSpendingOverrideMinor']) && $workspace['fireAnnualSpendingOverrideMinor'] !== null
+			? (int)$workspace['fireAnnualSpendingOverrideMinor']
+			: null;
+		$annualSpending = $override ?? $trailingExpenseMinor;
+		$planLines = is_array($workspace['fireRetirementLines'] ?? null) ? $workspace['fireRetirementLines'] : [];
+		$rawRetirementSpending = $annualSpending;
+		foreach ($planLines as $line) {
+			if (is_array($line) && isset($line['amountMinor'])) {
+				$rawRetirementSpending += (int)$line['amountMinor'];
+			}
+		}
+		return [
+			'annualSpendingMinor' => $annualSpending,
+			'annualSpendingOverrideMinor' => $override,
+			'rawRetirementSpendingMinor' => $rawRetirementSpending,
+			'retirementSpendingMinor' => max(0, $rawRetirementSpending),
+			'retirementLines' => $planLines,
+			'withdrawalRateBp' => (int)($workspace['fireWithdrawalRateBp'] ?? WorkspaceService::FIRE_DEFAULT_WITHDRAWAL_BP),
+			'expectedReturnBp' => (int)($workspace['fireExpectedReturnBp'] ?? WorkspaceService::FIRE_DEFAULT_RETURN_BP),
+			'investedMinor' => isset($workspace['fireInvestedMinor']) && $workspace['fireInvestedMinor'] !== null
+				? (int)$workspace['fireInvestedMinor']
+				: null,
+			'coastHorizonYears' => isset($workspace['fireCoastHorizonYears']) && $workspace['fireCoastHorizonYears'] !== null
+				? (int)$workspace['fireCoastHorizonYears']
+				: null,
+			'fireNumberOverrideMinor' => isset($workspace['fireNumberOverrideMinor']) && $workspace['fireNumberOverrideMinor'] !== null
+				? (int)$workspace['fireNumberOverrideMinor']
+				: null,
+			'secureIncomeMonthlyMinor' => isset($workspace['fireSecureIncomeMonthlyMinor']) && $workspace['fireSecureIncomeMonthlyMinor'] !== null
+				? (int)$workspace['fireSecureIncomeMonthlyMinor']
+				: null,
+			'secureIncomeStartsYears' => isset($workspace['fireSecureIncomeStartsYears']) && $workspace['fireSecureIncomeStartsYears'] !== null
+				? (int)$workspace['fireSecureIncomeStartsYears']
+				: null,
+			'inflationBp' => isset($workspace['fireInflationBp']) && $workspace['fireInflationBp'] !== null
+				? (int)$workspace['fireInflationBp']
+				: WorkspaceService::FIRE_INFLATION_DEFAULT_BP,
+		];
+	}
+
+	/**
+	 * Compute from an already-resolved model ({@see modelForWorkspace}).
+	 *
+	 * @param array<string,mixed> $model
+	 * @return array<string,mixed> {@see compute()} result
+	 */
+	public static function computeFromModel(array $model, int $trailingIncomeMinor, int $trailingExpenseMinor): array
+	{
+		return self::compute(
+			(int)$model['retirementSpendingMinor'],
+			(int)$model['withdrawalRateBp'],
+			(int)$model['expectedReturnBp'],
+			$model['investedMinor'] !== null ? (int)$model['investedMinor'] : null,
+			$trailingIncomeMinor,
+			$trailingExpenseMinor,
+			$model['coastHorizonYears'] !== null ? (int)$model['coastHorizonYears'] : null,
+			$model['fireNumberOverrideMinor'] !== null ? (int)$model['fireNumberOverrideMinor'] : null,
+			$model['secureIncomeMonthlyMinor'] !== null ? (int)$model['secureIncomeMonthlyMinor'] : null,
+			(int)($model['secureIncomeStartsYears'] ?? 0),
+			(int)$model['inflationBp'],
+		);
+	}
+
+	/**
+	 * FI target (minor) for a workspace: exactly the hero's fire number,
+	 * used by the tracker snapshot basis so history agrees with the card.
+	 *
+	 * @param array<string,mixed> $workspace post-save FIRE settings (hydrated camelCase)
+	 */
+	public static function targetMinorForWorkspace(array $workspace, int $trailingIncomeMinor, int $trailingExpenseMinor): int
+	{
+		$model = self::modelForWorkspace($workspace, $trailingIncomeMinor, $trailingExpenseMinor);
+		return (int)self::computeFromModel($model, $trailingIncomeMinor, $trailingExpenseMinor)['fireNumberMinor'];
 	}
 
 	/**
@@ -422,24 +598,23 @@ class FireService
 		$income = $totals['incomeMinor'];
 		$expense = $totals['expenseMinor'];
 
-		$override = isset($workspace['fireAnnualSpendingOverrideMinor']) && $workspace['fireAnnualSpendingOverrideMinor'] !== null
-			? (int)$workspace['fireAnnualSpendingOverrideMinor']
-			: null;
-		$annualSpending = $override ?? $expense;
+		// One model for the hero and the tracker snapshot basis: the same
+		// resolved inputs feed both, so a recorded fire_number_minor can
+		// never disagree with what the card shows for the same settings.
+		$model = self::modelForWorkspace($workspace, $income, $expense);
+		$calc = self::computeFromModel($model, $income, $expense);
+		$override = $model['annualSpendingOverrideMinor'];
+		$annualSpending = $model['annualSpendingMinor'];
 		$source = $override !== null ? 'override' : 'trailing12';
-		$invested = isset($workspace['fireInvestedMinor']) && $workspace['fireInvestedMinor'] !== null
-			? (int)$workspace['fireInvestedMinor']
-			: null;
-		$withdrawalBp = (int)($workspace['fireWithdrawalRateBp'] ?? WorkspaceService::FIRE_DEFAULT_WITHDRAWAL_BP);
-		$returnBp = (int)($workspace['fireExpectedReturnBp'] ?? WorkspaceService::FIRE_DEFAULT_RETURN_BP);
-		$horizon = isset($workspace['fireCoastHorizonYears']) && $workspace['fireCoastHorizonYears'] !== null
-			? (int)$workspace['fireCoastHorizonYears']
-			: null;
-
-		$ownFireNumber = isset($workspace['fireNumberOverrideMinor']) && $workspace['fireNumberOverrideMinor'] !== null
-			? (int)$workspace['fireNumberOverrideMinor']
-			: null;
-		$calc = self::compute($annualSpending, $withdrawalBp, $returnBp, $invested, $income, $expense, $horizon, $ownFireNumber);
+		$invested = $model['investedMinor'];
+		$withdrawalBp = $model['withdrawalRateBp'];
+		$returnBp = $model['expectedReturnBp'];
+		$planLines = $model['retirementLines'];
+		$rawRetirementSpending = $model['rawRetirementSpendingMinor'];
+		$retirementSpending = $model['retirementSpendingMinor'];
+		$secureIncomeMonthly = $model['secureIncomeMonthlyMinor'];
+		$secureIncomeStarts = $model['secureIncomeStartsYears'];
+		$inflationBp = $model['inflationBp'];
 		$currency = (string)$workspace['currencyCode'];
 
 		// Tracker history (spec fire-tracker-mobile): recorded snapshots only —
@@ -513,11 +688,15 @@ class FireService
 			'status' => $calc['status'],
 			'variants' => [
 				'lean' => [
-					'fireNumber' => $this->money->envelope($calc['leanFireNumberMinor'], $currency),
+					'fireNumber' => $calc['leanFireNumberMinor'] !== null
+						? $this->money->envelope($calc['leanFireNumberMinor'], $currency)
+						: null,
 					'spendingFactorBp' => self::LEAN_FACTOR_BP,
 				],
 				'fat' => [
-					'fireNumber' => $this->money->envelope($calc['fatFireNumberMinor'], $currency),
+					'fireNumber' => $calc['fatFireNumberMinor'] !== null
+						? $this->money->envelope($calc['fatFireNumberMinor'], $currency)
+						: null,
 					'spendingFactorBp' => self::FAT_FACTOR_BP,
 				],
 				'coast' => [
@@ -530,6 +709,28 @@ class FireService
 			],
 			'excludedSpending' => $this->money->envelope($totals['excludedExpenseMinor'], $currency),
 			'excludedCategoryCount' => count($excludedIds),
+			'retirementPlan' => [
+				'baseAnnualSpending' => $this->money->envelope($annualSpending, $currency),
+				// Not `static`: the closure uses $this->money.
+				'lines' => array_values(array_map(fn (array $line): array => [
+					'label' => (string)$line['label'],
+					'amount' => $this->money->envelope((int)$line['amountMinor'], $currency),
+				], array_filter($planLines, static fn ($line): bool => is_array($line) && isset($line['label'], $line['amountMinor'])))),
+				'rawRetirementSpending' => $this->money->envelope($rawRetirementSpending, $currency),
+				'retirementSpending' => $this->money->envelope($retirementSpending, $currency),
+				'secureIncomeMonthly' => $secureIncomeMonthly !== null
+					? $this->money->envelope($secureIncomeMonthly, $currency)
+					: null,
+				'secureIncomeStartsYears' => $secureIncomeStarts,
+				'secureIncomeDiscounted' => $secureIncomeMonthly !== null && $secureIncomeMonthly > 0
+					? $this->money->envelope($calc['secureIncomeDiscountedMinor'], $currency)
+					: null,
+				'inflationBp' => $inflationBp,
+				'realReturnBp' => $calc['realReturnBp'],
+				'fireNumberWithoutSecureIncome' => $this->money->envelope($calc['calculatedWithoutSecureIncomeMinor'], $currency),
+				'bridgeYears' => $calc['bridgeYears'],
+				'bridgeCapital' => $this->money->envelope($calc['bridgeCapitalMinor'], $currency),
+			],
 			'history' => $history,
 			'changeSinceFirst' => $changeSinceFirst,
 			'withdrawalRateBp' => $withdrawalBp,

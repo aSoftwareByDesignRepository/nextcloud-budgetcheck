@@ -26,6 +26,8 @@ const STATEFUL_SPECS = [
 	// FIRE dark-theme axe persists the shared fixture user's theme through
 	// theming OCS before restoring it; it must not race theme-sensitive siblings.
 	/fire-mode\.spec\.js/,
+	// The FIRE plan editor spec does the same persisted theme flip.
+	/fire-plan\.spec\.js/,
 	// The manifest capture deliberately flips light → desktop-dark → light via
 	// the same shared theming endpoint while it writes craft evidence.
 	/capture-screenshot-matrix\.spec\.js/,

@@ -56,7 +56,15 @@ async function ensureWorkspace(page, opts = {}) {
   if (resolvedWorkspace != null && (!preferType || resolvedWorkspace.type === preferType)) {
     return resolvedWorkspace;
   }
-  const res = await page.request.get('/apps/budgetcheck/api/workspaces');
+  // Establish a session before reading the API: with NC_ADMIN_* credentials
+  // (no storage state) the first request is anonymous and the fallback
+  // navigation below would land on the Nextcloud dashboard, not the app.
+  let res = await page.request.get('/apps/budgetcheck/api/workspaces');
+  if (!res.ok()) {
+    await page.goto('/apps/budgetcheck/settings', { waitUntil: 'domcontentloaded' });
+    await ensureAuth(page);
+    res = await page.request.get('/apps/budgetcheck/api/workspaces');
+  }
   if (res.ok()) {
     const data = await res.json();
     const list = Array.isArray(data.workspaces) ? data.workspaces : [];
@@ -147,10 +155,24 @@ async function ensureAuth(page) {
  * @param {import('@playwright/test').Page} page
  * @param {string} pathUrl
  */
+/**
+ * Navigate to an app URL and make sure a session exists. With NC_ADMIN_*
+ * credentials the first hit lands on the login wall; after the login detour
+ * the browser sits on the Nextcloud dashboard, so navigate again.
+ * @param {import('@playwright/test').Page} page
+ * @param {string} url
+ */
+async function gotoApp(page, url) {
+  await page.goto(url, { waitUntil: 'domcontentloaded' });
+  await ensureAuth(page);
+  if (!page.url().includes('/apps/budgetcheck/')) {
+    await page.goto(url, { waitUntil: 'domcontentloaded' });
+  }
+}
+
 async function assertA11y(page, pathUrl) {
   test.skip(!hasAuthMaterial(), 'Requires storage-state or NC_ADMIN_* / E2E_* credentials');
-  await page.goto(pathUrl, { waitUntil: 'domcontentloaded' });
-  await ensureAuth(page);
+  await gotoApp(page, pathUrl);
   await page.waitForSelector('#bc-main-content', { timeout: 30000 });
   if (!page.url().includes('/settings')) {
     test.skip(true, 'Authenticated user could not open workspace settings');
@@ -193,8 +215,7 @@ test.describe('BudgetCheck multipage Workspace settings', () => {
     const ws = await ensureWorkspace(page);
     test.skip(ws.id <= 0, 'No workspace available for settings E2E');
     const expected = ws.type === 'household' ? 'planning-view' : 'workspace';
-    await page.goto(settingsPath(ws.id, ''), { waitUntil: 'domcontentloaded' });
-    await ensureAuth(page);
+    await gotoApp(page, settingsPath(ws.id, ''));
     await page.waitForURL(new RegExp(`/apps/budgetcheck/settings/${expected}`), { timeout: 30000 });
     expect(page.url()).toContain(`workspaceId=${ws.id}`);
     await expect(page.locator('#bc-main-content')).toBeVisible();
@@ -205,8 +226,7 @@ test.describe('BudgetCheck multipage Workspace settings', () => {
     test.skip(ws.id <= 0, 'No workspace available for settings E2E');
     const defaultSection = ws.type === 'household' ? 'planning-view' : 'workspace';
     const hashUrl = settingsPath(ws.id, `/${defaultSection}`) + '#bc-categories-title';
-    await page.goto(hashUrl, { waitUntil: 'domcontentloaded' });
-    await ensureAuth(page);
+    await gotoApp(page, hashUrl);
     await page.waitForURL(/\/apps\/budgetcheck\/settings\/categories/, { timeout: 30000 });
     expect(page.url()).toContain('#bc-categories-title');
     expect(page.url()).toContain(`workspaceId=${ws.id}`);
@@ -217,8 +237,7 @@ test.describe('BudgetCheck multipage Workspace settings', () => {
     test.skip(ws.id <= 0, 'No workspace available for settings E2E');
     const canManage = ws.role === 'manager';
     const sections = visibleSections(ws.type, canManage);
-    await page.goto(settingsPath(ws.id, '/categories'), { waitUntil: 'domcontentloaded' });
-    await ensureAuth(page);
+    await gotoApp(page, settingsPath(ws.id, '/categories'));
     await page.waitForSelector('#bc-settings-pages', { timeout: 30000 });
 
     const chips = page.locator('#bc-settings-pages .bc-settings-nav__link');

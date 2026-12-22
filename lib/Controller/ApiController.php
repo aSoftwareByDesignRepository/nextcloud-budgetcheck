@@ -128,9 +128,11 @@ class ApiController extends Controller
 				$this->access->favoriteWorkspaceIds($userId),
 				$workspaceIds
 			)));
+			$lastUsed = $this->access->lastUsedWorkspace($userId);
+			$lastUsedWorkspaceId = ($lastUsed !== null && in_array($lastUsed, $workspaceIds, true)) ? $lastUsed : null;
 			return [
 				'workspaces' => $workspaces,
-				'lastUsedWorkspaceId' => $this->access->lastUsedWorkspace($userId),
+				'lastUsedWorkspaceId' => $lastUsedWorkspaceId,
 				'favoriteWorkspaceIds' => $favoriteWorkspaceIds,
 				'capabilities' => [
 					'canCreateWorkspace' => $this->access->canCreateAnyWorkspace($userId),
@@ -710,29 +712,11 @@ class ApiController extends Controller
 		return $this->safe(function (string $userId): array {
 			$workspaceId = $this->resolveWorkspaceId();
 			$workspace = $this->workspaces->getForUser($workspaceId, $userId);
-			$autoDue = null;
-			// Opportunistic catch-up when someone opens Recurring (cron may be idle).
-			// Rate-limited so a busy UI cannot hammer auto-book.
-			try {
-				$this->access->ensureMinimumRole($workspaceId, $userId, AccessControlService::ROLE_CONTRIBUTOR);
-				$this->rateLimit->assertAllowed($userId, 'recurring_due_opportunistic_' . $workspaceId, 1, 300);
-				$autoDue = $this->recurring->generateDueForWorkspace(
-					$workspaceId,
-					$userId,
-					$workspace,
-					$this->transactions,
-					$this->categories,
-				);
-			} catch (RateLimitExceededException) {
-				$autoDue = null;
-			} catch (AccessDeniedException) {
-				$autoDue = null;
-			} catch (\Throwable) {
-				$autoDue = null;
-			}
+			// GET stays read-only (§11.2). Due postings are handled by the
+			// background job and POST /api/recurring-rules/generate-due.
 			return [
 				'rules' => $this->recurring->listForWorkspace($workspaceId, $userId, $workspace['currencyCode']),
-				'autoDue' => $autoDue,
+				'autoDue' => null,
 			];
 		});
 	}

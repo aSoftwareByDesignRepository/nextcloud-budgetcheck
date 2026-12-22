@@ -335,6 +335,26 @@ final class BillingPeriodIntegrationTest extends TestCase
 		}
 	}
 
+	public function testProjectPeriodSummaryIncludesMonthBudgetWarnings(): void
+	{
+		$ws = $this->createProjectWorkspace('Billing IT warnings');
+		$category = $this->expenseCategory((int)$ws['id']);
+		/** @var \OCA\BudgetCheck\Service\BudgetService $budgets */
+		$budgets = \OC::$server->get(\OCA\BudgetCheck\Service\BudgetService::class);
+		$budgets->bulkUpsert((int)$ws['id'], self::OWNER, '2026-06', [
+			['categoryId' => (int)$category['id'], 'plannedMinor' => 50],
+		], $ws);
+		$this->tryCreate((int)$ws['id'], $ws, $category, '2026-06-15');
+
+		/** @var \OCA\BudgetCheck\Service\SummaryService $summaries */
+		$summaries = \OC::$server->get(\OCA\BudgetCheck\Service\SummaryService::class);
+		$month = $summaries->projectPeriod((int)$ws['id'], self::OWNER, '2026-06');
+		// Project workspaces must get the same month-scoped budget warnings
+		// as households (T3.3), not only cap warnings.
+		self::assertSame('2026-06', $month['warningsMonth']);
+		self::assertContains('budget_overspent', array_column($month['warnings'], 'code'));
+	}
+
 	public function testHouseholdRejectsBillingFields(): void
 	{
 		/** @var WorkspaceService $workspaces */

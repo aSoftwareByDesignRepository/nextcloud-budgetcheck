@@ -126,7 +126,7 @@ class RecurringRuleService
 			}
 		}
 		$nextDue = $startDate;
-		$postingMode = $this->normalisePostingMode($payload['postingMode'] ?? $payload['posting_mode'] ?? self::POSTING_BOOK);
+		$postingMode = $this->normalisePostingMode($payload['postingMode'] ?? $payload['posting_mode'] ?? self::POSTING_PLAN);
 
 		$now = $this->utcNow();
 		$id = 0;

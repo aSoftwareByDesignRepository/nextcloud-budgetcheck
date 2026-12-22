@@ -157,6 +157,18 @@ final class WorkspaceSettingsTemplateRenderTest extends TestCase
 		self::assertStringNotContainsString('data-bc-workspace-delete-zone', $html);
 	}
 
+	/** fire-settings-block AC-SET-2: viewers get the form disabled, no save action. */
+	public function testFirePartialDisablesControlsForViewers(): void
+	{
+		$manager = $this->renderPartial('fire', $this->householdWorkspace(true));
+		self::assertStringContainsString('name="fireModeEnabled"', $manager);
+		self::assertStringContainsString('Save FIRE settings', $manager);
+
+		$viewer = $this->renderPartial('fire', $this->householdWorkspace(false));
+		self::assertMatchesRegularExpression('/name="fireModeEnabled"[^>]*\sdisabled(?:\s|>)/', $viewer);
+		self::assertStringNotContainsString('Save FIRE settings', $viewer);
+	}
+
 	public function testProjectWorkspaceDeleteZoneMentionsInvoiceCheck(): void
 	{
 		$html = $this->renderPartial('workspace', $this->projectWorkspace(true));

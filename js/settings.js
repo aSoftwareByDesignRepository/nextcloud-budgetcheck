@@ -459,13 +459,6 @@
 		return String((Number(bp) / 100).toFixed(2)).replace(/\.?0+$/, '');
 	}
 
-	/** Forgiving percent parser: "4", "4,5", "4.5" → basis points; null when invalid. */
-	function parsePercentBp(raw) {
-		const str = String(raw || '').trim().replace(',', '.');
-		if (!/^\d+(?:\.\d{1,2})?$/.test(str)) return null;
-		return Math.round(Number.parseFloat(str) * 100);
-	}
-
 	/** Own FIRE settings page (fire-settings-block spec): hydrate its form. */
 	function hydrateFireForm() {
 		if (!Ws.workspace || Ws.workspace.type !== 'household') return;
@@ -965,13 +958,13 @@
 				fireModeEnabled: !!form.querySelector('input[name="fireModeEnabled"]')?.checked,
 			};
 			if (payload.fireModeEnabled) {
-				const withdrawalBp = parsePercentBp(getVal(form, 'fireWithdrawalRatePercent'));
+				const withdrawalBp = Money.parsePercentBp(getVal(form, 'fireWithdrawalRatePercent'));
 				if (withdrawalBp === null || withdrawalBp < 100 || withdrawalBp > 1000) {
 					Msg.fieldError('fireWithdrawalRatePercent', t('budgetcheck', 'Withdrawal rate must be between 1% and 10%.'));
 					return;
 				}
 				payload.fireWithdrawalRateBp = withdrawalBp;
-				const returnBp = parsePercentBp(getVal(form, 'fireExpectedReturnPercent'));
+				const returnBp = Money.parsePercentBp(getVal(form, 'fireExpectedReturnPercent'));
 				if (returnBp === null || returnBp < 0 || returnBp > 1500) {
 					Msg.fieldError('fireExpectedReturnPercent', t('budgetcheck', 'Expected return must be between 0% and 15%.'));
 					return;
@@ -1841,7 +1834,7 @@
 			}));
 		}
 		tr.appendChild(nextCell);
-		tr.appendChild(C.createElement('td', { text: recurringPostingModeLabel(rule.postingMode || 'book'), attrs: { 'data-cell': t('budgetcheck', 'How it posts') } }));
+		tr.appendChild(C.createElement('td', { text: recurringPostingModeLabel(rule.postingMode || 'plan'), attrs: { 'data-cell': t('budgetcheck', 'How it posts') } }));
 		tr.appendChild(C.createElement('td', { text: rule.isActive ? t('budgetcheck', 'Active') : t('budgetcheck', 'Inactive'), attrs: { 'data-cell': t('budgetcheck', 'Status') } }));
 		const actions = C.createElement('td', { class: 'bc-recurring-actions-cell' });
 		const actionsGroup = C.createElement('div', { class: 'bc-recurring-actions', attrs: { role: 'group', 'aria-label': t('budgetcheck', 'Actions for {title}').replace('{title}', ruleLabel) } });
@@ -1949,7 +1942,7 @@
 				amountInput.setAttribute('aria-describedby', amountHintId);
 				form.appendChild(C.createElement('label', { class: 'bc-field' }, [amountLabelText, amountInput, amountHint]));
 
-				const defaultMode = rule && rule.postingMode === 'plan' ? 'plan' : 'book';
+				const defaultMode = rule && rule.postingMode === 'book' ? 'book' : 'plan';
 				const modeBook = C.createElement('input', {
 					type: 'radio', name: 'postingMode', value: 'book', class: 'bc-radio',
 					attrs: { id: 'bc-rec-mode-book' },
@@ -2305,7 +2298,7 @@
 
 				form._collect = () => {
 					const scheduleMode = freqSelect.value === 'schedule';
-					const postingMode = (form.querySelector('input[name="postingMode"]:checked') || {}).value || 'book';
+					const postingMode = (form.querySelector('input[name="postingMode"]:checked') || {}).value || 'plan';
 					const payload = {
 						workspaceId: Ws.workspace.id,
 						title: titleInput.value.trim(),

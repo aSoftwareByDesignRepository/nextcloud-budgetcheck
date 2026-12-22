@@ -251,6 +251,15 @@
 
 		document.body.appendChild(overlay);
 		document.body.classList.add('bc-modal-open');
+		// Keep the page behind the dialog out of the accessibility tree and
+		// tab order while it is open (the gallery/drawer do the same).
+		const appContent = document.getElementById('app-content');
+		const wasInert = appContent ? appContent.inert : false;
+		const prevAriaHidden = appContent ? appContent.getAttribute('aria-hidden') : null;
+		if (appContent) {
+			appContent.inert = true;
+			appContent.setAttribute('aria-hidden', 'true');
+		}
 
 		const onKey = (event) => {
 			if (event.key === 'Escape') {
@@ -286,6 +295,11 @@
 				dialog.removeEventListener('keydown', onKey);
 				if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
 				document.body.classList.remove('bc-modal-open');
+				if (appContent) {
+					appContent.inert = wasInert;
+					if (prevAriaHidden === null) appContent.removeAttribute('aria-hidden');
+					else appContent.setAttribute('aria-hidden', prevAriaHidden);
+				}
 				openInstance = null;
 				const restoreTarget = resolveModalRestoreTarget(previousFocus);
 				if (restoreTarget) {

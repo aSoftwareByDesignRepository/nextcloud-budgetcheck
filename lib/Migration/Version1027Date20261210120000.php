@@ -51,8 +51,8 @@ class Version1027Date20261210120000 extends SimpleMigrationStep
 					'default' => null,
 				]);
 			}
-			if (!$table->hasColumn('fire_annual_spending_override_minor')) {
-				$table->addColumn('fire_annual_spending_override_minor', Types::BIGINT, [
+			if (!$table->hasColumn('fire_annual_override_minor')) {
+				$table->addColumn('fire_annual_override_minor', Types::BIGINT, [
 					'notnull' => false,
 					'default' => null,
 				]);

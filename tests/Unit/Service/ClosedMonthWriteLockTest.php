@@ -8,6 +8,7 @@ use OCA\BudgetCheck\Service\AccessControlService;
 use OCA\BudgetCheck\Service\BudgetService;
 use OCA\BudgetCheck\Service\MoneyService;
 use OCA\BudgetCheck\Service\PlannedTransactionMatchService;
+use OCA\BudgetCheck\Service\SavingsTargetService;
 use OCA\BudgetCheck\Service\TransactionService;
 use PHPUnit\Framework\TestCase;
 
@@ -155,6 +156,49 @@ final class ClosedMonthWriteLockTest extends TestCase
 		);
 	}
 
+	public function testBudgetDefaultsRejectedInClosedMonth(): void
+	{
+		$svc = $this->newBudgetService(closed: true);
+
+		$this->expectException(\InvalidArgumentException::class);
+		$this->expectExceptionMessage('Month is closed');
+		$svc->bulkUpsertDefaults(7, 'alice', [
+			['categoryId' => 11, 'plannedMinor' => 10000],
+		], self::WORKSPACE);
+	}
+
+	public function testSavingsTargetSaveRejectedInClosedMonth(): void
+	{
+		$svc = $this->newSavingsTargetService(closed: true);
+
+		$this->expectException(\InvalidArgumentException::class);
+		$this->expectExceptionMessage('Month is closed');
+		$svc->save(7, 'alice', [
+			'yearMonth' => '2026-06',
+			'targetMode' => 'absolute',
+			'targetMinor' => 500000,
+		], 'EUR');
+	}
+
+	private function newSavingsTargetService(bool $closed): SavingsTargetService
+	{
+		$svc = new class($closed) extends SavingsTargetService {
+			public function __construct(private bool $closed)
+			{
+			}
+
+			protected function monthIsClosed(int $workspaceId, string $yearMonth): bool
+			{
+				return $this->closed;
+			}
+		};
+
+		$this->inject($svc, SavingsTargetService::class, 'access', $this->createMock(AccessControlService::class));
+		$this->inject($svc, SavingsTargetService::class, 'money', new MoneyService());
+
+		return $svc;
+	}
+
 	/**
 	 * @param list<string> $closedMonths
 	 * @param array<string,mixed>|null $row
@@ -194,6 +238,11 @@ final class ClosedMonthWriteLockTest extends TestCase
 			}
 
 			protected function monthIsClosed(int $workspaceId, string $yearMonth): bool
+			{
+				return $this->closed;
+			}
+
+			protected function workspaceHasClosedMonths(int $workspaceId): bool
 			{
 				return $this->closed;
 			}

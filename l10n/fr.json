@@ -1561,102 +1561,30 @@
 		"Zoom in — scroll wheel up also works.": "Zoom avant — la molette vers le haut fonctionne aussi.",
 		"Zoom out": "Zoom arrière",
 		"Zoom out — scroll wheel down also works.": "Zoom arrière — la molette vers le bas fonctionne aussi.",
-		"_%n attachment_::_{count} attachments_": [
-			"%n pièce jointe",
-			"%n pièces jointes"
-		],
-		"_%n booking (including planned and deleted drafts)_::_{count} bookings (including planned and deleted drafts)_": [
-			"%n écriture (y compris les brouillons planifiés et supprimés)",
-			"%n écritures (y compris les brouillons planifiés et supprimés)"
-		],
-		"_%n booking falls into this date range. Pick a calendar month to focus one month._::_{count} bookings fall into this date range. Pick a calendar month to focus one month._": [
-			"%n écriture tombe dans cette période. Choisissez un mois calendaire pour vous concentrer sur un mois.",
-			"%n écritures tombent dans cette période. Choisissez un mois calendaire pour vous concentrer sur un mois."
-		],
-		"_%n closed month_::_{count} closed months_": [
-			"%n mois clôturé",
-			"%n mois clôturés"
-		],
-		"_%n occurrence skipped — the month is closed._::_{count} occurrences skipped — the month is closed._": [
-			"%n occurrence ignorée — le mois est clôturé.",
-			"%n occurrences ignorées — le mois est clôturé."
-		],
-		"_%n private workspace (names hidden from administrators who are not members)_::_%n private workspaces (names hidden from administrators who are not members)_": [
-			"%n espace de travail privé (noms masqués aux administrateurs non membres)",
-			"%n espaces de travail privés (noms masqués aux administrateurs non membres)"
-		],
-		"_%n rule needed attention._::_{count} rules needed attention._": [
-			"%n règle demandait une attention.",
-			"%n règles demandaient une attention."
-		],
-		"_%n uncategorized expense remains without a category. It counts toward the total but not toward any budget._::_%n uncategorized expenses remain without a category. They count toward the total but not toward any budget._": [
-			"%n dépense non catégorisée reste sans catégorie. Elle compte dans le total mais dans aucun budget.",
-			"%n dépenses non catégorisées restent sans catégorie. Elles comptent dans le total mais dans aucun budget."
-		],
-		"_%n uncategorized expense remains without a category._::_%n uncategorized expenses remain without a category._": [
-			"%n dépense non catégorisée reste sans catégorie.",
-			"%n dépenses non catégorisées restent sans catégorie."
-		],
-		"_%n workspace visible_::_%n workspaces visible_": [
-			"%n espace de travail visible",
-			"%n espaces de travail visibles"
-		],
-		"_(1 env-bound value emptied)_::_(%n env-bound values emptied)_": [
-			"(1 valeur liée à l’instance vidée)",
-			"(%n valeurs liées à l’instance vidées)"
-		],
-		"_(1 filtered)_::_(%n filtered)_": [
-			"(1 filtrée)",
-			"(%n filtrées)"
-		],
-		"_(1 secret redacted)_::_(%n secrets redacted)_": [
-			"(1 secret masqué)",
-			"(%n secrets masqués)"
-		],
-		"_(1 unresolved ref)_::_(%n unresolved refs)_": [
-			"(1 référence non résolue)",
-			"(%n références non résolues)"
-		],
-		"_1 reference unresolved — see the groups below._::_%n references unresolved — see the groups below._": [
-			"1 référence non résolue — voir les groupes ci-dessous.",
-			"%n références non résolues — voir les groupes ci-dessous."
-		],
-		"_1 row needs a value on this instance_::_%n rows need a value on this instance_": [
-			"1 ligne nécessite une valeur sur cette instance",
-			"%n lignes nécessitent une valeur sur cette instance"
-		],
-		"_1 row skipped._::_%n rows skipped._": [
-			"1 ligne ignorée.",
-			"%n lignes ignorées."
-		],
-		"_Added %n entry across {rules} rules._::_Added {count} entries across {rules} rules._": [
-			"%n écriture ajoutée sur {rules} règles.",
-			"%n écritures ajoutées sur {rules} règles."
-		],
-		"_Imported %n transaction successfully._::_Imported {count} transactions successfully._": [
-			"%n écriture importée avec succès.",
-			"%n écritures importées avec succès."
-		],
-		"_Imported %n transaction. Skipped {skipped} duplicates._::_Imported {created} transactions. Skipped {skipped} duplicates._": [
-			"%n écriture importée. {skipped} doublons ignorés.",
-			"%n écritures importées. {skipped} doublons ignorés."
-		],
-		"_Validation failed: %n invalid row. First error: {error}_::_Validation failed: {count} invalid rows. First error: {error}_": [
-			"Validation échouée : %n ligne invalide. Première erreur : {error}",
-			"Validation échouée : %n lignes invalides. Première erreur : {error}"
-		],
-		"_Validation passed. %n row is ready to import._::_Validation passed. {count} rows are ready to import._": [
-			"Validation réussie. %n ligne est prête à être importée.",
-			"Validation réussie. %n lignes sont prêtes à être importées."
-		],
-		"_Validation passed. %n row ready; {skipped} duplicates will be skipped._::_Validation passed. {count} rows ready; {skipped} duplicates will be skipped._": [
-			"Validation réussie. %n ligne prête ; {skipped} doublons seront ignorés.",
-			"Validation réussie. %n lignes prêtes ; {skipped} doublons seront ignorés."
-		],
-		"_Warning: 1 row will be permanently deleted, then the file data is loaded._::_Warning: %n rows will be permanently deleted, then the file data is loaded._": [
-			"Avertissement : 1 ligne sera définitivement supprimée, puis les données du fichier seront chargées.",
-			"Avertissement : %n lignes seront définitivement supprimées, puis les données du fichier seront chargées."
-		],
+		"_%n attachment_::_{count} attachments_": ["%n pièce jointe","%n pièces jointes"],
+		"_%n booking (including planned and deleted drafts)_::_{count} bookings (including planned and deleted drafts)_": ["%n écriture (y compris les brouillons planifiés et supprimés)","%n écritures (y compris les brouillons planifiés et supprimés)"],
+		"_%n booking falls into this date range. Pick a calendar month to focus one month._::_{count} bookings fall into this date range. Pick a calendar month to focus one month._": ["%n écriture tombe dans cette période. Choisissez un mois calendaire pour vous concentrer sur un mois.","%n écritures tombent dans cette période. Choisissez un mois calendaire pour vous concentrer sur un mois."],
+		"_%n closed month_::_{count} closed months_": ["%n mois clôturé","%n mois clôturés"],
+		"_%n occurrence skipped — the month is closed._::_{count} occurrences skipped — the month is closed._": ["%n occurrence ignorée — le mois est clôturé.","%n occurrences ignorées — le mois est clôturé."],
+		"_%n private workspace (names hidden from administrators who are not members)_::_%n private workspaces (names hidden from administrators who are not members)_": ["%n espace de travail privé (noms masqués aux administrateurs non membres)","%n espaces de travail privés (noms masqués aux administrateurs non membres)"],
+		"_%n rule needed attention._::_{count} rules needed attention._": ["%n règle demandait une attention.","%n règles demandaient une attention."],
+		"_%n uncategorized expense remains without a category. It counts toward the total but not toward any budget._::_%n uncategorized expenses remain without a category. They count toward the total but not toward any budget._": ["%n dépense non catégorisée reste sans catégorie. Elle compte dans le total mais dans aucun budget.","%n dépenses non catégorisées restent sans catégorie. Elles comptent dans le total mais dans aucun budget."],
+		"_%n uncategorized expense remains without a category._::_%n uncategorized expenses remain without a category._": ["%n dépense non catégorisée reste sans catégorie.","%n dépenses non catégorisées restent sans catégorie."],
+		"_%n workspace visible_::_%n workspaces visible_": ["%n espace de travail visible","%n espaces de travail visibles"],
+		"_(1 env-bound value emptied)_::_(%n env-bound values emptied)_": ["(1 valeur liée à l’instance vidée)","(%n valeurs liées à l’instance vidées)"],
+		"_(1 filtered)_::_(%n filtered)_": ["(1 filtrée)","(%n filtrées)"],
+		"_(1 secret redacted)_::_(%n secrets redacted)_": ["(1 secret masqué)","(%n secrets masqués)"],
+		"_(1 unresolved ref)_::_(%n unresolved refs)_": ["(1 référence non résolue)","(%n références non résolues)"],
+		"_1 reference unresolved — see the groups below._::_%n references unresolved — see the groups below._": ["1 référence non résolue — voir les groupes ci-dessous.","%n références non résolues — voir les groupes ci-dessous."],
+		"_1 row needs a value on this instance_::_%n rows need a value on this instance_": ["1 ligne nécessite une valeur sur cette instance","%n lignes nécessitent une valeur sur cette instance"],
+		"_1 row skipped._::_%n rows skipped._": ["1 ligne ignorée.","%n lignes ignorées."],
+		"_Added %n entry across {rules} rules._::_Added {count} entries across {rules} rules._": ["%n écriture ajoutée sur {rules} règles.","%n écritures ajoutées sur {rules} règles."],
+		"_Imported %n transaction successfully._::_Imported {count} transactions successfully._": ["%n écriture importée avec succès.","%n écritures importées avec succès."],
+		"_Imported %n transaction. Skipped {skipped} duplicates._::_Imported {created} transactions. Skipped {skipped} duplicates._": ["%n écriture importée. {skipped} doublons ignorés.","%n écritures importées. {skipped} doublons ignorés."],
+		"_Validation failed: %n invalid row. First error: {error}_::_Validation failed: {count} invalid rows. First error: {error}_": ["Validation échouée : %n ligne invalide. Première erreur : {error}","Validation échouée : %n lignes invalides. Première erreur : {error}"],
+		"_Validation passed. %n row is ready to import._::_Validation passed. {count} rows are ready to import._": ["Validation réussie. %n ligne est prête à être importée.","Validation réussie. %n lignes sont prêtes à être importées."],
+		"_Validation passed. %n row ready; {skipped} duplicates will be skipped._::_Validation passed. {count} rows ready; {skipped} duplicates will be skipped._": ["Validation réussie. %n ligne prête ; {skipped} doublons seront ignorés.","Validation réussie. %n lignes prêtes ; {skipped} doublons seront ignorés."],
+		"_Warning: 1 row will be permanently deleted, then the file data is loaded._::_Warning: %n rows will be permanently deleted, then the file data is loaded._": ["Avertissement : 1 ligne sera définitivement supprimée, puis les données du fichier seront chargées.","Avertissement : %n lignes seront définitivement supprimées, puis les données du fichier seront chargées."],
 		"add and update; nothing is deleted": "ajouter et mettre à jour ; rien n’est supprimé",
 		"also recognised — for example “Expenses” and “Income”, “Ausgaben” and “Einnahmen”, or “Debit” and “Credit”, with a value in only one of them per row. A minus sign on the expense column is fine.": "également reconnues — par exemple « Expenses » et « Income », « Ausgaben » et « Einnahmen » ou « Debit » et « Credit », avec une valeur dans une seule d’entre elles par ligne. Un signe moins dans la colonne des dépenses est accepté.",
 		"amount, value, betrag (comma, semicolon, or tab-separated files are supported)": "amount, value, betrag (fichiers séparés par virgule, point-virgule ou tabulation pris en charge)",
@@ -1724,14 +1652,8 @@
 		"%n settings": "%n paramètres",
 		"1 row": "1 ligne",
 		"%n rows": "%n lignes",
-		"_1 row_::_%n rows_": [
-			"1 ligne",
-			"%n lignes"
-		],
-		"_1 setting_::_%n settings_": [
-			"1 paramètre",
-			"%n paramètres"
-		],
+		"_1 row_::_%n rows_": ["1 ligne","%n lignes"],
+		"_1 setting_::_%n settings_": ["1 paramètre","%n paramètres"],
 		"This will update %1$s and %2$s — nothing is deleted.": "Cette opération mettra à jour %1$s et %2$s — rien ne sera supprimé.",
 		"Import applied. %1$s and %2$s written.": "Import appliqué. %1$s et %2$s écrits.",
 		"AI access (MCP)": "Accès à l'IA (MCP)",
@@ -1902,7 +1824,105 @@
 		"An estimate for motivation, not financial advice. Assumptions live in the FIRE settings.": "Une estimation pour la motivation, pas un conseil financier. Les hypothèses résident dans les paramètres FIRE.",
 		"Add what you have already invested in the FIRE settings to see your progress.": "Ajoutez ce que vous avez déjà investi dans les paramètres FIRE pour voir vos progrès.",
 		"No supported fields to update. Send privacyMode or fireInvestedMinor.": "Aucun champ pris en charge à mettre à jour. Envoyez privacyMode ou fireInvestedMinor.",
-		"Invalid FIRE settings.": "Paramètres FIRE invalides."
+		"Invalid FIRE settings.": "Paramètres FIRE invalides.",
+		"Explain": "Expliquer",
+		"Your own target": "Votre propre objectif",
+		"From your spending": "D’après vos dépenses",
+		"You reached your goal. Your invested money covers it.": "Objectif atteint : votre argent investi le couvre.",
+		"More numbers and history": "Plus de chiffres et l’historique",
+		"FIRE in plain words": "FIRE expliqué simplement",
+		"FIRE means “Financial Independence, Retire Early”: your money grows big enough to pay for your life on its own. Here is what every number on your card means.": "FIRE signifie « Financial Independence, Retire Early » : votre argent grandit assez pour payer votre vie tout seul. Voici ce que veut dire chaque chiffre de votre carte.",
+		"Spending per year": "Dépenses par an",
+		"Withdrawal rate": "Taux de retrait",
+		"The withdrawal rate is the share you take out each year. At 4%%, you assume that 4%% of your money per year is enough to live on.": "Le taux de retrait est la part que vous retirez chaque année. À 4 %%, vous supposez que 4 %% de votre argent par an suffisent pour vivre.",
+		"You set this number yourself in the FIRE settings.": "Vous avez fixé ce chiffre vous-même dans les réglages FIRE.",
+		"What the numbers mean": "Ce que veulent dire les chiffres",
+		"The money pile you need. When it is full, it can pay for your life.": "Le tas d’argent qu’il vous faut. Quand il est plein, il peut payer votre vie.",
+		"Invested money": "Argent investi",
+		"What you already have towards it. You enter it yourself in the settings.": "Ce que vous avez déjà mis de côté. Vous le saisissez vous-même dans les réglages.",
+		"Progress": "Progression",
+		"How full your pile is compared to your goal.": "À quel point votre tas est rempli par rapport à votre objectif.",
+		"What your life costs in a year.": "Ce que votre vie coûte en un an.",
+		"Saving per month": "Épargne par mois",
+		"What is left over each month, on average.": "Ce qui reste chaque mois, en moyenne.",
+		"Out of every 100 € you earn, this much stays with you.": "Sur 100 € gagnés, voilà ce que vous gardez.",
+		"Lean FIRE": "FIRE frugal (Lean)",
+		"Fat FIRE": "FIRE confortable (Fat)",
+		"Your goal at 70%%: enough for a frugal life.": "Votre objectif à 70 %% : de quoi vivre sobrement.",
+		"Your goal at 130%%: with room for extras.": "Votre objectif à 130 %% : avec de la marge pour les extras.",
+		"What you need today so your money grows to your goal on its own.": "Ce qu’il vous faut aujourd’hui pour que votre argent atteigne votre objectif tout seul.",
+		"When could you stop?": "Quand pourriez-vous arrêter ?",
+		"At your current pace you reach your goal in about {years} years. This assumes you save {savings} per month and your money grows {return} %% per year.": "À votre rythme actuel, vous atteignez votre objectif dans environ {years} ans. Cela suppose que vous épargnez {savings} par mois et que votre argent croît de {return} %% par an.",
+		"You are already there: your invested money is at least as big as your goal.": "Vous y êtes déjà : votre argent investi est au moins aussi grand que votre objectif.",
+		"At your current pace you spend what you earn, so your pile does not grow. Saving a little each month turns this into a finish line.": "À votre rythme actuel, vous dépensez ce que vous gagnez, donc votre tas ne grandit pas. Si vous épargnez un peu chaque mois, une ligne d’arrivée apparaît.",
+		"Where the numbers come from": "D’où viennent les chiffres",
+		"Spending: every booked expense in this workspace in the last 12 months. Planned entries, future entries and one-off bookings are left out.": "Dépenses : toutes les dépenses comptabilisées dans cet espace de travail sur les 12 derniers mois. Les écritures prévues, futures et ponctuelles sont exclues.",
+		"Spending: your own annual spending setting from the FIRE settings.": "Dépenses : votre propre valeur annuelle définie dans les réglages FIRE.",
+		"Counting period": "Période",
+		"Invested money: typed in by you in the FIRE settings. The app has no link to your bank or broker.": "Argent investi : saisi par vous dans les réglages FIRE. L’application n’a aucun lien avec votre banque ou votre courtier.",
+		"Assumptions: {rate} withdrawal and {return} growth are common rules of thumb, not the truth. You can change both.": "Hypothèses : {rate} de retrait et {return} de croissance sont des règles empiriques courantes, pas la vérité. Vous pouvez changer les deux.",
+		"Good to know": "Bon à savoir",
+		"Got it": "Compris",
+		"No payee": "Aucun bénéficiaire",
+		"Average per month": "Moyenne par mois",
+		"FIRE is not set up yet": "FIRE n’est pas encore configuré",
+		"Turn FIRE on in the workspace settings to see your freedom plan.": "Activez FIRE dans les paramètres de l’espace de travail pour voir votre plan de liberté.",
+		"Open FIRE settings": "Ouvrir les paramètres FIRE",
+		"Your freedom plan": "Votre plan de liberté",
+		"What you need, when you get there, and what it is based on.": "Ce qu’il vous faut, quand vous y serez, et sur quoi cela repose.",
+		"Edit plan": "Modifier le plan",
+		"Where your number comes from": "D’où vient votre chiffre",
+		"Retirement spending": "Dépenses de retraite",
+		"Without the secure income": "Sans le revenu garanti",
+		"Your plan adds up to less than zero - check the lines.": "Votre plan donne moins que zéro – vérifiez les lignes.",
+		"How this is calculated": "Comment c’est calculé",
+		"Before your secure income starts, your money has to cover the gap. That is why the years until it starts matter.": "Avant le début de votre revenu garanti, votre argent doit couvrir l’écart. C’est pourquoi les années jusque-là comptent.",
+		"Inflation only changes the years-to-go estimate. Your FIRE number stays in today's money, because the withdrawal rate already includes inflation.": "L’inflation ne change que l’estimation des années restantes. Votre numéro FIRE reste en argent d’aujourd’hui, car le taux de retrait inclut déjà l’inflation.",
+		"Edit your plan": "Modifier votre plan",
+		"Costs that change in retirement (per year)": "Coûts qui changent à la retraite (par an)",
+		"Add what will be different from today: health insurance you pay yourself (+), a commute you no longer have (−), a paid-off home (−).": "Ajoutez ce qui sera différent d’aujourd’hui : assurance santé à votre charge (+), trajet domicile-travail supprimé (−), logement remboursé (−).",
+		"Amount per year": "Montant par an",
+		"Remove line": "Supprimer la ligne",
+		"Add line": "Ajouter une ligne",
+		"Secure income per month": "Revenu garanti par mois",
+		"Starts in years": "Commence dans N années",
+		"Inflation assumption (%%)": "Hypothèse d’inflation (%%)",
+		"Save plan": "Enregistrer le plan",
+		"Plan saved.": "Plan enregistré.",
+		"Each plan line needs a name of 1 to 80 characters.": "Chaque ligne a besoin d’un nom de 1 à 80 caractères.",
+		"Each plan line needs a whole amount.": "Chaque ligne a besoin d’un montant entier.",
+		"Secure income must be a whole amount of zero or more.": "Le revenu garanti doit être un montant entier positif ou nul.",
+		"Secure income start must be between 0 and 60 years.": "Le début du revenu garanti doit se situer entre 0 et 60 ans.",
+		"Inflation must be between 0%% and 10%%.": "L’inflation doit être comprise entre 0 %% et 10 %%.",
+		"Too many plan lines - use at most 20.": "Trop de lignes – utilisez au plus 20.",
+		"Retirement plan lines must be a list.": "Les lignes du plan doivent être une liste.",
+		"Each plan line needs a name and an amount.": "Chaque ligne a besoin d’un nom et d’un montant.",
+		"Your FIRE number": "Votre numéro FIRE",
+		"Inflation assumption": "Hypothèse d’inflation",
+		"Your freedom plan: what you need, when you get there, and what it is based on.": "Votre plan de liberté : ce qu’il vous faut, quand vous y serez, et sur quoi cela repose.",
+		"Could not load your FIRE numbers right now.": "Impossible de charger vos chiffres FIRE pour le moment.",
+		"Your settings are safe. Open the FIRE settings to check them, or try again later.": "Vos paramètres sont intacts. Ouvrez les paramètres FIRE pour les vérifier, ou réessayez plus tard.",
+		"Open your FIRE plan": "Ouvrir votre plan FIRE",
+		"See your number, your progress and the plan behind them.": "Voyez votre chiffre, votre progression et le plan derrière.",
+		"Lean FIRE (70%)": "FIRE frugal (70 %)",
+		"Fat FIRE (130%)": "FIRE confortable (130 %)",
+		"Tracker history and change stats": "Tracker history and change stats",
+		"Track your savings history. The app records dated snapshots of your FIRE progress.": "Track your savings history. The app records dated snapshots of your FIRE progress.",
+		"Growth labelled after booked savings transfers": "Growth labelled after booked savings transfers",
+		"Health insurance": "Health insurance",
+		"Commute": "Commute",
+		"Housing": "Housing",
+		"Children": "Children",
+		"Quick add": "Quick add",
+		"Secure income counts as": "Secure income counts as",
+		"With the secure income": "With the secure income",
+		"The start year is ignored until you add secure income.": "The start year is ignored until you add secure income.",
+		"Retirement plan": "Retirement plan",
+		"Secure income starts in {years} years. Until then {bridge} covers the gap.": "Secure income starts in {years} years. Until then {bridge} covers the gap.",
+		"Pension, rent or other income you expect. This is your assumption, not a guarantee. Leave empty if you have none.": "Pension, rent or other income you expect. This is your assumption, not a guarantee. Leave empty if you have none.",
+		"Real return after inflation": "Real return after inflation",
+		"Inflation is at or above your return, so the years-to-go estimate assumes no growth.": "Inflation is at or above your return, so the years-to-go estimate assumes no growth.",
+		"This is a motivation meter, not financial advice. It does not know about taxes or bad years on the market.": "This is a motivation meter, not financial advice. It does not know about taxes or bad years on the market."
 	},
 	"pluralForm": "nplurals=2; plural=(n > 1);"
 }

@@ -73,13 +73,6 @@ $bcHtmlLang = $bcHtmlLang ?? (string)(($_['clientHints']['htmlLang'] ?? null) ?:
 				<span id="bc-primary-year-hint" class="bc-field__hint"><?php p($l->t('Calendar year this household treats as its main planning anchor (budgets and yearly overview).')); ?></span>
 			</label>
 			<label class="bc-field bc-field--full-width bc-field--boolean">
-				<span class="bc-field__label"><?php p($l->t('Monthly planning')); ?></span>
-				<span class="bc-boolean-control">
-					<input type="checkbox" name="autoCopyBudgetsFromPreviousMonth" value="1" <?php p($canManage ? '' : 'disabled'); ?>>
-					<span class="bc-boolean-control__text"><?php p($l->t('Copy last month\'s budget when opening a new month')); ?></span>
-				</span>
-			</label>
-			<label class="bc-field bc-field--full-width bc-field--boolean">
 				<span class="bc-boolean-control">
 					<input type="checkbox" name="generatePlannedFromBudgetsDefault" value="1" <?php p($canManage ? '' : 'disabled'); ?>>
 					<span class="bc-boolean-control__text"><?php p($l->t('Generate planned entries when budgets are saved')); ?></span>

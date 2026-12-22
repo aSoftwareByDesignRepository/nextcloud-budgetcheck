@@ -263,7 +263,7 @@ class BookingStatusService
 	private function ensureProjectWorkspace(array $workspace): void
 	{
 		if (($workspace['type'] ?? null) !== WorkspaceService::TYPE_PROJECT) {
-			// Match the documented §12.3 convention (422 WORKSPACE_TYPE_MISMATCH)
+			// Match the documented §12.3 convention (422 NOT_APPLICABLE_FOR_WORKSPACE_TYPE)
 			// used by summaries, snapshots, budgets and exports.
 			throw new WorkspaceTypeMismatchException(
 				'project',

@@ -136,6 +136,7 @@
 			const ledgerEl = document.querySelector('[data-bc-monthly-ledger-help]');
 			C.renderMonthlyLedgerHelp(ledgerEl, state.summary, state.yearMonth, Ws.htmlLang);
 			renderConsumption(tbody, state.summary.budget || {});
+			renderSpecials(state.summary.specials || []);
 			renderActivity(activityGrid, state.summary.activity || null);
 			renderMonthTransactions(txRows, state.summary.monthTransactions || []);
 			if (txLink && ws) {
@@ -169,6 +170,34 @@
 
 	function renderWarnings(section, list, warnings) {
 		C.renderWarningsList(section, list, warnings, Ws);
+	}
+
+	function renderSpecials(specials) {
+		const section = document.querySelector('[data-bc-month-specials]');
+		const list = document.querySelector('[data-bc-month-specials-list]');
+		if (!section || !list) return;
+		if (!specials.length) {
+			section.hidden = true;
+			list.replaceChildren();
+			return;
+		}
+		section.hidden = false;
+		list.replaceChildren();
+		specials.forEach((s) => {
+			list.appendChild(C.createElement('li', { class: 'bc-tx-list__item' }, [
+				C.createElement('div', null, [
+					C.createElement('div', { class: 'bc-tx-list__title', text: s.title }),
+					C.createElement('div', {
+						class: 'bc-tx-list__meta',
+						text: Dates.formatDisplayDate(s.date, Ws.htmlLang) + ' · ' + (s.direction === 'income' ? t('budgetcheck', 'Income') : t('budgetcheck', 'Expense')),
+					}),
+				]),
+				C.createElement('div', {
+					class: 'bc-tx-list__amount ' + (s.direction === 'income' ? 'bc-tx-amount--income' : 'bc-tx-amount--expense'),
+					text: (s.direction === 'income' ? '+' : '−') + ' ' + Money.formatEnvelope(s.amount, Ws.htmlLang),
+				}),
+			]));
+		});
 	}
 
 	function renderConsumption(tbody, budget) {

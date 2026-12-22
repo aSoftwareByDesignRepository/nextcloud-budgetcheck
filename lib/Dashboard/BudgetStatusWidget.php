@@ -176,8 +176,9 @@ class BudgetStatusWidget implements IAPIWidgetV2, IButtonWidget, IIconWidget, IR
 			}
 			$summary = $this->summaries->household($workspaceId, $userId, (new \DateTimeImmutable())->format('Y-m'));
 			$totals = (array)($summary['totals'] ?? []);
-			$planned = (int)(($totals['budgetPlanned']['minor'] ?? 0));
-			$actual = (int)(($totals['budgetActual']['minor'] ?? 0));
+			$budget = (array)($summary['budget'] ?? []);
+			$planned = (int)(($budget['plannedTotal']['minor'] ?? 0));
+			$actual = (int)(($budget['actualTotal']['minor'] ?? 0));
 			$net = (int)(($totals['netResult']['minor'] ?? 0));
 			$currency = (string)($summary['workspace']['currencyCode'] ?? 'EUR');
 			$decimals = (int)($summary['workspace']['currencyDecimals'] ?? 2);

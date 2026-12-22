@@ -276,6 +276,204 @@ final class FireServiceComputeTest extends TestCase
 		self::assertSame($single, FireService::snapshotChangeEndpoints($single, $loaded[0]));
 	}
 
+	// ── planning model (spec fire-planning-model-2026-12-21) ─────────────
+	public function testSecureIncomeBridgeClosedForm(): void
+	{
+		// S=€40k, w=4%, P=€1,000/mo (=€12k/yr), N=10 → (S − P·v^10)/w.
+		// v = 1.04^-10 = 0.675564…; (4,000,000 − 810,677)/0.04 = 79,733,075 minor.
+		$calc = FireService::compute(4_000_000, 400, 700, null, 0, 0, null, null, 100_000, 10);
+		self::assertSame(79_733_075, $calc['fireNumberMinor']);
+		self::assertSame(10, $calc['bridgeYears']);
+		// Bridge + discounted remaining gap must equal the closed form exactly.
+		$w = 0.04;
+		$v = 1 / (1.04 ** 10);
+		$bridge = (int)round(4_000_000 * (1 - $v) / $w);
+		$rest = (int)round(max(0, 4_000_000 - 1_200_000) / $w * $v);
+		self::assertSame($calc['bridgeCapitalMinor'], $bridge);
+		self::assertSame($calc['fireNumberMinor'], $bridge + $rest);
+	}
+
+	public function testSecureIncomeExceedingSpendingCannotFakeReached(): void
+	{
+		// S=€40k/yr, P=€500k/mo (€6M/yr) > S, w=4%, N=10. The pension cannot
+		// pay during the bridge years, so the target is the bridge capital:
+		// round(4,000,000 × (1 − 1.04^-10) / 0.04) = 32,443,583.
+		$calc = FireService::compute(4_000_000, 400, 700, 0, 0, 0, null, null, 500_000, 10);
+		self::assertSame(32_443_583, $calc['bridgeCapitalMinor']);
+		self::assertSame(32_443_583, $calc['fireNumberMinor']);
+		self::assertNotSame('reached', $calc['status']);
+		self::assertSame(10, $calc['bridgeYears']);
+	}
+
+	public function testSecureIncomeStartsTodayIsPlainOffset(): void
+	{
+		// N=0 → (S−P)/w = (€40k − €12k)/4% = €700k
+		$calc = FireService::compute(4_000_000, 400, 700, null, 0, 0, null, null, 100_000, 0);
+		self::assertSame(70_000_000, $calc['fireNumberMinor']);
+		self::assertSame(0, $calc['bridgeYears']);
+		self::assertSame(100_000_000, $calc['calculatedWithoutSecureIncomeMinor']);
+	}
+
+	public function testSecureIncomeCoveringSpendingIsReachedNotNoData(): void
+	{
+		// P covers S with N=0 → target 0 → reached, progress honestly absent.
+		$calc = FireService::compute(4_000_000, 400, 700, 0, 0, 0, null, null, 333_334, 0);
+		self::assertSame(0, $calc['fireNumberMinor']);
+		self::assertSame('reached', $calc['status']);
+		self::assertSame(0.0, $calc['yearsToFi']);
+		self::assertNull($calc['progressRatio']);
+	}
+
+	public function testNoSpendingStillNoDataEvenWithSecureIncome(): void
+	{
+		$calc = FireService::compute(0, 400, 700, 0, 0, 0, null, null, 100_000, 0);
+		self::assertSame('no_data', $calc['status']);
+	}
+
+	public function testRealReturnSubtractsInflation(): void
+	{
+		// 7% nominal, 3% inflation → 3.8835% real → 388 bp, years longer.
+		$nominal = FireService::compute(4_000_000, 400, 700, 0, 5_200_000, 4_000_000);
+		$real = FireService::compute(4_000_000, 400, 700, 0, 5_200_000, 4_000_000, null, null, null, 0, 300);
+		self::assertSame(388, $real['realReturnBp']);
+		self::assertGreaterThan($nominal['yearsToFi'], $real['yearsToFi']);
+	}
+
+	public function testZeroInflationKeepsLegacyYearsExactly(): void
+	{
+		$a = FireService::compute(4_000_000, 400, 700, 0, 5_200_000, 4_000_000);
+		$b = FireService::compute(4_000_000, 400, 700, 0, 5_200_000, 4_000_000, null, null, null, 0, 0);
+		self::assertSame($a['yearsToFi'], $b['yearsToFi']);
+	}
+
+	public function testInflationAboveReturnFallsBackToContributionPace(): void
+	{
+		// Real return negative → r=0 branch: (T−P)/contributions.
+		$calc = FireService::compute(4_000_000, 400, 700, 0, 5_200_000, 4_000_000, null, null, null, 0, 900);
+		self::assertLessThan(0, $calc['realReturnBp']);
+		self::assertEqualsWithDelta(100_000_000 / 1_200_000, $calc['yearsToFi'], 0.01);
+	}
+
+	public function testVariantsDeriveFromTheEffectiveTargetWithSecureIncome(): void
+	{
+		$calc = FireService::compute(4_000_000, 400, 700, null, 0, 0, 10, null, 100_000, 5);
+		self::assertSame((int)round($calc['fireNumberMinor'] * 0.7), $calc['leanFireNumberMinor']);
+		self::assertSame((int)round($calc['fireNumberMinor'] * 1.3), $calc['fatFireNumberMinor']);
+	}
+
+	// ── spec vectors and boundaries (AC-03.2–4, AC-04.x, FM-03 failure modes) ──
+	public function testPensionTargetMatchesSpecVectorExactly(): void
+	{
+		// AC-03.2: S=€40k, w=4%, P=€20k/yr, N=10 → €662,217.92.
+		$target = FireService::pensionTarget(4_000_000, 2_000_000, 400, 10);
+		self::assertSame(66_221_792, $target['targetMinor']);
+		self::assertSame(32_443_583, $target['bridgeMinor']);
+		self::assertSame(1_351_128, $target['discountedIncomeMinor']);
+	}
+
+	public function testPensionCoveringSpendingIsZeroTarget(): void
+	{
+		// AC-03.3: N=0 → (S−P)/w = 0; reached with progress honestly absent.
+		$target = FireService::pensionTarget(4_000_000, 4_000_000, 400, 0);
+		self::assertSame(0, $target['targetMinor']);
+		self::assertSame(0, $target['bridgeMinor']);
+		self::assertSame(4_000_000, $target['discountedIncomeMinor']);
+		// The API takes monthly minor; 333,334 €/mo is just over €40k/yr.
+		$calc = FireService::compute(4_000_000, 400, 700, 0, 0, 0, null, null, 333_334, 0);
+		self::assertSame(0, $calc['fireNumberMinor']);
+		self::assertSame('reached', $calc['status']);
+		self::assertNull($calc['progressRatio']);
+		self::assertNull($calc['leanFireNumberMinor']);
+		self::assertNull($calc['fatFireNumberMinor']);
+	}
+
+	public function testBridgePlusDiscountedGapIdentityOverOneHundredVectors(): void
+	{
+		// AC-03.4: for P ≤ S, bridge + (S−P)/w·v^N == closed form (±1 minor,
+		// separately rounded terms). Deterministic pseudo-random vectors.
+		$state = 20261221;
+		$next = static function (int $max) use (&$state): int {
+			$state = ($state * 1103515245 + 12345) & 0x7FFFFFFF;
+			return $state % $max;
+		};
+		for ($i = 0; $i < 100; $i++) {
+			$wBp = 100 + $next(901);                 // 1–10 %
+			$spending = 100_000 + $next(10_000_000); // €1k–€101k
+			$income = $next($spending + 1);          // P ≤ S
+			$years = $next(61);                     // 0–60
+			$t = FireService::pensionTarget($spending, $income, $wBp, $years);
+			$w = $wBp / 10000;
+			$v = 1 / ((1 + $w) ** $years);
+			$closed = (int)round(($spending - $income * $v) / $w);
+			$split = $t['bridgeMinor'] + (int)round(($spending - $income) / $w * $v);
+			self::assertEqualsWithDelta($closed, $split, 1, 'vector ' . $i);
+			self::assertSame(max($closed, $t['bridgeMinor']), $t['targetMinor'], 'vector ' . $i);
+		}
+	}
+
+	public function testPensionAboveSpendingIsFlooredAtBridge(): void
+	{
+		// P > S can never fake `reached`: the target is the bridge capital.
+		$t = FireService::pensionTarget(4_000_000, 60_000_000, 400, 10);
+		self::assertSame(32_443_583, $t['targetMinor']);
+		self::assertSame(32_443_583, $t['bridgeMinor']);
+		$calc = FireService::compute(4_000_000, 400, 700, 0, 0, 0, null, null, 5_000_000, 10);
+		self::assertNotSame('reached', $calc['status']);
+	}
+
+	public function testPensionYearsAreBoundedAtSixty(): void
+	{
+		self::assertSame(
+			FireService::pensionTarget(4_000_000, 2_000_000, 400, 60),
+			FireService::pensionTarget(4_000_000, 2_000_000, 400, 61),
+		);
+		self::assertSame(60, FireService::compute(4_000_000, 400, 700, 0, 0, 0, null, null, 100_000, 61)['bridgeYears']);
+	}
+
+	public function testWithdrawalRateBoundariesAndZero(): void
+	{
+		// Validated rate is 1–10 %; w=0 is defensive (never divides).
+		self::assertGreaterThan(0, FireService::pensionTarget(4_000_000, 2_000_000, 100, 10)['targetMinor']);
+		self::assertGreaterThan(0, FireService::pensionTarget(4_000_000, 2_000_000, 1000, 10)['targetMinor']);
+		self::assertSame(0, FireService::pensionTarget(4_000_000, 2_000_000, 0, 10)['targetMinor']);
+	}
+
+	public function testZeroOrNegativeSecureIncomeKeepsLegacyTarget(): void
+	{
+		$legacy = FireService::compute(4_000_000, 400, 700, null, 0, 0);
+		$zero = FireService::compute(4_000_000, 400, 700, null, 0, 0, null, null, 0, 10);
+		$negative = FireService::compute(4_000_000, 400, 700, null, 0, 0, null, null, -500_000, 10);
+		self::assertSame(100_000_000, $legacy['fireNumberMinor']);
+		self::assertSame($legacy['fireNumberMinor'], $zero['fireNumberMinor']);
+		self::assertSame($legacy['fireNumberMinor'], $negative['fireNumberMinor']);
+		self::assertSame(0, $zero['bridgeYears']);
+	}
+
+	public function testRealReturnRoundingPins(): void
+	{
+		// AC-04.1 exact; a second vector rounds up (679.61 → 680).
+		self::assertSame(388, FireService::compute(4_000_000, 400, 700, 0, 0, 0, null, null, null, 0, 300)['realReturnBp']);
+		self::assertSame(680, FireService::compute(4_000_000, 400, 1000, 0, 0, 0, null, null, null, 0, 300)['realReturnBp']);
+	}
+
+	public function testNegativeIncomeHasNoSavingsRate(): void
+	{
+		$calc = FireService::compute(4_000_000, 400, 700, null, -1_000_000, 4_000_000);
+		self::assertNull($calc['savingsRateRatio']);
+	}
+
+	public function testOwnNumberAndPensionTogetherKeepTheCalculatedComparison(): void
+	{
+		// Boundary from §9: own number + secure income together. The hero is
+		// the own number; the calculated (bridge) target stays for the
+		// comparison row and variants derive from the hero.
+		$calc = FireService::compute(4_000_000, 400, 700, null, 0, 0, null, 85_000_000, 100_000, 10);
+		self::assertSame(85_000_000, $calc['fireNumberMinor']);
+		self::assertSame(79_733_075, $calc['calculatedFireNumberMinor']);
+		self::assertSame(100_000_000, $calc['calculatedWithoutSecureIncomeMinor']);
+		self::assertSame(59_500_000, $calc['leanFireNumberMinor']);
+	}
+
 	/** @return array<string,mixed> */
 	private function row(
 		string $direction,

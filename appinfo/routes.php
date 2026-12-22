@@ -14,6 +14,7 @@ return [
 		['name' => 'page#monthly',      'url' => '/monthly',      'verb' => 'GET'],
 		['name' => 'page#period',       'url' => '/period',       'verb' => 'GET'],
 		['name' => 'page#yearly',       'url' => '/yearly',       'verb' => 'GET'],
+		['name' => 'page#fire',         'url' => '/fire',         'verb' => 'GET'],
 		['name' => 'page#workspaceOverview', 'url' => '/workspaces', 'verb' => 'GET'],
 		['name' => 'page#settings',     'url' => '/settings',     'verb' => 'GET'],
 		['name' => 'page#getTheApp',    'url' => '/get-the-app',  'verb' => 'GET'],
