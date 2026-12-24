@@ -4,6 +4,7 @@ const AxeBuilder = require('@axe-core/playwright').default;
 const fs = require('fs');
 const path = require('path');
 const { login, credsFromEnv } = require('./helpers/auth.js');
+const { readRequestToken } = require('./helpers/csrf-token.js');
 
 /**
  * Dashboard Insights journey (analytics-insights + the 2026-12-20 redesign):
@@ -40,8 +41,8 @@ async function ensureAuth(page) {
 }
 
 /** @param {import('@playwright/test').Page} page */
-async function api(page, method, urlPath, body) {
-	const token = await page.evaluate(() => (
+async function api(page, method, urlPath, body, tokenOverride) {
+	const token = tokenOverride || await page.evaluate(() => (
 		(window.OC && window.OC.requestToken)
 		|| document.querySelector('head[data-requesttoken]')?.getAttribute('data-requesttoken')
 		|| ''
@@ -154,9 +155,13 @@ test.describe('BudgetCheck dashboard insights', () => {
 
 			expect(pageErrors.filter((m) => /insight|trend|payee/i.test(m)), pageErrors.join('\n')).toEqual([]);
 		} finally {
+			// The shell may have no request token by now (dashboard at
+			// domcontentloaded); borrowing one from a token-bearing page keeps
+			// the CSRF-protected cleanup from 412-ing and leaking the fixture.
+			const cleanupToken = await readRequestToken(page).catch(() => '');
 			const cleanup = await api(page, 'DELETE', `/apps/budgetcheck/api/workspaces/${workspaceId}`, {
 				confirmName: name,
-			}).catch((err) => ({ status: 0, ok: false, json: null, text: String(err) }));
+			}, cleanupToken).catch((err) => ({ status: 0, ok: false, json: null, text: String(err) }));
 			expect(cleanup.ok, `Insights fixture workspace cleanup failed: HTTP ${cleanup.status} ${cleanup.text}`).toBeTruthy();
 		}
 	});

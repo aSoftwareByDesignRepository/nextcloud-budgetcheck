@@ -4,6 +4,7 @@ const AxeBuilder = require('@axe-core/playwright').default;
 const fs = require('fs');
 const path = require('path');
 const { login, credsFromEnv } = require('./helpers/auth.js');
+const { readRequestToken } = require('./helpers/csrf-token.js');
 
 /**
  * FIRE area journey (spec fire-planning-model-2026-12-21): own nav entry,
@@ -43,8 +44,8 @@ async function ensureAuth(page) {
 }
 
 /** @param {import('@playwright/test').Page} page */
-async function api(page, method, urlPath, body) {
-	const token = await page.evaluate(() => (
+async function api(page, method, urlPath, body, tokenOverride) {
+	const token = tokenOverride || await page.evaluate(() => (
 		(window.OC && window.OC.requestToken)
 		|| document.querySelector('head[data-requesttoken]')?.getAttribute('data-requesttoken')
 		|| ''
@@ -198,9 +199,13 @@ test.describe('BudgetCheck FIRE area', () => {
 
 			expect(pageErrors.filter((m) => /fire|plan/i.test(m)), pageErrors.join('\n')).toEqual([]);
 		} finally {
+			// Same CSRF token-borrow as dashboard-insights: the page the test
+			// ends on may carry no request token, and an empty header 412s the
+			// cleanup (documentation/budgetcheck/bugs/20261222-fire-mode-e2e-cleanup-csrf.md).
+			const cleanupToken = await readRequestToken(page).catch(() => '');
 			const cleanup = await api(page, 'DELETE', `/apps/budgetcheck/api/workspaces/${workspaceId}`, {
 				confirmName: name,
-			}).catch((err) => ({ status: 0, ok: false, json: null, text: String(err) }));
+			}, cleanupToken).catch((err) => ({ status: 0, ok: false, json: null, text: String(err) }));
 			expect(cleanup.ok, `FIRE plan fixture cleanup failed: HTTP ${cleanup.status} ${cleanup.text}`).toBeTruthy();
 		}
 	});

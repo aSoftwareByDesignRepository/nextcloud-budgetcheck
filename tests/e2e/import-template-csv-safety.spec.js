@@ -1,6 +1,7 @@
 // @ts-check
 const { test, expect } = require('@playwright/test');
 const { readFileSync } = require('node:fs');
+const { readRequestToken } = require('./helpers/csrf-token.js');
 
 /**
  * csv_formula_injection regression (api-security-patterns §7): the import
@@ -19,8 +20,10 @@ const { readFileSync } = require('node:fs');
 test.describe('CSV template download neutralizes formula-lead cells', () => {
 	test('hostile category names are apostrophe-prefixed in the emitted file', async ({ page }) => {
 		await page.goto('/apps/budgetcheck/', { waitUntil: 'domcontentloaded' });
-		const token = await page.evaluate(() => (window.OC && OC.requestToken) || '');
-		expect(token).not.toBe('');
+		// The dashboard shell can be served without a request token; borrow one
+		// from a token-bearing page instead of asserting on the shell (see
+		// documentation/budgetcheck/bugs/20261222-fire-mode-e2e-cleanup-csrf.md).
+		const token = await readRequestToken(page);
 		const auth = { requesttoken: token };
 
 		const list = await page.request.get('/apps/budgetcheck/api/workspaces');

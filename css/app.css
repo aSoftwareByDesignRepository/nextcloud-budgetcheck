@@ -3839,7 +3839,9 @@ body.bc-modal-open {
 	margin: 0;
 }
 .bc-load-error__hint {
-	color: var(--bc-muted);
+	/* Muted ink on the warning tint fails WCAG AA (3.7:1 light / 3.29:1 dark);
+	   same adjudication as .bc-callout__hint: main text on tint. */
+	color: var(--color-main-text);
 	margin: var(--bc-space-1) 0 0;
 	font-size: var(--bc-fs-sm);
 }
