@@ -191,6 +191,26 @@ test.describe('BudgetCheck FIRE mode (opt-in)', () => {
 			expect(tf.changeSinceFirst.contributions.minor).toBe(0);
 			expect(tf.changeSinceFirst.growth.minor).toBe(1_000_000);
 
+			// The /fire tracker block renders server-side: dated rows (date ·
+			// invested · progress), then change and growth lines. Placeholders
+			// must be interpolated — PHP t() is vsprintf-only, so a {name}
+			// msgid handed an args array is echoed literally (2026-12-25 bug).
+			await page.goto(`/apps/budgetcheck/fire?workspaceId=${workspaceId}`, { waitUntil: 'domcontentloaded' });
+			const trackerRows = page.locator('[data-bc-fire-tracker-row]');
+			await expect(trackerRows).toHaveCount(2);
+			await expect(trackerRows.first()).toContainText(/260[.,\s]000/);
+			await expect(trackerRows.first()).toContainText('26%');
+			const sinceLine = page.locator('#bc-fire-change-since-first');
+			await expect(sinceLine).toContainText(/\+.*10[.,\s]000/);
+			await expect(sinceLine).toContainText('since');
+			const growthLine = page.locator('#bc-fire-growth-label');
+			await expect(growthLine).toContainText(/\+.*10[.,\s]000/);
+			await expect(growthLine).toContainText('after booked savings transfers');
+			await expect(page.locator('.bc-fire-page')).not.toContainText('{amount}');
+			await expect(page.locator('.bc-fire-page')).not.toContainText('{contributions}');
+			await expect(page.locator('.bc-fire-page')).not.toContainText('{date}');
+			await expect(page.locator('#bc-fire-empty-history')).toHaveCount(0);
+
 			// Dashboard card renders the hero number and an accessible progressbar.
 			await page.goto(`/apps/budgetcheck/dashboard?workspaceId=${workspaceId}`, { waitUntil: 'domcontentloaded' });
 			const card = page.locator('[data-bc-insight="fire"]');

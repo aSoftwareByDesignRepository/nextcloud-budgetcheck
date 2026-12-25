@@ -57,6 +57,18 @@ $number = static function (float $value, int $digits = 1) use ($localeFormat): s
 $percent = static fn (int $bp): string => $number($bp / 100, 2) . '%';
 $pct = static fn ($ratio): string => ($ratio === null) ? '–' : ((int)round(((float)$ratio) * 100)) . '%';
 $decimal = static fn ($env): string => is_array($env) && isset($env['decimal']) ? (string)$env['decimal'] : '';
+// Signed money for the change/growth lines: negative formats carry their own
+// minus, positive/zero get an explicit '+' (mirrors the card renderer).
+$signed = static function ($env) use ($money): string {
+	if (!is_array($env) || !isset($env['minor'])) {
+		return '–';
+	}
+	return ((int)$env['minor'] < 0 ? '' : '+') . $money($env);
+};
+$fmtDate = static function ($iso) use ($localeFormat): string {
+	$iso = trim((string)$iso);
+	return $iso === '' ? '' : $localeFormat->formatDate($iso, 'medium');
+};
 
 $progress = $fire['progressRatio'] ?? null;
 $pctNum = $progress === null ? null : (int)round(((float)$progress) * 100);
@@ -71,6 +83,8 @@ $hasPlan = $lines !== []
 	|| $inflationBp !== WorkspaceService::FIRE_INFLATION_DEFAULT_BP;
 $editorOpen = !$hasPlan || $planNegative;
 $loadFailed = !empty($fire['loadFailed']);
+$history = is_array($fire['history'] ?? null) ? $fire['history'] : [];
+$changeSince = is_array($fire['changeSinceFirst'] ?? null) ? $fire['changeSinceFirst'] : null;
 ?>
 
 <?php if (!$enabled): ?>
@@ -191,10 +205,11 @@ $loadFailed = !empty($fire['loadFailed']);
 	</dl>
 
 	<?php if ($secureMonthly !== null && $bridgeYears > 0): ?>
-		<p class="bc-field__hint bc-fire-page__bridge"><?php p($l->t('Secure income starts in {years} years. Until then {bridge} covers the gap.', [
-			'{years}' => (string)$bridgeYears,
-			'{bridge}' => $money($plan['bridgeCapital'] ?? null),
-		])); ?></p>
+		<p class="bc-field__hint bc-fire-page__bridge"><?php p(str_replace(
+			['{years}', '{bridge}'],
+			[(string)$bridgeYears, $money($plan['bridgeCapital'] ?? null)],
+			$l->t('Secure income starts in {years} years. Until then {bridge} covers the gap.'),
+		)); ?></p>
 	<?php endif; ?>
 	<?php if ($secureMonthly === null && $secureStarts !== null): ?>
 		<p class="bc-field__hint"><?php p($l->t('The start year is ignored until you add secure income.')); ?></p>
@@ -224,44 +239,50 @@ $loadFailed = !empty($fire['loadFailed']);
 		</div>
 	</details>
 
+	<?php if ($history !== [] || !empty($fire['investedSet'])): ?>
 	<details class="bc-fire-page__how" aria-labelledby="bc-fire-tracker-title">
-		<summary><?php p($l->t('Tracker history and change stats')); ?></summary>
+		<summary id="bc-fire-tracker-title"><?php p($l->t('Tracker history and change stats')); ?></summary>
 		<div class="bc-fire-page__how-body">
-			<?php if (!empty($fire['history'])): ?>
+			<?php if ($history === []): ?>
+				<p class="bc-fire__hint" id="bc-fire-empty-history">
+					<?php p($l->t('History starts with your next saved invested amount.')); ?>
+				</p>
+			<?php else: ?>
 				<p class="bc-fire__hint" id="bc-fire-tracker-history">
 					<?php p($l->t('Track your savings history. The app records dated snapshots of your FIRE progress.')); ?>
 				</p>
 				<ol class="bc-fire-tracker-list" data-bc-fire-tracker>
-					<?php foreach ($fire['history'] as $snapshot): ?>
+					<?php foreach (array_reverse(array_slice($history, -3)) as $snapshot): ?>
 						<li class="bc-fire-tracker-row" data-bc-fire-tracker-row>
-							<?php p($snapshot['recordedAt']); ?>
+							<?php p($fmtDate($snapshot['recordedAt'] ?? '')
+								. ' · ' . $money($snapshot['invested'] ?? null)
+								. (($snapshot['progressRatio'] ?? null) === null
+									? ''
+									: ' · ' . (int)round((float)$snapshot['progressRatio'] * 100) . '%')); ?>
 						</li>
 					<?php endforeach; ?>
 				</ol>
-			<?php endif; ?>
 
-			<?php if (!empty($fire['changeSinceFirst'])): ?>
-				<p class="bc-fire__hint" id="bc-fire-change-since-first">
-					<?php p($l->t('{amount} after booked savings transfers ({contributions} paid in)', [
-						'{amount}' => $fire['changeSinceFirst']['change'],
-						'{contributions}' => $fire['changeSinceFirst']['contributions'],
-					])); ?>
-				</p>
-			<?php endif; ?>
-
-			<?php if (!empty($fire['fireNumber'])): ?>
-				<p class="bc-fire__hint" id="bc-fire-growth-label">
-					<?php p($l->t('Growth labelled after booked savings transfers')); ?>
-				</p>
-			<?php endif; ?>
-
-			<?php if (!empty($fire['fireNumber'])): ?>
-				<p class="bc-fire__hint" id="bc-fire-empty-history">
-					<?php p($l->t('History starts with your next saved invested amount.')); ?>
-				</p>
+				<?php if ($changeSince !== null && count($history) >= 2): ?>
+					<p class="bc-fire__hint" id="bc-fire-change-since-first">
+						<?php p(str_replace(
+							['{amount}', '{date}'],
+							[$signed($changeSince['change'] ?? null), $fmtDate($changeSince['from'] ?? '')],
+							$l->t('{amount} since {date}'),
+						)); ?>
+					</p>
+					<p class="bc-fire__hint" id="bc-fire-growth-label">
+						<?php p(str_replace(
+							['{amount}', '{contributions}'],
+							[$signed($changeSince['growth'] ?? null), $money($changeSince['contributions'] ?? null)],
+							$l->t('{amount} after booked savings transfers ({contributions} paid in)'),
+						)); ?>
+					</p>
+				<?php endif; ?>
 			<?php endif; ?>
 		</div>
 	</details>
+	<?php endif; ?>
 
 	<?php if ($canManage): ?>
 	<details id="bc-fire-plan-editor" class="bc-fire-plan" data-bc-fire-plan <?php if ($editorOpen): ?>open<?php endif; ?>>

@@ -108,12 +108,29 @@ assert(SETTINGS.includes("dataset.loaded === '1'"), 'failed category fetch never
 
 // ── tracker history (spec: fire-tracker-mobile-2026-12-10) ─────────────
 // ── tracker history (spec: fire-tracker-mobile-2026-12-10) ─────────────
-assert(FIRE_PAGE.includes("$fire['history']") && FIRE_PAGE.includes("$fire['changeSinceFirst']"),
+assert(FIRE_PAGE.includes("$fire['history']") && FIRE_PAGE.includes('changeSinceFirst'),
 	'tracker history + change stats rendered on /fire page');
 assert(FIRE_PAGE.includes('after booked savings transfers'),
 	'growth labelled after booked savings transfers (NN-FT-04)');
 assert(FIRE_PAGE.includes('History starts with your next saved invested amount'),
 	'honest empty-history hint (no synthetic first point)');
+// PHP t() routes params through vsprintf only: a {name} msgid with an args
+// array renders the placeholder literally (2026-12-25 {amount} bug). Every
+// {name} msgid must be interpolated via str_replace after t().
+assert(!/\$l->t\('[^'\n]*\{[a-zA-Z]+\}[^'\n]*'\s*,\s*\[/.test(FIRE_PAGE),
+	'no {placeholder} msgid takes a t() args array — PHP vsprintf cannot substitute it');
+assert(FIRE_PAGE.includes('{amount} since {date}'),
+	'change line uses the {amount} since {date} msgid');
+assert(FIRE_PAGE.includes("$changeSince['change']") && FIRE_PAGE.includes("$changeSince['growth']"),
+	'since line uses change, growth line uses growth = Δ − contributions');
+assert(FIRE_PAGE.includes("$snapshot['invested']") && FIRE_PAGE.includes('progressRatio'),
+	'history rows render date · invested · progress %');
+assert(FIRE_PAGE.includes('array_slice($history, -3)'),
+	'history block caps at the latest 3 rows');
+assert(/id="bc-fire-tracker-title"/.test(FIRE_PAGE),
+	'aria-labelledby="bc-fire-tracker-title" has a real target');
+assert(FIRE_PAGE.includes('$history === []'),
+	'empty-history hint is gated on missing history, not on fireNumber');
 assert(TEMPLATE.includes('records a dated snapshot'), 'settings copy explains snapshot-on-save');
 
 // ── explainer dialog (owner request 2026-12-20) ────────────────────────
