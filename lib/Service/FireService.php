@@ -288,7 +288,7 @@ class FireService
 		foreach ($snapshots as $snap) {
 			$recordedAt = (string)($snap['recordedAt'] ?? '');
 			$ts = strtotime($recordedAt);
-			if ($ts === false || !isset($snap['investedMinor'])) {
+			if ($ts === false) {
 				continue;
 			}
 			$years = min(0, ($ts - $nowTs) / 31557600);
