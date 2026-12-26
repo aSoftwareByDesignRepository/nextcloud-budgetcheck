@@ -469,7 +469,7 @@ if ($projPoints !== [] && $targetMinor > 0) {
 					<p class="bc-fire-lever__title"><?php p(str_replace(
 						'{amount}',
 						$moneyMinor((int)$levers['spendLess']['retirementSpendingMinor']),
-						$l->t('Plan on {amount} retirement spending (−10%)'))); ?></p>
+						$l->t('Plan on {amount} retirement spending (−10%%)'))); ?></p>
 					<p class="bc-fire-lever__text"><?php
 						$slNumber = (int)$levers['spendLess']['fireNumberMinor'];
 						$slCalc = (int)$levers['spendLess']['calculatedFireNumberMinor'];
@@ -520,7 +520,7 @@ if ($projPoints !== [] && $targetMinor > 0) {
 		<div class="bc-fire-variants">
 			<?php if ($lean !== null): ?>
 				<div class="bc-fire-variant">
-					<span class="bc-fire-variant__label"><?php p($l->t('Lean FIRE (70%)')); ?></span>
+					<span class="bc-fire-variant__label"><?php p($l->t('Lean FIRE (70%%)')); ?></span>
 					<strong class="bc-fire-variant__value"><?php p($money($lean)); ?></strong>
 					<span class="bc-fire-variant__hint"><?php p($l->t('Enough for a frugal life.')); ?></span>
 				</div>
@@ -532,7 +532,7 @@ if ($projPoints !== [] && $targetMinor > 0) {
 			</div>
 			<?php if ($fat !== null): ?>
 				<div class="bc-fire-variant">
-					<span class="bc-fire-variant__label"><?php p($l->t('Fat FIRE (130%)')); ?></span>
+					<span class="bc-fire-variant__label"><?php p($l->t('Fat FIRE (130%%)')); ?></span>
 					<strong class="bc-fire-variant__value"><?php p($money($fat)); ?></strong>
 					<span class="bc-fire-variant__hint"><?php p($l->t('With room for extras.')); ?></span>
 				</div>

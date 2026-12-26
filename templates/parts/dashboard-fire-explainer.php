@@ -132,12 +132,12 @@
 				<dd class="bc-fire-explainer__value" data-bc-fire-explain="savings-rate"></dd>
 			</div>
 			<div class="bc-fire-explainer__row" data-bc-fire-explain-row="lean">
-				<dt><?php p($l->t('Lean FIRE (70%)')); ?></dt>
+				<dt><?php p($l->t('Lean FIRE (70%%)')); ?></dt>
 				<dd class="bc-fire-explainer__meaning"><?php p($l->t('Your goal at 70%%: enough for a frugal life.')); ?></dd>
 				<dd class="bc-fire-explainer__value" data-bc-fire-explain="lean"></dd>
 			</div>
 			<div class="bc-fire-explainer__row" data-bc-fire-explain-row="fat">
-				<dt><?php p($l->t('Fat FIRE (130%)')); ?></dt>
+				<dt><?php p($l->t('Fat FIRE (130%%)')); ?></dt>
 				<dd class="bc-fire-explainer__meaning"><?php p($l->t('Your goal at 130%%: with room for extras.')); ?></dd>
 				<dd class="bc-fire-explainer__value" data-bc-fire-explain="fat"></dd>
 			</div>

@@ -182,7 +182,7 @@ assert(DASHBOARD.includes("'[data-bc-fire-explain-plan]'") && EXPLAINER.includes
 	'plan block is hidden unless a plan exists (no empty section)');
 
 // ── FM-05/FM-07: neutral variant labels + the full retirement plan ──────
-assert(EXPLAINER.includes('Lean FIRE (70%)') && EXPLAINER.includes('Fat FIRE (130%)'),
+assert(EXPLAINER.includes('Lean FIRE (70%%)') && EXPLAINER.includes('Fat FIRE (130%%)'),
 	'variant labels name the factor, never a share of spending');
 assert(!/of spending/.test(EXPLAINER), 'no explainer string claims a variant is a share of spending');
 ['plan-base', 'secure-discounted', 'with-secure'].forEach((slot) => {
