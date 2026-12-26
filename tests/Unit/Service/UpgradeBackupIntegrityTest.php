@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace OCA\BudgetCheck\Tests\Unit\Service;
 
 use OCA\BudgetCheck\Exception\UpgradeBackupException;
-use OCA\BudgetCheck\Migration\BudgetCheckTableCatalog;
 use OCA\BudgetCheck\Service\UpgradeBackupCatalog;
 use OCA\BudgetCheck\Service\UpgradeBackupIntegrity;
 use PHPUnit\Framework\TestCase;
