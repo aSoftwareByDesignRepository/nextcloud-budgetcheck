@@ -1972,11 +1972,10 @@ OC.L10N.register(
 	"Three quarters of the way" : "Driekwart van de weg",
 	"Milestone" : "Mijlpaal",
 	"passed" : "gehaald",
-	"around {date}" : "rond {date}",
-	"not reached at this pace" : "in dit tempo niet bereikt",
 	"Next milestone: {milestone} — around {date}." : "Volgende mijlpaal: {milestone} — rond {date}.",
 	"Next milestone: {milestone} — not reached at this pace." : "Volgende mijlpaal: {milestone} — in dit tempo niet bereikt.",
 	"today" : "vandaag",
-	"Dots mark amounts you recorded yourself." : "De puntjes markeren bedragen die u zelf hebt vastgelegd."
+	"Dots mark amounts you recorded yourself." : "De puntjes markeren bedragen die u zelf hebt vastgelegd.",
+	"Remove line {name}" : "Regel {name} verwijderen"
 	}
 );

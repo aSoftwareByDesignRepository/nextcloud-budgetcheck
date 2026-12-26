@@ -1972,11 +1972,10 @@ OC.L10N.register(
 	"Three quarters of the way" : "四分之三路程",
 	"Milestone" : "里程碑",
 	"passed" : "已达成",
-	"around {date}" : "约 {date}",
-	"not reached at this pace" : "按此速度无法达成",
 	"Next milestone: {milestone} — around {date}." : "下一个里程碑:{milestone} — 约 {date}。",
 	"Next milestone: {milestone} — not reached at this pace." : "下一个里程碑:{milestone} — 按此速度无法达成。",
 	"today" : "今天",
-	"Dots mark amounts you recorded yourself." : "圆点标记您自己记录的金额。"
+	"Dots mark amounts you recorded yourself." : "圆点标记您自己记录的金额。",
+	"Remove line {name}" : "删除行 {name}"
 	}
 );

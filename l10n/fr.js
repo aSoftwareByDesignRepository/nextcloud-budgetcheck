@@ -1972,11 +1972,10 @@ OC.L10N.register(
 	"Three quarters of the way" : "Trois quarts du chemin",
 	"Milestone" : "Jalon",
 	"passed" : "atteint",
-	"around {date}" : "vers {date}",
-	"not reached at this pace" : "hors de portée à ce rythme",
 	"Next milestone: {milestone} — around {date}." : "Prochain jalon : {milestone} — vers {date}.",
 	"Next milestone: {milestone} — not reached at this pace." : "Prochain jalon : {milestone} — hors de portée à ce rythme.",
 	"today" : "aujourd’hui",
-	"Dots mark amounts you recorded yourself." : "Les points indiquent les montants que vous avez enregistrés vous-même."
+	"Dots mark amounts you recorded yourself." : "Les points indiquent les montants que vous avez enregistrés vous-même.",
+	"Remove line {name}" : "Supprimer la ligne {name}"
 	}
 );

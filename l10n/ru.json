@@ -1971,12 +1971,11 @@
 		"Three quarters of the way": "Три четверти пути",
 		"Milestone": "Ориентир",
 		"passed": "пройден",
-		"around {date}": "примерно {date}",
-		"not reached at this pace": "не достигнут в таком темпе",
 		"Next milestone: {milestone} — around {date}.": "Следующий ориентир: {milestone} — примерно {date}.",
 		"Next milestone: {milestone} — not reached at this pace.": "Следующий ориентир: {milestone} — не достигнут в таком темпе.",
 		"today": "сегодня",
-		"Dots mark amounts you recorded yourself.": "Точки отмечают суммы, которые вы записали сами."
+		"Dots mark amounts you recorded yourself.": "Точки отмечают суммы, которые вы записали сами.",
+		"Remove line {name}": "Удалить строку {name}"
 	},
 	"pluralForm": "nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);"
 }

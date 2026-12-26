@@ -2049,12 +2049,11 @@
 		"Three quarters of the way": "Tres cuartos del camino",
 		"Milestone": "Hito",
 		"passed": "alcanzado",
-		"around {date}": "hacia {date}",
-		"not reached at this pace": "fuera de alcance a este ritmo",
 		"Next milestone: {milestone} — around {date}.": "Próximo hito: {milestone} — hacia {date}.",
 		"Next milestone: {milestone} — not reached at this pace.": "Próximo hito: {milestone} — fuera de alcance a este ritmo.",
 		"today": "hoy",
-		"Dots mark amounts you recorded yourself.": "Los puntos marcan cantidades que usted mismo registró."
+		"Dots mark amounts you recorded yourself.": "Los puntos marcan cantidades que usted mismo registró.",
+		"Remove line {name}": "Eliminar línea {name}"
 	},
 	"pluralForm": "nplurals=2; plural=(n != 1);"
 }

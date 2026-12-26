@@ -1972,11 +1972,10 @@ OC.L10N.register(
 	"Three quarters of the way" : "Tre fjerdedele af vejen",
 	"Milestone" : "Milepæl",
 	"passed" : "nået",
-	"around {date}" : "omkring {date}",
-	"not reached at this pace" : "ikke nået i dette tempo",
 	"Next milestone: {milestone} — around {date}." : "Næste milepæl: {milestone} — omkring {date}.",
 	"Next milestone: {milestone} — not reached at this pace." : "Næste milepæl: {milestone} — ikke nået i dette tempo.",
 	"today" : "i dag",
-	"Dots mark amounts you recorded yourself." : "Prikkerne markerer beløb, du selv har registreret."
+	"Dots mark amounts you recorded yourself." : "Prikkerne markerer beløb, du selv har registreret.",
+	"Remove line {name}" : "Fjern linjen {name}"
 	}
 );

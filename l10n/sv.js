@@ -1972,11 +1972,10 @@ OC.L10N.register(
 	"Three quarters of the way" : "Tre fjärdedelar av vägen",
 	"Milestone" : "Milstolpe",
 	"passed" : "nådd",
-	"around {date}" : "omkring {date}",
-	"not reached at this pace" : "inte nådd i det här tempot",
 	"Next milestone: {milestone} — around {date}." : "Nästa milstolpe: {milestone} — omkring {date}.",
 	"Next milestone: {milestone} — not reached at this pace." : "Nästa milstolpe: {milestone} — inte nådd i det här tempot.",
 	"today" : "i dag",
-	"Dots mark amounts you recorded yourself." : "Prickarna markerar belopp som du själv har registrerat."
+	"Dots mark amounts you recorded yourself." : "Prickarna markerar belopp som du själv har registrerat.",
+	"Remove line {name}" : "Ta bort raden {name}"
 	}
 );

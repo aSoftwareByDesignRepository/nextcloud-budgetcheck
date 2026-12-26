@@ -1972,11 +1972,10 @@ OC.L10N.register(
 	"Three quarters of the way" : "Trzy czwarte drogi",
 	"Milestone" : "Kamień milowy",
 	"passed" : "osiągnięty",
-	"around {date}" : "około {date}",
-	"not reached at this pace" : "nieosiągalny w tym tempie",
 	"Next milestone: {milestone} — around {date}." : "Następny kamień milowy: {milestone} — około {date}.",
 	"Next milestone: {milestone} — not reached at this pace." : "Następny kamień milowy: {milestone} — nieosiągalny w tym tempie.",
 	"today" : "dziś",
-	"Dots mark amounts you recorded yourself." : "Kropki oznaczają kwoty zapisane przez ciebie."
+	"Dots mark amounts you recorded yourself." : "Kropki oznaczają kwoty zapisane przez ciebie.",
+	"Remove line {name}" : "Usuń wiersz {name}"
 	}
 );

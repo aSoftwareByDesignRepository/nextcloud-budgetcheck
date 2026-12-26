@@ -1972,11 +1972,10 @@ OC.L10N.register(
 	"Three quarters of the way" : "Три четверти пути",
 	"Milestone" : "Ориентир",
 	"passed" : "пройден",
-	"around {date}" : "примерно {date}",
-	"not reached at this pace" : "не достигнут в таком темпе",
 	"Next milestone: {milestone} — around {date}." : "Следующий ориентир: {milestone} — примерно {date}.",
 	"Next milestone: {milestone} — not reached at this pace." : "Следующий ориентир: {milestone} — не достигнут в таком темпе.",
 	"today" : "сегодня",
-	"Dots mark amounts you recorded yourself." : "Точки отмечают суммы, которые вы записали сами."
+	"Dots mark amounts you recorded yourself." : "Точки отмечают суммы, которые вы записали сами.",
+	"Remove line {name}" : "Удалить строку {name}"
 	}
 );

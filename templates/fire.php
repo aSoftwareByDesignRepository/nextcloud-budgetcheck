@@ -185,6 +185,7 @@ if ($projPoints !== [] && $targetMinor > 0) {
 			<div class="bc-fire-page__hero">
 				<?php if ($status === 'no_data'): ?>
 					<p class="bc-fire__source"><?php p($l->t('Not enough spending recorded yet. Log expenses for a few months — or set your own FIRE number in the FIRE settings.')); ?></p>
+					<p><a class="button" href="<?php p((string)($_['urls']['settingsSections']['fire'] ?? '#')); ?>"><?php p($l->t('Open FIRE settings')); ?></a></p>
 				<?php else: ?>
 					<p class="bc-insight__hero-label"><?php p($l->t('Your FIRE number')); ?></p>
 					<p class="bc-fire__number" data-bc-fire-page-number><?php p($money($fire['fireNumber'] ?? null)); ?></p>
@@ -309,17 +310,11 @@ if ($projPoints !== [] && $targetMinor > 0) {
 					$ry = $ms['reachedYear'] ?? null;
 					$msState = $ry === 0 ? 'passed'
 						: ($nextMs !== null && $ms['key'] === $nextMs['key'] ? 'next' : 'future');
-					$msMeta = $msState === 'passed' ? $l->t('passed')
-						: ($msState === 'next'
-							? (($ms['reachedYearMonth'] ?? null) !== null
-								? str_replace('{date}', $fmtYearMonth((string)$ms['reachedYearMonth']), $l->t('around {date}'))
-								: $l->t('not reached at this pace'))
-							: null);
 				?>
-				<li class="bc-fire-milestone bc-fire-milestone--<?php p($msState); ?>">
+				<li class="bc-fire-milestone bc-fire-milestone--<?php p($msState); ?>"<?php if ($msState === 'next'): ?> aria-current="true"<?php endif; ?>>
 					<span class="bc-fire-milestone__dot" aria-hidden="true"></span>
 					<span class="bc-fire-milestone__name"><?php p($milestoneLabel((string)$ms['key'])); ?></span>
-					<?php if ($msMeta !== null): ?><span class="bc-fire-milestone__meta"><?php p($msMeta); ?></span><?php endif; ?>
+					<?php if ($msState === 'passed'): ?><span class="bc-fire-milestone__meta"><?php p($l->t('passed')); ?></span><?php endif; ?>
 				</li>
 				<?php endforeach; ?>
 			</ol>
@@ -684,51 +679,6 @@ if ($projPoints !== [] && $targetMinor > 0) {
 			</div>
 		</details>
 
-		<?php if ($history !== [] || !empty($fire['investedSet'])): ?>
-		<details class="bc-fire-page__how" aria-labelledby="bc-fire-tracker-title">
-			<summary id="bc-fire-tracker-title"><?php p($l->t('Tracker history and change stats')); ?></summary>
-			<div class="bc-fire-page__how-body">
-				<?php if ($history === []): ?>
-					<p class="bc-fire__hint" id="bc-fire-empty-history">
-						<?php p($l->t('History starts with your next saved invested amount.')); ?>
-					</p>
-				<?php else: ?>
-					<p class="bc-fire__hint" id="bc-fire-tracker-history">
-						<?php p($l->t('Track your savings history. The app records dated snapshots of your FIRE progress.')); ?>
-					</p>
-					<ol class="bc-fire-tracker-list" data-bc-fire-tracker>
-						<?php foreach (array_reverse(array_slice($history, -3)) as $snapshot): ?>
-							<li class="bc-fire-tracker-row" data-bc-fire-tracker-row>
-								<?php p($fmtDate($snapshot['recordedAt'] ?? '')
-									. ' · ' . $money($snapshot['invested'] ?? null)
-									. (($snapshot['progressRatio'] ?? null) === null
-										? ''
-										: ' · ' . (int)round((float)$snapshot['progressRatio'] * 100) . '%')); ?>
-							</li>
-						<?php endforeach; ?>
-					</ol>
-
-					<?php if ($changeSince !== null && count($history) >= 2): ?>
-						<p class="bc-fire__hint" id="bc-fire-change-since-first">
-							<?php p(str_replace(
-								['{amount}', '{date}'],
-								[$signed($changeSince['change'] ?? null), $fmtDate($changeSince['from'] ?? '')],
-								$l->t('{amount} since {date}'),
-							)); ?>
-						</p>
-						<p class="bc-fire__hint" id="bc-fire-growth-label">
-							<?php p(str_replace(
-								['{amount}', '{contributions}'],
-								[$signed($changeSince['growth'] ?? null), $money($changeSince['contributions'] ?? null)],
-								$l->t('{amount} after booked savings transfers ({contributions} paid in)'),
-							)); ?>
-						</p>
-					<?php endif; ?>
-				<?php endif; ?>
-			</div>
-		</details>
-		<?php endif; ?>
-
 		<?php if ($canManage): ?>
 		<details id="bc-fire-plan-editor" class="bc-fire-plan" data-bc-fire-plan <?php if ($editorOpen): ?>open<?php endif; ?>>
 			<summary><?php p($l->t('Edit your plan')); ?></summary>
@@ -748,7 +698,10 @@ if ($projPoints !== [] && $targetMinor > 0) {
 									<input type="text" inputmode="decimal" class="bc-input" data-bc-line-amount data-field="fireRetirementLines" value="<?php p($decimal($line['amount'] ?? null)); ?>">
 									<span class="bc-field-error bc-fire-line__error" data-bc-line-error hidden></span>
 								</label>
-								<button type="button" class="bc-btn bc-btn--ghost bc-fire-line__remove" data-bc-line-remove aria-label="<?php p($l->t('Remove line')); ?>">
+								<button type="button" class="bc-btn bc-btn--ghost bc-fire-line__remove" data-bc-line-remove aria-label="<?php
+									p(trim((string)($line['label'] ?? '')) !== ''
+										? str_replace('{name}', (string)$line['label'], $l->t('Remove line {name}'))
+										: $l->t('Remove line')); ?>">
 									<span aria-hidden="true">✕</span>
 								</button>
 							</div>
@@ -807,6 +760,52 @@ if ($projPoints !== [] && $targetMinor > 0) {
 					</button>
 				</div>
 			</template>
+		</details>
+		<?php endif; ?>
+
+		<?php if ($history !== [] || !empty($fire['investedSet'])): ?>
+		<details class="bc-fire-page__how" aria-labelledby="bc-fire-tracker-title">
+			<summary id="bc-fire-tracker-title"><?php p($l->t('Tracker history and change stats')); ?></summary>
+			<div class="bc-fire-page__how-body">
+				<?php if ($history === []): ?>
+					<p class="bc-fire__hint" id="bc-fire-empty-history">
+						<?php p($l->t('History starts with your next saved invested amount.')); ?>
+					</p>
+					<p><a class="button" href="<?php p((string)($_['urls']['settingsSections']['fire'] ?? '#')); ?>"><?php p($l->t('Open FIRE settings')); ?></a></p>
+				<?php else: ?>
+					<p class="bc-fire__hint" id="bc-fire-tracker-history">
+						<?php p($l->t('Track your savings history. The app records dated snapshots of your FIRE progress.')); ?>
+					</p>
+					<ol class="bc-fire-tracker-list" data-bc-fire-tracker>
+						<?php foreach (array_reverse(array_slice($history, -3)) as $snapshot): ?>
+							<li class="bc-fire-tracker-row" data-bc-fire-tracker-row>
+								<?php p($fmtDate($snapshot['recordedAt'] ?? '')
+									. ' · ' . $money($snapshot['invested'] ?? null)
+									. (($snapshot['progressRatio'] ?? null) === null
+										? ''
+										: ' · ' . (int)round((float)$snapshot['progressRatio'] * 100) . '%')); ?>
+							</li>
+						<?php endforeach; ?>
+					</ol>
+
+					<?php if ($changeSince !== null && count($history) >= 2): ?>
+						<p class="bc-fire__hint" id="bc-fire-change-since-first">
+							<?php p(str_replace(
+								['{amount}', '{date}'],
+								[$signed($changeSince['change'] ?? null), $fmtDate($changeSince['from'] ?? '')],
+								$l->t('{amount} since {date}'),
+							)); ?>
+						</p>
+						<p class="bc-fire__hint" id="bc-fire-growth-label">
+							<?php p(str_replace(
+								['{amount}', '{contributions}'],
+								[$signed($changeSince['growth'] ?? null), $money($changeSince['contributions'] ?? null)],
+								$l->t('{amount} after booked savings transfers ({contributions} paid in)'),
+							)); ?>
+						</p>
+					<?php endif; ?>
+				<?php endif; ?>
+			</div>
 		</details>
 		<?php endif; ?>
 	</section>

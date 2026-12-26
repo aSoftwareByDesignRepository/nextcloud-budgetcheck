@@ -543,9 +543,9 @@ final class FireServiceComputeTest extends TestCase
 			['recordedAt' => '2027-06-01 00:00:00', 'investedMinor' => 9_000_000, 'fireNumberMinor' => 1],
 			// Older than the −10y chart window: stays in the tracker table.
 			['recordedAt' => '2010-01-01 00:00:00', 'investedMinor' => 5_000_000, 'fireNumberMinor' => 1],
-			// Unparseable date and missing amount are skipped, never drawn.
+			// Unparseable date is skipped, never drawn. (Rows always carry
+			// investedMinor — the snapshots mapper column is NOT NULL.)
 			['recordedAt' => 'not-a-date', 'investedMinor' => 7_000_000, 'fireNumberMinor' => 1],
-			['recordedAt' => '2026-01-01 00:00:00', 'fireNumberMinor' => 1],
 		], $now);
 		self::assertCount(1, $points);
 		self::assertSame(0.0, $points[0]['years']);
