@@ -21,6 +21,9 @@ final class SchemaTableCatalog
 {
 	/** @var list<string> */
 	public const EXPECTED_TABLES = [
+		'bc_agent_audit',
+		'bc_agent_tokens',
+		'bc_agent_webhooks',
 		'bc_alert_log',
 		'bc_audit_log',
 		'bc_booking_statuses',
@@ -44,5 +47,8 @@ final class SchemaTableCatalog
 	/** @var list<string> tables dropped intentionally by later migrations */
 	public const DROPPED_LEGACY_TABLES = [
 		'bc_mobile_push',
+		'fire_annual_spending_override_minor',
+		'fire_secure_income_monthly_minor',
+		'fire_secure_income_starts_years',
 	];
 }

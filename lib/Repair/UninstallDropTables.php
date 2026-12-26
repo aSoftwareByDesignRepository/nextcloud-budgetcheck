@@ -45,6 +45,9 @@ final class UninstallDropTables implements IRepairStep
 	 * Kept in sync by the DB-standards linter.
 	 */
 	public const TABLES = [
+		'bc_agent_audit',
+		'bc_agent_tokens',
+		'bc_agent_webhooks',
 		'bc_alert_log',
 		'bc_audit_log',
 		'bc_booking_statuses',
@@ -64,6 +67,9 @@ final class UninstallDropTables implements IRepairStep
 		'bc_workspace_groups',
 		'bc_workspace_members',
 		'bc_workspaces',
+		'fire_annual_spending_override_minor',
+		'fire_secure_income_monthly_minor',
+		'fire_secure_income_starts_years',
 	];
 
 	// The set of tables that must exist after current migrations —

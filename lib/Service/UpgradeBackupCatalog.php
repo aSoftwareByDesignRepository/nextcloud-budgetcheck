@@ -36,6 +36,9 @@ final class UpgradeBackupCatalog
 
 	/** @var list<string> */
 	public const BACKUP_TABLES = [
+		'bc_agent_audit',
+		'bc_agent_tokens',
+		'bc_agent_webhooks',
 		'bc_alert_log',
 		'bc_audit_log',
 		'bc_booking_statuses',
@@ -55,10 +58,16 @@ final class UpgradeBackupCatalog
 		'bc_workspace_groups',
 		'bc_workspace_members',
 		'bc_workspaces',
+		'fire_annual_spending_override_minor',
+		'fire_secure_income_monthly_minor',
+		'fire_secure_income_starts_years',
 	];
 
 	/** @var list<string> */
 	public const RESTORE_TABLE_ORDER = [
+		'bc_agent_audit',
+		'bc_agent_tokens',
+		'bc_agent_webhooks',
 		'bc_alert_log',
 		'bc_audit_log',
 		'bc_booking_statuses',
@@ -78,6 +87,9 @@ final class UpgradeBackupCatalog
 		'bc_workspace_groups',
 		'bc_workspace_members',
 		'bc_workspaces',
+		'fire_annual_spending_override_minor',
+		'fire_secure_income_monthly_minor',
+		'fire_secure_income_starts_years',
 	];
 
 	public static function isBackupTable(string $table): bool

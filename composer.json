@@ -1,46 +1,47 @@
 {
-	"name": "software-by-design/nextcloud-budgetcheck",
-	"description": "Scoped household and project finance for Nextcloud",
-	"type": "project",
-	"license": "AGPL-3.0-or-later",
-	"authors": [
-		{
-			"name": "Alexander Mäule",
-			"email": "info@software-by-design.de"
-		}
-	],
-	"require": {
-		"php": ">=8.2"
-	},
-	"require-dev": {
-		"nextcloud/ocp": "^32.0 || ^33.0 || ^34.0 || ^35.0",
-		"phpunit/phpunit": "^9.6"
-	},
-	"autoload": {
-		"psr-4": {
-			"OCA\\BudgetCheck\\": "lib/"
-		}
-	},
-	"autoload-dev": {
-		"psr-4": {
-			"OCA\\BudgetCheck\\Tests\\": "tests/",
-			"OCP\\": "vendor/nextcloud/ocp/OCP/",
-			"NCU\\": "vendor/nextcloud/ocp/NCU/"
-		}
-	},
-	"scripts": {
-		"test": "php -d opcache.enable=0 -d opcache.enable_cli=0 vendor/bin/phpunit -c phpunit.xml",
-		"test:unit": "php -d opcache.enable=0 -d opcache.enable_cli=0 vendor/bin/phpunit --testsuite unit",
-		"test:integration": "php -d opcache.enable=0 -d opcache.enable_cli=0 vendor/bin/phpunit --testsuite integration",
-		"mutate:billing-period": "php tests/Mutation/run-billing-period-mutations.php",
-		"mutate:closeout": "php tests/Mutation/run-closeout-mutations.php",
-		"mutate:rate-limit-key": "php tests/Mutation/run-rate-limit-key-length-mutations.php",
-		"mutate:transactions-export": "php tests/Mutation/run-transactions-export-mutations.php",
-		"mutate:upload-errors": "php tests/Mutation/run-upload-error-mutations.php",
-		"mutate:import-split-columns": "php tests/Mutation/run-import-split-columns-mutations.php"
-	},
-	"config": {
-		"optimize-autoloader": true,
-		"sort-packages": true
-	}
+    "name": "software-by-design/nextcloud-budgetcheck",
+    "description": "Scoped household and project finance for Nextcloud",
+    "type": "project",
+    "license": "AGPL-3.0-or-later",
+    "authors": [
+        {
+            "name": "Alexander M\u00e4ule",
+            "email": "info@software-by-design.de"
+        }
+    ],
+    "require": {
+        "php": ">=8.2"
+    },
+    "require-dev": {
+        "nextcloud/ocp": "^32.0 || ^33.0 || ^34.0 || ^35.0",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^9.6"
+    },
+    "autoload": {
+        "psr-4": {
+            "OCA\\BudgetCheck\\": "lib/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "OCA\\BudgetCheck\\Tests\\": "tests/",
+            "OCP\\": "vendor/nextcloud/ocp/OCP/",
+            "NCU\\": "vendor/nextcloud/ocp/NCU/"
+        }
+    },
+    "scripts": {
+        "test": "php -d opcache.enable=0 -d opcache.enable_cli=0 vendor/bin/phpunit -c phpunit.xml",
+        "test:unit": "php -d opcache.enable=0 -d opcache.enable_cli=0 vendor/bin/phpunit --testsuite unit",
+        "test:integration": "php -d opcache.enable=0 -d opcache.enable_cli=0 vendor/bin/phpunit --testsuite integration",
+        "mutate:billing-period": "php tests/Mutation/run-billing-period-mutations.php",
+        "mutate:closeout": "php tests/Mutation/run-closeout-mutations.php",
+        "mutate:rate-limit-key": "php tests/Mutation/run-rate-limit-key-length-mutations.php",
+        "mutate:transactions-export": "php tests/Mutation/run-transactions-export-mutations.php",
+        "mutate:upload-errors": "php tests/Mutation/run-upload-error-mutations.php",
+        "mutate:import-split-columns": "php tests/Mutation/run-import-split-columns-mutations.php"
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    }
 }
