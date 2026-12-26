@@ -152,6 +152,7 @@ class AlertDispatchService
 			$message = (string)($payload['message'] ?? '');
 			$body = $subject . "\n\n" . $message
 				. ($link !== null ? "\n\n" . $link : '');
+			// outbound-mail-guard:ok — recipient is the actor's own account email behind an opt-in pref + durable dedupe claim; self-notification, not third-party fan-out
 			$mail = $this->mailer->createMessage();
 			$mail->setTo([$email])
 				->setSubject('BudgetCheck: ' . ($subject !== '' ? $subject : $type))
