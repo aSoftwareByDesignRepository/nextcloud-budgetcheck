@@ -50,10 +50,19 @@ class Version1005Date20260506210000 extends SimpleMigrationStep
 		if (!$this->db->tableExists(self::LOGICAL_TABLE_WSP)) {
 			return;
 		}
-		if ($this->selectColumnFails(self::LOGICAL_TABLE_WSP, self::OLD_COLUMN)) {
+		// Schema introspection instead of a SELECT probe: probing a >30-char
+		// legacy column through the QueryBuilder throws (and error-logs) the
+		// Oracle identifier-limit exception on every upgrade run.
+		/** @var ISchemaWrapper $schema */
+		$schema = $schemaClosure();
+		if (!$schema->hasTable(self::LOGICAL_TABLE_WSP)) {
 			return;
 		}
-		if (!$this->selectColumnFails(self::LOGICAL_TABLE_WSP, self::NEW_COLUMN)) {
+		$tableObject = $schema->getTable(self::LOGICAL_TABLE_WSP);
+		if (!$tableObject->hasColumn(self::OLD_COLUMN)) {
+			return;
+		}
+		if ($tableObject->hasColumn(self::NEW_COLUMN)) {
 			$output->info('BudgetCheck: column ' . self::NEW_COLUMN . ' already exists; skipping legacy rename.');
 			return;
 		}
@@ -101,23 +110,5 @@ class Version1005Date20260506210000 extends SimpleMigrationStep
 		}
 
 		$output->info('BudgetCheck: renamed ' . self::OLD_COLUMN . ' to ' . self::NEW_COLUMN . ' on bc_workspaces.');
-	}
-
-	private function selectColumnFails(string $logicalTable, string $column): bool
-	{
-		if (!preg_match('/^[a-z0-9_]+$/', $column)) {
-			return true;
-		}
-
-		try {
-			$qb = $this->db->getQueryBuilder();
-			$qb->select($column)->from($logicalTable)->setMaxResults(1);
-			$rs = $qb->executeQuery();
-			$rs->fetch();
-			$rs->closeCursor();
-			return false;
-		} catch (\Throwable $e) {
-			return true;
-		}
 	}
 }

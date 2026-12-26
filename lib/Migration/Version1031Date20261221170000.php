@@ -60,13 +60,19 @@ class Version1031Date20261221170000 extends SimpleMigrationStep
 		if (!$this->db->tableExists(self::LOGICAL_TABLE)) {
 			return;
 		}
+		/** @var ISchemaWrapper $schema */
+		$schema = $schemaClosure();
+		if (!$schema->hasTable(self::LOGICAL_TABLE)) {
+			return;
+		}
+		$tableObject = $schema->getTable(self::LOGICAL_TABLE);
 
 		$table = $this->tablePrefix() . self::LOGICAL_TABLE;
 		foreach (self::RENAMES as $old => $new) {
-			if ($this->selectColumnFails(self::LOGICAL_TABLE, $old)) {
+			if (!$tableObject->hasColumn($old)) {
 				continue;
 			}
-			if (!$this->selectColumnFails(self::LOGICAL_TABLE, $new)) {
+			if ($tableObject->hasColumn($new)) {
 				$output->info('BudgetCheck: column ' . $new . ' already exists; skipping rename of ' . $old . '.');
 				continue;
 			}
@@ -96,24 +102,6 @@ class Version1031Date20261221170000 extends SimpleMigrationStep
 			$this->db->executeStatement(
 				sprintf('ALTER TABLE "%s" RENAME COLUMN "%s" TO "%s"', $table, $old, $new)
 			);
-		}
-	}
-
-	private function selectColumnFails(string $logicalTable, string $column): bool
-	{
-		if (!preg_match('/^[a-z0-9_]+$/', $column)) {
-			return true;
-		}
-
-		try {
-			$qb = $this->db->getQueryBuilder();
-			$qb->select($column)->from($logicalTable)->setMaxResults(1);
-			$rs = $qb->executeQuery();
-			$rs->fetch();
-			$rs->closeCursor();
-			return false;
-		} catch (\Throwable) {
-			return true;
 		}
 	}
 }

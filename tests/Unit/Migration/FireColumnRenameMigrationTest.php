@@ -23,7 +23,11 @@ final class FireColumnRenameMigrationTest extends TestCase
 		// Version1005 pattern: prefix from IConfig, existence guards, every platform.
 		self::assertStringContainsString("getSystemValue('dbtableprefix'", $src);
 		self::assertStringContainsString('tableExists', $src);
-		self::assertStringContainsString('selectColumnFails', $src);
+		// Schema introspection instead of SELECT probes: Oracle rejects >30-char
+		// output column names, so column existence must be read from the schema wrapper.
+		self::assertStringContainsString('schemaClosure', $src);
+		self::assertStringContainsString('hasColumn', $src);
+		self::assertStringNotContainsString('selectColumnFails', $src);
 		self::assertStringContainsString('PLATFORM_MYSQL', $src);
 		self::assertStringContainsString('PLATFORM_ORACLE', $src);
 		self::assertStringContainsString('PLATFORM_POSTGRES', $src);

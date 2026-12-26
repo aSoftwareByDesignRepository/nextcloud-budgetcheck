@@ -49,15 +49,21 @@ class Version1009Date20260525120000 extends SimpleMigrationStep
 		if (!$this->db->tableExists(self::LOGICAL_TABLE)) {
 			return;
 		}
-		if ($this->selectColumnFails(self::LOGICAL_TABLE, BudgetCheckTableCatalog::COL_DEF_SAV_TGT_PCT_BP_LEGACY)) {
+		/** @var ISchemaWrapper $schema */
+		$schema = $schemaClosure();
+		if (!$schema->hasTable(self::LOGICAL_TABLE)) {
 			return;
 		}
-		if (!$this->selectColumnFails(self::LOGICAL_TABLE, BudgetCheckTableCatalog::COL_DEF_SAV_TGT_PCT_BP)) {
+		$tableObject = $schema->getTable(self::LOGICAL_TABLE);
+
+		if (!$tableObject->hasColumn(BudgetCheckTableCatalog::COL_DEF_SAV_TGT_PCT_BP_LEGACY)) {
+			return;
+		}
+		if ($tableObject->hasColumn(BudgetCheckTableCatalog::COL_DEF_SAV_TGT_PCT_BP)) {
 			$output->info('BudgetCheck: ' . BudgetCheckTableCatalog::COL_DEF_SAV_TGT_PCT_BP . ' already exists; skipping legacy rename.');
 			return;
 		}
 
-		$prefix = (string)$this->config->getSystemValue('dbtableprefix', 'oc_');
 		$table = $prefix . self::LOGICAL_TABLE;
 		$legacy = BudgetCheckTableCatalog::COL_DEF_SAV_TGT_PCT_BP_LEGACY;
 		$target = BudgetCheckTableCatalog::COL_DEF_SAV_TGT_PCT_BP;
@@ -94,23 +100,5 @@ class Version1009Date20260525120000 extends SimpleMigrationStep
 		}
 
 		$output->info(sprintf('BudgetCheck: renamed %s to %s on bc_workspaces.', $legacy, $target));
-	}
-
-	private function selectColumnFails(string $logicalTable, string $column): bool
-	{
-		if (!preg_match('/^[a-z0-9_]+$/', $column)) {
-			return true;
-		}
-
-		try {
-			$qb = $this->db->getQueryBuilder();
-			$qb->select($column)->from($logicalTable)->setMaxResults(1);
-			$rs = $qb->executeQuery();
-			$rs->fetch();
-			$rs->closeCursor();
-			return false;
-		} catch (\Throwable) {
-			return true;
-		}
 	}
 }
