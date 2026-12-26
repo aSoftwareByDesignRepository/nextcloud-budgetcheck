@@ -5824,6 +5824,7 @@ dialog.bc-fire-explainer:not([open]) { display: none !important; }
 .bc-fire-page__term--total { background: var(--bc-bg-stripe); font-weight: 700; }
 .bc-fire-page__term--total dt { color: var(--color-main-text); }
 .bc-fire-page__how summary,
+.bc-fire-path__data summary,
 .bc-fire-plan summary {
 	display: flex;
 	align-items: center;
@@ -5834,8 +5835,10 @@ dialog.bc-fire-explainer:not([open]) { display: none !important; }
 	list-style: none;
 }
 .bc-fire-page__how summary::-webkit-details-marker,
+.bc-fire-path__data summary::-webkit-details-marker,
 .bc-fire-plan summary::-webkit-details-marker { display: none; }
 .bc-fire-page__how summary::before,
+.bc-fire-path__data summary::before,
 .bc-fire-plan summary::before {
 	content: "";
 	flex: 0 0 auto;
@@ -5847,8 +5850,10 @@ dialog.bc-fire-explainer:not([open]) { display: none !important; }
 	transform-origin: center;
 }
 .bc-fire-page__how[open] summary::before,
+.bc-fire-path__data[open] summary::before,
 .bc-fire-plan[open] summary::before { transform: rotate(45deg); }
 .bc-fire-page__how summary:focus-visible,
+.bc-fire-path__data summary:focus-visible,
 .bc-fire-plan summary:focus-visible {
 	outline: var(--bc-focus);
 	outline-offset: var(--bc-focus-offset);
@@ -5897,6 +5902,169 @@ dialog.bc-fire-explainer:not([open]) { display: none !important; }
 	margin-top: var(--bc-space-2, 8px);
 }
 .bc-fire-page__bridge { margin: 0; }
+
+/* FIRE area redesign (fire-area-redesign-2026-12-26): the page is a stack of
+   purpose cards — hero+stats, path chart, levers+variants, honest breakdown.
+   .bc-fire-page is the axe scope; sections are plain bc-cards. */
+.bc-fire-page__subline {
+	margin: 0;
+	max-width: 65ch;
+}
+.bc-fire__compare {
+	margin: var(--bc-space-2, 8px) 0 0;
+	font-size: var(--bc-fs-sm);
+	color: var(--bc-muted);
+}
+/* Pace stats: the numbers that drive the ETA, each with its plain meaning. */
+.bc-fire-stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	gap: var(--bc-space-3, 12px);
+	margin: var(--bc-space-4, 16px) 0 0;
+	padding: 0;
+}
+.bc-fire-stat {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+	padding: var(--bc-space-3, 12px);
+	border: 1px solid var(--bc-border);
+	border-radius: var(--bc-radius-md);
+	background: var(--bc-bg-soft);
+}
+.bc-fire-stat dt {
+	font-size: var(--bc-fs-xs);
+	color: var(--bc-muted);
+	overflow-wrap: anywhere;
+}
+.bc-fire-stat dd {
+	margin: 0;
+	font-size: var(--bc-fs-lg);
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	overflow-wrap: anywhere;
+}
+.bc-fire-stat dd.bc-fire-stat__hint {
+	font-size: var(--bc-fs-xs);
+	font-weight: 400;
+	color: var(--bc-muted);
+}
+/* Path chart: server-rendered SVG, theme-bound strokes. */
+.bc-fire-path__figure { margin: 0; }
+.bc-fire-path__svg {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+.bc-fire-path__area { fill: transparent; }
+.bc-fire-path__fill {
+	fill: color-mix(in srgb, var(--color-primary-element) 12%, transparent);
+}
+.bc-fire-path__line {
+	fill: none;
+	stroke: var(--color-primary-element);
+	stroke-width: 2.5;
+	stroke-linejoin: round;
+	stroke-linecap: round;
+}
+.bc-fire-path__target {
+	stroke: var(--bc-muted);
+	stroke-width: 1.5;
+	stroke-dasharray: 6 4;
+}
+.bc-fire-path__dot { fill: var(--color-primary-element); }
+.bc-fire-path__flag {
+	fill: var(--color-primary-element);
+	stroke: var(--color-main-background);
+	stroke-width: 2;
+}
+.bc-fire-path__label {
+	font-size: 12px;
+	fill: var(--bc-muted);
+}
+.bc-fire-path__label--target {
+	font-weight: 700;
+	fill: var(--color-main-text);
+}
+.bc-fire-path__label--axis { font-style: italic; }
+.bc-fire-path__data { margin-top: var(--bc-space-2, 8px); }
+.bc-fire-path__table {
+	border-collapse: collapse;
+	font-variant-numeric: tabular-nums;
+}
+.bc-fire-path__table th,
+.bc-fire-path__table td {
+	padding: var(--bc-space-1, 4px) var(--bc-space-3, 12px) var(--bc-space-1, 4px) 0;
+	text-align: start;
+}
+.bc-fire-path__table td:last-child,
+.bc-fire-path__table th:last-child { text-align: end; }
+/* Lever cards: what moves the answer. */
+.bc-fire-levers {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: var(--bc-space-3, 12px);
+}
+.bc-fire-lever {
+	padding: var(--bc-space-3, 12px);
+	border: 1px solid var(--bc-border);
+	border-radius: var(--bc-radius-md);
+	background: var(--bc-tint-info);
+}
+.bc-fire-lever__title {
+	margin: 0 0 var(--bc-space-1, 4px);
+	font-weight: 700;
+}
+.bc-fire-lever__text {
+	margin: 0;
+	font-size: var(--bc-fs-sm);
+	color: var(--bc-muted-on-tint);
+}
+/* Variant strip: the goal with its lean/fat neighbours. */
+.bc-fire-variants {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+	gap: var(--bc-space-3, 12px);
+	margin-top: var(--bc-space-3, 12px);
+}
+.bc-fire-variant {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+	padding: var(--bc-space-3, 12px);
+	border: 1px solid var(--bc-border);
+	border-radius: var(--bc-radius-md);
+}
+.bc-fire-variant--main {
+	border-color: var(--bc-control-border);
+	background: var(--bc-bg-soft);
+}
+.bc-fire-variant__label {
+	font-size: var(--bc-fs-xs);
+	color: var(--bc-muted);
+}
+.bc-fire-variant__value {
+	font-size: var(--bc-fs-lg);
+	font-variant-numeric: tabular-nums;
+	overflow-wrap: anywhere;
+}
+.bc-fire-variant__hint {
+	font-size: var(--bc-fs-xs);
+	color: var(--bc-muted);
+}
+.bc-fire-page__equation { margin: 0 0 var(--bc-space-3, 12px); }
+.bc-fire-page__term--compare dt { color: var(--bc-muted); font-style: italic; }
+.bc-fire-page__term--compare dd { font-style: italic; }
+@media (forced-colors: active) {
+	.bc-fire-path__line { stroke: Highlight; }
+	.bc-fire-path__target { stroke: CanvasText; }
+	.bc-fire-path__dot,
+	.bc-fire-path__flag { fill: Highlight; stroke: Canvas; }
+	.bc-fire-path__fill { fill: Canvas; }
+	.bc-fire-path__label { fill: CanvasText; }
+}
 
 /* Category trend: DOM bars, numbers are the semantic carrier (NN-03).
    The bar total (actual + specials) and every shown number use the same

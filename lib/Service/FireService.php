@@ -240,6 +240,120 @@ class FireService
 	}
 
 	/**
+	 * Yearly projection of the invested pile (fire-area-redesign-2026-12-26).
+	 * Same convention as the years-to-FI closed form: v₀ = principal,
+	 * vₙ = vₙ₋₁·(1+r) + c (annual contribution at year end), so the curve and
+	 * the headline number agree by construction. Negative/zero growth and
+	 * contributions clamp like compute() (r = max(0, real), c = max(0, net)).
+	 * Stops at the first year the pile reaches the target, or at the horizon.
+	 * When the target is already reached, a short margin window is emitted so
+	 * the chart still shows something meaningful instead of one dot.
+	 *
+	 * @return array{points:list<array{years:int,valueMinor:int}>,reachedYearIndex:?int}
+	 */
+	public static function projectionSeries(int $principalMinor, int $annualContribMinor, int $realReturnBp, int $targetMinor, int $horizonYears = 40): array
+	{
+		$horizon = max(1, min(60, $horizonYears));
+		$r = max(0, $realReturnBp) / 10000;
+		$contrib = max(0, $annualContribMinor);
+		$value = max(0, $principalMinor);
+		$reachedIdx = ($targetMinor > 0 && $value >= $targetMinor) ? 0 : null;
+		$end = $reachedIdx === 0 ? min(5, $horizon) : $horizon;
+		$points = [['years' => 0, 'valueMinor' => $value]];
+		for ($y = 1; $y <= $end; $y++) {
+			$value = (int)round($value * (1 + $r)) + $contrib;
+			$points[] = ['years' => $y, 'valueMinor' => $value];
+			if ($reachedIdx === null && $targetMinor > 0 && $value >= $targetMinor) {
+				$reachedIdx = $y;
+				break;
+			}
+		}
+		return ['points' => $points, 'reachedYearIndex' => $reachedIdx];
+	}
+
+	/**
+	 * What-if levers for the /fire page (fire-area-redesign-2026-12-26):
+	 * "save more each month" and "plan on less retirement spending", each
+	 * recomputed through {@see compute()} so the numbers can never fork the
+	 * real formula (NN-05). Returns null for states where levers do not
+	 * teach anything (no target yet, already reached).
+	 *
+	 * @param array<string,mixed> $model resolved workspace model
+	 * @param array<string,mixed> $calc compute() result for the real inputs
+	 * @return ?array{saveMore:array{extraMonthlyMinor:int,yearsToFi:?float,status:string},
+	 *   spendLess:array{factorBp:int,retirementSpendingMinor:int,fireNumberMinor:int,
+	 *   calculatedFireNumberMinor:int,yearsToFi:?float,status:string}}
+	 */
+	private static function levers(array $model, array $calc, int $trailingIncomeMinor, int $trailingExpenseMinor, int $decimals): ?array
+	{
+		$status = (string)$calc['status'];
+		if (($calc['fireNumberMinor'] ?? 0) <= 0 || ($status !== 'projected' && $status !== 'never')) {
+			return null;
+		}
+		$invested = $model['investedMinor'] !== null ? (int)$model['investedMinor'] : null;
+		$override = $model['fireNumberOverrideMinor'] !== null ? (int)$model['fireNumberOverrideMinor'] : null;
+		$secureMonthly = $model['secureIncomeMonthlyMinor'] !== null ? (int)$model['secureIncomeMonthlyMinor'] : null;
+		$coast = $model['coastHorizonYears'] !== null ? (int)$model['coastHorizonYears'] : null;
+		$secureYears = (int)($model['secureIncomeStartsYears'] ?? 0);
+		$inflation = (int)$model['inflationBp'];
+		$w = (int)$model['withdrawalRateBp'];
+		$r = (int)$model['expectedReturnBp'];
+
+		// Save more: 25 % on top of the current pace, floored at 100 major
+		// units so a zero-savings household still gets an actionable lever.
+		$extraMonthly = max(
+			(int)round(max(0, $calc['monthlySavingsMinor']) * 0.25),
+			100 * (10 ** $decimals)
+		);
+		$saveMoreCalc = self::compute(
+			(int)$model['retirementSpendingMinor'],
+			$w,
+			$r,
+			$invested,
+			$trailingIncomeMinor + $extraMonthly * 12,
+			$trailingExpenseMinor,
+			$coast,
+			$override,
+			$secureMonthly,
+			$secureYears,
+			$inflation
+		);
+
+		// Spend less later: retirement spending at 90 %; with an own number the
+		// hero target stands but the calculated comparison still moves.
+		$spendLessSpending = (int)round(max(0, (int)$model['retirementSpendingMinor']) * 0.9);
+		$spendLessCalc = self::compute(
+			$spendLessSpending,
+			$w,
+			$r,
+			$invested,
+			$trailingIncomeMinor,
+			$trailingExpenseMinor,
+			$coast,
+			$override,
+			$secureMonthly,
+			$secureYears,
+			$inflation
+		);
+
+		return [
+			'saveMore' => [
+				'extraMonthlyMinor' => $extraMonthly,
+				'yearsToFi' => $saveMoreCalc['yearsToFi'],
+				'status' => $saveMoreCalc['status'],
+			],
+			'spendLess' => [
+				'factorBp' => 9000,
+				'retirementSpendingMinor' => $spendLessSpending,
+				'fireNumberMinor' => $spendLessCalc['fireNumberMinor'],
+				'calculatedFireNumberMinor' => $spendLessCalc['calculatedFireNumberMinor'],
+				'yearsToFi' => $spendLessCalc['yearsToFi'],
+				'status' => $spendLessCalc['status'],
+			],
+		];
+	}
+
+	/**
 	 * Resolve the FIRE model inputs from a hydrated workspace plus the
 	 * trailing-window totals. Single source of truth for the live hero
 	 * (`summary()`) and the tracker snapshot basis
@@ -669,6 +783,30 @@ class FireService
 			}
 		}
 
+		// FI date (fire-area-redesign-2026-12-26 FM-02): month precision only —
+		// the estimate does not deserve day granularity. Projected status only.
+		$fiYearMonth = null;
+		if ($calc['status'] === 'projected' && $calc['yearsToFi'] !== null) {
+			$months = (int)ceil((float)$calc['yearsToFi'] * 12);
+			$fiYearMonth = $now->modify('first day of this month')
+				->modify('+' . $months . ' months')
+				->format('Y-m');
+		}
+
+		// Path chart (FM-03): yearly pile projection vs the target line. Same
+		// contributions + real return as the years-to-FI math so curve and
+		// headline can never disagree.
+		$decimals = (int)($workspace['currencyDecimals'] ?? 2);
+		$projection = null;
+		if ($calc['investedSet'] && $calc['fireNumberMinor'] > 0) {
+			$projection = self::projectionSeries(
+				$calc['investedMinor'],
+				max(0, $income - $expense),
+				$calc['realReturnBp'],
+				$calc['fireNumberMinor']
+			);
+		}
+
 		return [
 			'enabled' => true,
 			'annualSpending' => $this->money->envelope($annualSpending, $currency),
@@ -733,6 +871,9 @@ class FireService
 			],
 			'history' => $history,
 			'changeSinceFirst' => $changeSinceFirst,
+			'fiYearMonth' => $fiYearMonth,
+			'projection' => $projection,
+			'levers' => self::levers($model, $calc, $income, $expense, $decimals),
 			'withdrawalRateBp' => $withdrawalBp,
 			'expectedReturnBp' => $returnBp,
 			'window' => ['from' => $start->format('Y-m-d'), 'to' => $today],

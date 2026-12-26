@@ -197,6 +197,98 @@ final class FirePageTemplateRenderTest extends TestCase
 		self::assertStringNotContainsString('History starts with your next saved invested amount.', $html);
 	}
 
+	public function testOwnNumberShowsCalculatedComparisonAndNewSectionsInterpolate(): void
+	{
+		// FM-01/FM-02/FM-03/FM-04 (fire-area-redesign-2026-12-26): an own
+		// number must not hide the calculated figure, the FI date, the path
+		// chart + its data table, and the lever cards all interpolate.
+		$html = $this->renderPage($this->firePayload([
+			'fireNumberSource' => 'yours',
+			'fireNumber' => $this->envelope(20_000_00),
+			'calculatedFireNumber' => $this->envelope(100_000_00),
+			'yearsToFi' => 14.49,
+			'fiYearMonth' => '2041-06',
+			'monthlySavings' => $this->envelope(500_00),
+			'savingsRateRatio' => 0.2,
+			'annualSpending' => $this->envelope(40_000_00),
+			'annualSpendingSource' => 'override',
+			'projection' => [
+				'points' => [
+					['years' => 0, 'valueMinor' => 26_000_00],
+					['years' => 15, 'valueMinor' => 20_500_00],
+				],
+				'reachedYearIndex' => 1,
+			],
+			'levers' => [
+				'saveMore' => ['extraMonthlyMinor' => 125_00, 'yearsToFi' => 13.0, 'status' => 'projected'],
+				'spendLess' => [
+					'factorBp' => 9000,
+					'retirementSpendingMinor' => 36_000_00,
+					'fireNumberMinor' => 20_000_00,
+					'calculatedFireNumberMinor' => 90_000_00,
+					'yearsToFi' => 14.2,
+					'status' => 'projected',
+				],
+			],
+			'retirementPlan' => ['lines' => [], 'inflationBp' => 200, 'realReturnBp' => 490],
+		]));
+
+		self::assertStringContainsString('Your own target', $html);
+		self::assertStringContainsString('Your plan would calculate €100,000.00 — shown for comparison below.', $html);
+		self::assertStringContainsString('14.5 years', $html);
+		self::assertStringContainsString('2041-06', $html);
+		// Path chart: SVG with desc + the accessible data table (NN-10).
+		self::assertStringContainsString('bc-fire-path__svg', $html);
+		self::assertStringContainsString('bc-fire-path__table', $html);
+		self::assertStringContainsString('€20,500.00', $html);
+		self::assertStringContainsString('Goal €20,000.00', $html);
+		// Levers interpolate; own-number spend-less copy keeps the own number.
+		self::assertStringContainsString('Save €125.00 more each month', $html);
+		self::assertStringContainsString('about 1.5 years earlier', $html);
+		self::assertStringContainsString('drop to €90,000.00', $html);
+		self::assertStringContainsString('own number €20,000.00 stands', $html);
+		// No named placeholder ever reaches the page (NN-09).
+		foreach (['{amount}', '{calc}', '{own}', '{start}', '{target}', '{years}', '{date}', '{return}'] as $ph) {
+			self::assertStringNotContainsString($ph, $html);
+		}
+	}
+
+	public function testNeverStateChartAndLeverCopyStaysHonest(): void
+	{
+		$html = $this->renderPage($this->firePayload([
+			'status' => 'never',
+			'yearsToFi' => null,
+			'invested' => $this->envelope(0),
+			'progressRatio' => 0.0,
+			'projection' => [
+				'points' => [
+					['years' => 0, 'valueMinor' => 0],
+					['years' => 40, 'valueMinor' => 0],
+				],
+				'reachedYearIndex' => null,
+			],
+			'levers' => [
+				'saveMore' => ['extraMonthlyMinor' => 100_00, 'yearsToFi' => 78.0, 'status' => 'projected'],
+				'spendLess' => [
+					'factorBp' => 9000,
+					'retirementSpendingMinor' => 36_000_00,
+					'fireNumberMinor' => 90_000_00,
+					'calculatedFireNumberMinor' => 90_000_00,
+					'yearsToFi' => null,
+					'status' => 'never',
+				],
+			],
+			'retirementPlan' => ['lines' => [], 'inflationBp' => 200, 'realReturnBp' => 490],
+		]));
+
+		self::assertStringContainsString('stays below the goal of €100,000.00 for the next 40 years', $html);
+		self::assertStringContainsString('turns “never” into about 78 years', $html);
+		self::assertStringContainsString('still has to grow to it', $html);
+		foreach (['{amount}', '{start}', '{target}', '{years}'] as $ph) {
+			self::assertStringNotContainsString($ph, $html);
+		}
+	}
+
 	public function testBridgeSentenceInterpolatesPlaceholders(): void
 	{
 		$html = $this->renderPage($this->firePayload([

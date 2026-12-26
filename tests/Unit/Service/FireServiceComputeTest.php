@@ -474,6 +474,52 @@ final class FireServiceComputeTest extends TestCase
 		self::assertSame(59_500_000, $calc['leanFireNumberMinor']);
 	}
 
+	public function testProjectionSeriesStopsAtTargetYear(): void
+	{
+		// €100k growing alone at 4.9 % real crosses €200k in year 15
+		// (1.049¹⁴ ≈ 1.954 < 2, 1.049¹⁵ ≈ 2.049 ≥ 2); the series ends there.
+		$proj = FireService::projectionSeries(10_000_000, 0, 490, 20_000_000);
+		self::assertSame(15, $proj['reachedYearIndex']);
+		self::assertCount(16, $proj['points']);
+		self::assertSame(['years' => 0, 'valueMinor' => 10_000_000], $proj['points'][0]);
+		self::assertGreaterThanOrEqual(20_000_000, $proj['points'][15]['valueMinor']);
+	}
+
+	public function testProjectionSeriesLinearWhenReturnIsZero(): void
+	{
+		// r=0 → pure accumulation: €1,200/yr reaches €3,600 in year 3.
+		$proj = FireService::projectionSeries(0, 1_200_000, 0, 3_600_000);
+		self::assertSame(3, $proj['reachedYearIndex']);
+		self::assertSame(1_200_000, $proj['points'][1]['valueMinor']);
+		self::assertSame(3_600_000, $proj['points'][3]['valueMinor']);
+	}
+
+	public function testProjectionSeriesClampsNegativeReturn(): void
+	{
+		// Negative real return clamps to zero like compute() does — the pile
+		// can never shrink in the projection.
+		$proj = FireService::projectionSeries(0, 1_000, -500, 1_000);
+		self::assertSame(1, $proj['reachedYearIndex']);
+	}
+
+	public function testProjectionSeriesAlreadyReachedEmitsMarginWindow(): void
+	{
+		$proj = FireService::projectionSeries(20_000_000, 0, 490, 20_000_000);
+		self::assertSame(0, $proj['reachedYearIndex']);
+		self::assertCount(6, $proj['points']); // years 0..5
+		self::assertGreaterThanOrEqual(20_000_000, $proj['points'][5]['valueMinor']);
+	}
+
+	public function testProjectionSeriesHonoursHorizonCap(): void
+	{
+		$proj = FireService::projectionSeries(0, 0, 0, 1_000_000, 10);
+		self::assertCount(11, $proj['points']);
+		self::assertNull($proj['reachedYearIndex']);
+		// Out-of-range horizons clamp into 1..60.
+		self::assertCount(61, FireService::projectionSeries(0, 0, 0, 1_000_000, 99)['points']);
+		self::assertCount(2, FireService::projectionSeries(0, 0, 0, 1_000_000, 0)['points']);
+	}
+
 	/** @return array<string,mixed> */
 	private function row(
 		string $direction,

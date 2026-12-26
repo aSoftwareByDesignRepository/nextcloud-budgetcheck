@@ -162,6 +162,104 @@ final class FireServiceSummaryTest extends TestCase
 		self::assertSame(100_000_000, $summary['fireNumber']['minor']);
 	}
 
+	public function testProjectedStateShipsFiDateProjectionAndLevers(): void
+	{
+		// Default workspace: €100k invested, €1M target, real 4.9 %, no
+		// contributions → ln(10)/ln(1.049) ≈ 48.13 y → FI month 2075-02.
+		$summary = $this->service($this->workspace())->summary(7, 'alice');
+
+		self::assertSame('projected', $summary['status']);
+		self::assertSame(48.13, $summary['yearsToFi']);
+		self::assertSame('2075-02', $summary['fiYearMonth']);
+
+		$projection = $summary['projection'];
+		self::assertIsArray($projection);
+		self::assertSame(40, $projection['points'][40]['years']);
+		self::assertCount(41, $projection['points']);
+		self::assertNull($projection['reachedYearIndex']);
+		self::assertLessThan(100_000_000, $projection['points'][40]['valueMinor']);
+		self::assertSame('compound_annual_contributions', $summary['projectionMethod']);
+
+		// Save-more lever: €100/mo floor on zero savings → ≈44 y, still earlier.
+		$levers = $summary['levers'];
+		self::assertIsArray($levers);
+		self::assertSame(10_000, $levers['saveMore']['extraMonthlyMinor']);
+		self::assertNotNull($levers['saveMore']['yearsToFi']);
+		self::assertLessThan($summary['yearsToFi'], $levers['saveMore']['yearsToFi']);
+		// Spend-less lever: retirement spending × 0.9 → target €900k.
+		self::assertSame(9_000, $levers['spendLess']['factorBp']);
+		self::assertSame(3_600_000, $levers['spendLess']['retirementSpendingMinor']);
+		self::assertSame(90_000_000, $levers['spendLess']['fireNumberMinor']);
+		self::assertSame(90_000_000, $levers['spendLess']['calculatedFireNumberMinor']);
+	}
+
+	public function testOwnNumberKeepsComparisonAndLeverHonesty(): void
+	{
+		// Hero is the own €200k; the calculated €1M stays for comparison.
+		$summary = $this->service($this->workspace([
+			'fireNumberOverrideMinor' => 20_000_000,
+		]))->summary(7, 'alice');
+
+		self::assertSame('yours', $summary['fireNumberSource']);
+		self::assertSame(20_000_000, $summary['fireNumber']['minor']);
+		self::assertSame(100_000_000, $summary['calculatedFireNumber']['minor']);
+
+		// ln(2)/ln(1.049) ≈ 14.49 y → FI month 2041-06; chart reaches in year 15.
+		self::assertSame(14.49, $summary['yearsToFi']);
+		self::assertSame('2041-06', $summary['fiYearMonth']);
+		self::assertSame(15, $summary['projection']['reachedYearIndex']);
+		self::assertCount(16, $summary['projection']['points']);
+
+		// Own number stands under the spend-less lever; only the calculated
+		// comparison drops.
+		self::assertSame(20_000_000, $summary['levers']['spendLess']['fireNumberMinor']);
+		self::assertSame(90_000_000, $summary['levers']['spendLess']['calculatedFireNumberMinor']);
+	}
+
+	public function testNeverStateGetsSaveMoreLeverButNoFiDate(): void
+	{
+		// Nothing invested + no savings pace → "never"; the save-more lever
+		// shows a finite horizon, the FI date and spend-less stay honest.
+		$summary = $this->service($this->workspace([
+			'fireInvestedMinor' => 0,
+		]))->summary(7, 'alice');
+
+		self::assertSame('never', $summary['status']);
+		self::assertNull($summary['yearsToFi']);
+		self::assertNull($summary['fiYearMonth']);
+		self::assertNotNull($summary['levers']['saveMore']['yearsToFi']);
+		self::assertNull($summary['levers']['spendLess']['yearsToFi']);
+		// Chart still ships: a flat €0 line under the goal, bounded by horizon.
+		self::assertCount(41, $summary['projection']['points']);
+		self::assertNull($summary['projection']['reachedYearIndex']);
+	}
+
+	public function testReachedStateEmitsNoLeversOrFiDate(): void
+	{
+		$summary = $this->service($this->workspace([
+			'fireSecureIncomeMonthlyMinor' => 333_334,
+			'fireSecureIncomeStartsYears' => 0,
+		]))->summary(7, 'alice');
+
+		self::assertSame('reached', $summary['status']);
+		self::assertNull($summary['levers']);
+		self::assertNull($summary['projection']);
+		self::assertNull($summary['fiYearMonth']);
+	}
+
+	public function testNoDataStateEmitsNoLeversOrProjection(): void
+	{
+		$summary = $this->service($this->workspace([
+			'fireInvestedMinor' => null,
+			'fireAnnualSpendingOverrideMinor' => null,
+		]))->summary(7, 'alice');
+
+		self::assertSame('no_data', $summary['status']);
+		self::assertNull($summary['levers']);
+		self::assertNull($summary['projection']);
+		self::assertNull($summary['fiYearMonth']);
+	}
+
 	public function testNoTargetEmitsNoVariantsAndPayloadStaysSmall(): void
 	{
 		$summary = $this->service($this->workspace([
