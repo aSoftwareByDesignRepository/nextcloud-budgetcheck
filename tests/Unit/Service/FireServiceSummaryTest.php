@@ -193,6 +193,26 @@ final class FireServiceSummaryTest extends TestCase
 		self::assertSame(90_000_000, $levers['spendLess']['calculatedFireNumberMinor']);
 	}
 
+	public function testProjectedStateShipsMilestoneLadderAndChartHistory(): void
+	{
+		// fire-milestones-2026-12-26: same €100k/€1M/4.9% vector as above.
+		// Growth-only crossing years: €250k in y20, €500k in y34; the top
+		// two rungs stay honest nulls inside the 40-year horizon.
+		$summary = $this->service($this->workspace())->summary(7, 'alice');
+
+		$milestones = $summary['milestones'];
+		self::assertIsArray($milestones);
+		self::assertSame(['quarter', 'half', 'threequarters', 'goal'], array_column($milestones, 'key'));
+		self::assertSame([25_000_000, 50_000_000, 75_000_000, 100_000_000], array_column($milestones, 'targetMinor'));
+		self::assertSame([20, 34, null, null], array_column($milestones, 'reachedYear'));
+		self::assertSame('2046-12', $milestones[0]['reachedYearMonth']);
+		self::assertNull($milestones[2]['reachedYearMonth']);
+
+		// DB-less unit context: recorded dots degrade to an empty list
+		// instead of breaking the payload (mapper is null here).
+		self::assertSame([], $summary['projection']['history']);
+	}
+
 	public function testOwnNumberKeepsComparisonAndLeverHonesty(): void
 	{
 		// Hero is the own €200k; the calculated €1M stays for comparison.
@@ -244,6 +264,7 @@ final class FireServiceSummaryTest extends TestCase
 		self::assertSame('reached', $summary['status']);
 		self::assertNull($summary['levers']);
 		self::assertNull($summary['projection']);
+		self::assertNull($summary['milestones']);
 		self::assertNull($summary['fiYearMonth']);
 	}
 
@@ -257,6 +278,7 @@ final class FireServiceSummaryTest extends TestCase
 		self::assertSame('no_data', $summary['status']);
 		self::assertNull($summary['levers']);
 		self::assertNull($summary['projection']);
+		self::assertNull($summary['milestones']);
 		self::assertNull($summary['fiYearMonth']);
 	}
 

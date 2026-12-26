@@ -1964,7 +1964,19 @@
 		"You set your own FIRE number. The calculation below shows what your plan produces — for comparison.": "Hai impostato il tuo numero FIRE personale. Il calcolo qui sotto mostra cosa produce il tuo piano — per confronto.",
 		"You set your own FIRE number. With no spending recorded yet there is nothing to compare it to.": "Hai impostato il tuo numero FIRE personale. Senza spese registrate non c’è ancora nulla con cui confrontarlo.",
 		"Calculated from your plan": "Calcolato dal tuo piano",
-		"Your FIRE number (in effect)": "Il tuo numero FIRE (in vigore)"
+		"Your FIRE number (in effect)": "Il tuo numero FIRE (in vigore)",
+		"Milestones": "Tappe",
+		"A quarter of the way": "Un quarto della strada",
+		"Halfway there": "A metà strada",
+		"Three quarters of the way": "Tre quarti della strada",
+		"Milestone": "Tappa",
+		"passed": "superata",
+		"around {date}": "verso {date}",
+		"not reached at this pace": "non raggiunta a questo ritmo",
+		"Next milestone: {milestone} — around {date}.": "Prossima tappa: {milestone} — verso {date}.",
+		"Next milestone: {milestone} — not reached at this pace.": "Prossima tappa: {milestone} — non raggiunta a questo ritmo.",
+		"today": "oggi",
+		"Dots mark amounts you recorded yourself.": "I punti indicano gli importi che hai registrato tu."
 	},
 	"pluralForm": "nplurals=2; plural=(n != 1);"
 }

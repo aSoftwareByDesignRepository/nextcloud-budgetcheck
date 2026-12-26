@@ -272,6 +272,102 @@ class FireService
 	}
 
 	/**
+	 * Recorded-history dots for the path chart (fire-milestones-2026-12-26):
+	 * each real snapshot becomes a point at fractional years ≤ 0 relative to
+	 * today, so the model curve and the truth meet on one axis. Window is
+	 * clamped at −10 years — older snapshots stay in the tracker block
+	 * instead of squishing the axis.
+	 *
+	 * @param list<array{recordedAt:string,investedMinor:int,fireNumberMinor:int}> $snapshots
+	 * @return list<array{years:float,valueMinor:int,recordedAt:string}> ascending by date
+	 */
+	public static function projectionHistory(array $snapshots, \DateTimeImmutable $now): array
+	{
+		$nowTs = $now->getTimestamp();
+		$points = [];
+		foreach ($snapshots as $snap) {
+			$recordedAt = (string)($snap['recordedAt'] ?? '');
+			$ts = strtotime($recordedAt);
+			if ($ts === false || !isset($snap['investedMinor'])) {
+				continue;
+			}
+			$years = min(0, ($ts - $nowTs) / 31557600);
+			if ($years < -10) {
+				continue;
+			}
+			$points[] = [
+				'years' => round($years, 2),
+				'valueMinor' => (int)$snap['investedMinor'],
+				'recordedAt' => $recordedAt,
+			];
+		}
+		return $points;
+	}
+
+	/**
+	 * Milestone ladder for the /fire strip (fire-milestones-2026-12-26):
+	 * quarter / half / three quarters of the effective target plus the
+	 * coast number where configured — near goals before the distant one
+	 * (goal-gradient motivation). `reachedYear` is the first projection
+	 * index whose pile crosses the target: 0 when today's pile already
+	 * covers it, null when the emitted series never reaches it.
+	 * `reachedYearMonth` is the same month-precision convention as
+	 * fiYearMonth (web and mobile must never recompute it themselves).
+	 * Sorted ascending by amount; a coast number landing exactly on a
+	 * fraction collapses onto the coast key.
+	 *
+	 * @param array{points:list<array{years:int,valueMinor:int}>} $projection
+	 * @return list<array{key:string,targetMinor:int,reachedYear:?int,reachedYearMonth:?string}>
+	 */
+	public static function milestones(array $projection, int $fireNumberMinor, ?int $coastFireNumberMinor, \DateTimeImmutable $now): array
+	{
+		$defs = [
+			['quarter', (int)round($fireNumberMinor * 0.25)],
+			['half', (int)round($fireNumberMinor * 0.5)],
+			['threequarters', (int)round($fireNumberMinor * 0.75)],
+			['goal', $fireNumberMinor],
+		];
+		if ($coastFireNumberMinor !== null && $coastFireNumberMinor > 0) {
+			$defs[] = ['coast', $coastFireNumberMinor];
+		}
+		usort($defs, static fn (array $a, array $b): int => $a[1] <=> $b[1]);
+
+		$out = [];
+		foreach ($defs as [$key, $target]) {
+			if ($target <= 0) {
+				continue;
+			}
+			// A coast number landing on a fraction collapses onto the coast
+			// key — but the goal keeps its own name: when coast ≡ goal
+			// (0 % real return) the top rung stays "FIRE number".
+			if (!in_array($key, ['coast', 'goal'], true) && $coastFireNumberMinor !== null && $target === $coastFireNumberMinor) {
+				continue;
+			}
+			foreach ($out as $existing) {
+				if ($existing['targetMinor'] === $target) {
+					continue 2;
+				}
+			}
+			$reached = null;
+			foreach ($projection['points'] as $pt) {
+				if ((int)$pt['valueMinor'] >= $target) {
+					$reached = (int)$pt['years'];
+					break;
+				}
+			}
+			$out[] = [
+				'key' => $key,
+				'targetMinor' => $target,
+				'reachedYear' => $reached,
+				'reachedYearMonth' => $reached !== null && $reached > 0
+					? $now->modify('first day of this month')->modify('+' . ($reached * 12) . ' months')->format('Y-m')
+					: null,
+			];
+		}
+		return $out;
+	}
+
+	/**
 	 * What-if levers for the /fire page (fire-area-redesign-2026-12-26):
 	 * "save more each month" and "plan on less retirement spending", each
 	 * recomputed through {@see compute()} so the numbers can never fork the
@@ -805,7 +901,15 @@ class FireService
 				$calc['realReturnBp'],
 				$calc['fireNumberMinor']
 			);
+			$projection['history'] = self::projectionHistory($snapshots, $now);
 		}
+
+		// Milestone ladder (fire-milestones-2026-12-26): quarter/half/three
+		// quarters of the *effective* number plus the coast target — the
+		// hero and the ladder can never disagree on the target (AC-10.1).
+		$milestones = $projection !== null
+			? self::milestones($projection, $calc['fireNumberMinor'], $calc['coastFireNumberMinor'], $now)
+			: null;
 
 		return [
 			'enabled' => true,
@@ -873,6 +977,7 @@ class FireService
 			'changeSinceFirst' => $changeSinceFirst,
 			'fiYearMonth' => $fiYearMonth,
 			'projection' => $projection,
+			'milestones' => $milestones,
 			'levers' => self::levers($model, $calc, $income, $expense, $decimals),
 			'withdrawalRateBp' => $withdrawalBp,
 			'expectedReturnBp' => $returnBp,

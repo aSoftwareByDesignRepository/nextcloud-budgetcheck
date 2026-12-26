@@ -1964,7 +1964,19 @@
 		"You set your own FIRE number. The calculation below shows what your plan produces — for comparison.": "您设置了自己的 FIRE 数字。下面的计算显示您的计划所得 — 供比较。",
 		"You set your own FIRE number. With no spending recorded yet there is nothing to compare it to.": "您设置了自己的 FIRE 数字。尚未记录支出，没有可比较的内容。",
 		"Calculated from your plan": "根据您的计划计算",
-		"Your FIRE number (in effect)": "您的 FIRE 数字（生效中）"
+		"Your FIRE number (in effect)": "您的 FIRE 数字（生效中）",
+		"Milestones": "里程碑",
+		"A quarter of the way": "四分之一路程",
+		"Halfway there": "走了一半",
+		"Three quarters of the way": "四分之三路程",
+		"Milestone": "里程碑",
+		"passed": "已达成",
+		"around {date}": "约 {date}",
+		"not reached at this pace": "按此速度无法达成",
+		"Next milestone: {milestone} — around {date}.": "下一个里程碑:{milestone} — 约 {date}。",
+		"Next milestone: {milestone} — not reached at this pace.": "下一个里程碑:{milestone} — 按此速度无法达成。",
+		"today": "今天",
+		"Dots mark amounts you recorded yourself.": "圆点标记您自己记录的金额。"
 	},
 	"pluralForm": "nplurals=1; plural=0;"
 }

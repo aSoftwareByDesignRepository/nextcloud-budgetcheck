@@ -1965,6 +1965,18 @@ OC.L10N.register(
 	"You set your own FIRE number. The calculation below shows what your plan produces — for comparison." : "U heeft een eigen FIRE-getal ingesteld. De berekening hieronder toont wat uw plan oplevert — ter vergelijking.",
 	"You set your own FIRE number. With no spending recorded yet there is nothing to compare it to." : "U heeft een eigen FIRE-getal ingesteld. Zonder geregistreerde uitgaven is er nog niets om mee te vergelijken.",
 	"Calculated from your plan" : "Berekend uit uw plan",
-	"Your FIRE number (in effect)" : "Uw FIRE-getal (geldend)"
+	"Your FIRE number (in effect)" : "Uw FIRE-getal (geldend)",
+	"Milestones" : "Mijlpalen",
+	"A quarter of the way" : "Een kwart van de weg",
+	"Halfway there" : "Halverwege",
+	"Three quarters of the way" : "Driekwart van de weg",
+	"Milestone" : "Mijlpaal",
+	"passed" : "gehaald",
+	"around {date}" : "rond {date}",
+	"not reached at this pace" : "in dit tempo niet bereikt",
+	"Next milestone: {milestone} — around {date}." : "Volgende mijlpaal: {milestone} — rond {date}.",
+	"Next milestone: {milestone} — not reached at this pace." : "Volgende mijlpaal: {milestone} — in dit tempo niet bereikt.",
+	"today" : "vandaag",
+	"Dots mark amounts you recorded yourself." : "De puntjes markeren bedragen die u zelf hebt vastgelegd."
 	}
 );

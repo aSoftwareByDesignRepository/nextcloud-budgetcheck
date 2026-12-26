@@ -1964,7 +1964,19 @@
 		"You set your own FIRE number. The calculation below shows what your plan produces — for comparison.": "Du har sat dit eget FIRE-tal. Beregningen nedenfor viser, hvad din plan giver — til sammenligning.",
 		"You set your own FIRE number. With no spending recorded yet there is nothing to compare it to.": "Du har sat dit eget FIRE-tal. Uden registrerede udgifter er der endnu intet at sammenligne med.",
 		"Calculated from your plan": "Beregnet ud fra din plan",
-		"Your FIRE number (in effect)": "Dit FIRE-tal (gældende)"
+		"Your FIRE number (in effect)": "Dit FIRE-tal (gældende)",
+		"Milestones": "Milepæle",
+		"A quarter of the way": "En fjerdedel af vejen",
+		"Halfway there": "Halvvejs",
+		"Three quarters of the way": "Tre fjerdedele af vejen",
+		"Milestone": "Milepæl",
+		"passed": "nået",
+		"around {date}": "omkring {date}",
+		"not reached at this pace": "ikke nået i dette tempo",
+		"Next milestone: {milestone} — around {date}.": "Næste milepæl: {milestone} — omkring {date}.",
+		"Next milestone: {milestone} — not reached at this pace.": "Næste milepæl: {milestone} — ikke nået i dette tempo.",
+		"today": "i dag",
+		"Dots mark amounts you recorded yourself.": "Prikkerne markerer beløb, du selv har registreret."
 	},
 	"pluralForm": "nplurals=2; plural=(n != 1);"
 }

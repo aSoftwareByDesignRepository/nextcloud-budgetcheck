@@ -1964,7 +1964,19 @@
 		"You set your own FIRE number. The calculation below shows what your plan produces — for comparison.": "Kendi FIRE sayınızı belirlediniz. Aşağıdaki hesaplama planınızın ne ürettiğini gösteriyor — karşılaştırma için.",
 		"You set your own FIRE number. With no spending recorded yet there is nothing to compare it to.": "Kendi FIRE sayınızı belirlediniz. Henüz kayıtlı harcama olmadığından karşılaştırılacak bir şey yok.",
 		"Calculated from your plan": "Planınızdan hesaplandı",
-		"Your FIRE number (in effect)": "FIRE sayınız (geçerli)"
+		"Your FIRE number (in effect)": "FIRE sayınız (geçerli)",
+		"Milestones": "Kilometre taşları",
+		"A quarter of the way": "Yolun dörtte biri",
+		"Halfway there": "Yarı yolda",
+		"Three quarters of the way": "Yolun dörtte üçü",
+		"Milestone": "Kilometre taşı",
+		"passed": "geçildi",
+		"around {date}": "yaklaşık {date}",
+		"not reached at this pace": "bu hızla ulaşılmıyor",
+		"Next milestone: {milestone} — around {date}.": "Sıradaki kilometre taşı: {milestone} — yaklaşık {date}.",
+		"Next milestone: {milestone} — not reached at this pace.": "Sıradaki kilometre taşı: {milestone} — bu hızla ulaşılmıyor.",
+		"today": "bugün",
+		"Dots mark amounts you recorded yourself.": "Noktalar, kendiniz kaydettiğiniz tutarları gösterir."
 	},
 	"pluralForm": "nplurals=1; plural=0;"
 }

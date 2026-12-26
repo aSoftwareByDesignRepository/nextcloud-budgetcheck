@@ -1965,6 +1965,18 @@ OC.L10N.register(
 	"You set your own FIRE number. The calculation below shows what your plan produces — for comparison." : "Вы задали собственное число FIRE. Расчёт ниже показывает, что даёт ваш план — для сравнения.",
 	"You set your own FIRE number. With no spending recorded yet there is nothing to compare it to." : "Вы задали собственное число FIRE. Без учтённых расходов сравнивать пока не с чем.",
 	"Calculated from your plan" : "Рассчитано по вашему плану",
-	"Your FIRE number (in effect)" : "Ваше число FIRE (действует)"
+	"Your FIRE number (in effect)" : "Ваше число FIRE (действует)",
+	"Milestones" : "Ориентиры",
+	"A quarter of the way" : "Четверть пути",
+	"Halfway there" : "Половина пути",
+	"Three quarters of the way" : "Три четверти пути",
+	"Milestone" : "Ориентир",
+	"passed" : "пройден",
+	"around {date}" : "примерно {date}",
+	"not reached at this pace" : "не достигнут в таком темпе",
+	"Next milestone: {milestone} — around {date}." : "Следующий ориентир: {milestone} — примерно {date}.",
+	"Next milestone: {milestone} — not reached at this pace." : "Следующий ориентир: {milestone} — не достигнут в таком темпе.",
+	"today" : "сегодня",
+	"Dots mark amounts you recorded yourself." : "Точки отмечают суммы, которые вы записали сами."
 	}
 );

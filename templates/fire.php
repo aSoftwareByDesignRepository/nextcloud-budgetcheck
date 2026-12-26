@@ -109,6 +109,8 @@ $levers = is_array($fire['levers'] ?? null) ? $fire['levers'] : null;
 $projection = is_array($fire['projection'] ?? null) ? $fire['projection'] : null;
 $projPoints = is_array($projection['points'] ?? null) ? $projection['points'] : [];
 $projReachedIdx = $projection['reachedYearIndex'] ?? null;
+$histPoints = is_array($projection['history'] ?? null) ? $projection['history'] : [];
+$milestones = is_array($fire['milestones'] ?? null) ? $fire['milestones'] : [];
 $targetMinor = is_array($fire['fireNumber'] ?? null) ? (int)$fire['fireNumber']['minor'] : 0;
 
 // Chart geometry (SVG, server-rendered — NN-10: a real data table sits below).
@@ -123,12 +125,22 @@ if ($projPoints !== [] && $targetMinor > 0) {
 	$plotW = $chartW - $padL - $padR;
 	$plotH = $chartH - $padT - $padB;
 	$lastYear = max(1, (int)($projPoints[count($projPoints) - 1]['years'] ?? 1));
+	// Recorded snapshots extend the domain into the past (years ≤ 0);
+	// x = 0 is always "today" so dots left of it are honest history.
+	$xMin = 0.0;
+	foreach ($histPoints as $hp) {
+		$xMin = min($xMin, (float)($hp['years'] ?? 0));
+	}
 	$maxVal = $targetMinor;
 	foreach ($projPoints as $pt) {
 		$maxVal = max($maxVal, (int)$pt['valueMinor']);
 	}
+	foreach ($histPoints as $hp) {
+		$maxVal = max($maxVal, (int)$hp['valueMinor']);
+	}
 	$maxVal = (int)round($maxVal * 1.06);
-	$cx = static fn (int $yr): float => $padL + ($yr / $lastYear) * $plotW;
+	$span = max(1.0, $lastYear - $xMin);
+	$cx = static fn (float $yr): float => $padL + (($yr - $xMin) / $span) * $plotW;
 	$cy = static fn (int $v): float => $padT + $plotH - min(1, max(0, $v / $maxVal)) * $plotH;
 	$polyline = [];
 	foreach ($projPoints as $pt) {
@@ -138,7 +150,7 @@ if ($projPoints !== [] && $targetMinor > 0) {
 	$chart = [
 		'w' => $chartW, 'h' => $chartH, 'padL' => $padL, 'padT' => $padT,
 		'plotW' => $plotW, 'plotH' => $plotH, 'padB' => $padB,
-		'lastYear' => $lastYear, 'maxVal' => $maxVal,
+		'lastYear' => $lastYear, 'xMin' => $xMin, 'maxVal' => $maxVal,
 		'cx' => $cx, 'cy' => $cy, 'polyline' => implode(' ', $polyline),
 		'tickEvery' => $tickEvery,
 		'targetY' => $cy($targetMinor),
@@ -254,6 +266,65 @@ if ($projPoints !== [] && $targetMinor > 0) {
 			'{return}',
 			$percent((int)($plan['realReturnBp'] ?? $returnBp)),
 			$l->t('How your invested money grows if you keep saving at today\'s pace and it earns {return} per year after inflation.'))); ?></p>
+		<?php if ($milestones !== []):
+			$milestoneLabel = static function (string $key) use ($l): string {
+				return match ($key) {
+					'quarter' => $l->t('A quarter of the way'),
+					'half' => $l->t('Halfway there'),
+					'threequarters' => $l->t('Three quarters of the way'),
+					'coast' => $l->t('Coast FIRE'),
+					'goal' => $l->t('FIRE number'),
+					default => $l->t('Milestone'),
+				};
+			};
+			$nextMs = null;
+			foreach ($milestones as $ms) {
+				if (($ms['reachedYear'] ?? null) === null || (int)$ms['reachedYear'] > 0) {
+					$nextMs = $ms;
+					break;
+				}
+			}
+		?>
+		<div class="bc-fire-milestones" aria-labelledby="bc-fire-milestones-title">
+			<h4 id="bc-fire-milestones-title" class="bc-fire-milestones__title"><?php p($l->t('Milestones')); ?></h4>
+			<?php if ($nextMs !== null): ?>
+				<p class="bc-fire-milestones__next"><?php
+					$nextName = $milestoneLabel((string)$nextMs['key']);
+					$nextYm = $nextMs['reachedYearMonth'] ?? null;
+					if ($nextYm !== null) {
+						p(str_replace(
+							['{milestone}', '{date}'],
+							[$nextName, $fmtYearMonth((string)$nextYm)],
+							$l->t('Next milestone: {milestone} — around {date}.')));
+					} else {
+						p(str_replace(
+							'{milestone}',
+							$nextName,
+							$l->t('Next milestone: {milestone} — not reached at this pace.')));
+					}
+				?></p>
+			<?php endif; ?>
+			<ol class="bc-fire-milestones__list">
+				<?php foreach ($milestones as $ms):
+					$ry = $ms['reachedYear'] ?? null;
+					$msState = $ry === 0 ? 'passed'
+						: ($nextMs !== null && $ms['key'] === $nextMs['key'] ? 'next' : 'future');
+					$msMeta = $msState === 'passed' ? $l->t('passed')
+						: ($msState === 'next'
+							? (($ms['reachedYearMonth'] ?? null) !== null
+								? str_replace('{date}', $fmtYearMonth((string)$ms['reachedYearMonth']), $l->t('around {date}'))
+								: $l->t('not reached at this pace'))
+							: null);
+				?>
+				<li class="bc-fire-milestone bc-fire-milestone--<?php p($msState); ?>">
+					<span class="bc-fire-milestone__dot" aria-hidden="true"></span>
+					<span class="bc-fire-milestone__name"><?php p($milestoneLabel((string)$ms['key'])); ?></span>
+					<?php if ($msMeta !== null): ?><span class="bc-fire-milestone__meta"><?php p($msMeta); ?></span><?php endif; ?>
+				</li>
+				<?php endforeach; ?>
+			</ol>
+		</div>
+		<?php endif; ?>
 		<?php
 			$chartTitle = $l->t('Projected growth of your invested money');
 			$startEnv = $projPoints[0]['valueMinor'] ?? 0;
@@ -274,6 +345,9 @@ if ($projPoints !== [] && $targetMinor > 0) {
 					[$moneyMinor((int)$startEnv), $moneyMinor($targetMinor), (string)$chart['lastYear']],
 					$l->t('Your pile starts at {start} and stays below the goal of {target} for the next {years} years.'));
 			}
+			if ($histPoints !== []) {
+				$chartDesc .= ' ' . $l->t('Dots mark amounts you recorded yourself.');
+			}
 		?>
 		<figure class="bc-fire-path__figure">
 			<svg class="bc-fire-path__svg" viewBox="0 0 <?php p((string)$chart['w']); ?> <?php p((string)$chart['h']); ?>"
@@ -289,6 +363,16 @@ if ($projPoints !== [] && $targetMinor > 0) {
 				<polygon class="bc-fire-path__fill" aria-hidden="true"
 					points="<?php p((string)$chart['padL']); ?>,<?php p((string)round($chart['cy'](0), 1)); ?> <?php p($chart['polyline']); ?> <?php p((string)round($chart['cx']($chart['lastYear']), 1)); ?>,<?php p((string)round($chart['cy'](0), 1)); ?>"></polygon>
 				<polyline class="bc-fire-path__line" aria-hidden="true" points="<?php p($chart['polyline']); ?>"></polyline>
+				<?php if ($chart['xMin'] < 0): ?>
+					<line class="bc-fire-path__today" aria-hidden="true"
+						x1="<?php p((string)round($chart['cx'](0.0), 1)); ?>" x2="<?php p((string)round($chart['cx'](0.0), 1)); ?>"
+						y1="<?php p((string)$chart['padT']); ?>" y2="<?php p((string)($chart['padT'] + $chart['plotH'])); ?>"></line>
+				<?php endif; ?>
+				<?php foreach ($histPoints as $hp): ?>
+					<circle class="bc-fire-path__recorded" aria-hidden="true"
+						cx="<?php p((string)round($chart['cx']((float)$hp['years']), 1)); ?>"
+						cy="<?php p((string)round($chart['cy']((int)$hp['valueMinor']), 1)); ?>" r="3.5"></circle>
+				<?php endforeach; ?>
 				<circle class="bc-fire-path__dot" aria-hidden="true"
 					cx="<?php p((string)round($chart['cx'](0), 1)); ?>" cy="<?php p((string)round($chart['cy']((int)$startEnv), 1)); ?>" r="4"></circle>
 				<?php if ($projReachedIdx !== null): ?>
@@ -302,7 +386,7 @@ if ($projPoints !== [] && $targetMinor > 0) {
 					for ($ty = 0; $ty <= $chart['lastYear']; $ty += $chart['tickEvery']):
 				?>
 					<text class="bc-fire-path__label" text-anchor="middle"
-						x="<?php p((string)round($chart['cx']($ty), 1)); ?>" y="<?php p((string)$axisY); ?>"><?php p((string)$ty); ?></text>
+						x="<?php p((string)round($chart['cx']($ty), 1)); ?>" y="<?php p((string)$axisY); ?>"><?php p($chart['xMin'] < 0 && $ty === 0 ? $l->t('today') : (string)$ty); ?></text>
 				<?php endfor; ?>
 				<text class="bc-fire-path__label" text-anchor="middle"
 					x="<?php p((string)round($chart['cx']($chart['lastYear']), 1)); ?>" y="<?php p((string)$axisY); ?>"><?php p((string)$chart['lastYear']); ?></text>
@@ -331,6 +415,25 @@ if ($projPoints !== [] && $targetMinor > 0) {
 						<?php endforeach; ?>
 					</tbody>
 				</table>
+				<?php if ($histPoints !== []): ?>
+					<table class="bc-fire-path__table bc-fire-path__table--recorded">
+						<caption class="bc-fire-path__recorded-caption"><?php p($l->t('Recorded progress')); ?></caption>
+						<thead>
+							<tr>
+								<th scope="col"><?php p($l->t('Date')); ?></th>
+								<th scope="col"><?php p($l->t('Your pile')); ?></th>
+							</tr>
+						</thead>
+						<tbody>
+							<?php foreach ($histPoints as $hp): ?>
+								<tr>
+									<td><?php p($fmtDate((string)$hp['recordedAt'])); ?></td>
+									<td><?php p($moneyMinor((int)$hp['valueMinor'])); ?></td>
+								</tr>
+							<?php endforeach; ?>
+						</tbody>
+					</table>
+				<?php endif; ?>
 			</div>
 		</details>
 	</section>

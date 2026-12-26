@@ -289,6 +289,92 @@ final class FirePageTemplateRenderTest extends TestCase
 		}
 	}
 
+	public function testMilestonesAndRecordedDotsRenderInterpolated(): void
+	{
+		// fire-milestones-2026-12-26 (FM-08…FM-10): the strip, the today
+		// rule + recorded dots, and the tabulated rows all come from the
+		// same payload — and every label/ETA is interpolated server-side.
+		$html = $this->renderPage($this->firePayload([
+			'projection' => [
+				'points' => [
+					['years' => 0, 'valueMinor' => 26_000_00],
+					['years' => 10, 'valueMinor' => 50_000_00],
+					['years' => 20, 'valueMinor' => 110_000_00],
+				],
+				'reachedYearIndex' => 2,
+				'history' => [
+					['years' => -1.0, 'valueMinor' => 24_000_00, 'recordedAt' => '2025-12-20'],
+					['years' => -0.02, 'valueMinor' => 25_500_00, 'recordedAt' => '2026-12-20'],
+				],
+			],
+			'milestones' => [
+				['key' => 'quarter', 'targetMinor' => 25_000_00, 'reachedYear' => 0, 'reachedYearMonth' => null],
+				['key' => 'half', 'targetMinor' => 50_000_00, 'reachedYear' => 3, 'reachedYearMonth' => '2029-12'],
+				['key' => 'goal', 'targetMinor' => 100_000_00, 'reachedYear' => null, 'reachedYearMonth' => null],
+			],
+		]));
+
+		// Strip: title, per-rung state chips, next-milestone ETA sentence.
+		self::assertStringContainsString('bc-fire-milestones', $html);
+		self::assertStringContainsString('A quarter of the way', $html);
+		self::assertStringContainsString('Halfway there', $html);
+		self::assertStringContainsString('FIRE number', $html);
+		self::assertStringContainsString('bc-fire-milestone--passed', $html);
+		self::assertStringContainsString('bc-fire-milestone--next', $html);
+		self::assertStringContainsString('bc-fire-milestone--future', $html);
+		self::assertStringContainsString('passed', $html);
+		self::assertStringContainsString('Next milestone: Halfway there — around 2029-12.', $html);
+		// SVG: today rule + one circle per recorded snapshot.
+		self::assertStringContainsString('bc-fire-path__today', $html);
+		self::assertSame(2, substr_count($html, 'bc-fire-path__recorded"'));
+		self::assertStringContainsString('>today</text>', $html);
+		self::assertStringContainsString('Dots mark amounts you recorded yourself.', $html);
+		// Whatever is drawn is tabulated (FM-08 honesty).
+		self::assertStringContainsString('bc-fire-path__table--recorded', $html);
+		self::assertStringContainsString('Recorded progress', $html);
+		self::assertMatchesRegularExpression('/\[2025-12-20\].*€24,000\.00/s', $html);
+		self::assertMatchesRegularExpression('/\[2026-12-20\].*€25,500\.00/s', $html);
+		foreach (['{milestone}', '{date}'] as $ph) {
+			self::assertStringNotContainsString($ph, $html);
+		}
+	}
+
+	public function testMilestoneNextLineShowsNeverTailWithoutDate(): void
+	{
+		// AC-10.2: an unreached rung inside the horizon gets the honest
+		// "not reached" tail, not a clamped far-future date (NN-10).
+		$html = $this->renderPage($this->firePayload([
+			'status' => 'never',
+			'yearsToFi' => null,
+			'invested' => $this->envelope(0),
+			'progressRatio' => 0.0,
+			'projection' => [
+				'points' => [
+					['years' => 0, 'valueMinor' => 0],
+					['years' => 40, 'valueMinor' => 0],
+				],
+				'reachedYearIndex' => null,
+			],
+			'milestones' => [
+				['key' => 'quarter', 'targetMinor' => 25_000_00, 'reachedYear' => null, 'reachedYearMonth' => null],
+				['key' => 'goal', 'targetMinor' => 100_000_00, 'reachedYear' => null, 'reachedYearMonth' => null],
+			],
+		]));
+
+		self::assertStringContainsString('Next milestone: A quarter of the way — not reached at this pace.', $html);
+		// No history shipped → no dots, no today rule, no recorded table.
+		self::assertStringNotContainsString('bc-fire-path__recorded', $html);
+		self::assertStringNotContainsString('bc-fire-path__today', $html);
+		self::assertStringNotContainsString('table--recorded', $html);
+	}
+
+	public function testMilestonesHiddenWithoutLadderAndStripNeedsNoProjection(): void
+	{
+		// No milestones key at all → no strip, and the page still renders.
+		$html = $this->renderPage($this->firePayload());
+		self::assertStringNotContainsString('bc-fire-milestones', $html);
+	}
+
 	public function testBridgeSentenceInterpolatesPlaceholders(): void
 	{
 		$html = $this->renderPage($this->firePayload([

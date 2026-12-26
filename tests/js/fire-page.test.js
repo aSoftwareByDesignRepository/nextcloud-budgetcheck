@@ -23,6 +23,7 @@ const PAGE_JS = fs.readFileSync(path.join(ROOT, 'js', 'fire.js'), 'utf8');
 const PAGE_TPL = fs.readFileSync(path.join(ROOT, 'templates', 'fire.php'), 'utf8');
 const ROUTES = fs.readFileSync(path.join(ROOT, 'appinfo', 'routes.php'), 'utf8');
 const CONTROLLER = fs.readFileSync(path.join(ROOT, 'lib', 'Controller', 'PageController.php'), 'utf8');
+const FIRE_SERVICE = fs.readFileSync(path.join(ROOT, 'lib', 'Service', 'FireService.php'), 'utf8');
 
 let failures = 0;
 function assert(cond, msg) {
@@ -85,6 +86,29 @@ assert(PAGE_TPL.includes('data-bc-line-error') && PAGE_JS.includes('data-bc-line
 	'invalid line marks only its own row (aria-invalid + inline error)');
 assert(PAGE_TPL.includes('data-bc-fire-starts-hint') && PAGE_JS.includes('data-bc-fire-starts-hint'),
 	'start year without secure income is disclosed as ignored');
+
+// ── fire-milestones-2026-12-26: ladder + recorded dots server-rendered ──
+assert(/\$fire\['milestones'\]/.test(PAGE_TPL), 'milestone strip renders from the server payload');
+assert(PAGE_TPL.includes('bc-fire-path__today') && PAGE_TPL.includes('bc-fire-path__recorded'),
+	'path chart draws the today rule and the recorded dots');
+assert(/projection\['history'\]/.test(PAGE_TPL), 'recorded dots come from projection.history');
+['quarter', 'half', 'threequarters', 'coast', 'goal'].forEach((key) => {
+	assert(PAGE_TPL.includes("'" + key + "'"), 'milestone key ' + key + ' maps to a translated label');
+});
+assert(PAGE_TPL.includes('reachedYearMonth'),
+	'milestone ETA prints the server month, never a client recomputation');
+assert(!/reachedYearMonth|milestones|projectionHistory/.test(PAGE_JS),
+	'page JS never recomputes milestones or history positions');
+assert(PAGE_TPL.includes('bc-fire-path__table--recorded'),
+	'recorded dots are tabulated inside the Chart data disclosure');
+assert(PAGE_TPL.includes('not reached at this pace'),
+	'unreached rungs get the honest tail instead of a fake date');
+assert(/function projectionHistory\(/.test(FIRE_SERVICE) && /function milestones\(/.test(FIRE_SERVICE),
+	'FireService owns the history projection and the milestone ladder');
+assert(/'milestones' => \$milestones/.test(FIRE_SERVICE),
+	'summary() ships the milestone ladder in the payload');
+assert(/min\(0, \(\$ts - \$nowTs\)/.test(FIRE_SERVICE),
+	'future-dated snapshots clamp to today, never to a positive x');
 
 if (failures > 0) {
 	process.stderr.write(failures + ' assertion(s) failed\n');

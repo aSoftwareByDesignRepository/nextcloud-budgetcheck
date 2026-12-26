@@ -6000,6 +6000,76 @@ dialog.bc-fire-explainer:not([open]) { display: none !important; }
 }
 .bc-fire-path__table td:last-child,
 .bc-fire-path__table th:last-child { text-align: end; }
+.bc-fire-path__today {
+	stroke: var(--bc-muted);
+	stroke-width: 1;
+	stroke-dasharray: 3 3;
+}
+.bc-fire-path__recorded {
+	fill: var(--color-main-text);
+	stroke: var(--color-main-background);
+	stroke-width: 1.5;
+}
+.bc-fire-path__recorded-caption {
+	padding: var(--bc-space-3, 12px) 0 var(--bc-space-1, 4px);
+	font-size: var(--bc-fs-xs);
+	font-weight: 700;
+	color: var(--bc-muted);
+	text-align: start;
+}
+/* Milestone ladder: near goals before the distant one. */
+.bc-fire-milestones { margin: var(--bc-space-2, 8px) 0 var(--bc-space-3, 12px); }
+.bc-fire-milestones__title {
+	margin: 0 0 var(--bc-space-1, 4px);
+	font-size: var(--bc-fs-sm);
+	color: var(--bc-muted);
+}
+.bc-fire-milestones__next {
+	margin: 0 0 var(--bc-space-2, 8px);
+	font-weight: 600;
+}
+.bc-fire-milestones__list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--bc-space-2, 8px);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.bc-fire-milestone {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--bc-space-1, 4px);
+	padding: var(--bc-space-1, 4px) var(--bc-space-2, 8px);
+	border: 1px solid var(--bc-border);
+	border-radius: var(--bc-radius-pill, 999px);
+	font-size: var(--bc-fs-sm);
+}
+.bc-fire-milestone__dot {
+	flex: 0 0 auto;
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	border: 1.5px solid var(--bc-muted);
+}
+.bc-fire-milestone__meta {
+	font-size: var(--bc-fs-xs);
+	color: var(--bc-muted);
+}
+.bc-fire-milestone--passed .bc-fire-milestone__dot {
+	border-color: var(--color-primary-element);
+	background: var(--color-primary-element);
+}
+.bc-fire-milestone--passed .bc-fire-milestone__name { color: var(--bc-muted); }
+.bc-fire-milestone--next {
+	border-color: var(--bc-control-border);
+	background: var(--bc-bg-soft);
+	font-weight: 600;
+}
+.bc-fire-milestone--next .bc-fire-milestone__dot {
+	border-color: var(--color-primary-element);
+}
+.bc-fire-milestone--future { color: var(--bc-muted); }
 /* Lever cards: what moves the answer. */
 .bc-fire-levers {
 	display: grid;
@@ -6059,11 +6129,20 @@ dialog.bc-fire-explainer:not([open]) { display: none !important; }
 .bc-fire-page__term--compare dd { font-style: italic; }
 @media (forced-colors: active) {
 	.bc-fire-path__line { stroke: Highlight; }
-	.bc-fire-path__target { stroke: CanvasText; }
+	.bc-fire-path__target,
+	.bc-fire-path__today { stroke: CanvasText; }
 	.bc-fire-path__dot,
 	.bc-fire-path__flag { fill: Highlight; stroke: Canvas; }
+	.bc-fire-path__recorded { fill: CanvasText; stroke: Canvas; }
 	.bc-fire-path__fill { fill: Canvas; }
 	.bc-fire-path__label { fill: CanvasText; }
+	.bc-fire-milestone { border-color: CanvasText; }
+	.bc-fire-milestone__dot { border-color: CanvasText; }
+	.bc-fire-milestone--passed .bc-fire-milestone__dot,
+	.bc-fire-milestone--next .bc-fire-milestone__dot {
+		border-color: Highlight;
+		background: Highlight;
+	}
 }
 
 /* Category trend: DOM bars, numbers are the semantic carrier (NN-03).

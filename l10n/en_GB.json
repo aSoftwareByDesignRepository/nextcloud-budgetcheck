@@ -2042,7 +2042,19 @@
 		"You set your own FIRE number. The calculation below shows what your plan produces — for comparison.": "You set your own FIRE number. The calculation below shows what your plan produces — for comparison.",
 		"You set your own FIRE number. With no spending recorded yet there is nothing to compare it to.": "You set your own FIRE number. With no spending recorded yet there is nothing to compare it to.",
 		"Calculated from your plan": "Calculated from your plan",
-		"Your FIRE number (in effect)": "Your FIRE number (in effect)"
+		"Your FIRE number (in effect)": "Your FIRE number (in effect)",
+		"Milestones": "Milestones",
+		"A quarter of the way": "A quarter of the way",
+		"Halfway there": "Halfway there",
+		"Three quarters of the way": "Three quarters of the way",
+		"Milestone": "Milestone",
+		"passed": "passed",
+		"around {date}": "around {date}",
+		"not reached at this pace": "not reached at this pace",
+		"Next milestone: {milestone} — around {date}.": "Next milestone: {milestone} — around {date}.",
+		"Next milestone: {milestone} — not reached at this pace.": "Next milestone: {milestone} — not reached at this pace.",
+		"today": "today",
+		"Dots mark amounts you recorded yourself.": "Dots mark amounts you recorded yourself."
 	},
 	"pluralForm": "nplurals=2; plural=(n != 1);"
 }

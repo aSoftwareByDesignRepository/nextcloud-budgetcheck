@@ -1561,102 +1561,30 @@
 		"Zoom in — scroll wheel up also works.": "Zoom in — scroll wheel up also works.",
 		"Zoom out": "Zoom out",
 		"Zoom out — scroll wheel down also works.": "Zoom out — scroll wheel down also works.",
-		"_%n attachment_::_{count} attachments_": [
-			"%n attachment",
-			"%n attachments"
-		],
-		"_%n booking (including planned and deleted drafts)_::_{count} bookings (including planned and deleted drafts)_": [
-			"%n booking (including planned and deleted drafts)",
-			"%n bookings (including planned and deleted drafts)"
-		],
-		"_%n booking falls into this date range. Pick a calendar month to focus one month._::_{count} bookings fall into this date range. Pick a calendar month to focus one month._": [
-			"%n booking falls into this date range. Pick a calendar month to focus one month.",
-			"%n bookings fall into this date range. Pick a calendar month to focus one month."
-		],
-		"_%n closed month_::_{count} closed months_": [
-			"%n closed month",
-			"%n closed months"
-		],
-		"_%n occurrence skipped — the month is closed._::_{count} occurrences skipped — the month is closed._": [
-			"%n occurrence skipped — the month is closed.",
-			"%n occurrences skipped — the month is closed."
-		],
-		"_%n private workspace (names hidden from administrators who are not members)_::_%n private workspaces (names hidden from administrators who are not members)_": [
-			"%n private workspace (names hidden from administrators who are not members)",
-			"%n private workspaces (names hidden from administrators who are not members)"
-		],
-		"_%n rule needed attention._::_{count} rules needed attention._": [
-			"%n rule needed attention.",
-			"%n rules needed attention."
-		],
-		"_%n uncategorized expense remains without a category. It counts toward the total but not toward any budget._::_%n uncategorized expenses remain without a category. They count toward the total but not toward any budget._": [
-			"%n uncategorized expense remains without a category. It counts toward the total but not toward any budget.",
-			"%n uncategorized expenses remain without a category. They count toward the total but not toward any budget."
-		],
-		"_%n uncategorized expense remains without a category._::_%n uncategorized expenses remain without a category._": [
-			"%n uncategorized expense remains without a category.",
-			"%n uncategorized expenses remain without a category."
-		],
-		"_%n workspace visible_::_%n workspaces visible_": [
-			"%n workspace visible",
-			"%n workspaces visible"
-		],
-		"_(1 env-bound value emptied)_::_(%n env-bound values emptied)_": [
-			"(1 env-bound value emptied)",
-			"(%n env-bound values emptied)"
-		],
-		"_(1 filtered)_::_(%n filtered)_": [
-			"(1 filtered)",
-			"(%n filtered)"
-		],
-		"_(1 secret redacted)_::_(%n secrets redacted)_": [
-			"(1 secret redacted)",
-			"(%n secrets redacted)"
-		],
-		"_(1 unresolved ref)_::_(%n unresolved refs)_": [
-			"(1 unresolved ref)",
-			"(%n unresolved refs)"
-		],
-		"_1 reference unresolved — see the groups below._::_%n references unresolved — see the groups below._": [
-			"1 reference unresolved — see the groups below.",
-			"%n references unresolved — see the groups below."
-		],
-		"_1 row needs a value on this instance_::_%n rows need a value on this instance_": [
-			"1 row needs a value on this instance",
-			"%n rows need a value on this instance"
-		],
-		"_1 row skipped._::_%n rows skipped._": [
-			"1 row skipped.",
-			"%n rows skipped."
-		],
-		"_Added %n entry across {rules} rules._::_Added {count} entries across {rules} rules._": [
-			"Added %n entry across {rules} rules.",
-			"Added %n entries across {rules} rules."
-		],
-		"_Imported %n transaction successfully._::_Imported {count} transactions successfully._": [
-			"Imported %n transaction successfully.",
-			"Imported %n transactions successfully."
-		],
-		"_Imported %n transaction. Skipped {skipped} duplicates._::_Imported {created} transactions. Skipped {skipped} duplicates._": [
-			"Imported %n transaction. Skipped {skipped} duplicates.",
-			"Imported %n transactions. Skipped {skipped} duplicates."
-		],
-		"_Validation failed: %n invalid row. First error: {error}_::_Validation failed: {count} invalid rows. First error: {error}_": [
-			"Validation failed: %n invalid row. First error: {error}",
-			"Validation failed: %n invalid rows. First error: {error}"
-		],
-		"_Validation passed. %n row is ready to import._::_Validation passed. {count} rows are ready to import._": [
-			"Validation passed. %n row is ready to import.",
-			"Validation passed. %n rows are ready to import."
-		],
-		"_Validation passed. %n row ready; {skipped} duplicates will be skipped._::_Validation passed. {count} rows ready; {skipped} duplicates will be skipped._": [
-			"Validation passed. %n row ready; {skipped} duplicates will be skipped.",
-			"Validation passed. %n rows ready; {skipped} duplicates will be skipped."
-		],
-		"_Warning: 1 row will be permanently deleted, then the file data is loaded._::_Warning: %n rows will be permanently deleted, then the file data is loaded._": [
-			"Warning: 1 row will be permanently deleted, then the file data is loaded.",
-			"Warning: %n rows will be permanently deleted, then the file data is loaded."
-		],
+		"_%n attachment_::_{count} attachments_": ["%n attachment","%n attachments"],
+		"_%n booking (including planned and deleted drafts)_::_{count} bookings (including planned and deleted drafts)_": ["%n booking (including planned and deleted drafts)","%n bookings (including planned and deleted drafts)"],
+		"_%n booking falls into this date range. Pick a calendar month to focus one month._::_{count} bookings fall into this date range. Pick a calendar month to focus one month._": ["%n booking falls into this date range. Pick a calendar month to focus one month.","%n bookings fall into this date range. Pick a calendar month to focus one month."],
+		"_%n closed month_::_{count} closed months_": ["%n closed month","%n closed months"],
+		"_%n occurrence skipped — the month is closed._::_{count} occurrences skipped — the month is closed._": ["%n occurrence skipped — the month is closed.","%n occurrences skipped — the month is closed."],
+		"_%n private workspace (names hidden from administrators who are not members)_::_%n private workspaces (names hidden from administrators who are not members)_": ["%n private workspace (names hidden from administrators who are not members)","%n private workspaces (names hidden from administrators who are not members)"],
+		"_%n rule needed attention._::_{count} rules needed attention._": ["%n rule needed attention.","%n rules needed attention."],
+		"_%n uncategorized expense remains without a category. It counts toward the total but not toward any budget._::_%n uncategorized expenses remain without a category. They count toward the total but not toward any budget._": ["%n uncategorized expense remains without a category. It counts toward the total but not toward any budget.","%n uncategorized expenses remain without a category. They count toward the total but not toward any budget."],
+		"_%n uncategorized expense remains without a category._::_%n uncategorized expenses remain without a category._": ["%n uncategorized expense remains without a category.","%n uncategorized expenses remain without a category."],
+		"_%n workspace visible_::_%n workspaces visible_": ["%n workspace visible","%n workspaces visible"],
+		"_(1 env-bound value emptied)_::_(%n env-bound values emptied)_": ["(1 env-bound value emptied)","(%n env-bound values emptied)"],
+		"_(1 filtered)_::_(%n filtered)_": ["(1 filtered)","(%n filtered)"],
+		"_(1 secret redacted)_::_(%n secrets redacted)_": ["(1 secret redacted)","(%n secrets redacted)"],
+		"_(1 unresolved ref)_::_(%n unresolved refs)_": ["(1 unresolved ref)","(%n unresolved refs)"],
+		"_1 reference unresolved — see the groups below._::_%n references unresolved — see the groups below._": ["1 reference unresolved — see the groups below.","%n references unresolved — see the groups below."],
+		"_1 row needs a value on this instance_::_%n rows need a value on this instance_": ["1 row needs a value on this instance","%n rows need a value on this instance"],
+		"_1 row skipped._::_%n rows skipped._": ["1 row skipped.","%n rows skipped."],
+		"_Added %n entry across {rules} rules._::_Added {count} entries across {rules} rules._": ["Added %n entry across {rules} rules.","Added %n entries across {rules} rules."],
+		"_Imported %n transaction successfully._::_Imported {count} transactions successfully._": ["Imported %n transaction successfully.","Imported %n transactions successfully."],
+		"_Imported %n transaction. Skipped {skipped} duplicates._::_Imported {created} transactions. Skipped {skipped} duplicates._": ["Imported %n transaction. Skipped {skipped} duplicates.","Imported %n transactions. Skipped {skipped} duplicates."],
+		"_Validation failed: %n invalid row. First error: {error}_::_Validation failed: {count} invalid rows. First error: {error}_": ["Validation failed: %n invalid row. First error: {error}","Validation failed: %n invalid rows. First error: {error}"],
+		"_Validation passed. %n row is ready to import._::_Validation passed. {count} rows are ready to import._": ["Validation passed. %n row is ready to import.","Validation passed. %n rows are ready to import."],
+		"_Validation passed. %n row ready; {skipped} duplicates will be skipped._::_Validation passed. {count} rows ready; {skipped} duplicates will be skipped._": ["Validation passed. %n row ready; {skipped} duplicates will be skipped.","Validation passed. %n rows ready; {skipped} duplicates will be skipped."],
+		"_Warning: 1 row will be permanently deleted, then the file data is loaded._::_Warning: %n rows will be permanently deleted, then the file data is loaded._": ["Warning: 1 row will be permanently deleted, then the file data is loaded.","Warning: %n rows will be permanently deleted, then the file data is loaded."],
 		"add and update; nothing is deleted": "add and update; nothing is deleted",
 		"also recognised — for example “Expenses” and “Income”, “Ausgaben” and “Einnahmen”, or “Debit” and “Credit”, with a value in only one of them per row. A minus sign on the expense column is fine.": "also recognised — for example “Expenses” and “Income”, “Ausgaben” and “Einnahmen”, or “Debit” and “Credit”, with a value in only one of them per row. A minus sign on the expense column is fine.",
 		"amount, value, betrag (comma, semicolon, or tab-separated files are supported)": "amount, value, betrag (comma, semicolon, or tab-separated files are supported)",
@@ -1724,14 +1652,8 @@
 		"%n settings": "%n settings",
 		"1 row": "1 row",
 		"%n rows": "%n rows",
-		"_1 row_::_%n rows_": [
-			"1 row",
-			"%n rows"
-		],
-		"_1 setting_::_%n settings_": [
-			"1 setting",
-			"%n settings"
-		],
+		"_1 row_::_%n rows_": ["1 row","%n rows"],
+		"_1 setting_::_%n settings_": ["1 setting","%n settings"],
 		"This will update %1$s and %2$s — nothing is deleted.": "This will update %1$s and %2$s — nothing is deleted.",
 		"Import applied. %1$s and %2$s written.": "Import applied. %1$s and %2$s written.",
 		"AI access (MCP)": "AI access (MCP)",
@@ -2042,7 +1964,19 @@
 		"You set your own FIRE number. The calculation below shows what your plan produces — for comparison.": "You set your own FIRE number. The calculation below shows what your plan produces — for comparison.",
 		"You set your own FIRE number. With no spending recorded yet there is nothing to compare it to.": "You set your own FIRE number. With no spending recorded yet there is nothing to compare it to.",
 		"Calculated from your plan": "Calculated from your plan",
-		"Your FIRE number (in effect)": "Your FIRE number (in effect)"
+		"Your FIRE number (in effect)": "Your FIRE number (in effect)",
+		"Milestones": "Milestones",
+		"A quarter of the way": "A quarter of the way",
+		"Halfway there": "Halfway there",
+		"Three quarters of the way": "Three quarters of the way",
+		"Milestone": "Milestone",
+		"passed": "passed",
+		"around {date}": "around {date}",
+		"not reached at this pace": "not reached at this pace",
+		"Next milestone: {milestone} — around {date}.": "Next milestone: {milestone} — around {date}.",
+		"Next milestone: {milestone} — not reached at this pace.": "Next milestone: {milestone} — not reached at this pace.",
+		"today": "today",
+		"Dots mark amounts you recorded yourself.": "Dots mark amounts you recorded yourself."
 	},
 	"pluralForm": "nplurals=2; plural=(n != 1);"
 }

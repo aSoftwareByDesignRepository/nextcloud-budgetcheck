@@ -1965,6 +1965,18 @@ OC.L10N.register(
 	"You set your own FIRE number. The calculation below shows what your plan produces — for comparison." : "Ustawiłeś własną liczbę FIRE. Obliczenie poniżej pokazuje, co daje twój plan — dla porównania.",
 	"You set your own FIRE number. With no spending recorded yet there is nothing to compare it to." : "Ustawiłeś własną liczbę FIRE. Bez zarejestrowanych wydatków nie ma jeszcze nic do porównania.",
 	"Calculated from your plan" : "Obliczone z twojego planu",
-	"Your FIRE number (in effect)" : "Twoja liczba FIRE (obowiązująca)"
+	"Your FIRE number (in effect)" : "Twoja liczba FIRE (obowiązująca)",
+	"Milestones" : "Kamienie milowe",
+	"A quarter of the way" : "Ćwierć drogi",
+	"Halfway there" : "W połowie drogi",
+	"Three quarters of the way" : "Trzy czwarte drogi",
+	"Milestone" : "Kamień milowy",
+	"passed" : "osiągnięty",
+	"around {date}" : "około {date}",
+	"not reached at this pace" : "nieosiągalny w tym tempie",
+	"Next milestone: {milestone} — around {date}." : "Następny kamień milowy: {milestone} — około {date}.",
+	"Next milestone: {milestone} — not reached at this pace." : "Następny kamień milowy: {milestone} — nieosiągalny w tym tempie.",
+	"today" : "dziś",
+	"Dots mark amounts you recorded yourself." : "Kropki oznaczają kwoty zapisane przez ciebie."
 	}
 );

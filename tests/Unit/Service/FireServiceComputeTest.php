@@ -520,6 +520,107 @@ final class FireServiceComputeTest extends TestCase
 		self::assertCount(2, FireService::projectionSeries(0, 0, 0, 1_000_000, 0)['points']);
 	}
 
+	public function testProjectionHistoryMapsSnapshotsToNegativeYears(): void
+	{
+		// AC-08.1: real snapshots land at fractional years ≤ 0 vs today.
+		$now = new \DateTimeImmutable('2026-12-26 12:00:00');
+		$points = FireService::projectionHistory([
+			['recordedAt' => '2025-12-26 12:00:00', 'investedMinor' => 10_000_000, 'fireNumberMinor' => 80_000_000],
+			['recordedAt' => '2026-12-26 12:00:00', 'investedMinor' => 12_000_000, 'fireNumberMinor' => 80_000_000],
+		], $now);
+		self::assertCount(2, $points);
+		self::assertEqualsWithDelta(-1.0, $points[0]['years'], 0.01);
+		self::assertSame(0.0, $points[1]['years']);
+		self::assertSame(10_000_000, $points[0]['valueMinor']);
+		self::assertSame('2025-12-26 12:00:00', $points[0]['recordedAt']);
+	}
+
+	public function testProjectionHistoryClampsFutureAndDropsOutsideWindow(): void
+	{
+		$now = new \DateTimeImmutable('2026-12-26 12:00:00');
+		$points = FireService::projectionHistory([
+			// Future-dated snapshot clamps to today instead of going positive.
+			['recordedAt' => '2027-06-01 00:00:00', 'investedMinor' => 9_000_000, 'fireNumberMinor' => 1],
+			// Older than the −10y chart window: stays in the tracker table.
+			['recordedAt' => '2010-01-01 00:00:00', 'investedMinor' => 5_000_000, 'fireNumberMinor' => 1],
+			// Unparseable date and missing amount are skipped, never drawn.
+			['recordedAt' => 'not-a-date', 'investedMinor' => 7_000_000, 'fireNumberMinor' => 1],
+			['recordedAt' => '2026-01-01 00:00:00', 'fireNumberMinor' => 1],
+		], $now);
+		self::assertCount(1, $points);
+		self::assertSame(0.0, $points[0]['years']);
+		self::assertSame(9_000_000, $points[0]['valueMinor']);
+	}
+
+	public function testMilestonesSortAscendingAndMarkCrossingYear(): void
+	{
+		// €100k today, +€100k/yr, target €800k → quarter €200k lands year 1,
+		// half €400k year 3, three-quarters €600k year 5, goal year 7.
+		$proj = ['points' => array_map(
+			static fn (int $y): array => ['years' => $y, 'valueMinor' => 10_000_000 + $y * 10_000_000],
+			range(0, 7),
+		)];
+		$ms = FireService::milestones($proj, 80_000_000, null, new \DateTimeImmutable('2026-12-26'));
+		self::assertSame(['quarter', 'half', 'threequarters', 'goal'], array_column($ms, 'key'));
+		self::assertSame([20_000_000, 40_000_000, 60_000_000, 80_000_000], array_column($ms, 'targetMinor'));
+		self::assertSame([1, 3, 5, 7], array_column($ms, 'reachedYear'));
+		// Month ETAs follow the fiYearMonth convention: now + reachedYear×12.
+		self::assertSame('2027-12', $ms[0]['reachedYearMonth']);
+		self::assertSame('2033-12', $ms[3]['reachedYearMonth']);
+	}
+
+	public function testMilestonesAlreadyPassedGetReachedYearZero(): void
+	{
+		// AC-09.2: today's pile already covers the quarter → reachedYear 0
+		// and no fake future month.
+		$proj = ['points' => [['years' => 0, 'valueMinor' => 30_000_000], ['years' => 1, 'valueMinor' => 40_000_000]]];
+		$ms = FireService::milestones($proj, 80_000_000, null, new \DateTimeImmutable('2026-12-26'));
+		self::assertSame(0, $ms[0]['reachedYear']);
+		self::assertNull($ms[0]['reachedYearMonth']);
+		self::assertSame(1, $ms[1]['reachedYear']);
+		// AC-10.2 horizon honesty: three-quarters and goal never arrive.
+		self::assertNull($ms[2]['reachedYear']);
+		self::assertNull($ms[2]['reachedYearMonth']);
+	}
+
+	public function testMilestonesCoastSlotsByAmountAndCollapsesDuplicates(): void
+	{
+		// Coast €400k == the half target → one row keeping the coast key (AC-09.1).
+		$proj = ['points' => array_map(
+			static fn (int $y): array => ['years' => $y, 'valueMinor' => $y * 10_000_000],
+			range(0, 8),
+		)];
+		$ms = FireService::milestones($proj, 80_000_000, 40_000_000, new \DateTimeImmutable('2026-12-26'));
+		self::assertSame(['quarter', 'coast', 'threequarters', 'goal'], array_column($ms, 'key'));
+		self::assertSame([20_000_000, 40_000_000, 60_000_000, 80_000_000], array_column($ms, 'targetMinor'));
+	}
+
+	public function testMilestonesCoastEqualToGoalKeepsTheGoalName(): void
+	{
+		// Coast ≡ goal at 0 % real return: the top rung is the FIRE number
+		// itself, not a second coast label (goal wins the collapse).
+		$proj = ['points' => array_map(
+			static fn (int $y): array => ['years' => $y, 'valueMinor' => $y * 10_000_000],
+			range(0, 8),
+		)];
+		$ms = FireService::milestones($proj, 80_000_000, 80_000_000, new \DateTimeImmutable('2026-12-26'));
+		self::assertSame(['quarter', 'half', 'threequarters', 'goal'], array_column($ms, 'key'));
+	}
+
+	public function testMilestonesCoastBetweenFractionsAndZeroTargetSkipped(): void
+	{
+		// Coast €300k sorts between quarter €200k and half €400k.
+		$proj = ['points' => array_map(
+			static fn (int $y): array => ['years' => $y, 'valueMinor' => $y * 10_000_000],
+			range(0, 8),
+		)];
+		$ms = FireService::milestones($proj, 80_000_000, 30_000_000, new \DateTimeImmutable('2026-12-26'));
+		self::assertSame(['quarter', 'coast', 'half', 'threequarters', 'goal'], array_column($ms, 'key'));
+		// A degenerate zero target never produces a row.
+		$zero = FireService::milestones($proj, 0, 0, new \DateTimeImmutable('2026-12-26'));
+		self::assertSame([], $zero);
+	}
+
 	/** @return array<string,mixed> */
 	private function row(
 		string $direction,
