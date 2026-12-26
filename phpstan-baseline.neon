@@ -1,0 +1,1681 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Method OCA\\BudgetCheck\\Agent\\AgentException\:\:__construct\(\) has parameter \$details with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Agent/AgentException.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Agent\\AgentManifest\:\:isBatchForbidden\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Agent/AgentManifest.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Agent\\AgentManifest\:\:isMutating\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Agent/AgentManifest.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Agent\\AgentManifest\:\:requiresConfirm\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Agent/AgentManifest.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Agent\\AgentManifest\:\:supportsDryRun\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Agent/AgentManifest.php
+
+		-
+			message: '#^Right side of \|\| is always false\.$#'
+			identifier: booleanOr.rightAlwaysFalse
+			count: 1
+			path: lib/Agent/AgentSettingsPayload.php
+
+		-
+			message: '#^Call to an undefined method OCA\\BudgetCheck\\Agent\\AgentToken\:\:getReadWindowStart\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Agent/AgentTokenService.php
+
+		-
+			message: '#^Parameter \#1 \$container of static method OCA\\BudgetCheck\\Support\\NavGate\:\:register\(\) expects OCP\\AppFramework\\IAppContainer, Psr\\Container\\ContainerInterface given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/AppInfo/Application.php
+
+		-
+			message: '#^Cannot access offset ''host'' on array\{scheme\?\: string, host\?\: string, port\?\: int\<0, 65535\>, user\?\: string, pass\?\: string, path\?\: string, query\?\: string, fragment\?\: string\}\|false\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: lib/BackgroundJob/AgentWebhookDeliverJob.php
+
+		-
+			message: '#^Comparison operation "\>" between 11 and 5 is always true\.$#'
+			identifier: greater.alwaysTrue
+			count: 1
+			path: lib/BackgroundJob/AgentWebhookDeliverJob.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\BackgroundJob\\AgentWebhookDeliverJob\:\:deliver\(\) has parameter \$argument with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/BackgroundJob/AgentWebhookDeliverJob.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\ConfigTransfer\\TransferHooks\:\:decodePolicy\(\) has parameter \$kv with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/ConfigTransfer/TransferHooks.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\ConfigTransfer\\TransferHooks\:\:settingsSectionForKey\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: lib/ConfigTransfer/TransferHooks.php
+
+		-
+			message: '#^Call to method getTable\(\) on an unknown class Doctrine\\DBAL\\Schema\\Schema\.$#'
+			identifier: class.notFound
+			count: 2
+			path: lib/ConfigTransfer/TransferService.php
+
+		-
+			message: '#^Call to method hasTable\(\) on an unknown class Doctrine\\DBAL\\Schema\\Schema\.$#'
+			identifier: class.notFound
+			count: 2
+			path: lib/ConfigTransfer/TransferService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\ConfigTransfer\\TransferService\:\:planRow\(\) has parameter \$bundleTables with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/ConfigTransfer/TransferService.php
+
+		-
+			message: '#^Property OCA\\BudgetCheck\\ConfigTransfer\\TransferService\:\:\$schemaCache has unknown class Doctrine\\DBAL\\Schema\\Schema as its type\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/ConfigTransfer/TransferService.php
+
+		-
+			message: '#^Parameter \#1 \$requested of static method OCA\\BudgetCheck\\Agent\\AgentScopeChecker\:\:validateGrantRequest\(\) expects list\<mixed\>, array\<mixed, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/AgentTokenController.php
+
+		-
+			message: '#^Parameter \#1 \$requested of method OCA\\BudgetCheck\\Controller\\AgentWebhookController\:\:validateEvents\(\) expects list\<mixed\>, array\<mixed, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/AgentWebhookController.php
+
+		-
+			message: '#^Parameter \#1 \$text of method OCP\\IL10N\:\:t\(\) expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/AgentWebhookController.php
+
+		-
+			message: '#^Cannot call method backfill\(\) on OCA\\BudgetCheck\\Service\\CategorizationRuleService\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Cannot call method bookingCount\(\) on OCA\\BudgetCheck\\Service\\PayeeService\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Cannot call method categoryTrend\(\) on OCA\\BudgetCheck\\Service\\AnalyticsService\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Cannot call method create\(\) on OCA\\BudgetCheck\\Service\\CategorizationRuleService\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Cannot call method create\(\) on OCA\\BudgetCheck\\Service\\PayeeService\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Cannot call method deactivate\(\) on OCA\\BudgetCheck\\Service\\CategorizationRuleService\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Cannot call method get\(\) on OCA\\BudgetCheck\\Service\\AlertPreferencesService\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Cannot call method listForUser\(\) on OCA\\BudgetCheck\\Service\\AlertDispatchService\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Cannot call method listForWorkspace\(\) on OCA\\BudgetCheck\\Service\\CategorizationRuleService\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Cannot call method listForWorkspace\(\) on OCA\\BudgetCheck\\Service\\PayeeService\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Cannot call method loadForWorkspace\(\) on OCA\\BudgetCheck\\Service\\PayeeService\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Cannot call method mergeSuggestions\(\) on OCA\\BudgetCheck\\Service\\PayeeService\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Cannot call method monthForecast\(\) on OCA\\BudgetCheck\\Service\\AnalyticsService\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Cannot call method save\(\) on OCA\\BudgetCheck\\Service\\AlertPreferencesService\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Cannot call method suggest\(\) on OCA\\BudgetCheck\\Service\\CategorizationRuleService\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Cannot call method topPayees\(\) on OCA\\BudgetCheck\\Service\\AnalyticsService\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Cannot call method update\(\) on OCA\\BudgetCheck\\Service\\CategorizationRuleService\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Cannot call method update\(\) on OCA\\BudgetCheck\\Service\\PayeeService\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Controller\\ApiController\:\:ok\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Controller\\ApiController\:\:resolveBookingStatus\(\) has parameter \$workspace with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Parameter \#1 \$categories of method OCA\\BudgetCheck\\Controller\\ApiController\:\:presentCategoriesToClient\(\) expects list\<array\<string, mixed\>\>, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Parameter \#1 \$text of method OCP\\IL10N\:\:t\(\) expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 3
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Parameter \#3 \$rows of method OCA\\BudgetCheck\\Service\\BudgetService\:\:bulkUpsertDefaults\(\) expects list\<array\{categoryId\: int, plannedMinor\: int\|string\}\>, array\<mixed, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Parameter \#4 \$rows of method OCA\\BudgetCheck\\Service\\BudgetService\:\:bulkUpsert\(\) expects list\<array\{categoryId\: int\|null, plannedMinor\: int\}\>, array\<mixed, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Parameter \#4 \$rows of method OCA\\BudgetCheck\\Service\\TransactionImportService\:\:commit\(\) expects list\<array\<string, mixed\>\>, array\<mixed, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Parameter \#4 \$rows of method OCA\\BudgetCheck\\Service\\TransactionImportService\:\:preview\(\) expects list\<array\<string, mixed\>\>, array\<mixed, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Parameter \#2 \$statusCode of class OCP\\AppFramework\\Http\\DataDisplayResponse constructor expects S of 100\|101\|102\|200\|201\|202\|203\|204\|205\|206\|207\|208\|226\|300\|301\|302\|303\|304\|305\|306\|307\|400\|401\|402\|403\|404\|405\|406\|407\|408\|409\|410\|411\|412\|413\|414\|415\|416\|417\|418\|422\|423\|424\|426\|428\|429\|431\|500\|501\|502\|503\|504\|505\|506\|507\|508\|509\|510\|511, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/AttachmentController.php
+
+		-
+			message: '#^Cannot call method exportCsv\(\) on OCA\\BudgetCheck\\Service\\CategorizationRuleService\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: lib/Controller/ExportController.php
+
+		-
+			message: '#^Parameter \#2 \$statusCode of class OCP\\AppFramework\\Http\\DataDisplayResponse constructor expects S of 100\|101\|102\|200\|201\|202\|203\|204\|205\|206\|207\|208\|226\|300\|301\|302\|303\|304\|305\|306\|307\|400\|401\|402\|403\|404\|405\|406\|407\|408\|409\|410\|411\|412\|413\|414\|415\|416\|417\|418\|422\|423\|424\|426\|428\|429\|431\|500\|501\|502\|503\|504\|505\|506\|507\|508\|509\|510\|511, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/ExportController.php
+
+		-
+			message: '#^Attribute class OCP\\AppFramework\\Http\\Attribute\\NoAdminRequired is not repeatable but is already present above the method\.$#'
+			identifier: attribute.nonRepeatable
+			count: 1
+			path: lib/Controller/MobileApiController.php
+
+		-
+			message: '#^Cannot call method monthForecast\(\) on OCA\\BudgetCheck\\Service\\AnalyticsService\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: lib/Controller/MobileApiController.php
+
+		-
+			message: '#^Cannot call method topPayees\(\) on OCA\\BudgetCheck\\Service\\AnalyticsService\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: lib/Controller/MobileApiController.php
+
+		-
+			message: '#^Function OCP\\Log\\logger not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: lib/Controller/MobileApiController.php
+
+		-
+			message: '#^Instanceof between array and OCP\\AppFramework\\Http\\JSONResponse will always evaluate to false\.$#'
+			identifier: instanceof.alwaysFalse
+			count: 1
+			path: lib/Controller/MobileApiController.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Controller\\MobileApiController\:\:ok\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/MobileApiController.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Controller\\MobileApiController\:\:safe\(\) has parameter \$operation with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/MobileApiController.php
+
+		-
+			message: '#^Parameter \#1 \$operation of method OCA\\BudgetCheck\\Controller\\MobileApiController\:\:safe\(\) expects callable\(string\)\: array, Closure\(string\)\: OCP\\AppFramework\\Http\\JSONResponse given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/MobileApiController.php
+
+		-
+			message: '#^Parameter \#1 \$text of method OCP\\IL10N\:\:t\(\) expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 4
+			path: lib/Controller/MobileApiController.php
+
+		-
+			message: '#^Parameter \#2 \$statusCode of class OCP\\AppFramework\\Http\\DataDisplayResponse constructor expects S of 100\|101\|102\|200\|201\|202\|203\|204\|205\|206\|207\|208\|226\|300\|301\|302\|303\|304\|305\|306\|307\|400\|401\|402\|403\|404\|405\|406\|407\|408\|409\|410\|411\|412\|413\|414\|415\|416\|417\|418\|422\|423\|424\|426\|428\|429\|431\|500\|501\|502\|503\|504\|505\|506\|507\|508\|509\|510\|511, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/MobileApiController.php
+
+		-
+			message: '#^Parameter \#3 \$filters of method OCA\\BudgetCheck\\Service\\TransactionService\:\:listForWorkspace\(\) expects array\{from\?\: string\|null, to\?\: string\|null, categoryId\?\: int\|null, groupKey\?\: string\|null, statusId\?\: int\|null, q\?\: string\|null, isSpecial\?\: bool\|null, uncategorized\?\: bool, \.\.\.\}, array\{from\: string\|null, to\: string\|null, categoryId\: int\|null, q\: string\|null, uncategorized\: bool\|null, statusId\: int\|null, limit\: int, offset\: int\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/MobileApiController.php
+
+		-
+			message: '#^Call to function array_key_exists\(\) with ''currencyChangeAllow…'' and array\{workspace\: array\<string, mixed\>\|null, workspaces\: list\<array\<string, mixed\>\>\} will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to function is_array\(\) with null will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 2
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Offset ''agentAccess'' on array\{workspace\: array\<string, mixed\>\|null, workspaces\: list\<array\<string, mixed\>\>\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 2
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Offset ''appPolicy'' on array\{workspace\: array\<string, mixed\>\|null, workspaces\: list\<array\<string, mixed\>\>\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Offset ''appSettingsSectionL…'' on array\{workspace\: array\<string, mixed\>\|null, workspaces\: list\<array\<string, mixed\>\>\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Offset ''breadcrumbParent'' on array\{workspace\: array\<string, mixed\>\|null, workspaces\: list\<array\<string, mixed\>\>\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Offset ''canOpenAppSettingsS…'' on array\{workspace\: array\<string, mixed\>\|null, workspaces\: list\<array\<string, mixed\>\>\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Offset ''favoriteWorkspaceIds'' on array\{workspace\: array\<string, mixed\>\|null, workspaces\: list\<array\<string, mixed\>\>\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Offset ''fire'' on array\{workspace\: array\<string, mixed\>\|null, workspaces\: list\<array\<string, mixed\>\>\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Offset ''settingsSection'' on array\{workspace\: array\<string, mixed\>\|null, workspaces\: list\<array\<string, mixed\>\>\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 2
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Offset ''settingsSectionLabe…'' on array\{workspace\: array\<string, mixed\>\|null, workspaces\: list\<array\<string, mixed\>\>\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Right side of \|\| is always true\.$#'
+			identifier: booleanOr.rightAlwaysTrue
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Constant OCA\\BudgetCheck\\Middleware\\AgentAuthMiddleware\:\:AGENT_PREFIX is unused\.$#'
+			identifier: classConstant.unused
+			count: 1
+			path: lib/Middleware/AgentAuthMiddleware.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Middleware\\AgentAuthMiddleware\:\:assertNoUnknownParams\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Middleware/AgentAuthMiddleware.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Middleware\\AgentAuthMiddleware\:\:writeAudit\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Middleware/AgentAuthMiddleware.php
+
+		-
+			message: '#^Parameter \#1 \$text of method OCP\\IL10N\:\:t\(\) expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Middleware/AgentAuthMiddleware.php
+
+		-
+			message: '#^Call to method getInner\(\) on an unknown class OC\\DB\\ConnectionAdapter\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureAgentTables.php
+
+		-
+			message: '#^Call to method getWrappedSchema\(\) on an unknown class OC\\DB\\SchemaWrapper\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureAgentTables.php
+
+		-
+			message: '#^Class OC\\DB\\ConnectionAdapter not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureAgentTables.php
+
+		-
+			message: '#^Instantiated class OC\\DB\\SchemaWrapper not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureAgentTables.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Repair\\EnsureAgentTables\:\:createSchemaWrapper\(\) has invalid return type OC\\DB\\SchemaWrapper\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureAgentTables.php
+
+		-
+			message: '#^Parameter \#1 \$schema of static method OCA\\BudgetCheck\\Migration\\AgentTablesSchema\:\:apply\(\) expects OCP\\DB\\ISchemaWrapper, OC\\DB\\SchemaWrapper given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Repair/EnsureAgentTables.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<string\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: lib/Service/AccessControlService.php
+
+		-
+			message: '#^Parameter \#1 \$raw of method OCA\\BudgetCheck\\Service\\AccessControlService\:\:normalizeGroupIds\(\) expects list\<mixed\>, array\<mixed, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/AccessControlService.php
+
+		-
+			message: '#^Parameter \#1 \$raw of method OCA\\BudgetCheck\\Service\\AccessControlService\:\:normalizeUserIds\(\) expects list\<mixed\>, array\<mixed, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/AccessControlService.php
+
+		-
+			message: '#^Class Doctrine\\DBAL\\Exception\\UniqueConstraintViolationException not found\.$#'
+			identifier: class.notFound
+			count: 2
+			path: lib/Service/AlertDispatchService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\AlertDispatchService\:\:send\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/AlertDispatchService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\AlertDispatchService\:\:sendEmail\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/AlertDispatchService.php
+
+		-
+			message: '#^Parameter \#1 \$routeName of method OCP\\IURLGenerator\:\:linkToRouteAbsolute\(\) expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/AlertDispatchService.php
+
+		-
+			message: '#^Comparison operation "\<" between 1\|2\|3\|4\|5\|6\|7\|8\|9\|10\|11\|12\|13\|14\|15\|16\|17\|18\|19\|20\|21\|22\|23\|24\|25\|26\|27\|28\|29\|30\|31 and 1 is always false\.$#'
+			identifier: smaller.alwaysFalse
+			count: 1
+			path: lib/Service/AlertEvaluationService.php
+
+		-
+			message: '#^Parameter \#4 \$value of method OCP\\IConfig\:\:setUserValue\(\) expects string, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/AlertPreferencesService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\AnalyticsService\:\:effectiveAmountMinor\(\) has parameter \$row with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/AnalyticsService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\AnalyticsService\:\:effectiveAmountMinor\(\) has parameter \$workspace with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/AnalyticsService.php
+
+		-
+			message: '#^Offset non\-falsy\-string on array\{\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Service/AnalyticsService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\AuditLogService\:\:record\(\) has parameter \$details with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/AuditLogService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\AuditLogService\:\:sanitiseDetails\(\) has parameter \$details with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/AuditLogService.php
+
+		-
+			message: '#^Class Doctrine\\DBAL\\Exception\\UniqueConstraintViolationException not found\.$#'
+			identifier: class.notFound
+			count: 2
+			path: lib/Service/BookingStatusService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\BookingStatusService\:\:create\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/BookingStatusService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\BookingStatusService\:\:ensureProjectWorkspace\(\) has parameter \$workspace with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/BookingStatusService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\BookingStatusService\:\:hydrate\(\) has parameter \$row with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/BookingStatusService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\BookingStatusService\:\:update\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/BookingStatusService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\BudgetPlannedService\:\:cleanupStaleBudgetPlanned\(\) has parameter \$categoriesById with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/BudgetPlannedService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\BudgetPlannedService\:\:cleanupStaleBudgetPlanned\(\) has parameter \$plannedMap with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/BudgetPlannedService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\BudgetPlannedService\:\:cleanupStaleBudgetPlanned\(\) has parameter \$stats with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/BudgetPlannedService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\BudgetPlannedService\:\:syncMonth\(\) has parameter \$workspace with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/BudgetPlannedService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\BudgetPlannedService\:\:syncMonth\(\) should return array\{created\: int, updated\: int, removed\: int, skipped\: int\} but returns array\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/BudgetPlannedService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\BudgetPlannedService\:\:updatePlannedRow\(\) has parameter \$workspace with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/BudgetPlannedService.php
+
+		-
+			message: '#^Class Doctrine\\DBAL\\Exception\\UniqueConstraintViolationException not found\.$#'
+			identifier: class.notFound
+			count: 2
+			path: lib/Service/BudgetService.php
+
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 2
+			path: lib/Service/BudgetService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\BudgetService\:\:bulkUpsert\(\) has parameter \$workspace with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/BudgetService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\BudgetService\:\:bulkUpsertDefaults\(\) has parameter \$workspace with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/BudgetService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\BudgetService\:\:hydrate\(\) has parameter \$row with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/BudgetService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\BudgetService\:\:hydrateDefault\(\) has parameter \$row with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/BudgetService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\CategorizationRuleService\:\:create\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/CategorizationRuleService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\CategorizationRuleService\:\:csvRow\(\) has parameter \$values with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/CategorizationRuleService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\CategorizationRuleService\:\:findIdentical\(\) has parameter \$fields with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/CategorizationRuleService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\CategorizationRuleService\:\:hydrate\(\) has parameter \$row with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/CategorizationRuleService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\CategorizationRuleService\:\:matches\(\) has parameter \$rule with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/CategorizationRuleService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\CategorizationRuleService\:\:suggest\(\) has parameter \$subject with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/CategorizationRuleService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\CategorizationRuleService\:\:update\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/CategorizationRuleService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\CategorizationRuleService\:\:validatePayload\(\) has parameter \$existing with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/CategorizationRuleService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\CategorizationRuleService\:\:validatePayload\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/CategorizationRuleService.php
+
+		-
+			message: '#^Parameter \#1 \$rules of method OCA\\BudgetCheck\\Service\\CategorizationRuleService\:\:evaluate\(\) expects list\<array\<string, mixed\>\>, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/CategorizationRuleService.php
+
+		-
+			message: '#^Parameter \#1 \$rules of method OCA\\BudgetCheck\\Service\\CategorizationRuleService\:\:evaluate\(\) expects list\<array\<string, mixed\>\>, non\-empty\-array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/CategorizationRuleService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\CategoryService\:\:create\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/CategoryService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\CategoryService\:\:create\(\) should return array but returns array\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/CategoryService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\CategoryService\:\:deactivate\(\) should return array but returns array\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/CategoryService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\CategoryService\:\:hydrate\(\) has parameter \$row with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/CategoryService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\CategoryService\:\:update\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/CategoryService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\CategoryService\:\:update\(\) should return array but returns array\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/CategoryService.php
+
+		-
+			message: '#^Offset ''AUD''\|''BGN''\|''BRL''\|''CAD''\|''CHF''\|''CNY''\|''CZK''\|''DKK''\|''EUR''\|''GBP''\|''HUF''\|''ILS''\|''INR''\|''JPY''\|''KZT''\|''MXN''\|''NOK''\|''NZD''\|''PLN''\|''RON''\|''RUB''\|''SEK''\|''TRY''\|''UAH''\|''USD''\|''ZAR'' on array\{EUR\: 2, USD\: 2, GBP\: 2, CHF\: 2, PLN\: 2, CZK\: 2, SEK\: 2, NOK\: 2, \.\.\.\} in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
+			count: 1
+			path: lib/Service/CurrencyCatalog.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\FireService\:\:modelForWorkspace\(\) should return array\{annualSpendingMinor\: int, annualSpendingOverrideMinor\: int\|null, rawRetirementSpendingMinor\: int, retirementSpendingMinor\: int, retirementLines\: list\<array\<string, mixed\>\>, withdrawalRateBp\: int, expectedReturnBp\: int, investedMinor\: int\|null, \.\.\.\} but returns array\{annualSpendingMinor\: int, annualSpendingOverrideMinor\: int\|null, rawRetirementSpendingMinor\: int, retirementSpendingMinor\: int\<0, max\>, retirementLines\: array\<mixed\>, withdrawalRateBp\: int, expectedReturnBp\: int, investedMinor\: int\|null, \.\.\.\}\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/FireService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\HouseholdYearlyExportService\:\:compareRows\(\) has parameter \$compare with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/HouseholdYearlyExportService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\HouseholdYearlyExportService\:\:overviewRows\(\) should return list\<list\<float\|int\|string\|null\>\> but returns non\-empty\-list\<array\{\}\|array\{0\: string, 1\: float\|int\|string\|null, 2\?\: ''''\|''Expenses''\|float\|null, 3\?\: ''''\|''Net result''\|float\|null, 4\?\: ''''\|''Savings target''\|float\|null, 5\?\: ''''\|''Savings achieved''\|float\|null, 6\?\: ''''\|''Budget balance''\|float\|null\}\>\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/HouseholdYearlyExportService.php
+
+		-
+			message: '#^Class Doctrine\\DBAL\\Exception\\UniqueConstraintViolationException not found\.$#'
+			identifier: class.notFound
+			count: 2
+			path: lib/Service/MobileIdempotencyService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\MobileIdempotencyService\:\:hashPayload\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/MobileIdempotencyService.php
+
+		-
+			message: '#^Class Doctrine\\DBAL\\Exception\\UniqueConstraintViolationException not found\.$#'
+			identifier: class.notFound
+			count: 2
+			path: lib/Service/PayeeService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\PayeeService\:\:hydrate\(\) has parameter \$row with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/PayeeService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\PayeeService\:\:merge\(\) has parameter \$sourceRow with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/PayeeService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\PayeeService\:\:update\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/PayeeService.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: lib/Service/RateLimitService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\RateLimitService\:\:decodeEntries\(\) should return list\<mixed\> but returns array\<mixed, mixed\>\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/RateLimitService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\RecurringRuleService\:\:advanceForRow\(\) has parameter \$row with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/RecurringRuleService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\RecurringRuleService\:\:create\(\) has parameter \$category with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/RecurringRuleService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\RecurringRuleService\:\:create\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/RecurringRuleService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\RecurringRuleService\:\:create\(\) has parameter \$workspace with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/RecurringRuleService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\RecurringRuleService\:\:delete\(\) has parameter \$workspace with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/RecurringRuleService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\RecurringRuleService\:\:generate\(\) has parameter \$category with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/RecurringRuleService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\RecurringRuleService\:\:generate\(\) has parameter \$options with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/RecurringRuleService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\RecurringRuleService\:\:generate\(\) has parameter \$workspace with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/RecurringRuleService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\RecurringRuleService\:\:generateDue\(\) has parameter \$category with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/RecurringRuleService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\RecurringRuleService\:\:generateDue\(\) has parameter \$workspace with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/RecurringRuleService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\RecurringRuleService\:\:generateDueForWorkspace\(\) has parameter \$workspace with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/RecurringRuleService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\RecurringRuleService\:\:hydrate\(\) has parameter \$row with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/RecurringRuleService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\RecurringRuleService\:\:postingModeForRow\(\) has parameter \$row with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/RecurringRuleService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\RecurringRuleService\:\:preview\(\) has parameter \$workspace with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/RecurringRuleService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\RecurringRuleService\:\:scheduleForRow\(\) has parameter \$row with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/RecurringRuleService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\RecurringRuleService\:\:update\(\) has parameter \$category with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/RecurringRuleService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\RecurringRuleService\:\:update\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/RecurringRuleService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\RecurringRuleService\:\:update\(\) has parameter \$workspace with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/RecurringRuleService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\RecurringRuleService\:\:workspaceTodayIso\(\) has parameter \$workspace with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/RecurringRuleService.php
+
+		-
+			message: '#^Offset ''direction'' on array\{title\?\: non\-empty\-string, amount_minor\?\: int, frequency\?\: ''custom_interval''\|''monthly''\|''quarterly''\|''schedule''\|''yearly'', interval_count\?\: 1, next_due_date\?\: string, is_active\?\: bool, posting_mode\?\: string\}\|array\{title\?\: non\-empty\-string, amount_minor\?\: int, frequency\?\: ''custom_interval''\|''monthly''\|''quarterly''\|''schedule''\|''yearly'', schedule_json\: string, start_date\: string, end_date\: string, interval_count\?\: 1, is_active\?\: bool, \.\.\.\}\|array\{title\?\: non\-empty\-string, amount_minor\?\: int, frequency\?\: ''custom_interval''\|''monthly''\|''quarterly''\|''schedule''\|''yearly'', schedule_json\?\: null, interval_count\?\: int\<1, 36\>, start_date\?\: non\-falsy\-string, end_date\?\: non\-falsy\-string\|null, is_active\?\: bool, \.\.\.\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Service/RecurringRuleService.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between ''schedule'' and ''schedule'' will always evaluate to false\.$#'
+			identifier: notIdentical.alwaysFalse
+			count: 1
+			path: lib/Service/RecurringRuleService.php
+
+		-
+			message: '#^Class Doctrine\\DBAL\\Exception\\UniqueConstraintViolationException not found\.$#'
+			identifier: class.notFound
+			count: 2
+			path: lib/Service/SavingsTargetService.php
+
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 1
+			path: lib/Service/SavingsTargetService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\SavingsTargetService\:\:computeTargetValue\(\) has parameter \$target with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/SavingsTargetService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\SavingsTargetService\:\:hydrate\(\) has parameter \$row with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/SavingsTargetService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\SavingsTargetService\:\:save\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/SavingsTargetService.php
+
+		-
+			message: '#^Parameter \#1 \$row of method OCA\\BudgetCheck\\Service\\SavingsTargetService\:\:hydrate\(\) expects array, array\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/SavingsTargetService.php
+
+		-
+			message: '#^Class Doctrine\\DBAL\\Exception\\UniqueConstraintViolationException not found\.$#'
+			identifier: class.notFound
+			count: 2
+			path: lib/Service/SnapshotService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\SnapshotService\:\:canonicaliseForHash\(\) has parameter \$summary with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/SnapshotService.php
+
+		-
+			message: '#^Left side of \|\| is always false\.$#'
+			identifier: booleanOr.leftAlwaysFalse
+			count: 1
+			path: lib/Service/SummaryService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\SummaryService\:\:aggregateMonth\(\) has parameter \$rows with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/SummaryService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\SummaryService\:\:aggregateMonth\(\) has parameter \$savingsCategoryIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/SummaryService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\SummaryService\:\:aggregateMonth\(\) has parameter \$uncategorizedCategoryIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/SummaryService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\SummaryService\:\:aggregateMonth\(\) has parameter \$workspace with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/SummaryService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\SummaryService\:\:aggregatePlannedLedger\(\) has parameter \$rows with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/SummaryService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\SummaryService\:\:aggregatePlannedLedger\(\) has parameter \$workspace with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/SummaryService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\SummaryService\:\:aggregateYearByCategory\(\) has parameter \$rows with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/SummaryService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\SummaryService\:\:aggregateYearByCategory\(\) has parameter \$uncatIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/SummaryService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\SummaryService\:\:aggregateYearByCategory\(\) has parameter \$workspace with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/SummaryService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\SummaryService\:\:buildHouseholdTotalsEnvelope\(\) has parameter \$workspace with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/SummaryService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\SummaryService\:\:buildWithSpecialsEnvelope\(\) has parameter \$workspace with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/SummaryService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\SummaryService\:\:categoryConsumption\(\) has parameter \$plannedMap with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/SummaryService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\SummaryService\:\:categoryConsumption\(\) has parameter \$rows with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/SummaryService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\SummaryService\:\:categoryConsumption\(\) has parameter \$savingsCategoryIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/SummaryService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\SummaryService\:\:categoryConsumption\(\) has parameter \$workspace with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/SummaryService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\SummaryService\:\:excludeSpecialsFromPlanningTotals\(\) has parameter \$workspace with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/SummaryService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\SummaryService\:\:monthlyActivity\(\) has parameter \$rows with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/SummaryService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\SummaryService\:\:monthlyTransactions\(\) has parameter \$rows with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/SummaryService.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 2
+			path: lib/Service/SummaryService.php
+
+		-
+			message: '#^Offset ''isSavingsTransfer'' on array\{categoryId\: int, name\: string, direction\: string, plannedMinor\: int\|null, actualMinor\: int\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 5
+			path: lib/Service/SummaryService.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<array\{categoryId\: int, name\: string, direction\: string, isSavingsTransfer\: false, hasBudget\: bool, planned\: array\{minor\: int, currency\: string, decimal\: string, decimals\: int\}\|null, actual\: array\{minor\: int, currency\: string, decimal\: string, decimals\: int\}, remaining\: array\{minor\: int, currency\: string, decimal\: string, decimals\: int\}\|null\}\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 2
+			path: lib/Service/SummaryService.php
+
+		-
+			message: '#^Parameter \#1 \$minor of method OCA\\BudgetCheck\\Service\\MoneyService\:\:envelope\(\) expects int, array\<string, int\|string\>\|int given\.$#'
+			identifier: argument.type
+			count: 2
+			path: lib/Service/SummaryService.php
+
+		-
+			message: '#^Parameter \#2 \$byCategory of method OCA\\BudgetCheck\\Service\\WarningEngine\:\:household\(\) expects list\<array\{categoryId\: int, plannedMinor\: int, actualMinor\: int, name\: string\}\>, list\<array\{categoryId\: int, name\: string, direction\: string, plannedMinor\: int\|null, actualMinor\: int\}\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: lib/Service/SummaryService.php
+
+		-
+			message: '#^Parameter \#2 \$figures of method OCA\\BudgetCheck\\Service\\SummaryService\:\:buildHouseholdTotalsEnvelope\(\) expects array\{totalIncomeMinor\: int, totalExpenseMinor\: int, netResultMinor\: int, specialIncomeMinor\: int, specialExpenseMinor\: int, totalNetMinor\?\: int, totalVatMinor\?\: int, totalGrossMinor\?\: int, \.\.\.\}, non\-empty\-array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/SummaryService.php
+
+		-
+			message: '#^Parameter \#3 \$end of method OCA\\BudgetCheck\\Service\\SummaryService\:\:loadTransactionsForRange\(\) expects DateTimeImmutable, DateTime\|DateTimeImmutable given\.$#'
+			identifier: argument.type
+			count: 2
+			path: lib/Service/SummaryService.php
+
+		-
+			message: '#^Call to an undefined method OCP\\Files\\Node\:\:get\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/TransactionAttachmentService.php
+
+		-
+			message: '#^Call to an undefined method OCP\\Files\\Node\:\:newFolder\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/TransactionAttachmentService.php
+
+		-
+			message: '#^Call to an undefined method OCP\\Files\\Node\:\:nodeExists\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/TransactionAttachmentService.php
+
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 1
+			path: lib/Service/TransactionAttachmentService.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<int\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: lib/Service/TransactionBillingService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\TransactionExportService\:\:buildCsv\(\) has parameter \$columns with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TransactionExportService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\TransactionExportService\:\:buildCsv\(\) has parameter \$rows with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TransactionExportService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\TransactionExportService\:\:buildOds\(\) has parameter \$columns with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TransactionExportService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\TransactionExportService\:\:buildOds\(\) has parameter \$rows with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TransactionExportService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\TransactionExportService\:\:csvLine\(\) has parameter \$values with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TransactionExportService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\TransactionExportService\:\:odsContent\(\) has parameter \$columns with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TransactionExportService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\TransactionExportService\:\:odsContent\(\) has parameter \$rows with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TransactionExportService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\TransactionExportService\:\:rowCells\(\) has parameter \$tx with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TransactionExportService.php
+
+		-
+			message: '#^Instantiated class OC\\AppFramework\\Utility\\TimeFactory not found\.$#'
+			identifier: class.notFound
+			count: 2
+			path: lib/Service/TransactionImportService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\TransactionImportService\:\:commit\(\) has parameter \$workspace with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TransactionImportService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\TransactionImportService\:\:displayRowNumber\(\) has parameter \$row with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TransactionImportService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\TransactionImportService\:\:preview\(\) has parameter \$workspace with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TransactionImportService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\TransactionImportService\:\:resolveSkipIndexes\(\) has parameter \$workspace with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TransactionImportService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\TransactionImportService\:\:ruleMatchForRow\(\) has parameter \$row with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TransactionImportService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\TransactionImportService\:\:validateRow\(\) has parameter \$workspace with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TransactionImportService.php
+
+		-
+			message: '#^Offset ''closedMonths'' on array\{byName\: array\<string, list\<array\<string, mixed\>\>\>, defaults\: array\{expenseCategoryId\: int, incomeCategoryId\: int\}\} in isset\(\) does not exist\.$#'
+			identifier: isset.offset
+			count: 1
+			path: lib/Service/TransactionImportService.php
+
+		-
+			message: '#^Parameter \#3 \$timeFactory of class OCA\\BudgetCheck\\Service\\CategorizationRuleService constructor expects OCP\\AppFramework\\Utility\\ITimeFactory, OC\\AppFramework\\Utility\\TimeFactory\|OCP\\AppFramework\\Utility\\ITimeFactory given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/TransactionImportService.php
+
+		-
+			message: '#^Parameter \#3 \$timeFactory of class OCA\\BudgetCheck\\Service\\PayeeService constructor expects OCP\\AppFramework\\Utility\\ITimeFactory, OC\\AppFramework\\Utility\\TimeFactory\|OCP\\AppFramework\\Utility\\ITimeFactory given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/TransactionImportService.php
+
+		-
+			message: '#^Access to constant PARAM_STR_ARRAY on an unknown class Doctrine\\DBAL\\Connection\.$#'
+			identifier: class.notFound
+			count: 3
+			path: lib/Service/TransactionService.php
+
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 3
+			path: lib/Service/TransactionService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\TransactionService\:\:analyticsForWorkspace\(\) has parameter \$filters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TransactionService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\TransactionService\:\:analyticsForWorkspace\(\) has parameter \$workspace with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TransactionService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\TransactionService\:\:applyFiltersToTransactionQuery\(\) has parameter \$filters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TransactionService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\TransactionService\:\:applyFiltersToTransactionQuery\(\) has parameter \$workspace with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TransactionService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\TransactionService\:\:bookingDateInsideProjectWindow\(\) has parameter \$workspace with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TransactionService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\TransactionService\:\:countForWorkspace\(\) has parameter \$filters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TransactionService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\TransactionService\:\:countForWorkspace\(\) has parameter \$workspace with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TransactionService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\TransactionService\:\:create\(\) has parameter \$bookingStatus with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TransactionService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\TransactionService\:\:create\(\) has parameter \$category with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TransactionService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\TransactionService\:\:create\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TransactionService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\TransactionService\:\:create\(\) has parameter \$workspace with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TransactionService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\TransactionService\:\:delete\(\) has parameter \$workspace with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TransactionService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\TransactionService\:\:ensureCategoryMatchesDirection\(\) has parameter \$category with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TransactionService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\TransactionService\:\:exportRows\(\) has parameter \$workspace with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TransactionService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\TransactionService\:\:hydrate\(\) has parameter \$row with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TransactionService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\TransactionService\:\:listForWorkspace\(\) has parameter \$workspace with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TransactionService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\TransactionService\:\:normaliseTitle\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: lib/Service/TransactionService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\TransactionService\:\:projectWindowException\(\) has parameter \$workspace with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TransactionService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\TransactionService\:\:resolveBookingStatusId\(\) has parameter \$bookingStatus with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TransactionService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\TransactionService\:\:resolveBookingStatusId\(\) has parameter \$workspace with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TransactionService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\TransactionService\:\:resolveDateWindow\(\) has parameter \$filters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TransactionService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\TransactionService\:\:resolveDateWindow\(\) has parameter \$workspace with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TransactionService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\TransactionService\:\:resolvePayeeIdForWrite\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TransactionService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\TransactionService\:\:resolveTaxFields\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TransactionService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\TransactionService\:\:resolveTaxFields\(\) has parameter \$workspace with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TransactionService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\TransactionService\:\:resolveTitle\(\) has parameter \$category with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TransactionService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\TransactionService\:\:update\(\) has parameter \$bookingStatus with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TransactionService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\TransactionService\:\:update\(\) has parameter \$category with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TransactionService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\TransactionService\:\:update\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TransactionService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\TransactionService\:\:update\(\) has parameter \$workspace with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TransactionService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\TransactionService\:\:validateCreatePayload\(\) has parameter \$bookingStatus with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TransactionService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\TransactionService\:\:validateCreatePayload\(\) has parameter \$category with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TransactionService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\TransactionService\:\:validateCreatePayload\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TransactionService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\TransactionService\:\:validateCreatePayload\(\) has parameter \$workspace with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TransactionService.php
+
+		-
+			message: '#^Call to function in_array\(\) with arguments string, array\{\} and true will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 2
+			path: lib/Service/UpgradeBackupService.php
+
+		-
+			message: '#^Empty array passed to foreach\.$#'
+			identifier: foreach.emptyArray
+			count: 2
+			path: lib/Service/UpgradeBackupService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\UpgradeBackupService\:\:copyFolderTree\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: lib/Service/UpgradeBackupService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\UpgradeBackupService\:\:restoreAppDataFolders\(\) returns void but does not have any side effects\.$#'
+			identifier: void.pure
+			count: 1
+			path: lib/Service/UpgradeBackupService.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 2
+			path: lib/Service/UpgradeBackupService.php
+
+		-
+			message: '#^Offset ''direction'' on array\{categoryId\: int, plannedMinor\: int\<1, max\>, actualMinor\: int, name\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Service/WarningEngine.php
+
+		-
+			message: '#^Class Doctrine\\DBAL\\Exception\\UniqueConstraintViolationException not found\.$#'
+			identifier: class.notFound
+			count: 2
+			path: lib/Service/WorkspaceService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\WorkspaceService\:\:addGroupMember\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/WorkspaceService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\WorkspaceService\:\:addMember\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/WorkspaceService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\WorkspaceService\:\:bookingDateInsideProjectWindow\(\) has parameter \$workspace with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/WorkspaceService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\WorkspaceService\:\:createWorkspace\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/WorkspaceService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\WorkspaceService\:\:extractProjectFields\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/WorkspaceService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\WorkspaceService\:\:hydrateRow\(\) has parameter \$row with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/WorkspaceService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\WorkspaceService\:\:normaliseSavingsDefaults\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/WorkspaceService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\WorkspaceService\:\:updateGroupMember\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/WorkspaceService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\WorkspaceService\:\:updateMember\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/WorkspaceService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\WorkspaceService\:\:updateTaxMode\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/WorkspaceService.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Service\\WorkspaceService\:\:updateWorkspace\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/WorkspaceService.php
+
+		-
+			message: '#^Offset 4 does not exist on array\{string\|null, string\|null, int\|null, int\|null\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: lib/Service/WorkspaceService.php
+
+		-
+			message: '#^Offset 5 does not exist on array\{string\|null, string\|null, int\|null, int\|null\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: lib/Service/WorkspaceService.php
+
+		-
+			message: '#^Property OCA\\BudgetCheck\\Service\\WorkspaceService\:\:\$categories in isset\(\) is not nullable nor uninitialized\.$#'
+			identifier: isset.initializedProperty
+			count: 1
+			path: lib/Service/WorkspaceService.php
+
+		-
+			message: '#^Parameter \#4 \$renderAs of class OCP\\AppFramework\\Http\\TemplateResponse constructor expects ''''\|''base''\|''error''\|''guest''\|''public''\|''user'', ''blank'' given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Settings/AdminSettings.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Support\\StrictBool\:\:field\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Support/StrictBool.php
+
+		-
+			message: '#^Method OCA\\BudgetCheck\\Support\\StrictBool\:\:requiredField\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Support/StrictBool.php
